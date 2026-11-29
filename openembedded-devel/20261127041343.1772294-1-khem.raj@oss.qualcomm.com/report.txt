@@ -1,0 +1,13 @@
+bodnuti: [meta-oe][PATCH 29/39] simpleiot: upgrade 0.36.1 -> 0.36.2
+base: e90cdc7fcbe3
+
+[meta-oe][PATCH 29/39] simpleiot: upgrade 0.36.1 -> 0.36.2
+
+  ERROR   patchtest test_mbox.test_commit_message_user_tags
+      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+
+patchtest: 104 pass, 1 fail, 60 skip
+2 findings: 2 errors, 0 warnings, 0 info

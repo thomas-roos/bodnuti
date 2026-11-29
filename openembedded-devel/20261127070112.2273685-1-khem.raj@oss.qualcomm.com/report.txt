@@ -1,0 +1,17 @@
+bodnuti: [meta-multimedia][PATCH 00/14] Upstream version check fixes
+base: e90cdc7fcbe3
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb:18
+      'DEPENDS' should be placed before 'SRCREV'
+      15 | 
+      16 | CARGO_BUILD_FLAGS += "--no-default-features --features binaries,asm,threading,signal_support"
+      17 | 
+    > 18 | DEPENDS:append:x86 = " nasm-native"
+      19 | DEPENDS:append:x86-64 = " nasm-native"
+      20 | 
+      21 | # TODO we need to pass -fdebug-prefix-map to the nasm calls
+
+patchtest: 126 pass, 0 fail, 84 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

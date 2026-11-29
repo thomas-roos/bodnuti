@@ -1,0 +1,10 @@
+bodnuti: [meta-oe][scarthgap][PATCH v2 1/4] nss: patch CVE-2024-11704
+base: 96c2c78e13ff
+
+[meta-oe][scarthgap][PATCH v2 1/4] nss: patch CVE-2024-11704
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 96c2c78e13ff: Failed to merge in the changes.
+
+patchtest: 48 pass, 0 fail, 12 skip
+1 findings: 1 errors, 0 warnings, 0 info

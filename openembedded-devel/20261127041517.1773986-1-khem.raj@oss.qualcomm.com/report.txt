@@ -1,0 +1,27 @@
+bodnuti: [meta-oe][PATCH 0/8] Major upgrades: opencv 5, mongodb 7, influxdb3 and more
+base: e90cdc7fcbe3
+
+[meta-oe][PATCH 1/8] opencv: upgrade 4.14.0 -> 5.1.0
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-support/opencv/opencv_5.1.0.bb:5
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      2 | HOMEPAGE = "http://opencv.org/"
+      3 | SECTION = "libs"
+      4 | 
+    > 5 | # MIT for the bundled HarfBuzz (BUILD_HARFBUZZ)
+      6 | LICENSE = "Apache-2.0 AND MIT"
+      7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
+      8 |                     file://3rdparty/harfbuzz/COPYING;md5=b98429b8e8e3c2a67cfef01e99e4893d"
+
+[meta-oe][PATCH 2/8] opencv4: Add recipe
+
+  ERROR   patchtest test_patch.test_upstream_status_presence_format
+      Upstream-Status must be placed in the patch header before the scissors line, but was found afterwards.
+
+[meta-oe][PATCH 8/8] sysdig: upgrade 0.39.0 -> 0.41.4
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+
+patchtest: 83 pass, 1 fail, 36 skip
+3 findings: 3 errors, 0 warnings, 0 info

@@ -1,0 +1,107 @@
+bodnuti: [wrynose][PATCH 0/8] libconvert-asn1-perl: fix 8 CVEs
+base: 16a03ed6c2db
+
+style
+
+  WARNING oelint oelint.tabs.notabs  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:8
+      Don't use tabs use spaces
+       5 | LICENSE = "Artistic-1.0 | GPL-1.0-or-later"
+       6 | LIC_FILES_CHKSUM = "file://README.md;beginline=91;endline=97;md5=ceff7fd286eb6d8e8e0d3d23e096a63f"
+       7 | 
+    >  8 | SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+       9 | 	   file://CVE-2026-126540.patch \
+      10 | 	   file://CVE-2026-126568.patch \
+      11 | 	   file://CVE-2026-126576.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:9
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+       6 | LIC_FILES_CHKSUM = "file://README.md;beginline=91;endline=97;md5=ceff7fd286eb6d8e8e0d3d23e096a63f"
+       7 | 
+       8 | SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+    >  9 | 	   file://CVE-2026-126540.patch \
+      10 | 	   file://CVE-2026-126568.patch \
+      11 | 	   file://CVE-2026-126576.patch \
+      12 | 	   file://CVE-2026-126682.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:10
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+       7 | 
+       8 | SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+       9 | 	   file://CVE-2026-126540.patch \
+    > 10 | 	   file://CVE-2026-126568.patch \
+      11 | 	   file://CVE-2026-126576.patch \
+      12 | 	   file://CVE-2026-126682.patch \
+      13 | 	   file://CVE-2026-126819.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:11
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+       8 | SRC_URI = "${CPAN_MIRROR}/authors/id/T/TI/TIMLEGGE/Convert-ASN1-${PV}.tar.gz \
+       9 | 	   file://CVE-2026-126540.patch \
+      10 | 	   file://CVE-2026-126568.patch \
+    > 11 | 	   file://CVE-2026-126576.patch \
+      12 | 	   file://CVE-2026-126682.patch \
+      13 | 	   file://CVE-2026-126819.patch \
+      14 | 	   file://CVE-2026-126956.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:12
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+       9 | 	   file://CVE-2026-126540.patch \
+      10 | 	   file://CVE-2026-126568.patch \
+      11 | 	   file://CVE-2026-126576.patch \
+    > 12 | 	   file://CVE-2026-126682.patch \
+      13 | 	   file://CVE-2026-126819.patch \
+      14 | 	   file://CVE-2026-126956.patch \
+      15 | 	   file://CVE-2026-131868.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:13
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      10 | 	   file://CVE-2026-126568.patch \
+      11 | 	   file://CVE-2026-126576.patch \
+      12 | 	   file://CVE-2026-126682.patch \
+    > 13 | 	   file://CVE-2026-126819.patch \
+      14 | 	   file://CVE-2026-126956.patch \
+      15 | 	   file://CVE-2026-131868.patch \
+      16 | 	   file://CVE-2026-131877.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:14
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      11 | 	   file://CVE-2026-126576.patch \
+      12 | 	   file://CVE-2026-126682.patch \
+      13 | 	   file://CVE-2026-126819.patch \
+    > 14 | 	   file://CVE-2026-126956.patch \
+      15 | 	   file://CVE-2026-131868.patch \
+      16 | 	   file://CVE-2026-131877.patch \
+      17 | 	   "
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:15
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      12 | 	   file://CVE-2026-126682.patch \
+      13 | 	   file://CVE-2026-126819.patch \
+      14 | 	   file://CVE-2026-126956.patch \
+    > 15 | 	   file://CVE-2026-131868.patch \
+      16 | 	   file://CVE-2026-131877.patch \
+      17 | 	   "
+      18 | 
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:16
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      13 | 	   file://CVE-2026-126819.patch \
+      14 | 	   file://CVE-2026-126956.patch \
+      15 | 	   file://CVE-2026-131868.patch \
+    > 16 | 	   file://CVE-2026-131877.patch \
+      17 | 	   "
+      18 | 
+      19 | SRC_URI[sha256sum] = "a628d7c9d390568fb76359975fa03f626ce57f10dc17980e8e3587d7713e4ee7"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-extended/perl/libconvert-asn1-perl_0.34.bb:17
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      14 | 	   file://CVE-2026-126956.patch \
+      15 | 	   file://CVE-2026-131868.patch \
+      16 | 	   file://CVE-2026-131877.patch \
+    > 17 | 	   "
+      18 | 
+      19 | SRC_URI[sha256sum] = "a628d7c9d390568fb76359975fa03f626ce57f10dc17980e8e3587d7713e4ee7"
+      20 | 
+
+patchtest: 104 pass, 0 fail, 16 skip
+0 findings: 0 errors, 0 warnings, 0 info (10 style, not counted)

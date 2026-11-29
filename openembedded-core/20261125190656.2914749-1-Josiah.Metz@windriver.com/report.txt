@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH] nasm: fix CVE-2025-8842
+base: 16a03ed6c2db
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

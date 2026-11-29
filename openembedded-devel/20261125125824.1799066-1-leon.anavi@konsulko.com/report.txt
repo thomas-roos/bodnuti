@@ -1,0 +1,10 @@
+bodnuti: [meta-python][PATCH 1/8] python3-grpcio: Upgrade 1.85.3 -> 1.85.4
+base: e90cdc7fcbe3
+
+[meta-python][PATCH 5/8] python3-regex: Upgrade 2026.11.23 -> 2026.11.24
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+
+patchtest: 72 pass, 0 fail, 48 skip
+1 findings: 1 errors, 0 warnings, 0 info

@@ -1,0 +1,5 @@
+bodnuti: [meta-webserver][wrynose][PATCH 01/10] nginx: fix CVE-2026-97205
+base: c0fcd7cca376
+
+patchtest: 120 pass, 0 fail, 30 skip
+0 findings: 0 errors, 0 warnings, 0 info

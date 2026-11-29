@@ -1,0 +1,5 @@
+bodnuti: [PATCH] cargo-c: upgrade 0.10.26 -> 0.10.28
+base: 762c4cfa7c48
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info

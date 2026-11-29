@@ -1,0 +1,25 @@
+bodnuti: [meta-xfce][PATCH 0/2] libxfce4util and xfce4-dev-tools upgrades
+base: e90cdc7fcbe3
+
+style
+
+  ERROR   oelint oelint.var.override  meta-xfce/recipes-xfce/libxfce4util/libxfce4util_4.21.1.bb:2
+      Variable 'HOMEPAGE' is set by 'libxfce4util_4.21.1.bb,xfce.bbclass'
+      1 | SUMMARY = "Basic utility library for Xfce4"
+    > 2 | HOMEPAGE = "https://docs.xfce.org/xfce/libxfce4util/start"
+      3 | SECTION = "x11/libs"
+      4 | LICENSE = "LGPL-2.0-or-later"
+      5 | LIC_FILES_CHKSUM = "file://COPYING;md5=4cf66a4984120007c9881cc871cf49db"
+
+  WARNING oelint oelint.vars.dependsordered  meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.3.bb:7
+      'DEPENDS' entries should be ordered alphabetically
+       4 | LICENSE = "GPL-2.0-or-later"
+       5 | LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
+       6 | 
+    >  7 | DEPENDS = "glib-2.0 libxslt-native docbook-xsl-stylesheets-native"
+       8 | DEPENDS:append:class-target = " ${BPN}-native"
+       9 | 
+      10 | SRC_URI = "https://archive.xfce.org/src/xfce/${BPN}/${@'${PV}'[0:4]}/${BP}.tar.xz \
+
+patchtest: 18 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

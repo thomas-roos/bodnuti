@@ -1,0 +1,15 @@
+bodnuti: [meta-python][PATCH 00/32] Upstream checks, upgrades and ptest fixes
+base: e90cdc7fcbe3
+
+[meta-python][PATCH 14/32] python3-cachetools: upgrade 8.0.2 -> 8.0.3
+
+  ERROR   patchtest test_mbox.test_commit_message_user_tags
+      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
+
+[meta-python][PATCH 16/32] python3-reportlab: upgrade 5.1.1 -> 5.1.2
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+
+patchtest: 287 pass, 1 fail, 192 skip
+2 findings: 2 errors, 0 warnings, 0 info

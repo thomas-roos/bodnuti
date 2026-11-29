@@ -1,0 +1,5 @@
+bodnuti: [meta-python][PATCH] python3-pymongo: Extend to native
+base: e90cdc7fcbe3
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

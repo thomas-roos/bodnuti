@@ -1,0 +1,5 @@
+bodnuti: [meta-webserver][PATCH 0/4] Upstream checks, mod-dnssd source and swagger-ui upgrade
+base: e90cdc7fcbe3
+
+patchtest: 39 pass, 0 fail, 21 skip
+0 findings: 0 errors, 0 warnings, 0 info

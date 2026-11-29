@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 01/18] python3: fix packaging of libdir/python3.15/config/</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 40rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 01/18] python3: fix packaging of libdir/python3.15/config/</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-core</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-1-ross.burton@arm.com/">lore</a></dd>
+<dt>Author</dt><dd>Ross Burton</dd>
+<dt>Last message</dt><dd>2026-11-25 16:39</dd>
+<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>762c4cfa7c48</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-1-ross.burton@arm.com/">[PATCH 01/18] python3: fix packaging of libdir/python3.15/config/</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-2-ross.burton@arm.com/">[PATCH 02/18] python3: remove non-existing and duplicate files from manifest</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:117</span></div>
+<div class="message">The commit message says the removed entries are &#39;non-existing or duplicate&#39;, but lib-dynload/_asyncio.*.so is a real extension module (Modules/_asynciomodule.c) that exists in the build. Removing it from the asyncio package means the _asyncio shared object is no longer claimed by python3-asyncio, so it will either be unpackaged or silently fall into another package, breaking &#39;import asyncio&#39; at runtime for python3-asyncio users.</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-3-ross.burton@arm.com/">[PATCH 03/18] python3: hide stdout when importing modules during module dependency generation</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">llm</span> <code class="check">llm.python</code> <span class="where">meta/recipes-devtools/python/python3/get_module_deps3.py:60</span></div>
+<div class="message">Setting sys.stdout = None does not silence output from imported modules; it makes any print() call during import raise AttributeError (&#39;NoneType&#39; has no &#39;write&#39;), which is not caught by the &#39;except ImportError&#39; handler. Modules that print at import time (the very case this patch targets, e.g. this.py) will now abort the whole script instead of merely polluting stdout. Redirect to os.devnull or io.StringIO instead.</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-4-ross.burton@arm.com/">[PATCH 04/18] python3: merge -stringold to -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-5-ross.burton@arm.com/">[PATCH 05/18] python3: move base64 into -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-6-ross.burton@arm.com/">[PATCH 06/18] python3: merge -mime into -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-7-ross.burton@arm.com/">[PATCH 07/18] python3: package turtle and turtledemo into their own package</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:641</span></div>
+<div class="message">python3: the patch adds the &quot;turtle&quot; module to the modules list of the package whose modules include threading/tkinter/tomllib/unittest/unixadmin/venv (i.e. python3-misc), while also creating a new &quot;turtle&quot; package that claims $&#123;libdir&#125;/python$&#123;PYTHON_MAJMIN&#125;/turtle.py and turtledemo/. The manifest generator assigns a module&#39;s files to every package that lists it, so turtle.py/turtledemo would be claimed by both python3-misc and python3-turtle, producing duplicate-file packaging errors and contr</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-8-ross.burton@arm.com/">[PATCH 08/18] python3: add test files from -misc to -tests</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-9-ross.burton@arm.com/">[PATCH 09/18] python3: package the codec binary modules into -codecs</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-10-ross.burton@arm.com/">[PATCH 10/18] python3: move more files from -misc to -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-11-ross.burton@arm.com/">[PATCH 11/18] python3: merge -math into -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-12-ross.burton@arm.com/">[PATCH 12/18] python3: merge -io into -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.dependency</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:197</span></div>
+<div class="message">Merging io into core moves _pyio.py into the core package, and _pyio.py imports bz2, lzma and zlib (in try/except blocks). The manifest dependency scanner will therefore make python3-core rdepend on python3-compression, which itself rdepends on core — a circular dependency. Only tempfile is added to the dependency-exclude list; an equivalent exclude for _pyio (and any other newly moved module importing compression modules) is missing, so the manifest regeneration will either fail or silently add</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-13-ross.burton@arm.com/">[PATCH 13/18] python3: merge -numbers into -core</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-14-ross.burton@arm.com/">[PATCH 14/18] python3: add wsgiref to -netserver</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:699</span></div>
+<div class="message">The commit message says wsgiref was previously in -misc, but the patch only adds it to -netserver and never removes it from the -misc entry. If wsgiref is still listed under -misc, the file will be packaged by python3-misc (or cause a duplicate/conflict) rather than moving to python3-netserver, so the change does less than the commit message claims.</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-15-ross.burton@arm.com/">[PATCH 15/18] python3: move the rest of -misc to other packages</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:422</span></div>
+<div class="message">The commit message says &#39;This empties the -misc package&#39;, but the diff only adds files to other packages and never removes them from the &#39;misc&#39; entry. Files such as _pydatetime.py, sched.py, netrc.py, webbrowser.py, timeit.py, trace.py and tracemalloc.py are now listed in both &#39;misc&#39; and their new packages, so they are still packaged in -misc (or cause duplicate-ownership conflicts) and -misc is not emptied.</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-16-ross.burton@arm.com/">[PATCH 16/18] python3: remove the -misc package</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 2 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:182</span></div>
+<div class="message">&quot;misc&quot; is added to a package&#39;s rdepends list in the manifest, but the same patch deletes the $&#123;PN&#125;-misc package from the recipe. The recipe&#39;s anonymous python() builds RDEPENDS from these manifest rdepends entries (RDEPENDS:python3-&lt;pkg&gt; += python3-&lt;dep&gt;), so this creates a runtime dependency on the now non-existent python3-misc package. Nothing RPROVIDES python3-misc any more (the manifest loop only provides python3-&lt;key&gt; for top-level manifest keys, and &quot;misc&quot; is not a key), so image builds pu</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning, high confidence</span> <span class="tool">llm</span> <code class="check">llm.message</code> <span class="where">meta/recipes-devtools/python/python3_3.15.2.bb:511</span></div>
+<div class="message">The commit message says &quot;A provides is added to preserve compatibility&quot;, but the patch adds no RPROVIDES anywhere. The only addition is the &quot;misc&quot; entry in a manifest rdepends list, which generates a dependency, not a provide. The patch in fact removes the existing compatibility provide: the line appending python3-misc-native to RPROVIDES for native builds is deleted, so recipes that RDEPEND on python3-misc-native also lose their provider.</div>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-17-ross.burton@arm.com/">[PATCH 17/18] python3-pytest: add missing runtime dependencies</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-18-ross.burton@arm.com/">[PATCH 18/18] python3-pygobject: ptests need pydoc</a></h3>
+<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
+<p class="muted">patchtest: 180 pass, 0 fail, 90 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-29 21:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

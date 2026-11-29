@@ -1,0 +1,5 @@
+bodnuti: [meta-python][PATCH] python3-charset-normalizer: Upgrade 3.5.2 -> 3.5.3
+base: e90cdc7fcbe3
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

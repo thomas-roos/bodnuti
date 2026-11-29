@@ -1,0 +1,10 @@
+bodnuti: [OE-core][wrynose][PATCH 0/2] expat: backport two CVE fixes (25-11-2026)
+base: 16a03ed6c2db
+
+[OE-core][wrynose][PATCH 1/2] expat: fix CVE-2026-115506
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 16a03ed6c2db: sha1 information is lacking or useless (meta/recipes-core/expat/expat_2.8.3.bb).
+
+patchtest: 26 pass, 0 fail, 4 skip
+1 findings: 1 errors, 0 warnings, 0 info

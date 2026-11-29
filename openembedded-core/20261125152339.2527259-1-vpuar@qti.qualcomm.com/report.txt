@@ -1,0 +1,569 @@
+bodnuti: [PATCH] linux-firmware: upgrade 20261019 -> 20261124
+base: 762c4cfa7c48
+
+[PATCH] linux-firmware: upgrade 20261019 -> 20261124
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:169
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      166 |                     file://LICENSES/LICENSE.amdnpu;md5=ea42c0f38f2d42aad08bd50c822460dc \
+      167 |                     file://LICENSES/LICENSE.amd_pmf;md5=a2589a05ea5b6bd2b7f4f623c7e7a649 \
+      168 |                     file://LICENSES/LICENSE.amd-sev;md5=e750538791a8be0b7249c579edefb035 \
+    > 169 |                     file://LICENSES/LICENSE.amdsof;md5=010b784dc3bc824bdf66ed74b6bbdb17 \
+      170 |                     file://LICENSES/LICENSE.amd-ucode;md5=450f217aadc787514165e9568652d700 \
+      171 |                     file://LICENSES/LICENSE.amlogic;md5=80e4e3f27def8bc4b232009c3a587c07 \
+      172 |                     file://LICENSES/LICENSE.amlogic_vdec;md5=dc44f59bf64a81643e500ad3f39a468a \
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3274
+      'LICENSE' is set specific to ['${PN}-awinic'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      3271 | RDEPENDS:${PN}-as102 = "${PN}-abilis-license"
+      3272 | 
+      3273 | # For awinic - awinic SmartK AMP driver
+    > 3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
+      3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
+      3276 | 
+      3277 | ${PN}-awinic-aw88399 = "LicenseRef-Firmware-awinic"
+
+  ERROR   oelint oelint.vars.pkgspecific.FILES  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3275
+      Variable FILES is package-specific and therefore it should be FILES:<known package name>
+      3272 | 
+      3273 | # For awinic - awinic SmartK AMP driver
+      3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
+    > 3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
+      3276 | 
+      3277 | ${PN}-awinic-aw88399 = "LicenseRef-Firmware-awinic"
+      3278 | FILES:${PN}-awinic-aw88399 = "${firmwaredir}/awinic/aw88399_acf_*bin*"
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3275
+      'FILES' is set specific to ['${PN}-awinic'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      3272 | 
+      3273 | # For awinic - awinic SmartK AMP driver
+      3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
+    > 3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
+      3276 | 
+      3277 | ${PN}-awinic-aw88399 = "LicenseRef-Firmware-awinic"
+      3278 | FILES:${PN}-awinic-aw88399 = "${firmwaredir}/awinic/aw88399_acf_*bin*"
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3103
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      3100 | RDEPENDS:${PN}-ish-lnlm-39ceeaf8 = "${PN}-dell-license"
+      3101 | 
+      3102 | LICENSE:${PN}-ish-ptl-39ceeaf8 = "LicenseRef-Firmware-dell"
+    > 3103 | FILES:${PN}-ish-ptl-39ceeaf8 =  "\
+      3104 |     ${firmwaredir}/intel/ish/ish_ptl_39ceeaf8.bin* \
+      3105 |     ${firmwaredir}/dell/ish/ish_ptl_39ceeaf8_*.bin* \
+      3106 | "
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277
+      '' is unknown. Consider adding it via --constantmods
+      3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
+      3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
+      3276 | 
+    > 3277 | ${PN}-awinic-aw88399 = "LicenseRef-Firmware-awinic"
+      3278 | FILES:${PN}-awinic-aw88399 = "${firmwaredir}/awinic/aw88399_acf_*bin*"
+      3279 | RDEPENDS:${PN}-awinic-aw88399 = "${PN}-awinic-license"
+      3280 | 
+
+style
+
+  ERROR   oelint oelint.var.override  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:1928
+      Variable 'RDEPENDS' is set by 'linux-firmware_20261124.bb'
+      1925 |     ${firmwaredir}/TXNW2781*.bin* \
+      1926 |     ${firmwaredir}/ti/audio/tas2781/* \
+      1927 | "
+    > 1928 | RDEPENDS:${PN}-ti-tas2781 = "${PN}-ti-tspa-license"
+      1929 | 
+      1930 | # For ti-tas2783 - tas2783 firmware
+      1931 | LICENSE:${PN}-ti-tas2783 = "LicenseRef-Firmware-ti-tspa"
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2968
+      'RDEPENDS' entries should be ordered alphabetically
+      2965 | RDEPENDS:${PN}-qcom-sc8280xp-lenovo-x13s-compute = "${PN}-qcom-license"
+      2966 | RDEPENDS:${PN}-qcom-sc8280xp-lenovo-x13s-sensors = "${PN}-qcom-license"
+      2967 | RDEPENDS:${PN}-qcom-sc8280xp-lenovo-x13s-vpu = "${PN}-qcom-license"
+    > 2968 | RDEPENDS:${PN}-qcom-sc8280xp-radxa-dragon-q8b-audio = "${PN}-qcom-license ${PN}-linaro-license"
+      2969 | RDEPENDS:${PN}-qcom-sdm845-adreno = "${PN}-qcom-license"
+      2970 | RDEPENDS:${PN}-qcom-sdm845-audio = "${PN}-qcom-license"
+      2971 | RDEPENDS:${PN}-qcom-sdm845-compute = "${PN}-qcom-license"
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2998
+      'RDEPENDS' entries should be ordered alphabetically
+      2995 | RDEPENDS:${PN}-qcom-sm8650-adreno = "${PN}-qcom-license"
+      2996 | RDEPENDS:${PN}-qcom-sm8650-audio-tplg = "${PN}-linaro-license"
+      2997 | RDEPENDS:${PN}-qcom-sm8750-adreno = "${PN}-qcom-license"
+    > 2998 | RDEPENDS:${PN}-qcom-sm8750-audio = "${PN}-qcom-2-license ${PN}-linaro-license"
+      2999 | RDEPENDS:${PN}-qcom-sm8750-compute = "${PN}-qcom-2-license"
+      3000 | RDEPENDS:${PN}-qcom-x1e80100-adreno = "${PN}-qcom-license"
+      3001 | RDEPENDS:${PN}-qcom-x1e80100-audio = "${PN}-qcom-2-license ${PN}-linaro-license"
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3001
+      'RDEPENDS' entries should be ordered alphabetically
+      2998 | RDEPENDS:${PN}-qcom-sm8750-audio = "${PN}-qcom-2-license ${PN}-linaro-license"
+      2999 | RDEPENDS:${PN}-qcom-sm8750-compute = "${PN}-qcom-2-license"
+      3000 | RDEPENDS:${PN}-qcom-x1e80100-adreno = "${PN}-qcom-license"
+    > 3001 | RDEPENDS:${PN}-qcom-x1e80100-audio = "${PN}-qcom-2-license ${PN}-linaro-license"
+      3002 | RDEPENDS:${PN}-qcom-x1e80100-compute = "${PN}-qcom-license"
+      3003 | RDEPENDS:${PN}-qcom-x1e80100-asus-vivobook-16-audio-tplg = "${PN}-linaro-license"
+      3004 | RDEPENDS:${PN}-qcom-x1e80100-asus-vivobook-s15-audio-tplg = "${PN}-linaro-license"
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3014
+      'RDEPENDS' entries should be ordered alphabetically
+      3011 | RDEPENDS:${PN}-qcom-x1e80100-hp-omnibook-x14-audio-tplg = "${PN}-linaro-license"
+      3012 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-ideacenter-mini-audio-tplg = "${PN}-linaro-license"
+      3013 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-t14s-g6-adreno = "${PN}-qcom-license"
+    > 3014 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-t14s-g6-audio = "${PN}-qcom-license ${PN}-linaro-license"
+      3015 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-t14s-g6-compute = "${PN}-qcom-license"
+      3016 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-adreno = "${PN}-qcom-license"
+      3017 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-audio = "${PN}-qcom-license ${PN}-linaro-license"
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3017
+      'RDEPENDS' entries should be ordered alphabetically
+      3014 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-t14s-g6-audio = "${PN}-qcom-license ${PN}-linaro-license"
+      3015 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-t14s-g6-compute = "${PN}-qcom-license"
+      3016 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-adreno = "${PN}-qcom-license"
+    > 3017 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-audio = "${PN}-qcom-license ${PN}-linaro-license"
+      3018 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-compute = "${PN}-qcom-license"
+      3019 | RDEPENDS:${PN}-qcom-x1e80100-lenovo-yoga-slim7x-vpu = "${PN}-qcom-license"
+      3020 | RDEPENDS:${PN}-qcom-x1e80100-qupv3fw = "${PN}-qcom-license"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3751
+      'FILES' should not be overridden
+      3748 | 
+      3749 | # For tlg2300 - Telgent 2300 V4L/DVB driver.
+      3750 | LICENSE:${PN}-tlg2300-license = "LicenseRef-Firmware-tlg2300"
+    > 3751 | FILES:${PN}-tlg2300-license = "${firmwaredir}/LICENSE.tlg2300"
+      3752 | 
+      3753 | LICENSE:${PN}-tlg2300 = "LicenseRef-Firmware-tlg2300"
+      3754 | FILES:${PN}-tlg2300 = "${firmwaredir}/tlg2300*"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3754
+      'FILES' should not be overridden
+      3751 | FILES:${PN}-tlg2300-license = "${firmwaredir}/LICENSE.tlg2300"
+      3752 | 
+      3753 | LICENSE:${PN}-tlg2300 = "LicenseRef-Firmware-tlg2300"
+    > 3754 | FILES:${PN}-tlg2300 = "${firmwaredir}/tlg2300*"
+      3755 | RDEPENDS:${PN}-tlg2300 = "${PN}-tlg2300-license"
+      3756 | 
+      3757 | # For Mont-TSSE - Mont-TSSE(TM) Crypto Algorithm Accelerator Driver
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3759
+      'FILES' should not be overridden
+      3756 | 
+      3757 | # For Mont-TSSE - Mont-TSSE(TM) Crypto Algorithm Accelerator Driver
+      3758 | LICENSE:${PN}-montage-license = "LicenseRef-Firmware-montage"
+    > 3759 | FILES:${PN}-montage-license = "${firmwaredir}/LICENSE.montage"
+      3760 | 
+      3761 | LICENSE:${PN}-mont-tsse = "LicenseRef-Firmware-montage"
+      3762 | FILES:${PN}-mont-tsse = "${firmwaredir}/tsse_firmware.bin*"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3762
+      'FILES' should not be overridden
+      3759 | FILES:${PN}-montage-license = "${firmwaredir}/LICENSE.montage"
+      3760 | 
+      3761 | LICENSE:${PN}-mont-tsse = "LicenseRef-Firmware-montage"
+    > 3762 | FILES:${PN}-mont-tsse = "${firmwaredir}/tsse_firmware.bin*"
+      3763 | RDEPENDS:${PN}-mont-tsse = "${PN}-montage-license"
+      3764 | 
+      3765 | # For ueagle-atm - Driver for USB ADSL Modems based on Eagle IV Chipset
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3767
+      'FILES' should not be overridden
+      3764 | 
+      3765 | # For ueagle-atm - Driver for USB ADSL Modems based on Eagle IV Chipset
+      3766 | LICENSE:${PN}-ueagle-atm4-firmware-license = "LicenseRef-Firmware-ueagle-atm4-firmware"
+    > 3767 | FILES:${PN}-ueagle-atm4-firmware-license = "${firmwaredir}/LICENCE.ueagle-atm4-firmware"
+      3768 | 
+      3769 | LICENSE:${PN}-ueagle-atm = "LicenseRef-Firmware-ueagle-atm4-firmware"
+      3770 | FILES:${PN}-ueagle-atm = " \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3770
+      'FILES' should not be overridden
+      3767 | FILES:${PN}-ueagle-atm4-firmware-license = "${firmwaredir}/LICENCE.ueagle-atm4-firmware"
+      3768 | 
+      3769 | LICENSE:${PN}-ueagle-atm = "LicenseRef-Firmware-ueagle-atm4-firmware"
+    > 3770 | FILES:${PN}-ueagle-atm = " \
+      3771 |     ${firmwaredir}/ueagle-atm/CMV4p.bin.v2* \
+      3772 |     ${firmwaredir}/ueagle-atm/DSP4p.bin* \
+      3773 |     ${firmwaredir}/ueagle-atm/eagleIV.fw* \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3779
+      'FILES' should not be overridden
+      3776 | 
+      3777 | # For usbdux/usbduxfast/usbduxsigma - usbdux data acquisition cards
+      3778 | LICENSE:${PN}-usbdux = "GPL-2.0-or-later"
+    > 3779 | FILES:${PN}-usbdux = "${firmwaredir}/usbdux*"
+      3780 | 
+      3781 | # For cx231xx - Conexant Cx23100/101/102 USB broadcast A/V decoder
+      3782 | LICENSE:${PN}-conexant-license = "LicenseRef-Firmware-conexant"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3783
+      'FILES' should not be overridden
+      3780 | 
+      3781 | # For cx231xx - Conexant Cx23100/101/102 USB broadcast A/V decoder
+      3782 | LICENSE:${PN}-conexant-license = "LicenseRef-Firmware-conexant"
+    > 3783 | FILES:${PN}-conexant-license = "${firmwaredir}/LICENSE.conexant"
+      3784 | 
+      3785 | LICENSE:${PN}-cx231xx = "LicenseRef-Firmware-conexant"
+      3786 | FILES:${PN}-cx231xx = "${firmwaredir}/v4l-cx231xx*"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3786
+      'FILES' should not be overridden
+      3783 | FILES:${PN}-conexant-license = "${firmwaredir}/LICENSE.conexant"
+      3784 | 
+      3785 | LICENSE:${PN}-cx231xx = "LicenseRef-Firmware-conexant"
+    > 3786 | FILES:${PN}-cx231xx = "${firmwaredir}/v4l-cx231xx*"
+      3787 | RDEPENDS:${PN}-cx231xx = "${PN}-conexant-license"
+      3788 | 
+      3789 | LICENSE:${PN}-cx23418 = "LicenseRef-Firmware-conexant"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3790
+      'FILES' should not be overridden
+      3787 | RDEPENDS:${PN}-cx231xx = "${PN}-conexant-license"
+      3788 | 
+      3789 | LICENSE:${PN}-cx23418 = "LicenseRef-Firmware-conexant"
+    > 3790 | FILES:${PN}-cx23418 = "${firmwaredir}/v4l-cx23418*"
+      3791 | RDEPENDS:${PN}-cx23418 = "${PN}-conexant-license"
+      3792 | 
+      3793 | LICENSE:${PN}-cx23885 = "LicenseRef-Firmware-conexant"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3794
+      'FILES' should not be overridden
+      3791 | RDEPENDS:${PN}-cx23418 = "${PN}-conexant-license"
+      3792 | 
+      3793 | LICENSE:${PN}-cx23885 = "LicenseRef-Firmware-conexant"
+    > 3794 | FILES:${PN}-cx23885 = "${firmwaredir}/v4l-cx23885*"
+      3795 | RDEPENDS:${PN}-cx23885 = "${PN}-conexant-license"
+      3796 | 
+      3797 | LICENSE:${PN}-cx23840 = "LicenseRef-Firmware-conexant"
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3797
+      'LICENSE' should be placed before 'RDEPENDS'
+      3794 | FILES:${PN}-cx23885 = "${firmwaredir}/v4l-cx23885*"
+      3795 | RDEPENDS:${PN}-cx23885 = "${PN}-conexant-license"
+      3796 | 
+    > 3797 | LICENSE:${PN}-cx23840 = "LicenseRef-Firmware-conexant"
+      3798 | FILES:${PN}-cx23840 = "${firmwaredir}/v4l-cx25840*"
+      3799 | RDEPENDS:${PN}-cx23840 = "${PN}-conexant-license"
+      3800 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3798
+      'FILES' should not be overridden
+      3795 | RDEPENDS:${PN}-cx23885 = "${PN}-conexant-license"
+      3796 | 
+      3797 | LICENSE:${PN}-cx23840 = "LicenseRef-Firmware-conexant"
+    > 3798 | FILES:${PN}-cx23840 = "${firmwaredir}/v4l-cx25840*"
+      3799 | RDEPENDS:${PN}-cx23840 = "${PN}-conexant-license"
+      3800 | 
+      3801 | # For vxge - Exar X3100 Series 10GbE PCIe I/O Virtualized Server Adapter
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3802
+      'LICENSE' should be placed before 'RDEPENDS'
+      3799 | RDEPENDS:${PN}-cx23840 = "${PN}-conexant-license"
+      3800 | 
+      3801 | # For vxge - Exar X3100 Series 10GbE PCIe I/O Virtualized Server Adapter
+    > 3802 | LICENSE:${PN}-vxge-license = "LicenseRef-Firmware-vxge"
+      3803 | FILES:${PN}-vxge-license = "${firmwaredir}/LICENSE.vxge"
+      3804 | 
+      3805 | LICENSE:${PN}-vxge = "LicenseRef-Firmware-vxge"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3803
+      'FILES' should not be overridden
+      3800 | 
+      3801 | # For vxge - Exar X3100 Series 10GbE PCIe I/O Virtualized Server Adapter
+      3802 | LICENSE:${PN}-vxge-license = "LicenseRef-Firmware-vxge"
+    > 3803 | FILES:${PN}-vxge-license = "${firmwaredir}/LICENSE.vxge"
+      3804 | 
+      3805 | LICENSE:${PN}-vxge = "LicenseRef-Firmware-vxge"
+      3806 | FILES:${PN}-vxge = "${firmwaredir}/vxge/*"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3806
+      'FILES' should not be overridden
+      3803 | FILES:${PN}-vxge-license = "${firmwaredir}/LICENSE.vxge"
+      3804 | 
+      3805 | LICENSE:${PN}-vxge = "LicenseRef-Firmware-vxge"
+    > 3806 | FILES:${PN}-vxge = "${firmwaredir}/vxge/*"
+      3807 | RDEPENDS:${PN}-vxge = "${PN}-vxge-license"
+      3808 | 
+      3809 | # For whiteheat - USB ConnectTech WhiteHEAT serial device
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3810
+      'LICENSE' should be placed before 'RDEPENDS'
+      3807 | RDEPENDS:${PN}-vxge = "${PN}-vxge-license"
+      3808 | 
+      3809 | # For whiteheat - USB ConnectTech WhiteHEAT serial device
+    > 3810 | LICENSE:${PN}-whiteheat = "GPL-2.0-only"
+      3811 | FILES:${PN}-whiteheat = "${firmwaredir}/whiteheat*"
+      3812 | 
+      3813 | LICENSE:${PN}-wil6210 = "LicenseRef-Firmware-qualcommAthos-ath10k"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3811
+      'FILES' should not be overridden
+      3808 | 
+      3809 | # For whiteheat - USB ConnectTech WhiteHEAT serial device
+      3810 | LICENSE:${PN}-whiteheat = "GPL-2.0-only"
+    > 3811 | FILES:${PN}-whiteheat = "${firmwaredir}/whiteheat*"
+      3812 | 
+      3813 | LICENSE:${PN}-wil6210 = "LicenseRef-Firmware-qualcommAthos-ath10k"
+      3814 | FILES:${PN}-wil6210 = "${firmwaredir}/wil6210*"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3814
+      'FILES' should not be overridden
+      3811 | FILES:${PN}-whiteheat = "${firmwaredir}/whiteheat*"
+      3812 | 
+      3813 | LICENSE:${PN}-wil6210 = "LicenseRef-Firmware-qualcommAthos-ath10k"
+    > 3814 | FILES:${PN}-wil6210 = "${firmwaredir}/wil6210*"
+      3815 | RDEPENDS:${PN}-wil6210 = "${PN}-ath10k-license"
+      3816 | 
+      3817 | # For xe - Intel Graphics driver
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3818
+      'LICENSE' should be placed before 'RDEPENDS'
+      3815 | RDEPENDS:${PN}-wil6210 = "${PN}-ath10k-license"
+      3816 | 
+      3817 | # For xe - Intel Graphics driver
+    > 3818 | LICENSE:${PN}-xe-license = "LicenseRef-Firmware-xe"
+      3819 | FILES:${PN}-xe-license = "${firmwaredir}/LICENSE.xe"
+      3820 | 
+      3821 | LICENSE:${PN}-xe = "LicenseRef-Firmware-xe"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3819
+      'FILES' should not be overridden
+      3816 | 
+      3817 | # For xe - Intel Graphics driver
+      3818 | LICENSE:${PN}-xe-license = "LicenseRef-Firmware-xe"
+    > 3819 | FILES:${PN}-xe-license = "${firmwaredir}/LICENSE.xe"
+      3820 | 
+      3821 | LICENSE:${PN}-xe = "LicenseRef-Firmware-xe"
+      3822 | FILES:${PN}-xe = "${firmwaredir}/xe/*"
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3821
+      'LICENSE' should be placed before 'FILES'
+      3818 | LICENSE:${PN}-xe-license = "LicenseRef-Firmware-xe"
+      3819 | FILES:${PN}-xe-license = "${firmwaredir}/LICENSE.xe"
+      3820 | 
+    > 3821 | LICENSE:${PN}-xe = "LicenseRef-Firmware-xe"
+      3822 | FILES:${PN}-xe = "${firmwaredir}/xe/*"
+      3823 | RDEPENDS:${PN}-xe = "${PN}-xe-license"
+      3824 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3822
+      'FILES' should not be overridden
+      3819 | FILES:${PN}-xe-license = "${firmwaredir}/LICENSE.xe"
+      3820 | 
+      3821 | LICENSE:${PN}-xe = "LicenseRef-Firmware-xe"
+    > 3822 | FILES:${PN}-xe = "${firmwaredir}/xe/*"
+      3823 | RDEPENDS:${PN}-xe = "${PN}-xe-license"
+      3824 | 
+      3825 | # For other firmwares
+
+  WARNING oelint oelint.var.order.LICENSE  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3827
+      'LICENSE' should be placed before 'RDEPENDS'
+      3824 | 
+      3825 | # For other firmwares
+      3826 | # Maybe split out to separate packages when needed.
+    > 3827 | LICENSE:${PN} = "\
+      3828 |     LicenseRef-Firmware-Abilis \
+      3829 |     AND LicenseRef-Firmware-aeonsemi \
+      3830 |     AND LicenseRef-Firmware-agere \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3930
+      'FILES' should not be overridden
+      3927 | # firmware so that you can choose which files to include and not have to pull
+      3928 | # them all in.  To that end, we do want any files to be part of the
+      3929 | # linux-firmware package.  So set it to "".  Do not change this.
+    > 3930 | FILES:${PN} = ""
+      3931 | ALLOW_EMPTY:${PN} = "1"
+      3932 | 
+      3933 | FILES:${PN}-license += "${firmwaredir}/LICEN*"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2385
+      On a multiline assignment, line indent is desirable. 2 set, 4 desirable
+      2382 | LICENSE:${PN}-ice-enhanced-license = "LicenseRef-Firmware-ice-enhanced"
+      2383 | 
+      2384 | FILES:${PN}-ice-enhanced           = " \
+    > 2385 |   ${firmwaredir}/intel/ice/ddp-comms/* \
+      2386 |   ${firmwaredir}/intel/ice/ddp-wireless_edge/* \
+      2387 | "
+      2388 | FILES:${PN}-ice-enhanced-license   = " \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2386
+      On a multiline assignment, line indent is desirable. 2 set, 4 desirable
+      2383 | 
+      2384 | FILES:${PN}-ice-enhanced           = " \
+      2385 |   ${firmwaredir}/intel/ice/ddp-comms/* \
+    > 2386 |   ${firmwaredir}/intel/ice/ddp-wireless_edge/* \
+      2387 | "
+      2388 | FILES:${PN}-ice-enhanced-license   = " \
+      2389 |   ${firmwaredir}/LICENSE.ice_enhanced \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2389
+      On a multiline assignment, line indent is desirable. 2 set, 4 desirable
+      2386 |   ${firmwaredir}/intel/ice/ddp-wireless_edge/* \
+      2387 | "
+      2388 | FILES:${PN}-ice-enhanced-license   = " \
+    > 2389 |   ${firmwaredir}/LICENSE.ice_enhanced \
+      2390 | "
+      2391 | RDEPENDS:${PN}-ice-enhanced        = "${PN}-ice-enhanced-license"
+      2392 | 
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2397
+      On a multiline assignment, line indent is desirable. 2 set, 4 desirable
+      2394 | LICENSE:${PN}-ice-license = "LicenseRef-Firmware-ice"
+      2395 | FILES:${PN}-ice-license = "${firmwaredir}/LICENSE.ice"
+      2396 | FILES:${PN}-ice         = " \
+    > 2397 |   ${firmwaredir}/intel/ice/ddp/* \
+      2398 |   ${firmwaredir}/intel/ice/ddp-lag/* \
+      2399 | "
+      2400 | RDEPENDS:${PN}-ice      = "${PN}-ice-license"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2398
+      On a multiline assignment, line indent is desirable. 2 set, 4 desirable
+      2395 | FILES:${PN}-ice-license = "${firmwaredir}/LICENSE.ice"
+      2396 | FILES:${PN}-ice         = " \
+      2397 |   ${firmwaredir}/intel/ice/ddp/* \
+    > 2398 |   ${firmwaredir}/intel/ice/ddp-lag/* \
+      2399 | "
+      2400 | RDEPENDS:${PN}-ice      = "${PN}-ice-license"
+      2401 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3193
+      Space at the beginning of the var is not needed
+      3190 | 
+      3191 | # For airoha-npu - Airoha Network Processor Unit driver
+      3192 | LICENSE:${PN}-airoha-npu = "LicenseRef-Firmware-airoha"
+    > 3193 | FILES:${PN}-airoha-npu = " \
+      3194 |     ${firmwaredir}/airoha/an7583_npu* \
+      3195 |     ${firmwaredir}/airoha/en7581_npu* \
+      3196 |     ${firmwaredir}/airoha/en7581_MT7996_npu* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3205
+      Space at the beginning of the var is not needed
+      3202 | FILES:${PN}-amd-sev-license = "${firmwaredir}/LICENSE.amd-sev"
+      3203 | 
+      3204 | LICENSE:${PN}-ccp = "LicenseRef-Firmware-amd-sev"
+    > 3205 | FILES:${PN}-ccp = " \
+      3206 |     ${firmwaredir}/amd/amd_sev* \
+      3207 |     ${firmwaredir}/amd/README* \
+      3208 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3216
+      Space at the beginning of the var is not needed
+      3213 | FILES:${PN}-amdsof-license = "${firmwaredir}/LICENSE.amdsof"
+      3214 | 
+      3215 | LICENSE:${PN}-amdsof-acp7f = "LicenseRef-Firmware-amdsof"
+    > 3216 | FILES:${PN}-amdsof-acp7f = " \
+      3217 |     ${firmwaredir}/amd/sof/sof-acp7f*bin* \
+      3218 |     ${firmwaredir}/amd/sof/acp7f/v1.0/sof-acp7f*bin* \
+      3219 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3223
+      Space at the beginning of the var is not needed
+      3220 | RDEPENDS:${PN}-amdsof-acp7f = "${PN}-amdsof-license"
+      3221 | 
+      3222 | LICENSE:${PN}-amdsof-acp7f-tplg = "LicenseRef-Firmware-amdsof"
+    > 3223 | FILES:${PN}-amdsof-acp7f-tplg = " \
+      3224 |     ${firmwaredir}/amd/sof-tplg/sof-acp7f*tplg* \
+      3225 |     ${firmwaredir}/amd/sof-tplg/acp7f/v1.0/sof-acp7f*tplg* \
+      3226 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3342
+      Space at the beginning of the var is not needed
+      3339 | RDEPENDS:${PN}-ct2fw = "${PN}-bfa-license"
+      3340 | 
+      3341 | # For pcnet_cs - NE2000 compatible PCMCIA adapter
+    > 3342 | FILES:${PN}-pcnet-cs = " \
+      3343 |     ${firmwaredir}/cis/LA-PCM.cis* \
+      3344 |     ${firmwaredir}/cis/PCMLM28.cis* \
+      3345 |     ${firmwaredir}/cis/DP83903.cis* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3362
+      Space at the beginning of the var is not needed
+      3359 | LICENSE:${PN}-3c574-cs = "GPL-2.0-only AND MPL-1.1"
+      3360 | 
+      3361 | # For serial_cs - Serial PCMCIA adapter (pcmcia-cs project)
+    > 3362 | FILES:${PN}-serial-cs = " \
+      3363 |     ${firmwaredir}/cis/MT5634ZLX.cis* \
+      3364 |     ${firmwaredir}/cis/RS-COM-2P.cis* \
+      3365 |     ${firmwaredir}/cis/COMpad2.cis* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3371
+      Space at the beginning of the var is not needed
+      3368 | LICENSE:${PN}-serial-cs = "GPL-2.0-only AND MPL-1.1"
+      3369 | 
+      3370 | # For Sierra Wireless serial_cs - Serial PCMCIA adapter
+    > 3371 | FILES:${PN}-sw-serial = " \
+      3372 |     ${firmwaredir}/cis/SW_555_SER.cis* \
+      3373 |     ${firmwaredir}/cis/SW_7xx_SER.cis* \
+      3374 |     ${firmwaredir}/cis/SW_8xx_SER.cis* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3383
+      Space at the beginning of the var is not needed
+      3380 | FILES:${PN}-siano-license = "${firmwaredir}/LICENCE.siano"
+      3381 | 
+      3382 | LICENSE:${PN}-smsmdtv = "LicenseRef-Firmware-siano"
+    > 3383 | FILES:${PN}-smsmdtv = " \
+      3384 |     ${firmwaredir}/cmmb_vega_12mhz.inp* \
+      3385 |     ${firmwaredir}/cmmb_venice_12mhz.inp* \
+      3386 |     ${firmwaredir}/dvb_nova_12mhz.inp* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3409
+      Space at the beginning of the var is not needed
+      3406 | FILES:${PN}-ca0132-license = "${firmwaredir}/LICENCE.ca0132"
+      3407 | 
+      3408 | LICENSE:${PN}-ca0132 = "LicenseRef-Firmware-ca0132"
+    > 3409 | FILES:${PN}-ca0132 = " \
+      3410 |     ${firmwaredir}/ctefx.bin* \
+      3411 |     ${firmwaredir}/ctspeq.bin* \
+      3412 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3504
+      Space at the beginning of the var is not needed
+      3501 | FILES:${PN}-sensoray-license = "${firmwaredir}/LICENCE.sensoray"
+      3502 | 
+      3503 | LICENSE:${PN}-go7007-s2250 = "LicenseRef-Firmware-sensoray"
+    > 3504 | FILES:${PN}-go7007-s2250 = " \
+      3505 |     ${firmwaredir}/go7007/s2250* \
+      3506 |     ${firmwaredir}/s2250* \
+      3507 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3539
+      Space at the beginning of the var is not needed
+      3536 | FILES:${PN}-intcsst2-license = "${firmwaredir}/LICENCE.IntcSST2"
+      3537 | 
+      3538 | LICENSE:${PN}-snd-soc-catpt = "LicenseRef-Firmware-IntcSST2"
+    > 3539 | FILES:${PN}-snd-soc-catpt = " \
+      3540 |     ${firmwaredir}/intel/catpt/bdw/dsp_basefw.bin* \
+      3541 |     ${firmwaredir}/intel/IntcSST2.bin* \
+      3542 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3571
+      Space at the beginning of the var is not needed
+      3568 | FILES:${PN}-ipu3-firmware-license = "${firmwaredir}/LICENSE.ipu3_firmware"
+      3569 | 
+      3570 | LICENSE:${PN}-ipu3-imgu = "LicenseRef-Firmware-ipu3-firmware"
+    > 3571 | FILES:${PN}-ipu3-imgu = " \
+      3572 |     ${firmwaredir}/intel/ipu/irci_irci_ecr-master_20161208_0213_20170112_1500.bin* \
+      3573 |     ${firmwaredir}/intel/ipu3-fw.bin* \
+      3574 |     ${firmwaredir}/intel/irci_irci_ecr-master_20161208_0213_20170112_1500.bin* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3658
+      Space at the beginning of the var is not needed
+      3655 | FILES:${PN}-qla1280-license = "${firmwaredir}/LICENCE.qla1280"
+      3656 | 
+      3657 | LICENSE:${PN}-qla1280 = "LicenseRef-Firmware-qla1280"
+    > 3658 | FILES:${PN}-qla1280 = " \
+      3659 |     ${firmwaredir}/qlogic/1040.bin* \
+      3660 |     ${firmwaredir}/qlogic/1280.bin* \
+      3661 |     ${firmwaredir}/qlogic/12160.bin* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3770
+      Space at the beginning of the var is not needed
+      3767 | FILES:${PN}-ueagle-atm4-firmware-license = "${firmwaredir}/LICENCE.ueagle-atm4-firmware"
+      3768 | 
+      3769 | LICENSE:${PN}-ueagle-atm = "LicenseRef-Firmware-ueagle-atm4-firmware"
+    > 3770 | FILES:${PN}-ueagle-atm = " \
+      3771 |     ${firmwaredir}/ueagle-atm/CMV4p.bin.v2* \
+      3772 |     ${firmwaredir}/ueagle-atm/DSP4p.bin* \
+      3773 |     ${firmwaredir}/ueagle-atm/eagleIV.fw* \
+
+patchtest: 10 pass, 0 fail, 5 skip
+6 findings: 4 errors, 2 warnings, 0 info (50 style, not counted)

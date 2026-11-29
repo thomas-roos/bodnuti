@@ -1,0 +1,5 @@
+bodnuti: [meta-multimedia][PATCH] clightd: Port ALS sensor to libiio 1.0
+base: e90cdc7fcbe3
+
+patchtest: 18 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info

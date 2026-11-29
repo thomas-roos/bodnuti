@@ -1,0 +1,10 @@
+bodnuti: [PATCH] Remove elfutils patch
+base: 762c4cfa7c48
+
+[PATCH] Remove elfutils patch
+
+  ERROR   patchtest test_mbox.test_shortlog_format
+      Commit shortlog (first line of commit message) should follow the format "<target>: <summary>"
+
+patchtest: 9 pass, 1 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

@@ -1,0 +1,17 @@
+bodnuti: [scarthgap][PATCH] inetutils: patch CVE-2026-95510
+base: d521a7d8364f
+
+[scarthgap][PATCH] inetutils: patch CVE-2026-95510
+
+  WARNING oelint oelint.vars.mispell  meta/recipes-connectivity/inetutils/inetutils_2.5.bb:133
+      'ALTERNATIVE_PRIORITY_${PN}' is unknown, maybe you meant 'ALTERNATIVE_PRIORITY'
+      130 | ALTERNATIVE_LINK_NAME[uucpd]  = "${sbindir}/in.uucpd"
+      131 | ALTERNATIVE_LINK_NAME[dnsdomainname]  = "${base_bindir}/dnsdomainname"
+      132 | 
+    > 133 | ALTERNATIVE_PRIORITY_${PN}-logger = "60"
+      134 | ALTERNATIVE:${PN}-logger = "logger"
+      135 | ALTERNATIVE:${PN}-syslogd = "syslogd"
+      136 | ALTERNATIVE_LINK_NAME[syslogd]  = "${base_sbindir}/syslogd"
+
+patchtest: 13 pass, 0 fail, 2 skip
+1 findings: 0 errors, 1 warnings, 0 info

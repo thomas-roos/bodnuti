@@ -1,0 +1,17 @@
+bodnuti: [PATCH] glib-2.0: Fix gdbus-server-auth ptest when run as non-root
+base: 762c4cfa7c48
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-core/glib-2.0/glib.inc:238
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      235 |            file://0010-Do-not-hardcode-python-path-into-various-tools.patch \
+      236 |            file://skip-timeout.patch \
+      237 |            file://skip-monotonic-time-similar.patch \
+    > 238 |            file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch \
+      239 |            "
+      240 | SRC_URI:append:class-native = " file://relocate-modules.patch \
+      241 |                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

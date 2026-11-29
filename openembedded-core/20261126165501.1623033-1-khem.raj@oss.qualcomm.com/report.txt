@@ -1,0 +1,14 @@
+bodnuti: [PATCH v2] packagegroup-core-buildessential: Add clang with clang toolchain
+base: 762c4cfa7c48
+
+[PATCH v2] packagegroup-core-buildessential: Add clang with clang toolchain
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb:32
+      'RDEPENDS' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      29 |     pkgconfig \
+      30 |     "
+      31 | 
+    > 32 | RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang = " clang"
+
+patchtest: 10 pass, 0 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

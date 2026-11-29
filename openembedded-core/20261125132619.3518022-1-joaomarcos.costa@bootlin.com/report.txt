@@ -1,0 +1,5 @@
+bodnuti: [blacksail][PATCH v2 0/4] curl: fix High scored CVEs
+base: 5b458838c126
+
+patchtest: 52 pass, 0 fail, 8 skip
+0 findings: 0 errors, 0 warnings, 0 info

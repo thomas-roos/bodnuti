@@ -1,0 +1,5 @@
+bodnuti: [meta-initramfs][PATCH 0/3] grubby, kexec-tools-klibc and rsinit fixes
+base: e90cdc7fcbe3
+
+patchtest: 27 pass, 0 fail, 18 skip
+0 findings: 0 errors, 0 warnings, 0 info

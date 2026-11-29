@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH 1/2] zip: patch CVE-2018-13410
+base: 16a03ed6c2db
+
+patchtest: 26 pass, 0 fail, 4 skip
+0 findings: 0 errors, 0 warnings, 0 info

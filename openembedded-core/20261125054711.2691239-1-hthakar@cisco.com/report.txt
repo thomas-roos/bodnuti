@@ -1,0 +1,5 @@
+bodnuti: [OE-core][wrynose][PATCH 00/10] openssh: Security fixes (2026/11/25)
+base: 16a03ed6c2db
+
+patchtest: 124 pass, 0 fail, 26 skip
+0 findings: 0 errors, 0 warnings, 0 info

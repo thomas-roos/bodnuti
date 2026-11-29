@@ -1,0 +1,5 @@
+bodnuti: [meta-python][scarthgap][PATCH 1/2] python3-pillow: Fix CVE-2026-54059 CVE-2026-54060 CVE-2026-55379
+base: 96c2c78e13ff
+
+patchtest: 24 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,39 @@
+bodnuti: [PATCH v4 0/4] spdx30: identity and purls of dependency downloads
+base: 762c4cfa7c48
+
+[PATCH v4 2/4] spdx30: Record the lifecycle scope of dependencies
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/classes-recipe/cargo.bbclass:54
+      'SPDX_DEPENDENCY_SCOPE_FUNCS' is unknown. Consider adding it via --constantmods
+      51 | 	fi
+      52 | }
+      53 | addtask cargo_metadata after do_configure before do_compile do_create_spdx
+    > 54 | SPDX_DEPENDENCY_SCOPE_FUNCS += "oe.rust.cargo_dependency_scopes"
+      55 | 
+      56 | cargo_do_install () {
+      57 | 	local have_installed=false
+
+style
+
+  WARNING oelint oelint.tabs.notabs  meta/classes-recipe/cargo.bbclass:56
+      Don't use tabs use spaces
+      53 | addtask cargo_metadata after do_configure before do_compile do_create_spdx
+      54 | SPDX_DEPENDENCY_SCOPE_FUNCS += "oe.rust.cargo_dependency_scopes"
+      55 | 
+    > 56 | cargo_do_install () {
+      57 | 	local have_installed=false
+      58 | 	for tgt in "${B}/target/${CARGO_TARGET_SUBDIR}/"*; do
+      59 | 		case $tgt in
+
+  INFO    oelint oelint.task.docstrings  meta/classes-recipe/cargo.bbclass:36
+      Every custom task should have a doc string set by task[doc] = '...'
+      33 | # feature uses it on the target.
+      34 | CARGO_METADATA_FILE = "${WORKDIR}/cargo-metadata.json"
+      35 | 
+    > 36 | do_cargo_metadata () {
+      37 | 	rm -f "${CARGO_METADATA_FILE}"
+      38 | 	# Some recipes inherit cargo without being a cargo project
+      39 | 	if [ ! -f "${CARGO_MANIFEST_PATH}" ]; then
+
+patchtest: 40 pass, 0 fail, 20 skip
+1 findings: 0 errors, 1 warnings, 0 info (2 style, not counted)

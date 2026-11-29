@@ -1,0 +1,10 @@
+bodnuti: [PATCH] gawk: Update printf patch status
+base: 762c4cfa7c48
+
+[PATCH] gawk: Update printf patch status
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+patchtest: 9 pass, 1 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

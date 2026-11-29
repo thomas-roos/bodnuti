@@ -1,0 +1,10 @@
+bodnuti: [meta-oe][PATCH] erofs-utils: add lzma PACKAGECONFIG and enable it by default
+base: 762c4cfa7c48
+
+[meta-oe][PATCH] erofs-utils: add lzma PACKAGECONFIG and enable it by default
+
+  ERROR   patchtest test_mbox.test_target_mailing_list
+      Series sent to the wrong mailing list or some patches from the series correspond to different mailing lists
+
+patchtest: 9 pass, 1 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

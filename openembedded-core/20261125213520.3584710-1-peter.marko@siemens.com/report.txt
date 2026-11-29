@@ -1,0 +1,5 @@
+bodnuti: [PATCH] inetutils: patch CVE-2026-95510
+base: 762c4cfa7c48
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

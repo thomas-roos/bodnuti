@@ -1,0 +1,5 @@
+bodnuti: [PATCH] efibootmgr: backport get_entry() fix to return entry once found
+base: 762c4cfa7c48
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

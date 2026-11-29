@@ -1,0 +1,308 @@
+bodnuti: [PATCH v2 1/2] compiler-rt: Add option to provide libatomic instead of gcc-runtime
+base: 762c4cfa7c48
+
+[PATCH v2 1/2] compiler-rt: Add option to provide libatomic instead of gcc-runtime
+
+  ERROR   oelint oelint.vars.inconspaces  meta/classes/toolchain/gcc.bbclass:21
+      Assignment should be 'VAR:append = " foo"' not 'VAR:append = "foo"'
+      18 | PREFERRED_PROVIDER_virtual/${MLPREFIX}cross-c++ = "${MLPREFIX}gcc-cross-${TARGET_ARCH}"
+      19 | PREFERRED_PROVIDER_virtual/${MLPREFIX}compilerlibs = "${MLPREFIX}gcc-runtime"
+      20 | # libatomic, which gcc links by default, comes from compiler-rt in this case
+    > 21 | BASE_DEFAULT_DEPS:append:class-target = "${@' ${MLPREFIX}compiler-rt' if d.getVar('LIBATOMIC_PROVIDER') == 'compiler-rt' else ''}"
+      22 | 
+      23 | PREFERRED_PROVIDER_virtual/${MLPREFIX}cross-cc:class-nativesdk = "gcc-crosssdk-${SDK_SYS}"
+      24 | PREFERRED_PROVIDER_virtual/${MLPREFIX}cross-c++:class-nativesdk = "gcc-crosssdk-${SDK_SYS}"
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-devtools/clang/compiler-rt_git.bb:38
+      Assignment should be 'VAR:append = " foo"' not 'VAR:append = "foo"'
+      35 | RPROVIDES:${PN}-dbg += "${@bb.utils.contains("TC_CXX_RUNTIME", "llvm", "libgcc-dbg", "", d)}"
+      36 | 
+      37 | PACKAGECONFIG ??= "${@bb.utils.contains("TC_CXX_RUNTIME", "llvm", "crt", "", d)}"
+    > 38 | PACKAGECONFIG:append:class-target = "${@' libatomic' if d.getVar('LIBATOMIC_PROVIDER') == 'compiler-rt' else ''}"
+      39 | PACKAGECONFIG[crt] = "-DCOMPILER_RT_BUILD_CRT:BOOL=ON,-DCOMPILER_RT_BUILD_CRT:BOOL=OFF"
+      40 | PACKAGECONFIG[libatomic] = "-DCOMPILER_RT_BUILD_STANDALONE_LIBATOMIC=ON \
+      41 |                             -DCOMPILER_RT_LIBATOMIC_LINK_FLAGS=-nostartfiles \
+
+  ERROR   oelint oelint.vars.pkgspecific.FILES  meta/recipes-devtools/gcc/gcc-runtime.inc:274
+      Variable FILES is package-specific and therefore it should be FILES:<known package name>
+      271 | FILES:libgomp-staticdev = "${libdir}/libgomp*.a"
+      272 | SUMMARY:libgomp-staticdev = "GNU OpenMP parallel programming library - static development files"
+      273 | 
+    > 274 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      275 | SUMMARY:libatomic = "GNU C++11 atomics support library"
+      276 | FILES:libatomic-dev = "\
+      277 |     ${libdir}/libatomic.so \
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:274
+      'FILES' is set specific to ['libatomic'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      271 | FILES:libgomp-staticdev = "${libdir}/libgomp*.a"
+      272 | SUMMARY:libgomp-staticdev = "GNU OpenMP parallel programming library - static development files"
+      273 | 
+    > 274 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      275 | SUMMARY:libatomic = "GNU C++11 atomics support library"
+      276 | FILES:libatomic-dev = "\
+      277 |     ${libdir}/libatomic.so \
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:275
+      'SUMMARY' is set specific to ['libatomic'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      272 | SUMMARY:libgomp-staticdev = "GNU OpenMP parallel programming library - static development files"
+      273 | 
+      274 | FILES:libatomic = "${libdir}/libatomic.so.*"
+    > 275 | SUMMARY:libatomic = "GNU C++11 atomics support library"
+      276 | FILES:libatomic-dev = "\
+      277 |     ${libdir}/libatomic.so \
+      278 |     ${libdir}/libatomic.la \
+
+  ERROR   oelint oelint.vars.pkgspecific.FILES  meta/recipes-devtools/gcc/gcc-runtime.inc:276
+      Variable FILES is package-specific and therefore it should be FILES:<known package name>
+      273 | 
+      274 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      275 | SUMMARY:libatomic = "GNU C++11 atomics support library"
+    > 276 | FILES:libatomic-dev = "\
+      277 |     ${libdir}/libatomic.so \
+      278 |     ${libdir}/libatomic.la \
+      279 |     ${libdir}/libatomic_asneeded.so \
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:276
+      'FILES' is set specific to ['libatomic-dev'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      273 | 
+      274 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      275 | SUMMARY:libatomic = "GNU C++11 atomics support library"
+    > 276 | FILES:libatomic-dev = "\
+      277 |     ${libdir}/libatomic.so \
+      278 |     ${libdir}/libatomic.la \
+      279 |     ${libdir}/libatomic_asneeded.so \
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:281
+      'SUMMARY' is set specific to ['libatomic-dev'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      278 |     ${libdir}/libatomic.la \
+      279 |     ${libdir}/libatomic_asneeded.so \
+      280 | "
+    > 281 | SUMMARY:libatomic-dev = "GNU C++11 atomics support library - development files"
+      282 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      283 | SUMMARY:libatomic-staticdev = "GNU C++11 atomics support library - static development files"
+      284 | 
+
+  ERROR   oelint oelint.vars.pkgspecific.FILES  meta/recipes-devtools/gcc/gcc-runtime.inc:282
+      Variable FILES is package-specific and therefore it should be FILES:<known package name>
+      279 |     ${libdir}/libatomic_asneeded.so \
+      280 | "
+      281 | SUMMARY:libatomic-dev = "GNU C++11 atomics support library - development files"
+    > 282 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      283 | SUMMARY:libatomic-staticdev = "GNU C++11 atomics support library - static development files"
+      284 | 
+      285 | FILES:libitm = "${libdir}/libitm.so.*"
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:282
+      'FILES' is set specific to ['libatomic-staticdev'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      279 |     ${libdir}/libatomic_asneeded.so \
+      280 | "
+      281 | SUMMARY:libatomic-dev = "GNU C++11 atomics support library - development files"
+    > 282 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      283 | SUMMARY:libatomic-staticdev = "GNU C++11 atomics support library - static development files"
+      284 | 
+      285 | FILES:libitm = "${libdir}/libitm.so.*"
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-devtools/gcc/gcc-runtime.inc:283
+      'SUMMARY' is set specific to ['libatomic-staticdev'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      280 | "
+      281 | SUMMARY:libatomic-dev = "GNU C++11 atomics support library - development files"
+      282 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+    > 283 | SUMMARY:libatomic-staticdev = "GNU C++11 atomics support library - static development files"
+      284 | 
+      285 | FILES:libitm = "${libdir}/libitm.so.*"
+      286 | SUMMARY:libitm = "GNU transactional memory support library"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/conf/bitbake.conf:410
+      'LIBATOMIC_PROVIDER' is unknown. Consider adding it via --constantmods
+      407 | TCLIBC ??= "glibc"
+      408 | TC_CXX_RUNTIME ??= "gnu"
+      409 | # Recipe providing libatomic for the target: "gcc-runtime" or "compiler-rt"
+    > 410 | LIBATOMIC_PROVIDER ??= "gcc-runtime"
+      411 | TMPDIR ?= "${TOPDIR}/tmp"
+      412 | 
+      413 | CACHE = "${TMPDIR}/cache"
+
+[PATCH v2 2/2] packagegroup-core-buildessential: Add clang with clang toolchain
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-core/packagegroups/packagegroup-core-buildessential.bb:32
+      'RDEPENDS' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      29 |     pkgconfig \
+      30 |     "
+      31 | 
+    > 32 | RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang = " clang"
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:391
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      388 | # FILESPATH is set in base.bbclass
+      389 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
+      390 | # This default was only used for checking
+    > 391 | FILESEXTRAPATHS ?= "__default:"
+      392 | 
+      393 | # The default list of fs-perms files to process.  If the list is empty only
+      394 | # the builtin definitions will be used.  Builtin definitions included:
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:547
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      544 | HOSTTOOLS += "${@'ip ping ps scp ssh stty' if (bb.utils.contains_any('IMAGE_CLASSES', 'testimage testsdk', True, False, d) or any(x in (d.getVar("BBINCLUDED") or "") for x in ["testimage.bbclass", "te
+      545 | 
+      546 | # Link to these if present
+    > 547 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      548 | 
+      549 | # Temporary add few more detected in bitbake world
+      550 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:550
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      547 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      548 | 
+      549 | # Temporary add few more detected in bitbake world
+    > 550 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      551 | 
+      552 | # Used by bzr fetcher
+      553 | HOSTTOOLS_NONFATAL += "bzr"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:553
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      550 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      551 | 
+      552 | # Used by bzr fetcher
+    > 553 | HOSTTOOLS_NONFATAL += "bzr"
+      554 | 
+      555 | # Used by ssh fetcher
+      556 | HOSTTOOLS_NONFATAL += "scp"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:556
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      553 | HOSTTOOLS_NONFATAL += "bzr"
+      554 | 
+      555 | # Used by ssh fetcher
+    > 556 | HOSTTOOLS_NONFATAL += "scp"
+      557 | 
+      558 | # Used by Mercurial fetcher
+      559 | HOSTTOOLS_NONFATAL += "hg"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:559
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      556 | HOSTTOOLS_NONFATAL += "scp"
+      557 | 
+      558 | # Used by Mercurial fetcher
+    > 559 | HOSTTOOLS_NONFATAL += "hg"
+      560 | 
+      561 | # Used by gcp fetcher
+      562 | HOSTTOOLS_NONFATAL += "gsutil"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:562
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      559 | HOSTTOOLS_NONFATAL += "hg"
+      560 | 
+      561 | # Used by gcp fetcher
+    > 562 | HOSTTOOLS_NONFATAL += "gsutil"
+      563 | 
+      564 | # Link to git-lfs if present
+      565 | HOSTTOOLS_NONFATAL += "git-lfs"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:565
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      562 | HOSTTOOLS_NONFATAL += "gsutil"
+      563 | 
+      564 | # Link to git-lfs if present
+    > 565 | HOSTTOOLS_NONFATAL += "git-lfs"
+      566 | 
+      567 | CCACHE ??= ""
+      568 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:811
+      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      808 | LIBCOVERRIDE ?= ""
+      809 | CLASSOVERRIDE ?= "class-target"
+      810 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
+    > 811 | MACHINEOVERRIDES ?= "${MACHINE}"
+      812 | 
+      813 | FILESOVERRIDES = "${TRANSLATED_TARGET_ARCH}:${MACHINEOVERRIDES}:${DISTROOVERRIDES}"
+      814 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:902
+      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      899 | # Machine properties and packagegroup-base stuff
+      900 | ##################################################################
+      901 | 
+    > 902 | MACHINE_FEATURES:append = " ${@oe.utils.filter_default_features('MACHINE_FEATURES', d)}"
+      903 | SDK_MACHINE_FEATURES ?= ""
+      904 | SDK_FEATURES ?= ""
+      905 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:911
+      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      908 | DISTRO_EXTRA_RDEPENDS ?= ""
+      909 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      910 | MACHINE_EXTRA_RDEPENDS ?= ""
+    > 911 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      912 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      913 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      914 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:912
+      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      909 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      910 | MACHINE_EXTRA_RDEPENDS ?= ""
+      911 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+    > 912 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      913 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      914 | 
+      915 | EXTRA_IMAGE_FEATURES ??= ""
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:913
+      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/documentation.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/licenses.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/abi_version.conf,/tmp/bodnuti-5S4ngu/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-5S4ngu/tree/meta/conf/sanity.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/.tmpBNEqmh/bodnuti-stub1_1.0.bb,/tmp/bodnuti-5S4ngu/tree/meta/conf/bitbake.conf,/tmp/bodnuti-5S4ngu/tree/meta/conf/cve-check-map.conf
+      910 | MACHINE_EXTRA_RDEPENDS ?= ""
+      911 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      912 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+    > 913 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      914 | 
+      915 | EXTRA_IMAGE_FEATURES ??= ""
+      916 | IMAGE_FEATURES += "${EXTRA_IMAGE_FEATURES}"
+
+  WARNING oelint oelint.var.order.SUMMARY  meta/recipes-devtools/clang/compiler-rt_git.bb:143
+      'SUMMARY' should be placed before 'PACKAGES'
+      140 | }
+      141 | 
+      142 | PACKAGES =+ "${@bb.utils.contains('PACKAGECONFIG', 'libatomic', 'libatomic libatomic-dev libatomic-staticdev', '', d)}"
+    > 143 | SUMMARY:libatomic = "C11/C++11 atomics support library from compiler-rt"
+      144 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      145 | FILES:libatomic-dev = "${libdir}/libatomic.so ${libdir}/libatomic_asneeded.so"
+      146 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-devtools/clang/compiler-rt_git.bb:144
+      'FILES' should not be overridden
+      141 | 
+      142 | PACKAGES =+ "${@bb.utils.contains('PACKAGECONFIG', 'libatomic', 'libatomic libatomic-dev libatomic-staticdev', '', d)}"
+      143 | SUMMARY:libatomic = "C11/C++11 atomics support library from compiler-rt"
+    > 144 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      145 | FILES:libatomic-dev = "${libdir}/libatomic.so ${libdir}/libatomic_asneeded.so"
+      146 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      147 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-devtools/clang/compiler-rt_git.bb:145
+      'FILES' should not be overridden
+      142 | PACKAGES =+ "${@bb.utils.contains('PACKAGECONFIG', 'libatomic', 'libatomic libatomic-dev libatomic-staticdev', '', d)}"
+      143 | SUMMARY:libatomic = "C11/C++11 atomics support library from compiler-rt"
+      144 | FILES:libatomic = "${libdir}/libatomic.so.*"
+    > 145 | FILES:libatomic-dev = "${libdir}/libatomic.so ${libdir}/libatomic_asneeded.so"
+      146 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      147 | 
+      148 | FILES:${PN} += "${nonarch_libdir}/clang/${INSTALL_VER}/lib/linux/lib*${SOLIBSDEV} \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-devtools/clang/compiler-rt_git.bb:146
+      'FILES' should not be overridden
+      143 | SUMMARY:libatomic = "C11/C++11 atomics support library from compiler-rt"
+      144 | FILES:libatomic = "${libdir}/libatomic.so.*"
+      145 | FILES:libatomic-dev = "${libdir}/libatomic.so ${libdir}/libatomic_asneeded.so"
+    > 146 | FILES:libatomic-staticdev = "${libdir}/libatomic.a ${libdir}/libatomic_asneeded.a"
+      147 | 
+      148 | FILES:${PN} += "${nonarch_libdir}/clang/${INSTALL_VER}/lib/linux/lib*${SOLIBSDEV} \
+      149 |                 ${nonarch_libdir}/clang/${INSTALL_VER}/*.txt \
+
+patchtest: 20 pass, 0 fail, 10 skip
+13 findings: 12 errors, 1 warnings, 0 info (17 style, not counted)

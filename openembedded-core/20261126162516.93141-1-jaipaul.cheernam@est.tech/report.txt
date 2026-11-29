@@ -1,0 +1,5 @@
+bodnuti: [PATCH 0/2] libpcap ptest log fix and upgrade
+base: 762c4cfa7c48
+
+patchtest: 20 pass, 0 fail, 10 skip
+0 findings: 0 errors, 0 warnings, 0 info
