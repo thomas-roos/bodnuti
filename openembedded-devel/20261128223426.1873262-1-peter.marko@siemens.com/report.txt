@@ -1,0 +1,17 @@
+bodnuti: [meta-oe][scarthgap][PATCH v2] zchunk: patch CVE-2026-117556
+base: 96c2c78e13ff
+
+style
+
+  INFO    oelint oelint.vars.notneededspace  meta-oe/recipes-support/zchunk/zchunk_1.4.0.bb:6
+      Space at the beginning of the var is not needed
+      3 | LICENSE = "BSD-2-Clause"
+      4 | LIC_FILES_CHKSUM = "file://LICENSE;md5=daf6e68539f564601a5a5869c31e5242"
+      5 | 
+    > 6 | SRC_URI = " \
+      7 |     git://github.com/zchunk/zchunk.git;protocol=https;branch=main \
+      8 |     file://CVE-2026-117556-01.patch \
+      9 |     file://CVE-2026-117556-02.patch \
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

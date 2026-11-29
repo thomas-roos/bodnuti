@@ -1,0 +1,27 @@
+bodnuti: [meta-python][PATCH 00/26] allow building with flit_core 4
+base: 007067ebd8de
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-python/recipes-devtools/python/python3-python-xmp-toolkit_2.1.0.bb:12
+      'DEPENDS' should be placed before 'SRC_URI'
+       9 | 
+      10 | inherit pypi python_flit_core ptest-python-pytest
+      11 | 
+    > 12 | DEPENDS += "\
+      13 |     python3-pytz-native \
+      14 | "
+      15 | RDEPENDS:${PN} = "\
+
+  WARNING oelint oelint.var.order.SRC_URI  meta-python/recipes-devtools/python/python3-tomli-w_1.2.0.bb:9
+      'SRC_URI' should be placed before 'SRCREV'
+       6 | SRCREV = "a8f80172ba16fe694e37f6e07e6352ecee384c58"
+       7 | PYPI_SRC_URI = "git://github.com/hukkin/tomli-w.git;protocol=https;branch=master;destsuffix=${S}"
+       8 | 
+    >  9 | SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+      10 | 
+      11 | inherit pypi python_flit_core ptest-python-pytest
+      12 | 
+
+patchtest: 309 pass, 0 fail, 81 skip
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

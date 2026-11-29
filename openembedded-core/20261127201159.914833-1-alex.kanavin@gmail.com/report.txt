@@ -1,0 +1,1005 @@
+bodnuti: [PATCH 1/6] doxygen: move a recipe from meta-oe
+base: 39019629a4ad
+
+[PATCH 1/6] doxygen: move a recipe from meta-oe
+
+  ERROR   oelint oelint.var.mandatoryvar.DESCRIPTION  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1
+      Variable 'DESCRIPTION' should be set
+    > 1 | SUMMARY = "Doxygen is the de facto standard tool for generating documentation from annotated C++ sources."
+      2 | HOMEPAGE = "http://www.doxygen.org/"
+      3 | 
+      4 | LICENSE = "GPL-2.0-only"
+
+  WARNING oelint oelint.vars.summary80chars  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1
+      'SUMMARY' should not be longer than 80 characters
+    > 1 | SUMMARY = "Doxygen is the de facto standard tool for generating documentation from annotated C++ sources."
+      2 | HOMEPAGE = "http://www.doxygen.org/"
+      3 | 
+      4 | LICENSE = "GPL-2.0-only"
+
+[PATCH 2/6] pipewire/wireplumber: move from meta-oe
+
+  ERROR   oelint oelint.vars.insaneskip  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:26
+      INSANE_SKIP should be avoided at any cost
+      23 | 
+      24 | # https://gitlab.freedesktop.org/pipewire/pipewire/-/work_items/5616
+      25 | # Remove when https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/3206 merges
+    > 26 | INSANE_SKIP:append = " 32bit-time"
+      27 | 
+      28 | USERADD_PACKAGES = "${PN}"
+      29 | 
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:63
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      60 | # The RTKit module is deprecated in favor of the newer RT module.
+      61 | # It still exists for legacy setups that still include it in
+      62 | # their PipeWire configuration files.
+    > 63 | EXTRA_OEMESON += " \
+      64 |     -Devl=disabled \
+      65 |     -Dtests=disabled \
+      66 |     -Dudevrulesdir=${nonarch_base_libdir}/udev/rules.d/ \
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:297
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      294 | 	pipewire-spa-plugins-meta \
+      295 | "
+      296 | 
+    > 297 | FILES:${PN}-dev += " \
+      298 |     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so \
+      299 | "
+      300 | 
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:309
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      306 | "
+      307 | # Add the bare minimum modules and plugins required to be able
+      308 | # to use libpipewire. Without these, it is essentially unusable.
+    > 309 | RDEPENDS:libpipewire += " \
+      310 |     ${PN}-modules-client-node \
+      311 |     ${PN}-modules-protocol-native \
+      312 |     ${PN}-spa-plugins-support \
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:377
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      374 | FILES:${PN}-spa-plugins = ""
+      375 | RRECOMMENDS:${PN}-spa-plugins += "${PN}-spa-plugins-meta"
+      376 | 
+    > 377 | FILES:${PN}-spa-plugins-bluez5 += " \
+      378 |     ${datadir}/${SPA_SUBDIR}/bluez5/* \
+      379 | "
+      380 | 
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:390
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      387 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      388 | 
+      389 | CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
+    > 390 | FILES:${PN}-modules-rt += " \
+      391 |     ${datadir}/pipewire/client-rt.conf \
+      392 |     ${sysconfdir}/security/limits.d/* \
+      393 |     "
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:396
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      393 |     "
+      394 | 
+      395 | CONFFILES:${PN}-modules-filter-chain = "${datadir}/pipewire/filter-chain/*"
+    > 396 | FILES:${PN}-modules-filter-chain += " \
+      397 |     ${datadir}/pipewire/filter-chain/* \
+      398 | "
+      399 | 
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:406
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      403 | "
+      404 | 
+      405 | # V4L2 interface emulator for sending/receiving data between PipeWire and V4L2 applications.
+    > 406 | FILES:${PN}-v4l2 += " \
+      407 |     ${bindir}/pw-v4l2 \
+      408 |     ${libdir}/${PW_MODULE_SUBDIR}/v4l2/libpw-v4l2.so \
+      409 | "
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:412
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      409 | "
+      410 | 
+      411 | # AES67 is a standard for audio over IP, from the Audio Engineering Society (AES).
+    > 412 | FILES:${PN}-aes67 += " \
+      413 |     ${bindir}/pipewire-aes67 \
+      414 | "
+      415 | 
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:29
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      26 | # Enable system-lua to let wireplumber use OE's lua.
+      27 | # Documentation needs python-sphinx, which is not in oe-core or meta-python2 for now.
+      28 | # elogind is not (yet) available in OE, so disable support.
+    > 29 | EXTRA_OEMESON += " \
+      30 |     -Ddoc=disabled \
+      31 |     -Dsystem-lua=true \
+      32 |     -Delogind=disabled \
+
+  ERROR   oelint oelint.vars.inconspaces  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:157
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      154 | 
+      155 | PACKAGES_DYNAMIC = "^${PN}-modules.*"
+      156 | 
+    > 157 | CONFFILES:${PN} += " \
+      158 |     ${datadir}/wireplumber/wireplumber.conf \
+      159 |     ${datadir}/wireplumber/*.lua.d/* \
+      160 | "
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:1
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+    > 1 | SUMMARY     = "Multimedia processing server for Linux"
+      2 | DESCRIPTION = "Linux server for handling and routing audio and video streams between applications and multimedia I/O devices"
+      3 | HOMEPAGE    = "https://pipewire.org/"
+      4 | BUGTRACKER  = "https://gitlab.freedesktop.org/pipewire/pipewire/issues"
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:3
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      1 | SUMMARY     = "Multimedia processing server for Linux"
+      2 | DESCRIPTION = "Linux server for handling and routing audio and video streams between applications and multimedia I/O devices"
+    > 3 | HOMEPAGE    = "https://pipewire.org/"
+      4 | BUGTRACKER  = "https://gitlab.freedesktop.org/pipewire/pipewire/issues"
+      5 | SECTION     = "multimedia"
+      6 | 
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:4
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      1 | SUMMARY     = "Multimedia processing server for Linux"
+      2 | DESCRIPTION = "Linux server for handling and routing audio and video streams between applications and multimedia I/O devices"
+      3 | HOMEPAGE    = "https://pipewire.org/"
+    > 4 | BUGTRACKER  = "https://gitlab.freedesktop.org/pipewire/pipewire/issues"
+      5 | SECTION     = "multimedia"
+      6 | 
+      7 | LICENSE = "GPL-2.0-only AND LGPL-2.1-or-later AND MIT"
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:5
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      2 | DESCRIPTION = "Linux server for handling and routing audio and video streams between applications and multimedia I/O devices"
+      3 | HOMEPAGE    = "https://pipewire.org/"
+      4 | BUGTRACKER  = "https://gitlab.freedesktop.org/pipewire/pipewire/issues"
+    > 5 | SECTION     = "multimedia"
+      6 | 
+      7 | LICENSE = "GPL-2.0-only AND LGPL-2.1-or-later AND MIT"
+      8 | LIC_FILES_CHKSUM = " \
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:92
+      'BLUETOOTH_AAC' is unknown. Consider adding it via --constantmods
+      89 | PIPEWIRE_SESSION_MANAGER ??= "wireplumber"
+      90 | 
+      91 | FFMPEG_AVAILABLE = "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'commercial', 'ffmpeg', '', d)}"
+    > 92 | BLUETOOTH_AAC = "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'commercial', 'bluez-aac', '', d)}"
+      93 | 
+      94 | PACKAGECONFIG:class-target ??= " \
+      95 |     ${@bb.utils.contains('DISTRO_FEATURES', 'zeroconf', 'avahi', '', d)} \
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:116
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      113 | PACKAGECONFIG[bluez-opus] = "-Dbluez5-codec-opus=enabled,-Dbluez5-codec-opus=disabled,libopus"
+      114 | PACKAGECONFIG[bluez-lc3] = "-Dbluez5-codec-lc3=enabled,-Dbluez5-codec-lc3=disabled,liblc3"
+      115 | # Eneble libfreeaptx to support bluetooth audio codec
+    > 116 | PACKAGECONFIG[bluez-aptx]     = "-Dbluez5-codec-aptx=enabled,-Dbluez5-codec-aptx=disabled,libfreeaptx"
+      117 | # From the pipewire git log:
+      118 | # "Some Linux phones doesn't use oFono but ModemManager to control the modem."
+      119 | # This packageconfig enables modemmanager specific code in the BlueZ backend.
+
+  WARNING shellcheck SC2155  meta/recipes-multimedia/wireplumber/files/run-ptest:7
+      Declare and assign separately to avoid masking return values.
+       4 | export HOME=/invalid
+       5 | export XDG_RUNTIME_DIR=/invalid
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+    >  7 | export XDG_CONFIG_HOME=$(pwd)/.config
+       8 | export XDG_STATE_HOME=$(pwd)/.local/state
+       9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+
+  WARNING shellcheck SC2046  meta/recipes-multimedia/wireplumber/files/run-ptest:7
+      Quote this to prevent word splitting.
+       4 | export HOME=/invalid
+       5 | export XDG_RUNTIME_DIR=/invalid
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+    >  7 | export XDG_CONFIG_HOME=$(pwd)/.config
+       8 | export XDG_STATE_HOME=$(pwd)/.local/state
+       9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+
+  WARNING shellcheck SC2155  meta/recipes-multimedia/wireplumber/files/run-ptest:8
+      Declare and assign separately to avoid masking return values.
+       5 | export XDG_RUNTIME_DIR=/invalid
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+       7 | export XDG_CONFIG_HOME=$(pwd)/.config
+    >  8 | export XDG_STATE_HOME=$(pwd)/.local/state
+       9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+      11 | export G_TEST_SRCDIR=/usr/lib/wireplumber/ptest/data
+
+  WARNING shellcheck SC2046  meta/recipes-multimedia/wireplumber/files/run-ptest:8
+      Quote this to prevent word splitting.
+       5 | export XDG_RUNTIME_DIR=/invalid
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+       7 | export XDG_CONFIG_HOME=$(pwd)/.config
+    >  8 | export XDG_STATE_HOME=$(pwd)/.local/state
+       9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+      11 | export G_TEST_SRCDIR=/usr/lib/wireplumber/ptest/data
+
+  WARNING shellcheck SC2155  meta/recipes-multimedia/wireplumber/files/run-ptest:9
+      Declare and assign separately to avoid masking return values.
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+       7 | export XDG_CONFIG_HOME=$(pwd)/.config
+       8 | export XDG_STATE_HOME=$(pwd)/.local/state
+    >  9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+      11 | export G_TEST_SRCDIR=/usr/lib/wireplumber/ptest/data
+      12 | 
+
+  WARNING shellcheck SC2046  meta/recipes-multimedia/wireplumber/files/run-ptest:9
+      Quote this to prevent word splitting.
+       6 | export PIPEWIRE_RUNTIME_DIR=/tmp
+       7 | export XDG_CONFIG_HOME=$(pwd)/.config
+       8 | export XDG_STATE_HOME=$(pwd)/.local/state
+    >  9 | export FILE_MONITOR_DIR=$(pwd)/.local/file_monitor
+      10 | export WIREPLUMBER_MODULE_DIR=/usr/lib/wireplumber-0.5
+      11 | export G_TEST_SRCDIR=/usr/lib/wireplumber/ptest/data
+      12 | 
+
+  WARNING shellcheck SC2164  meta/recipes-multimedia/wireplumber/files/run-ptest:15
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      12 | 
+      13 | run_scripted_test(){
+      14 |     test_dir=$(dirname $1)
+    > 15 |     cd $test_dir
+      16 |     while read line; do
+      17 |         arg1=$(echo $line | cut -f1 -d" ")
+      18 |         arg2=$(echo $line | cut -f2 -d" ")
+
+  WARNING shellcheck SC2046  meta/recipes-multimedia/wireplumber/files/run-ptest:19
+      Quote this to prevent word splitting.
+      16 |     while read line; do
+      17 |         arg1=$(echo $line | cut -f1 -d" ")
+      18 |         arg2=$(echo $line | cut -f2 -d" ")
+    > 19 |         if ./script-tester $arg1 scripts/$arg2 > $(echo $arg2 | tr / _).out 2>&1; then
+      20 |             echo PASS: $arg2
+      21 |         else
+      22 |             echo FAIL: $arg2
+
+  WARNING shellcheck SC2164  meta/recipes-multimedia/wireplumber/files/run-ptest:26
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      23 |             RET=1
+      24 |         fi
+      25 |     done < ./ptest-list
+    > 26 |     cd -
+      27 | }
+      28 | 
+      29 | run_regular_test(){
+
+  WARNING shellcheck SC2044  meta/recipes-multimedia/wireplumber/files/run-ptest:52
+      For loops over find output are fragile. Use find -exec or a while read loop.
+      49 | }
+      50 | 
+      51 | 
+    > 52 | for t in $(find . -type f -executable); do
+      53 |     run_test $t
+      54 | done
+      55 | exit $RET
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:1
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+    > 1 | SUMMARY    = "Session / policy manager implementation for PipeWire"
+      2 | HOMEPAGE   = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+      3 | BUGTRACKER = "https://gitlab.freedesktop.org/pipewire/wireplumber/issues"
+      4 | SECTION    = "multimedia"
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:2
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      1 | SUMMARY    = "Session / policy manager implementation for PipeWire"
+    > 2 | HOMEPAGE   = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+      3 | BUGTRACKER = "https://gitlab.freedesktop.org/pipewire/wireplumber/issues"
+      4 | SECTION    = "multimedia"
+      5 | 
+
+  WARNING oelint oelint.vars.spacesassignment  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:4
+      Suggest spaces around assignment. E.g. 'FOO = "BAR"'
+      1 | SUMMARY    = "Session / policy manager implementation for PipeWire"
+      2 | HOMEPAGE   = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+      3 | BUGTRACKER = "https://gitlab.freedesktop.org/pipewire/wireplumber/issues"
+    > 4 | SECTION    = "multimedia"
+      5 | 
+      6 | LICENSE = "MIT"
+      7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=17d1fe479cdec331eecbc65d26bc7e77"
+
+  WARNING shellcheck SC2164  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:69
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      66 | 
+      67 | do_install_ptest() {
+      68 |     install -d ${D}${PTEST_PATH}/data/config
+    > 69 |     cd ${B}/tests
+      70 |     find . -maxdepth 2 -type f -executable -exec install -D {} ${D}${PTEST_PATH}/{} \;
+      71 | 
+      72 |     install -m 644 ${S}/tests/wp/component-loader.conf ${D}${PTEST_PATH}/data/
+
+style
+
+  WARNING oelint oelint.newline.consecutive  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:15
+      Consecutive blank lines should be avoided
+      12 | 
+      13 | SRCREV = "8e760943e5d9581a444cf327f43a0b4d20d29482"
+      14 | 
+    > 15 | 
+      16 | UPSTREAM_CHECK_GITTAGREGEX = "Release_(?P<pver>\d+(\_\d+)+)"
+      17 | 
+      18 | inherit cmake python3native
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "Doxygen is the de facto standard tool for generating documentation from annotated C++ sources."
+      2 | HOMEPAGE = "http://www.doxygen.org/"
+      3 | 
+      4 | LICENSE = "GPL-2.0-only"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Doxygen is the de facto standard tool for generating documentation from annotated C++ sources."
+      2 | HOMEPAGE = "http://www.doxygen.org/"
+      3 | 
+      4 | LICENSE = "GPL-2.0-only"
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Doxygen is the de facto standard tool for generating documentation from annotated C++ sources."
+      2 | HOMEPAGE = "http://www.doxygen.org/"
+      3 | 
+      4 | LICENSE = "GPL-2.0-only"
+
+  WARNING oelint oelint.var.order.SRC_URI  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:17
+      'SRC_URI' should be placed before 'SRCREV'
+      14 | 
+      15 | SRCREV = "4287f31510771fc999f8a58a024c81ca10b8d55f"
+      16 | BRANCH = "${@oe.utils.trim_version('${PV}', 2)}"
+    > 17 | SRC_URI = "git://gitlab.freedesktop.org/pipewire/pipewire.git;branch=${BRANCH};protocol=https;tag=${PV}"
+      18 | SRC_URI += "file://0001-pipewire-compress-offload.patch"
+      19 | SRC_URI += "file://0002-spa-plugins-alsa-acp-compat.h-p-is-already-const-do-.patch"
+      20 | SRC_URI += "file://0003-spa-libcamera-device-0.8-compatibility.patch"
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:283
+      'FILES' should not be overridden
+      280 | 
+      281 | SYSTEMD_SERVICE:${PN} = "${@bb.utils.contains('PACKAGECONFIG', 'systemd-system-service', 'pipewire.service', '', d)}"
+      282 | CONFFILES:${PN} += "${datadir}/pipewire/pipewire.conf"
+    > 283 | FILES:${PN} = " \
+      284 |     ${datadir}/pipewire \
+      285 |     ${systemd_system_unitdir}/pipewire* \
+      286 |     ${systemd_user_unitdir} \
+
+  WARNING oelint oelint.tabs.notabs  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:292
+      Don't use tabs use spaces
+      289 |     ${bindir}/pipewire-vulkan \
+      290 | "
+      291 | 
+    > 292 | RRECOMMENDS:${PN}:append:class-target = " \
+      293 | 	pipewire-modules-meta \
+      294 | 	pipewire-spa-plugins-meta \
+      295 | "
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:297
+      'FILES' should be placed before 'RRECOMMENDS'
+      294 | 	pipewire-spa-plugins-meta \
+      295 | "
+      296 | 
+    > 297 | FILES:${PN}-dev += " \
+      298 |     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so \
+      299 | "
+      300 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:302
+      'FILES' should not be overridden
+      299 | "
+      300 | 
+      301 | CONFFILES:libpipewire += "${datadir}/pipewire/client.conf"
+    > 302 | FILES:libpipewire = " \
+      303 |     ${datadir}/pipewire/client.conf \
+      304 |     ${libdir}/libpipewire-*.so.* \
+      305 |     ${libdir}/${SPA_SUBDIR}/libspa.so \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:315
+      'FILES' should not be overridden
+      312 |     ${PN}-spa-plugins-support \
+      313 | "
+      314 | 
+    > 315 | FILES:${PN}-tools = " \
+      316 |     ${bindir}/pw-cat \
+      317 |     ${bindir}/pw-cli \
+      318 |     ${bindir}/pw-config \
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:315
+      'FILES' should be placed before 'RDEPENDS'
+      312 |     ${PN}-spa-plugins-support \
+      313 | "
+      314 | 
+    > 315 | FILES:${PN}-tools = " \
+      316 |     ${bindir}/pw-cat \
+      317 |     ${bindir}/pw-cli \
+      318 |     ${bindir}/pw-config \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:345
+      'FILES' should not be overridden
+      342 | # drop-in PulseAudio replacement, providing a pulseaudio-compatible
+      343 | # socket that can be used by applications that use libpulse.
+      344 | CONFFILES:${PN}-pulse += "${datadir}/pipewire/pipewire-pulse.conf"
+    > 345 | FILES:${PN}-pulse = " \
+      346 |     ${datadir}/pipewire/pipewire-pulse.conf \
+      347 |     ${systemd_system_unitdir}/pipewire-pulse.* \
+      348 |     ${systemd_user_unitdir}/pipewire-pulse.* \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:358
+      'FILES' should not be overridden
+      355 | "
+      356 | 
+      357 | # ALSA plugin to redirect audio to pipewire.
+    > 358 | FILES:${PN}-alsa = "\
+      359 |     ${libdir}/alsa-lib/* \
+      360 |     ${datadir}/alsa/alsa.conf.d/* \
+      361 |     ${sysconfdir}/alsa/conf.d/50-pipewire.conf \
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:358
+      'FILES' should be placed before 'RDEPENDS'
+      355 | "
+      356 | 
+      357 | # ALSA plugin to redirect audio to pipewire.
+    > 358 | FILES:${PN}-alsa = "\
+      359 |     ${libdir}/alsa-lib/* \
+      360 |     ${datadir}/alsa/alsa.conf.d/* \
+      361 |     ${sysconfdir}/alsa/conf.d/50-pipewire.conf \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:367
+      'FILES' should not be overridden
+      364 | 
+      365 | # JACK drop-in libraries to redirect audio to pipewire.
+      366 | CONFFILES:${PN}-jack = "${datadir}/pipewire/jack.conf"
+    > 367 | FILES:${PN}-jack = "\
+      368 |     ${bindir}/pw-jack \
+      369 |     ${datadir}/pipewire/jack.conf \
+      370 |     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so.* \
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:374
+      'FILES' should not be overridden
+      371 | "
+      372 | 
+      373 | # Dynamic SPA plugin packages (see set_dynamic_metapkg_rdepends).
+    > 374 | FILES:${PN}-spa-plugins = ""
+      375 | RRECOMMENDS:${PN}-spa-plugins += "${PN}-spa-plugins-meta"
+      376 | 
+      377 | FILES:${PN}-spa-plugins-bluez5 += " \
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:377
+      'FILES' should be placed before 'RRECOMMENDS'
+      374 | FILES:${PN}-spa-plugins = ""
+      375 | RRECOMMENDS:${PN}-spa-plugins += "${PN}-spa-plugins-meta"
+      376 | 
+    > 377 | FILES:${PN}-spa-plugins-bluez5 += " \
+      378 |     ${datadir}/${SPA_SUBDIR}/bluez5/* \
+      379 | "
+      380 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:381
+      'FILES' should not be overridden
+      378 |     ${datadir}/${SPA_SUBDIR}/bluez5/* \
+      379 | "
+      380 | 
+    > 381 | FILES:${PN}-spa-tools = " \
+      382 |     ${bindir}/spa-* \
+      383 | "
+      384 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:386
+      'FILES' should not be overridden
+      383 | "
+      384 | 
+      385 | # Dynamic PipeWire module packages (see set_dynamic_metapkg_rdepends).
+    > 386 | FILES:${PN}-modules = ""
+      387 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      388 | 
+      389 | CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:390
+      'FILES' should be placed before 'RRECOMMENDS'
+      387 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      388 | 
+      389 | CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
+    > 390 | FILES:${PN}-modules-rt += " \
+      391 |     ${datadir}/pipewire/client-rt.conf \
+      392 |     ${sysconfdir}/security/limits.d/* \
+      393 |     "
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:400
+      'FILES' should not be overridden
+      397 |     ${datadir}/pipewire/filter-chain/* \
+      398 | "
+      399 | 
+    > 400 | FILES:${PN}-alsa-card-profile = " \
+      401 |     ${datadir}/alsa-card-profile/* \
+      402 |     ${nonarch_base_libdir}/udev/rules.d/90-pipewire-alsa.rules \
+      403 | "
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:416
+      'FILES' should not be overridden
+      413 |     ${bindir}/pipewire-aes67 \
+      414 | "
+      415 | 
+    > 416 | FILES:gstreamer1.0-pipewire = " \
+      417 |     ${libdir}/gstreamer-1.0/* \
+      418 | "
+      419 | 
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:9
+      'DEPENDS' entries should be ordered alphabetically
+       6 | LICENSE = "MIT"
+       7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=17d1fe479cdec331eecbc65d26bc7e77"
+       8 | 
+    >  9 | DEPENDS = "glib-2.0 glib-2.0-native lua pipewire \
+      10 |     ${@bb.utils.contains("DISTRO_FEATURES", "gobject-introspection-data", "python3-native python3-lxml-native doxygen-native", "", d)} \
+      11 | "
+      12 | 
+
+  WARNING oelint oelint.var.order.SRC_URI  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:14
+      'SRC_URI' should be placed before 'SRCREV'
+      11 | "
+      12 | 
+      13 | SRCREV = "4ab992fa2931ae2b17ef73508b1370030b7878c3"
+    > 14 | SRC_URI = " \
+      15 |     git://gitlab.freedesktop.org/pipewire/wireplumber.git;branch=master;protocol=https;tag=${PV} \
+      16 |     file://run-ptest \
+      17 |     file://90-OE-disable-session-dbus-dependent-features.lua \
+
+  WARNING oelint oelint.newline.consecutive  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:20
+      Consecutive blank lines should be avoided
+      17 |     file://90-OE-disable-session-dbus-dependent-features.lua \
+      18 | "
+      19 | 
+    > 20 | 
+      21 | inherit meson pkgconfig gobject-introspection systemd bash-completion ptest
+      22 | 
+      23 | GIR_MESON_ENABLE_FLAG = 'enabled'
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:166
+      'FILES' should be placed before 'RRECOMMENDS'
+      163 | # itself to become a daemon, in practice, the PipeWire daemon is used.
+      164 | RRECOMMENDS:${PN} += "pipewire ${PN}-scripts ${PN}-modules-meta"
+      165 | 
+    > 166 | FILES:${PN} += "${systemd_user_unitdir} ${systemd_system_unitdir} ${datadir}/zsh"
+      167 | 
+      168 | SYSTEMD_SERVICE:${PN} = "wireplumber.service"
+      169 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:170
+      'FILES' should not be overridden
+      167 | 
+      168 | SYSTEMD_SERVICE:${PN} = "wireplumber.service"
+      169 | 
+    > 170 | FILES:libwireplumber = " \
+      171 |     ${libdir}/libwireplumber-*.so.* \
+      172 | "
+      173 | 
+
+  WARNING oelint oelint.var.filesoverride  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:177
+      'FILES' should not be overridden
+      174 | FILES:${PN}-scripts += "${datadir}/wireplumber/scripts/*"
+      175 | 
+      176 | # Dynamic packages (see set_dynamic_metapkg_rdepends).
+    > 177 | FILES:${PN}-modules = ""
+      178 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      179 | 
+      180 | FILES:${PN}-ptest += "${datadir}/wireplumber/scripts/lib/test-utils.lua ${datadir}/wireplumber/scripts/lib/suspend-test-utils.lua ${datadir}/wireplumber/scripts/testlib.lua"
+
+  WARNING oelint oelint.var.order.FILES  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:180
+      'FILES' should be placed before 'RRECOMMENDS'
+      177 | FILES:${PN}-modules = ""
+      178 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      179 | 
+    > 180 | FILES:${PN}-ptest += "${datadir}/wireplumber/scripts/lib/test-utils.lua ${datadir}/wireplumber/scripts/lib/suspend-test-utils.lua ${datadir}/wireplumber/scripts/testlib.lua"
+      181 | RDEPENDS:${PN}-ptest += "${MLPREFIX}pipewire-modules-protocol-native ${PN}-scripts \
+      182 |     ${@'dbus' if d.getVar('WP_DBUS_TESTS') == 'true' else ''} \
+      183 | "
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:181
+      'RDEPENDS' entries should be ordered alphabetically
+      178 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      179 | 
+      180 | FILES:${PN}-ptest += "${datadir}/wireplumber/scripts/lib/test-utils.lua ${datadir}/wireplumber/scripts/lib/suspend-test-utils.lua ${datadir}/wireplumber/scripts/testlib.lua"
+    > 181 | RDEPENDS:${PN}-ptest += "${MLPREFIX}pipewire-modules-protocol-native ${PN}-scripts \
+      182 |     ${@'dbus' if d.getVar('WP_DBUS_TESTS') == 'true' else ''} \
+      183 | "
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY     = "Multimedia processing server for Linux"
+      2 | DESCRIPTION = "Linux server for handling and routing audio and video streams between applications and multimedia I/O devices"
+      3 | HOMEPAGE    = "https://pipewire.org/"
+      4 | BUGTRACKER  = "https://gitlab.freedesktop.org/pipewire/pipewire/issues"
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:8
+      Space at the beginning of the var is not needed
+       5 | SECTION     = "multimedia"
+       6 | 
+       7 | LICENSE = "GPL-2.0-only AND LGPL-2.1-or-later AND MIT"
+    >  8 | LIC_FILES_CHKSUM = " \
+       9 |     file://LICENSE;md5=2158739e172e58dc9ab1bdd2d6ec9c72 \
+      10 |     file://COPYING;md5=97be96ca4fab23e9657ffa590b931c1a \
+      11 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:63
+      Space at the beginning of the var is not needed
+      60 | # The RTKit module is deprecated in favor of the newer RT module.
+      61 | # It still exists for legacy setups that still include it in
+      62 | # their PipeWire configuration files.
+    > 63 | EXTRA_OEMESON += " \
+      64 |     -Devl=disabled \
+      65 |     -Dtests=disabled \
+      66 |     -Dudevrulesdir=${nonarch_base_libdir}/udev/rules.d/ \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:94
+      Space at the beginning of the var is not needed
+      91 | FFMPEG_AVAILABLE = "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'commercial', 'ffmpeg', '', d)}"
+      92 | BLUETOOTH_AAC = "${@bb.utils.contains('LICENSE_FLAGS_ACCEPTED', 'commercial', 'bluez-aac', '', d)}"
+      93 | 
+    > 94 | PACKAGECONFIG:class-target ??= " \
+      95 |     ${@bb.utils.contains('DISTRO_FEATURES', 'zeroconf', 'avahi', '', d)} \
+      96 |     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluez', '', d)} \
+      97 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:156
+      Space at the beginning of the var is not needed
+      153 | PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
+      154 | PACKAGECONFIG[wireplumber] = ",,,wireplumber,,media-session"
+      155 | 
+    > 156 | PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
+      157 | PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
+      158 | 
+      159 | SPA_SUBDIR = "spa-0.2"
+
+  INFO    oelint oelint.task.docstrings  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:162
+      Every custom task should have a doc string set by task[doc] = '...'
+      159 | SPA_SUBDIR = "spa-0.2"
+      160 | PW_MODULE_SUBDIR = "pipewire-0.3"
+      161 | 
+    > 162 | remove_unused_installed_files() {
+      163 |     # jack.conf is used by pipewire-jack (not the JACK SPA plugin).
+      164 |     # Remove it if pipewire-jack is not built to avoid creating the
+      165 |     # pipewire-jack package.
+
+  INFO    oelint oelint.task.docstrings  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:185
+      Every custom task should have a doc string set by task[doc] = '...'
+      182 | 
+      183 | do_install[postfuncs] += "remove_unused_installed_files"
+      184 | 
+    > 185 | python split_dynamic_packages () {
+      186 |     # Create packages for each SPA plugin. These plugins are located
+      187 |     # in individual subdirectories, so a recursive search is needed.
+      188 |     spa_libdir = d.expand('${libdir}/${SPA_SUBDIR}')
+
+  INFO    oelint oelint.task.docstrings  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:196
+      Every custom task should have a doc string set by task[doc] = '...'
+      193 |     do_split_packages(d, pw_module_libdir, r'^libpipewire-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'PipeWire %s module', extra_depends='', recursive=False)
+      194 | }
+      195 | 
+    > 196 | python set_dynamic_metapkg_rdepends () {
+      197 |     import os
+      198 |     import oe.utils
+      199 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:283
+      Space at the beginning of the var is not needed
+      280 | 
+      281 | SYSTEMD_SERVICE:${PN} = "${@bb.utils.contains('PACKAGECONFIG', 'systemd-system-service', 'pipewire.service', '', d)}"
+      282 | CONFFILES:${PN} += "${datadir}/pipewire/pipewire.conf"
+    > 283 | FILES:${PN} = " \
+      284 |     ${datadir}/pipewire \
+      285 |     ${systemd_system_unitdir}/pipewire* \
+      286 |     ${systemd_user_unitdir} \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:293
+      On a multiline assignment, line indent is desirable. 1 set, 4 desirable
+      290 | "
+      291 | 
+      292 | RRECOMMENDS:${PN}:append:class-target = " \
+    > 293 | 	pipewire-modules-meta \
+      294 | 	pipewire-spa-plugins-meta \
+      295 | "
+      296 | 
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:294
+      On a multiline assignment, line indent is desirable. 1 set, 4 desirable
+      291 | 
+      292 | RRECOMMENDS:${PN}:append:class-target = " \
+      293 | 	pipewire-modules-meta \
+    > 294 | 	pipewire-spa-plugins-meta \
+      295 | "
+      296 | 
+      297 | FILES:${PN}-dev += " \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:297
+      Space at the beginning of the var is not needed
+      294 | 	pipewire-spa-plugins-meta \
+      295 | "
+      296 | 
+    > 297 | FILES:${PN}-dev += " \
+      298 |     ${libdir}/${PW_MODULE_SUBDIR}/jack/libjack*.so \
+      299 | "
+      300 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:302
+      Space at the beginning of the var is not needed
+      299 | "
+      300 | 
+      301 | CONFFILES:libpipewire += "${datadir}/pipewire/client.conf"
+    > 302 | FILES:libpipewire = " \
+      303 |     ${datadir}/pipewire/client.conf \
+      304 |     ${libdir}/libpipewire-*.so.* \
+      305 |     ${libdir}/${SPA_SUBDIR}/libspa.so \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:309
+      Space at the beginning of the var is not needed
+      306 | "
+      307 | # Add the bare minimum modules and plugins required to be able
+      308 | # to use libpipewire. Without these, it is essentially unusable.
+    > 309 | RDEPENDS:libpipewire += " \
+      310 |     ${PN}-modules-client-node \
+      311 |     ${PN}-modules-protocol-native \
+      312 |     ${PN}-spa-plugins-support \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:315
+      Space at the beginning of the var is not needed
+      312 |     ${PN}-spa-plugins-support \
+      313 | "
+      314 | 
+    > 315 | FILES:${PN}-tools = " \
+      316 |     ${bindir}/pw-cat \
+      317 |     ${bindir}/pw-cli \
+      318 |     ${bindir}/pw-config \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:345
+      Space at the beginning of the var is not needed
+      342 | # drop-in PulseAudio replacement, providing a pulseaudio-compatible
+      343 | # socket that can be used by applications that use libpulse.
+      344 | CONFFILES:${PN}-pulse += "${datadir}/pipewire/pipewire-pulse.conf"
+    > 345 | FILES:${PN}-pulse = " \
+      346 |     ${datadir}/pipewire/pipewire-pulse.conf \
+      347 |     ${systemd_system_unitdir}/pipewire-pulse.* \
+      348 |     ${systemd_user_unitdir}/pipewire-pulse.* \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:377
+      Space at the beginning of the var is not needed
+      374 | FILES:${PN}-spa-plugins = ""
+      375 | RRECOMMENDS:${PN}-spa-plugins += "${PN}-spa-plugins-meta"
+      376 | 
+    > 377 | FILES:${PN}-spa-plugins-bluez5 += " \
+      378 |     ${datadir}/${SPA_SUBDIR}/bluez5/* \
+      379 | "
+      380 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:381
+      Space at the beginning of the var is not needed
+      378 |     ${datadir}/${SPA_SUBDIR}/bluez5/* \
+      379 | "
+      380 | 
+    > 381 | FILES:${PN}-spa-tools = " \
+      382 |     ${bindir}/spa-* \
+      383 | "
+      384 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:390
+      Space at the beginning of the var is not needed
+      387 | RRECOMMENDS:${PN}-modules += "${PN}-modules-meta"
+      388 | 
+      389 | CONFFILES:${PN}-modules-rt = "${datadir}/pipewire/client-rt.conf"
+    > 390 | FILES:${PN}-modules-rt += " \
+      391 |     ${datadir}/pipewire/client-rt.conf \
+      392 |     ${sysconfdir}/security/limits.d/* \
+      393 |     "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:396
+      Space at the beginning of the var is not needed
+      393 |     "
+      394 | 
+      395 | CONFFILES:${PN}-modules-filter-chain = "${datadir}/pipewire/filter-chain/*"
+    > 396 | FILES:${PN}-modules-filter-chain += " \
+      397 |     ${datadir}/pipewire/filter-chain/* \
+      398 | "
+      399 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:400
+      Space at the beginning of the var is not needed
+      397 |     ${datadir}/pipewire/filter-chain/* \
+      398 | "
+      399 | 
+    > 400 | FILES:${PN}-alsa-card-profile = " \
+      401 |     ${datadir}/alsa-card-profile/* \
+      402 |     ${nonarch_base_libdir}/udev/rules.d/90-pipewire-alsa.rules \
+      403 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:406
+      Space at the beginning of the var is not needed
+      403 | "
+      404 | 
+      405 | # V4L2 interface emulator for sending/receiving data between PipeWire and V4L2 applications.
+    > 406 | FILES:${PN}-v4l2 += " \
+      407 |     ${bindir}/pw-v4l2 \
+      408 |     ${libdir}/${PW_MODULE_SUBDIR}/v4l2/libpw-v4l2.so \
+      409 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:412
+      Space at the beginning of the var is not needed
+      409 | "
+      410 | 
+      411 | # AES67 is a standard for audio over IP, from the Audio Engineering Society (AES).
+    > 412 | FILES:${PN}-aes67 += " \
+      413 |     ${bindir}/pipewire-aes67 \
+      414 | "
+      415 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:416
+      Space at the beginning of the var is not needed
+      413 |     ${bindir}/pipewire-aes67 \
+      414 | "
+      415 | 
+    > 416 | FILES:gstreamer1.0-pipewire = " \
+      417 |     ${libdir}/gstreamer-1.0/* \
+      418 | "
+      419 | 
+
+  INFO    oelint oelint.var.bbclassextend  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY    = "Session / policy manager implementation for PipeWire"
+      2 | HOMEPAGE   = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+      3 | BUGTRACKER = "https://gitlab.freedesktop.org/pipewire/wireplumber/issues"
+      4 | SECTION    = "multimedia"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY    = "Session / policy manager implementation for PipeWire"
+      2 | HOMEPAGE   = "https://gitlab.freedesktop.org/pipewire/wireplumber"
+      3 | BUGTRACKER = "https://gitlab.freedesktop.org/pipewire/wireplumber/issues"
+      4 | SECTION    = "multimedia"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:10
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+       7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=17d1fe479cdec331eecbc65d26bc7e77"
+       8 | 
+       9 | DEPENDS = "glib-2.0 glib-2.0-native lua pipewire \
+    > 10 |     ${@bb.utils.contains("DISTRO_FEATURES", "gobject-introspection-data", "python3-native python3-lxml-native doxygen-native", "", d)} \
+      11 | "
+      12 | 
+      13 | SRCREV = "4ab992fa2931ae2b17ef73508b1370030b7878c3"
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:14
+      Space at the beginning of the var is not needed
+      11 | "
+      12 | 
+      13 | SRCREV = "4ab992fa2931ae2b17ef73508b1370030b7878c3"
+    > 14 | SRC_URI = " \
+      15 |     git://gitlab.freedesktop.org/pipewire/wireplumber.git;branch=master;protocol=https;tag=${PV} \
+      16 |     file://run-ptest \
+      17 |     file://90-OE-disable-session-dbus-dependent-features.lua \
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:29
+      Space at the beginning of the var is not needed
+      26 | # Enable system-lua to let wireplumber use OE's lua.
+      27 | # Documentation needs python-sphinx, which is not in oe-core or meta-python2 for now.
+      28 | # elogind is not (yet) available in OE, so disable support.
+    > 29 | EXTRA_OEMESON += " \
+      30 |     -Ddoc=disabled \
+      31 |     -Dsystem-lua=true \
+      32 |     -Delogind=disabled \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:37
+      On a multiline assignment, line indent is desirable. 1 set, 0 desirable
+      34 |     -Dsystemd-user-unit-dir=${systemd_user_unitdir} \
+      35 | "
+      36 | 
+    > 37 | PACKAGECONFIG ??= " dbus \
+      38 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+      39 |     ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+      40 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:37
+      Space at the beginning of the var is not needed
+      34 |     -Dsystemd-user-unit-dir=${systemd_user_unitdir} \
+      35 | "
+      36 | 
+    > 37 | PACKAGECONFIG ??= " dbus \
+      38 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+      39 |     ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+      40 | "
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:38
+      On a multiline assignment, line indent is desirable. 4 set, 19 desirable
+      35 | "
+      36 | 
+      37 | PACKAGECONFIG ??= " dbus \
+    > 38 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+      39 |     ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+      40 | "
+      41 | 
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:39
+      On a multiline assignment, line indent is desirable. 4 set, 19 desirable
+      36 | 
+      37 | PACKAGECONFIG ??= " dbus \
+      38 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+    > 39 |     ${@bb.utils.contains('PTEST_ENABLED', '1', 'test', '', d)} \
+      40 | "
+      41 | 
+      42 | PACKAGECONFIG[systemd] = "-Dsystemd=enabled,-Dsystemd=disabled,systemd"
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:56
+      Space at the beginning of the var is not needed
+      53 | WP_DBUS_TESTS = "${@'true' if d.getVar('VIRTUAL-RUNTIME_dbus') == 'dbus' else 'false'}"
+      54 | EXTRA_OEMESON += "-Ddbus-tests=${WP_DBUS_TESTS}"
+      55 | 
+    > 56 | PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
+      57 | PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
+      58 | 
+      59 | WP_MODULE_SUBDIR = "wireplumber-0.5"
+
+  INFO    oelint oelint.task.docstrings  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:92
+      Every custom task should have a doc string set by task[doc] = '...'
+      89 |     grep args ${S}/tests/scripts/meson.build | cut -d[ -f2 | cut -d] -f1 | tr -d ",'" > ${D}${PTEST_PATH}/scripts/ptest-list
+      90 | }
+      91 | 
+    > 92 | python split_dynamic_packages () {
+      93 |     # Create packages for each WirePlumber module.
+      94 |     wp_module_libdir = d.expand('${libdir}/${WP_MODULE_SUBDIR}')
+      95 |     do_split_packages(d, wp_module_libdir, r'^libwireplumber-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'WirePlumber %s module', extra_depends='', recursive=False)
+
+  INFO    oelint oelint.task.docstrings  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:98
+      Every custom task should have a doc string set by task[doc] = '...'
+       95 |     do_split_packages(d, wp_module_libdir, r'^libwireplumber-module-(.*)\.so$', d.expand('${PN}-modules-%s'), 'WirePlumber %s module', extra_depends='', recursive=False)
+       96 | }
+       97 | 
+    >  98 | python set_dynamic_metapkg_rdepends () {
+       99 |     import os
+      100 |     import oe.utils
+      101 | 
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:157
+      Space at the beginning of the var is not needed
+      154 | 
+      155 | PACKAGES_DYNAMIC = "^${PN}-modules.*"
+      156 | 
+    > 157 | CONFFILES:${PN} += " \
+      158 |     ${datadir}/wireplumber/wireplumber.conf \
+      159 |     ${datadir}/wireplumber/*.lua.d/* \
+      160 | "
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:170
+      Space at the beginning of the var is not needed
+      167 | 
+      168 | SYSTEMD_SERVICE:${PN} = "wireplumber.service"
+      169 | 
+    > 170 | FILES:libwireplumber = " \
+      171 |     ${libdir}/libwireplumber-*.so.* \
+      172 | "
+      173 | 
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-multimedia/wireplumber/wireplumber_0.5.19.bb:182
+      On a multiline assignment, line indent is desirable. 4 set, 25 desirable
+      179 | 
+      180 | FILES:${PN}-ptest += "${datadir}/wireplumber/scripts/lib/test-utils.lua ${datadir}/wireplumber/scripts/lib/suspend-test-utils.lua ${datadir}/wireplumber/scripts/testlib.lua"
+      181 | RDEPENDS:${PN}-ptest += "${MLPREFIX}pipewire-modules-protocol-native ${PN}-scripts \
+    > 182 |     ${@'dbus' if d.getVar('WP_DBUS_TESTS') == 'true' else ''} \
+      183 | "
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/.tmpiwFnpH/conf/distro/bodnuti-stub8.conf,/tmp/bodnuti-cz7Psz/tree/meta/conf/distro/include/default-distrovars.inc
+      38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
+      39 | # Set of common licenses used for license.bbclass
+      40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"
+    > 41 | LICENSE_PATH ??= ""
+      42 | 
+      43 | BB_GENERATE_MIRROR_TARBALLS ??= "0"
+      44 | 
+
+patchtest: 63 pass, 0 fail, 27 skip
+33 findings: 12 errors, 21 warnings, 0 info (70 style, not counted)

@@ -1,0 +1,36 @@
+bodnuti: [PATCH] python3-packaging: upgrade 26.3 -> 26.4
+base: 39019629a4ad
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-packaging_26.4.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      1 | SUMMARY = "Core utilities for Python packages"
+      2 | DESCRIPTION = "\
+    > 3 | Reusable core utilities for the Python packaging interoperability \
+      4 | specifications: version handling, specifiers, markers, requirements, \
+      5 | tags, metadata, lockfiles and other utilities."
+      6 | HOMEPAGE = "https://github.com/pypa/packaging"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-packaging_26.4.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      1 | SUMMARY = "Core utilities for Python packages"
+      2 | DESCRIPTION = "\
+      3 | Reusable core utilities for the Python packaging interoperability \
+    > 4 | specifications: version handling, specifiers, markers, requirements, \
+      5 | tags, metadata, lockfiles and other utilities."
+      6 | HOMEPAGE = "https://github.com/pypa/packaging"
+      7 | LICENSE = "Apache-2.0 OR BSD-2-Clause"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-packaging_26.4.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      2 | DESCRIPTION = "\
+      3 | Reusable core utilities for the Python packaging interoperability \
+      4 | specifications: version handling, specifiers, markers, requirements, \
+    > 5 | tags, metadata, lockfiles and other utilities."
+      6 | HOMEPAGE = "https://github.com/pypa/packaging"
+      7 | LICENSE = "Apache-2.0 OR BSD-2-Clause"
+      8 | LIC_FILES_CHKSUM = "file://LICENSE;md5=faadaedca9251a90b205c9167578ce91"
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)

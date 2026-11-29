@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH 0/2] spdx30_tasks: fix missing content in the image and SDK SBOMs
+base: 16a03ed6c2db
+
+patchtest: 20 pass, 0 fail, 10 skip
+0 findings: 0 errors, 0 warnings, 0 info

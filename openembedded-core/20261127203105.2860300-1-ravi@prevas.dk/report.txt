@@ -1,0 +1,17 @@
+bodnuti: [PATCH] classes/insane: improve HOME checks exceptions more
+base: 39019629a4ad
+
+[PATCH] classes/insane: improve HOME checks exceptions more
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta/classes-global/insane.bbclass:453
+      line is 284 characters long; patchtest fails a patch that adds a line over 200
+      450 |             parts = file_content.split(homedir)[1:]
+      451 |             if any(not p[0:1].isalnum() for p in parts):
+      452 |                 path = package_qa_clean_path(path, d, name)
+    > 453 |                 oe.qa.handle_error("buildpaths", "File %s in package %s contains a reference to the build host HOME directory. If upstream hardcodes a directory path that matches your home, you can se
+      454 | 
+      455 | 
+      456 | QAPATHTEST[xorg-driver-abi] = "package_qa_check_xorg_driver_abi"
+
+patchtest: 10 pass, 0 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

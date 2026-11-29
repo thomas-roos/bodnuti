@@ -29,13 +29,13 @@
   th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
   th { color: var(--muted); font-weight: 500; }
   td.subject { overflow-wrap: anywhere; }
-  td.when, td.list, td.result, td.applied { white-space: nowrap; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
   table.index { table-layout: fixed; font-size: .85rem; }
   table.index th, table.index td { padding: .3rem .5rem; }
   table.index tr:hover td { background: var(--card); }
   table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
   table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
-  table.index th.applied { width: 8rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
@@ -85,13 +85,16 @@
 <dt>Result</dt><dd><span class="error">2 findings, 2 errors</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>762c4cfa7c48</code></dd>
+<dt>Upstream</dt><dd>8/1 applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-2-jaipaul.cheernam@est.tech/">[PATCH 01/11] fastfloat: upgrade 8.3.2 -&gt; 8.4.0</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=18946893b1d12426a83186e68d294adf814a203f"><code>18946893b1d1</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-3-jaipaul.cheernam@est.tech/">[PATCH 02/11] libconfig: upgrade 1.8.2 -&gt; 1.8.3</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=8f4daf674027fb30ac142e092b5c0181c66854ec"><code>8f4daf674027</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
@@ -102,6 +105,7 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-5-jaipaul.cheernam@est.tech/">[PATCH 04/11] btrfs-tools: upgrade 7.1 -&gt; 7.3</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=a25ac376f7c4cfebc953946fbb7654831d6b3afd"><code>a25ac376f7c4</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
@@ -127,11 +131,13 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-8-jaipaul.cheernam@est.tech/">[PATCH 07/11] devtool: fix misleading error when srcrev is on no branch</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=7ff67f5ba8d3b1e4cdeea2fe228c06245022e0fd"><code>7ff67f5ba8d3</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-9-jaipaul.cheernam@est.tech/">[PATCH 08/11] blueprint-compiler: upgrade 0.20.4 -&gt; 0.22.2</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=3ad8317c29eee605e71986a9eeabe568c76ce8c2"><code>3ad8317c29ee</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <div class="finding sev-warn">
@@ -140,11 +146,13 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-10-jaipaul.cheernam@est.tech/">[PATCH 09/11] man-db: Upgrade 2.13.1 -&gt; 2.13.3</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=611f7ca6ab32c51f4624396e15ffb48ac6f85500"><code>611f7ca6ab32</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-11-jaipaul.cheernam@est.tech/">[PATCH 10/11] rxvt-unicode: upgrade 9.31 -&gt; 9.32</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=755e54665e272f90ef145a3083b5002a27dfac2a"><code>755e54665e27</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <div class="finding sev-warn">
@@ -153,13 +161,14 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124171807.74394-12-jaipaul.cheernam@est.tech/">[PATCH 11/11] nfs-utils: upgrade 3.1.1 -&gt; 3.2.1</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=9ea867bef9de28f8f3b979421d340c4703b548d6"><code>9ea867bef9de</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model and not verified; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <p class="muted">patchtest: 108 pass, 2 fail, 55 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-29 21:09 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-29 21:41 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

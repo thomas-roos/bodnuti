@@ -1,0 +1,42 @@
+bodnuti: [PATCH] meta/conf/fragments/yocto/rm-work.conf: add fragment
+base: 39019629a4ad
+
+[PATCH] meta/conf/fragments/yocto/rm-work.conf: add fragment
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/conf/fragments/yocto/rm-work.conf:1
+      'BB_CONF_FRAGMENT_SUMMARY' is unknown. Consider adding it via --constantmods
+    > 1 | BB_CONF_FRAGMENT_SUMMARY = "Remove recipe work directories after the build to save disk space"
+      2 | BB_CONF_FRAGMENT_DESCRIPTION = "Remove the work directory of each recipe once its tasks \
+      3 | complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \
+      4 | the work directory of recipes you need to inspect or debug."
+
+  WARNING oelint oelint.vars.mispell.unknown  meta/conf/fragments/yocto/rm-work.conf:2
+      'BB_CONF_FRAGMENT_DESCRIPTION' is unknown. Consider adding it via --constantmods
+      1 | BB_CONF_FRAGMENT_SUMMARY = "Remove recipe work directories after the build to save disk space"
+    > 2 | BB_CONF_FRAGMENT_DESCRIPTION = "Remove the work directory of each recipe once its tasks \
+      3 | complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \
+      4 | the work directory of recipes you need to inspect or debug."
+      5 | 
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/conf/fragments/yocto/rm-work.conf:3
+      On a multiline assignment, line indent is desirable. 0 set, 32 desirable
+      1 | BB_CONF_FRAGMENT_SUMMARY = "Remove recipe work directories after the build to save disk space"
+      2 | BB_CONF_FRAGMENT_DESCRIPTION = "Remove the work directory of each recipe once its tasks \
+    > 3 | complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \
+      4 | the work directory of recipes you need to inspect or debug."
+      5 | 
+      6 | INHERIT += "rm_work"
+
+  INFO    oelint oelint.vars.multilineident  meta/conf/fragments/yocto/rm-work.conf:4
+      On a multiline assignment, line indent is desirable. 0 set, 32 desirable
+      1 | BB_CONF_FRAGMENT_SUMMARY = "Remove recipe work directories after the build to save disk space"
+      2 | BB_CONF_FRAGMENT_DESCRIPTION = "Remove the work directory of each recipe once its tasks \
+      3 | complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \
+    > 4 | the work directory of recipes you need to inspect or debug."
+      5 | 
+      6 | INHERIT += "rm_work"
+
+patchtest: 10 pass, 0 fail, 5 skip
+2 findings: 0 errors, 2 warnings, 0 info (2 style, not counted)

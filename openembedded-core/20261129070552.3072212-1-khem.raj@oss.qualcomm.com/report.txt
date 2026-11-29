@@ -1,0 +1,29 @@
+bodnuti: [PATCH] python_flit_core: Drop upper bounds on flit_core in build requires
+base: 39019629a4ad
+
+[PATCH] python_flit_core: Drop upper bounds on flit_core in build requires
+
+  WARNING oelint oelint.task.nopythonprefix  meta/classes-recipe/python_flit_core.bbclass:25
+      Tasks that don't contain valid python code (e.g. shell code), should not be prefixed with python in function header
+      22 | }
+      23 | do_configure[prefuncs] += "python_flit_core_relax_requires"
+      24 | 
+    > 25 | python_flit_core_do_manual_build () {
+      26 |     cd ${PEP517_SOURCE_PATH}
+      27 |     nativepython3 -m flit_core.wheel --outdir ${PEP517_WHEEL_PATH} .
+      28 | }
+
+style
+
+  INFO    oelint oelint.task.docstrings  meta/classes-recipe/python_flit_core.bbclass:25
+      Every custom task should have a doc string set by task[doc] = '...'
+      22 | }
+      23 | do_configure[prefuncs] += "python_flit_core_relax_requires"
+      24 | 
+    > 25 | python_flit_core_do_manual_build () {
+      26 |     cd ${PEP517_SOURCE_PATH}
+      27 |     nativepython3 -m flit_core.wheel --outdir ${PEP517_WHEEL_PATH} .
+      28 | }
+
+patchtest: 10 pass, 0 fail, 5 skip
+1 findings: 0 errors, 1 warnings, 0 info (1 style, not counted)

@@ -1,0 +1,27 @@
+bodnuti: [PATCH] ffmpeg: Use the external assembler for RISC-V with clang
+base: 39019629a4ad
+
+[PATCH] ffmpeg: Use the external assembler for RISC-V with clang
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-multimedia/ffmpeg/ffmpeg_9.1.bb:37
+      'CFLAGS' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      34 | ARM_INSTRUCTION_SET:armv6 = "arm"
+      35 | 
+      36 | # ASM code for RISCV is not internal assembler ready
+    > 37 | CFLAGS:append:toolchain-clang:riscv64 = " -fno-integrated-as"
+      38 | CFLAGS:append:toolchain-clang:riscv32 = " -fno-integrated-as"
+      39 | 
+      40 | # Should be API compatible with libav (which was a fork of ffmpeg)
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-multimedia/ffmpeg/ffmpeg_9.1.bb:38
+      'CFLAGS' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      35 | 
+      36 | # ASM code for RISCV is not internal assembler ready
+      37 | CFLAGS:append:toolchain-clang:riscv64 = " -fno-integrated-as"
+    > 38 | CFLAGS:append:toolchain-clang:riscv32 = " -fno-integrated-as"
+      39 | 
+      40 | # Should be API compatible with libav (which was a fork of ffmpeg)
+      41 | PROVIDES = "libav"
+
+patchtest: 10 pass, 0 fail, 5 skip
+2 findings: 2 errors, 0 warnings, 0 info

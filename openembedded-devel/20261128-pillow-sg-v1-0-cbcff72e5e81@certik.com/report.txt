@@ -1,0 +1,5 @@
+bodnuti: [meta-python][scarthgap][PATCH 0/4] python3-pillow: fix five CVEs
+base: 96c2c78e13ff
+
+patchtest: 48 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info

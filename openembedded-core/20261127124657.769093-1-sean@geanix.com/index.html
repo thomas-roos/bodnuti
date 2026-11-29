@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 0/2] rm_work: remove work directories for do_populate_sdk</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  @media (max-width: 40rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 0/2] rm_work: remove work directories for do_populate_sdk</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-core</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127124657.769093-1-sean@geanix.com/">lore</a></dd>
+<dt>Author</dt><dd>Sean Nyekjaer</dd>
+<dt>Last message</dt><dd>2026-11-27 12:47</dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261127124657.769093-2-sean@geanix.com/">[PATCH 1/2] rm_work: also remove work directories for do_populate_sdk</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.task.noanonpython</code> <span class="where">meta/classes/rm_work.bbclass:143</span></div>
+<div class="message">Avoid anonymous python functions as they are expensive and come with all sorts of side effects</div>
+<pre class="excerpt"><span class="line"><span class="ln">140</span>do_rm_work_populate_sdk[depends] = &quot;$&#123;@d.getVarFlag(&#39;do_populate_sdk&#39;, &#39;depends&#39;) or &#39;&#39;&#125;&quot;</span><span class="line"><span class="ln">141</span>do_rm_work_populate_sdk[rdepends] = &quot;$&#123;@d.getVarFlag(&#39;do_populate_sdk&#39;, &#39;rdepends&#39;) or &#39;&#39;&#125;&quot;</span><span class="line"><span class="ln">142</span>do_rm_work_populate_sdk[noexec] = &quot;1&quot;</span><span class="line here"><span class="ln">143</span>python () &#123;</span><span class="line"><span class="ln">144</span>    if d.getVarFlag(&#39;do_populate_sdk&#39;, &#39;task&#39;):</span><span class="line"><span class="ln">145</span>        bb.build.addtask(&#39;do_rm_work_populate_sdk&#39;, &#39;do_populate_sdk&#39;, &#39;&#39;, d)</span><span class="line"><span class="ln">146</span>&#125;</span></pre>
+</div>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">meta/classes/rm_work.bbclass:136</span></div>
+<div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">133</span></span><span class="line"><span class="ln">134</span># Remove the work directories of the recipes do_populate_sdk depends on.</span><span class="line"><span class="ln">135</span># Only the dependencies on other recipes are copied, so the image isn&#39;t built.</span><span class="line here"><span class="ln">136</span>do_rm_work_populate_sdk () &#123;</span><span class="line"><span class="ln">137</span>    :</span><span class="line"><span class="ln">138</span>&#125;</span><span class="line"><span class="ln">139</span>do_rm_work_populate_sdk[recrdeptask] = &quot;do_rm_work&quot;</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261127124657.769093-3-sean@geanix.com/">[PATCH 2/2] documentation.conf: add do_rm_work_populate_sdk doc</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/documentation.conf:45</span></div>
+<div class="message">&#39;do_rm_work_populate_sdk&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">42</span>do_populate_sysroot[doc] = &quot;Copies a subset of files installed by do_install into the sysroot in order to make them available to other recipes&quot;</span><span class="line"><span class="ln">43</span>do_rm_work[doc] = &quot;Removes work files after the build system has finished with them&quot;</span><span class="line"><span class="ln">44</span>do_rm_work_all[doc] = &quot;Top-level task for removing work files after the build system has finished with them&quot;</span><span class="line here"><span class="ln">45</span>do_rm_work_populate_sdk[doc] = &quot;Removes work files of the recipes do_populate_sdk depends upon&quot;</span><span class="line"><span class="ln">46</span>do_rootfs[doc] = &quot;Creates the root filesystem (file and directory structure) for an image&quot;</span><span class="line"><span class="ln">47</span>do_savedefconfig[doc] = &quot;Creates a minimal Linux kernel configuration file&quot;</span><span class="line"><span class="ln">48</span>do_sizecheck[doc] = &quot;Checks the size of the kernel image against KERNEL_IMAGE_MAXSIZE (if set)&quot;</span></pre>
+</div>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">shellcheck</span></div>
+<div class="message">shellcheck could not parse meta/classes/rm_work.bbclass at line 22: Couldn&#39;t parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked</div>
+</div>
+<p class="muted">patchtest: 21 pass, 0 fail, 9 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-29 21:41 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

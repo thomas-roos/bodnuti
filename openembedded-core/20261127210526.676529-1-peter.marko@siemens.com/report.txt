@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH] gpgme: patch CVE-2026-129975
+base: 16a03ed6c2db
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

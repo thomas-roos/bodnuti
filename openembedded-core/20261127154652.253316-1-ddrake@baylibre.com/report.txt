@@ -1,0 +1,59 @@
+bodnuti: [PATCH 0/2] mesa: upgrade 26.2.4 -> 26.3.1
+base: 39019629a4ad
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:18
+      'DEPENDS' should be placed before 'SRCREV'
+      15 | SRC_URI = "git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v${PV}"
+      16 | SRCREV = "ca19b6358d7cc491bc3e4de76f04c6700876a8fa"
+      17 | 
+    > 18 | DEPENDS = "python3-mako-native"
+      19 | 
+      20 | inherit meson pkgconfig python3native
+
+  INFO    oelint oelint.var.bbclassextend  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Venus protocol headers for Vulkan over virtio-gpu"
+      2 | DESCRIPTION = "Venus is the protocol used to serialize Vulkan commands \
+      3 | between a guest Vulkan driver and a host renderer over virtio-gpu. This \
+      4 | package provides the C headers generated from the protocol definition, \
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Venus protocol headers for Vulkan over virtio-gpu"
+      2 | DESCRIPTION = "Venus is the protocol used to serialize Vulkan commands \
+      3 | between a guest Vulkan driver and a host renderer over virtio-gpu. This \
+      4 | package provides the C headers generated from the protocol definition, \
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Venus protocol headers for Vulkan over virtio-gpu"
+      2 | DESCRIPTION = "Venus is the protocol used to serialize Vulkan commands \
+    > 3 | between a guest Vulkan driver and a host renderer over virtio-gpu. This \
+      4 | package provides the C headers generated from the protocol definition, \
+      5 | which are used to build the Mesa Venus Vulkan driver."
+      6 | HOMEPAGE = "https://gitlab.freedesktop.org/virgl/venus-protocol"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Venus protocol headers for Vulkan over virtio-gpu"
+      2 | DESCRIPTION = "Venus is the protocol used to serialize Vulkan commands \
+      3 | between a guest Vulkan driver and a host renderer over virtio-gpu. This \
+    > 4 | package provides the C headers generated from the protocol definition, \
+      5 | which are used to build the Mesa Venus Vulkan driver."
+      6 | HOMEPAGE = "https://gitlab.freedesktop.org/virgl/venus-protocol"
+      7 | BUGTRACKER = "https://gitlab.freedesktop.org/virgl/venus-protocol/-/issues"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      2 | DESCRIPTION = "Venus is the protocol used to serialize Vulkan commands \
+      3 | between a guest Vulkan driver and a host renderer over virtio-gpu. This \
+      4 | package provides the C headers generated from the protocol definition, \
+    > 5 | which are used to build the Mesa Venus Vulkan driver."
+      6 | HOMEPAGE = "https://gitlab.freedesktop.org/virgl/venus-protocol"
+      7 | BUGTRACKER = "https://gitlab.freedesktop.org/virgl/venus-protocol/-/issues"
+      8 | SECTION = "graphics"
+
+patchtest: 20 pass, 0 fail, 10 skip
+0 findings: 0 errors, 0 warnings, 0 info (6 style, not counted)

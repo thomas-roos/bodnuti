@@ -1,0 +1,46 @@
+bodnuti: [PATCH] python3-babel: upgrade 2.18.0 -> 2.19.0
+base: 39019629a4ad
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-babel_2.19.0.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      1 | SUMMARY = "A collection of tools for internationalizing Python applications"
+      2 | DESCRIPTION = "\
+    > 3 | Babel is a Python library that provides an integrated collection of \
+      4 | utilities that assist with internationalizing and localizing Python \
+      5 | applications, in particular web-based applications. It includes the \
+      6 | Unicode CLDR locale data."
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-babel_2.19.0.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      1 | SUMMARY = "A collection of tools for internationalizing Python applications"
+      2 | DESCRIPTION = "\
+      3 | Babel is a Python library that provides an integrated collection of \
+    > 4 | utilities that assist with internationalizing and localizing Python \
+      5 | applications, in particular web-based applications. It includes the \
+      6 | Unicode CLDR locale data."
+      7 | HOMEPAGE = "https://babel.pocoo.org/"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-babel_2.19.0.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      2 | DESCRIPTION = "\
+      3 | Babel is a Python library that provides an integrated collection of \
+      4 | utilities that assist with internationalizing and localizing Python \
+    > 5 | applications, in particular web-based applications. It includes the \
+      6 | Unicode CLDR locale data."
+      7 | HOMEPAGE = "https://babel.pocoo.org/"
+      8 | LICENSE = "BSD-3-Clause"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/python/python3-babel_2.19.0.bb:6
+      On a multiline assignment, line indent is desirable. 0 set, 4 desirable
+      3 | Babel is a Python library that provides an integrated collection of \
+      4 | utilities that assist with internationalizing and localizing Python \
+      5 | applications, in particular web-based applications. It includes the \
+    > 6 | Unicode CLDR locale data."
+      7 | HOMEPAGE = "https://babel.pocoo.org/"
+      8 | LICENSE = "BSD-3-Clause"
+      9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=a2b86daab39fdb8ce59d97e9fecc90ee"
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (4 style, not counted)

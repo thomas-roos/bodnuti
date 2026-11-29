@@ -1,0 +1,137 @@
+bodnuti: [PATCH] nfs-utils/bitbake.conf: Drop rpcgen from HOSTTOOLS
+base: 39019629a4ad
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:391
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      388 | # FILESPATH is set in base.bbclass
+      389 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
+      390 | # This default was only used for checking
+    > 391 | FILESEXTRAPATHS ?= "__default:"
+      392 | 
+      393 | # The default list of fs-perms files to process.  If the list is empty only
+      394 | # the builtin definitions will be used.  Builtin definitions included:
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:545
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      542 | HOSTTOOLS += "${@'ip ping ps scp ssh stty' if (bb.utils.contains_any('IMAGE_CLASSES', 'testimage testsdk', True, False, d) or any(x in (d.getVar("BBINCLUDED") or "") for x in ["testimage.bbclass", "te
+      543 | 
+      544 | # Link to these if present
+    > 545 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      546 | 
+      547 | # Temporary add few more detected in bitbake world
+      548 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:548
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      545 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      546 | 
+      547 | # Temporary add few more detected in bitbake world
+    > 548 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      549 | 
+      550 | # Used by bzr fetcher
+      551 | HOSTTOOLS_NONFATAL += "bzr"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:551
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      548 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      549 | 
+      550 | # Used by bzr fetcher
+    > 551 | HOSTTOOLS_NONFATAL += "bzr"
+      552 | 
+      553 | # Used by ssh fetcher
+      554 | HOSTTOOLS_NONFATAL += "scp"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:554
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      551 | HOSTTOOLS_NONFATAL += "bzr"
+      552 | 
+      553 | # Used by ssh fetcher
+    > 554 | HOSTTOOLS_NONFATAL += "scp"
+      555 | 
+      556 | # Used by Mercurial fetcher
+      557 | HOSTTOOLS_NONFATAL += "hg"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:557
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      554 | HOSTTOOLS_NONFATAL += "scp"
+      555 | 
+      556 | # Used by Mercurial fetcher
+    > 557 | HOSTTOOLS_NONFATAL += "hg"
+      558 | 
+      559 | # Used by gcp fetcher
+      560 | HOSTTOOLS_NONFATAL += "gsutil"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:560
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      557 | HOSTTOOLS_NONFATAL += "hg"
+      558 | 
+      559 | # Used by gcp fetcher
+    > 560 | HOSTTOOLS_NONFATAL += "gsutil"
+      561 | 
+      562 | # Link to git-lfs if present
+      563 | HOSTTOOLS_NONFATAL += "git-lfs"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:563
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      560 | HOSTTOOLS_NONFATAL += "gsutil"
+      561 | 
+      562 | # Link to git-lfs if present
+    > 563 | HOSTTOOLS_NONFATAL += "git-lfs"
+      564 | 
+      565 | CCACHE ??= ""
+      566 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:809
+      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      806 | LIBCOVERRIDE ?= ""
+      807 | CLASSOVERRIDE ?= "class-target"
+      808 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
+    > 809 | MACHINEOVERRIDES ?= "${MACHINE}"
+      810 | 
+      811 | FILESOVERRIDES = "${TRANSLATED_TARGET_ARCH}:${MACHINEOVERRIDES}:${DISTROOVERRIDES}"
+      812 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:900
+      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      897 | # Machine properties and packagegroup-base stuff
+      898 | ##################################################################
+      899 | 
+    > 900 | MACHINE_FEATURES:append = " ${@oe.utils.filter_default_features('MACHINE_FEATURES', d)}"
+      901 | SDK_MACHINE_FEATURES ?= ""
+      902 | SDK_FEATURES ?= ""
+      903 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:909
+      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      906 | DISTRO_EXTRA_RDEPENDS ?= ""
+      907 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      908 | MACHINE_EXTRA_RDEPENDS ?= ""
+    > 909 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      910 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      911 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      912 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:910
+      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      907 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      908 | MACHINE_EXTRA_RDEPENDS ?= ""
+      909 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+    > 910 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      911 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      912 | 
+      913 | EXTRA_IMAGE_FEATURES ??= ""
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:911
+      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-1bAAlV/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-1bAAlV/tree/meta/conf/sanity.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/documentation.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/.tmpmI87Wg/bodnuti-stub0_1.0.bb,/tmp/bodnuti-1bAAlV/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/bitbake.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/abi_version.conf,/tmp/bodnuti-1bAAlV/tree/meta/conf/licenses.conf
+      908 | MACHINE_EXTRA_RDEPENDS ?= ""
+      909 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      910 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+    > 911 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      912 | 
+      913 | EXTRA_IMAGE_FEATURES ??= ""
+      914 | IMAGE_FEATURES += "${EXTRA_IMAGE_FEATURES}"
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info (13 style, not counted)

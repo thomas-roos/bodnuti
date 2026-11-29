@@ -1,0 +1,5 @@
+bodnuti: [blacksail][PATCH 1/3] gnutls: patch CVE-2026-127039
+base: 5b458838c126
+
+patchtest: 39 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

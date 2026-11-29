@@ -29,13 +29,13 @@
   th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
   th { color: var(--muted); font-weight: 500; }
   td.subject { overflow-wrap: anywhere; }
-  td.when, td.list, td.result, td.applied { white-space: nowrap; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
   table.index { table-layout: fixed; font-size: .85rem; }
   table.index th, table.index td { padding: .3rem .5rem; }
   table.index tr:hover td { background: var(--card); }
   table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
   table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
-  table.index th.applied { width: 8rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
@@ -82,34 +82,40 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 04:15</dd>
-<dt>Result</dt><dd><span class="error">3 findings, 3 errors</span></dd>
+<dt>Result</dt><dd><span class="error">2 findings, 2 errors</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>e90cdc7fcbe3</code></dd>
+<dt>Upstream</dt><dd>applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-2-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 1/8] opencv: upgrade 4.14.0 -&gt; 5.1.0</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=9bfe72b9ad707db7f733eac5774c2e55ac2bd405"><code>9bfe72b9ad70</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/opencv/opencv_5.1.0.bb:5</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;http://opencv.org/&quot;</span><span class="line"><span class="ln">3</span>SECTION = &quot;libs&quot;</span><span class="line"><span class="ln">4</span></span><span class="line here"><span class="ln">5</span># MIT for the bundled HarfBuzz (BUILD_HARFBUZZ)</span><span class="line"><span class="ln">6</span>LICENSE = &quot;Apache-2.0 AND MIT&quot;</span><span class="line"><span class="ln">7</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \</span><span class="line"><span class="ln">8</span>                    file://3rdparty/harfbuzz/COPYING;md5=b98429b8e8e3c2a67cfef01e99e4893d&quot;</span></pre>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 2/8] opencv4: Add recipe</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=28df10492e0acdf20b21a2d891cc597479ca6f42"><code>28df10492e0a</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_upstream_status_presence_format</code></div>
 <div class="message">Upstream-Status must be placed in the patch header before the scissors line, but was found afterwards.</div>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 3/8] suitesparse: upgrade 5.10.1 -&gt; 7.14.1</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=246f583a545402e403502045710669cd8fa4845c"><code>246f583a5454</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 4/8] mongodb: upgrade 4.4.30 -&gt; 7.0.48</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=8b231b20a46b013b8aea90ec799dad9e8143871a"><code>8b231b20a46b</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 5/8] poco: Sync MongoDB architecture exclusions with mongodb</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=b0f7999481bc6573cd9a13797cddba33ea448d6a"><code>b0f7999481bc</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 6/8] influxdb3: Add recipe</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=fcf28fd35e3e4ee775bdb71dfff7bf14459fb666"><code>fcf28fd35e3e</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 7/8] minifi-cpp: upgrade 0.99.2 -&gt; 1.1.0</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=bf8ec7f07427604927af61e209e49f188f2ae956"><code>bf8ec7f07427</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 8/8] sysdig: upgrade 0.39.0 -&gt; 0.41.4</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.apply</code></div>
-<div class="message">does not apply to e90cdc7fcbe3: Failed to merge in the changes.</div>
-</div>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=0c1b88ec2dac426681b8287eb49b6e9576424881"><code>0c1b88ec2dac</code></a></p>
+<p class="muted">Did not apply to the base, which already has it.</p>
 <p class="muted">patchtest: 83 pass, 1 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-29 21:09 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-29 21:41 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

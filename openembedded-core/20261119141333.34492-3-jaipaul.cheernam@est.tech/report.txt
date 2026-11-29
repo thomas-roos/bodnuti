@@ -1,0 +1,5 @@
+bodnuti: [PATCH 0/7] Upgrades on 19th Nov and fixes
+base: bc95e2bc5ee7
+
+patchtest: 73 pass, 0 fail, 32 skip
+0 findings: 0 errors, 0 warnings, 0 info

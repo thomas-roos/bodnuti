@@ -1,0 +1,5 @@
+bodnuti: [scarthgap][PATCH 1/2] gnutls: patch CVE-2026-127039
+base: d521a7d8364f
+
+patchtest: 26 pass, 0 fail, 4 skip
+0 findings: 0 errors, 0 warnings, 0 info

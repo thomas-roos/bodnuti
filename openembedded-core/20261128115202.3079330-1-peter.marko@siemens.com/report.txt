@@ -1,0 +1,17 @@
+bodnuti: [wrynose][PATCH] zstd: patch CVE-2026-124851
+base: 16a03ed6c2db
+
+style
+
+  INFO    oelint oelint.vars.notneededspace  meta/recipes-extended/zstd/zstd_1.5.7.bb:13
+      Space at the beginning of the var is not needed
+      10 |                     file://COPYING;md5=39bba7d2cf0ba1036f2a6e2be52fe3f0 \
+      11 |                     "
+      12 | 
+    > 13 | SRC_URI = " \
+      14 |     git://github.com/facebook/zstd.git;branch=release;protocol=https \
+      15 |     file://CVE-2026-124851.patch \
+      16 | "
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

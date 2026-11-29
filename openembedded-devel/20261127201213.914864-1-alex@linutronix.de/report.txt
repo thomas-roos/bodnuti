@@ -1,0 +1,20 @@
+bodnuti: [PATCH 1/4] pipewire/wireplumber: move to oe-core
+base: 007067ebd8de
+
+[PATCH 1/4] pipewire/wireplumber: move to oe-core
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+[PATCH 2/4] doxygen: move to oe-core
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+[PATCH 4/4] gtk-vnc: enable pulseaudio subject to DISTRO_FEATURES
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+patchtest: 33 pass, 3 fail, 24 skip
+3 findings: 3 errors, 0 warnings, 0 info

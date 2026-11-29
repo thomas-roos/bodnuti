@@ -1,0 +1,5 @@
+bodnuti: [PATCH 00/11] python3-flit-core: upgrade to 4.2.0, fix recipes that pin flit_core <4
+base: 39019629a4ad
+
+patchtest: 137 pass, 0 fail, 28 skip
+0 findings: 0 errors, 0 warnings, 0 info
