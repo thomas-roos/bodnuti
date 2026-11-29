@@ -1,0 +1,10 @@
+bodnuti: [OE-core][scarthgap][PATCH] gstreamer1.0-plugins-base: Security fix for CVE-2026-85150
+base: d521a7d8364f
+
+[OE-core][scarthgap][PATCH] gstreamer1.0-plugins-base: Security fix for CVE-2026-85150
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to d521a7d8364f: Failed to merge in the changes.
+
+patchtest: 13 pass, 0 fail, 2 skip
+1 findings: 1 errors, 0 warnings, 0 info

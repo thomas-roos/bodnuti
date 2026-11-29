@@ -1,0 +1,5 @@
+bodnuti: [OE-core][wrynose][PATCH 1/6] git: fix CVE-2026-105437
+base: 16a03ed6c2db
+
+patchtest: 78 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info

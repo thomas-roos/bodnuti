@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH] pseudo: Upgrade 1.9.12+git -> 1.9.13
+base: 16a03ed6c2db
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info

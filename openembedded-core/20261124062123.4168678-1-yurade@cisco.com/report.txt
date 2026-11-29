@@ -1,0 +1,17 @@
+bodnuti: [OE-core][wrynose][PATCH 0/1] glibc: Security fix
+base: 16a03ed6c2db
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-core/glibc/glibc_2.43.bb:63
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      60 |            file://0020-fix-create-thread-failed-in-unprivileged-process-BZ-.patch \
+      61 |            file://0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch \
+      62 |            file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \
+    > 63 |            file://CVE-2026-121758.patch \
+      64 | "
+      65 | B = "${WORKDIR}/build-${TARGET_SYS}"
+      66 | 
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

@@ -1,0 +1,5 @@
+bodnuti: [OE-core][scarthgap][PATCH 0/8] cups: backport eight CVE fixes (2026-11-24)
+base: d521a7d8364f
+
+patchtest: 104 pass, 0 fail, 16 skip
+0 findings: 0 errors, 0 warnings, 0 info

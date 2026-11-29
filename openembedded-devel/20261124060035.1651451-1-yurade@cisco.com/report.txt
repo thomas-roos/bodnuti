@@ -1,0 +1,167 @@
+bodnuti: [oe][meta-python][wrynose][PATCH 0/5] python3-twisted: Security fixes
+base: c0fcd7cca376
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:15
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      12 |            file://CVE-2026-42304_p4.patch \
+      13 |            file://CVE-2026-42304_p5.patch \
+      14 |            file://CVE-2026-42304_p6.patch \
+    > 15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:16
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      13 |            file://CVE-2026-42304_p5.patch \
+      14 |            file://CVE-2026-42304_p6.patch \
+      15 |            file://CVE-2026-83813_p1.patch \
+    > 16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:17
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      14 |            file://CVE-2026-42304_p6.patch \
+      15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+    > 17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:18
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+    > 18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:19
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+    > 19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:20
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+    > 20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:21
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+    > 21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:22
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+    > 22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:23
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+    > 23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:24
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+    > 24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:25
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+    > 25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:26
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+    > 26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:27
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+    > 27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:28
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+    > 28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:29
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+    > 29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+      32 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:30
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+    > 30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+      32 | 
+      33 | SRC_URI[sha256sum] = "1deb272358cb6be1e3e8fc6f9c8b36f78eb0fa7c2233d2dbe11ec6fee04ea316"
+
+patchtest: 60 pass, 0 fail, 15 skip
+0 findings: 0 errors, 0 warnings, 0 info (16 style, not counted)

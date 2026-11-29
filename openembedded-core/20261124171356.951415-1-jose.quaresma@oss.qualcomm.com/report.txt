@@ -1,0 +1,5 @@
+bodnuti: [RFC wrynose][PATCH 0/5] yocto-check-layer runtime improvements
+base: 280edef88067
+
+patchtest: 50 pass, 0 fail, 25 skip
+0 findings: 0 errors, 0 warnings, 0 info

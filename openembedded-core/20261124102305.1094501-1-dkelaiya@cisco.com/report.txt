@@ -1,0 +1,29 @@
+bodnuti: [OE-core][PATCH] curl: build and install unit tests for ptest
+base: 39019629a4ad
+
+[OE-core][PATCH] curl: build and install unit tests for ptest
+
+  WARNING shellcheck SC2164  meta/recipes-support/curl/curl_8.23.0.bb:125
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      122 | 
+      123 | do_configure_ptest() {
+      124 | 	install -d ${PTEST_UNIT_BUILD}
+    > 125 | 	cd ${PTEST_UNIT_BUILD}
+      126 | 	oe_runconf --disable-shared --enable-static
+      127 | }
+      128 | 
+
+style
+
+  WARNING oelint oelint.tabs.notabs  meta/recipes-support/curl/curl_8.23.0.bb:166
+      Don't use tabs use spaces
+      163 | 
+      164 | DEPENDS:append:class-target = "${@bb.utils.contains('PTEST_ENABLED', '1', ' openssl-native', '', d)}"
+      165 | 
+    > 166 | RDEPENDS:${PN}-ptest += " \
+      167 | 	locale-base-en-us \
+      168 | 	perl-module-b \
+      169 | 	perl-module-base \
+
+patchtest: 10 pass, 0 fail, 5 skip
+1 findings: 0 errors, 1 warnings, 0 info (1 style, not counted)

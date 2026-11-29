@@ -1,0 +1,62 @@
+bodnuti: [PATCH 01/33] brotli: upgrade 1.1.0 -> 1.1.1
+base: 2db6aece32c7
+
+[PATCH 28/33] frr: Fix build with bison rejecting paths in output directives
+
+  ERROR   patchtest test_patch.test_cve_tag_format
+      Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.24.0.bb:28
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      25 |                   file://CVE-2026-42533-3.patch \
+      26 |                   file://CVE-2026-42533-4.patch \
+      27 |                   file://CVE-2026-42533-5.patch \
+    > 28 |                   file://CVE-2026-15176.patch \
+      29 | "
+      30 | 
+      31 | SRC_URI[sha256sum] = "77a2541637b92a621e3ee76776c8b7b40cf6d707e69ba53a940283e30ff2f55d"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-connectivity/libwebsockets/libwebsockets_4.3.10.bb:15
+      On a multiline assignment, line indent is desirable. 10 set, 11 desirable
+      12 |           file://CVE-2026-10650.patch \
+      13 |           file://CVE-2026-19773.patch \
+      14 |           file://CVE-2026-78161.patch \
+    > 15 |           file://CVE-2026-114550.patch \
+      16 |           "
+      17 | 
+      18 | UPSTREAM_CHECK_URI = "https://github.com/warmcat/${BPN}/releases"
+
+  ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:63
+      Variable 'EXTRA_OEMAKE' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      60 |                        "
+      61 | 
+      62 | PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)} lz4 openssl"
+    > 63 | EXTRA_OEMAKE = "'GEN_LEX_HASH=${STAGING_BINDIR_NATIVE}/gen_lex_hash'"
+      64 | 
+      65 | PACKAGECONFIG:class-native = ""
+      66 | PACKAGECONFIG[pam] = "-DPLUGIN_AUTH_PAM=YES,-DPLUGIN_AUTH_PAM=NO,libpam"
+
+  ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:197
+      Variable 'PACKAGES' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      194 |     fi
+      195 | }
+      196 | 
+    > 197 | PACKAGES = "${PN}-dbg ${PN}-setupdb ${PN} \
+      198 |     libmysqlclient-r libmysqlclient-r-dev libmysqlclient-r-staticdev \
+      199 |     libmysqlclient libmysqlclient-dev libmysqlclient-staticdev \
+      200 |     libmysqld libmysqld-dev ${PN}-client ${PN}-server ${PN}-leftovers"
+
+  ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:208
+      Variable 'RDEPENDS' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      205 | RPROVIDES:${PN}-dbg += "libmysqlclient-r-dbg libmysqlclient-dbg"
+      206 | 
+      207 | FILES:${PN} = " "
+    > 208 | RDEPENDS:${PN} = "${PN}-client ${PN}-server"
+      209 | ALLOW_EMPTY:${PN} = "1"
+      210 | 
+      211 | RDEPENDS:${PN}-client = "perl perl-module-getopt-long perl-module-file-temp \
+
+patchtest: 371 pass, 1 fail, 123 skip
+1 findings: 1 errors, 0 warnings, 0 info (5 style, not counted)

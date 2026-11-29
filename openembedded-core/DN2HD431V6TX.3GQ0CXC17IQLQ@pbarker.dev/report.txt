@@ -1,0 +1,5 @@
+bodnuti: [PATCH] oeqa/selftest/oescripts: add a test for oe-init-build-env under set -u
+base: 39019629a4ad
+
+patchtest: 22 pass, 0 fail, 8 skip
+0 findings: 0 errors, 0 warnings, 0 info

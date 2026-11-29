@@ -1,0 +1,5 @@
+bodnuti: [OE-core][wrynose][PATCH] python3-mako: Ignore CVE-2026-102991
+base: 16a03ed6c2db
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info

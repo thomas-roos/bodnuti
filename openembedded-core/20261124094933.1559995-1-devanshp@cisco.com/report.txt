@@ -1,0 +1,5 @@
+bodnuti: [OE-core][scarthgap][PATCH 1/2] zlib: fix CVE-2026-85091
+base: d521a7d8364f
+
+patchtest: 23 pass, 0 fail, 7 skip
+0 findings: 0 errors, 0 warnings, 0 info

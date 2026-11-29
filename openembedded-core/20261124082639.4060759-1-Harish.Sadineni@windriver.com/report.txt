@@ -1,0 +1,27 @@
+bodnuti: [wrynose][PATCH] gcc: Fix for CVE-2026-115456
+base: 16a03ed6c2db
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-15.3.inc:11
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-C3wZcI/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/texinfo.bbclass,/tmp/.tmpEZDZwc/bodnuti-stub0_1.0.bb
+       8 | 
+       9 | BINV = "15.3.0"
+      10 | 
+    > 11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
+      12 | 
+      13 | TOOLCHAIN = "gcc"
+      14 | TOOLCHAIN_NATIVE = "gcc"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/gcc/gcc-15.3.inc:79
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      76 | 	    file://0025-gcc-testsuite-tweaks-for-mips-OE.patch \
+      77 |            file://0001-mapper-localhost-might-not-be-known.patch \
+      78 | 	   file://0029-CVE-2026-102010.patch \
+    > 79 | 	   file://0030-CVE-2026-115456.patch \
+      80 | "
+      81 | 
+      82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

@@ -1,0 +1,5 @@
+bodnuti: [meta-networking][blacksail][PATCH] tnftp: mark CVE-2004-1294 as fixed
+base: a0413b03fe80
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][blacksail][PATCH] jq: backport CVE-2026-40164 entropy follow-up
+base: a0413b03fe80
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info

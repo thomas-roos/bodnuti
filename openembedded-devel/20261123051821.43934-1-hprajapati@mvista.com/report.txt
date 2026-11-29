@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][scarthgap][PATCH 1/2] libdbi-perl: fix for CVE-2026-88815
+base: 96c2c78e13ff
+
+patchtest: 24 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH] 7zip: upgrade 26.00 -> 26.01
+base: c0fcd7cca376
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

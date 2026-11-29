@@ -1,0 +1,17 @@
+bodnuti: [meta-oe][scarthgap][PATCH] jq: backport CVE-2026-40164 entropy follow-up
+base: 96c2c78e13ff
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-devtools/jq/jq_1.7.1.bb:34
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      31 |     file://CVE-2026-49839.patch \
+      32 |     file://CVE-2026-54679.patch \
+      33 |     file://CVE-2026-39956.patch \
+    > 34 |     file://CVE-2026-44777.patch \
+      35 |     "
+      36 | SRC_URI[sha256sum] = "478c9ca129fd2e3443fe27314b455e211e0d8c60bc8ff7df703873deeee580c2"
+      37 | 
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

@@ -1,0 +1,122 @@
+bodnuti: [meta-webserver][scarthgap][PATCH 0/5] nginx: fix nginx2root related CVEs
+base: 96c2c78e13ff
+
+[meta-webserver][scarthgap][PATCH 2/5] nginx: fix for CVE-2026-123634
+
+  ERROR   patchtest test_patch.test_cve_tag_format
+      Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:10
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+       7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=a6547d7e5628787ee2a9c5a3480eb628"
+       8 | 
+       9 | SRC_URI:append = " \
+    > 10 |                   file://CVE-2026-28755.patch \
+      11 |                   file://CVE-2026-123007.patch \
+      12 |                   file://CVE-2026-123634-01.patch \
+      13 |                   file://CVE-2026-123634-02.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:11
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+       8 | 
+       9 | SRC_URI:append = " \
+      10 |                   file://CVE-2026-28755.patch \
+    > 11 |                   file://CVE-2026-123007.patch \
+      12 |                   file://CVE-2026-123634-01.patch \
+      13 |                   file://CVE-2026-123634-02.patch \
+      14 |                   file://CVE-2026-123633.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:12
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+       9 | SRC_URI:append = " \
+      10 |                   file://CVE-2026-28755.patch \
+      11 |                   file://CVE-2026-123007.patch \
+    > 12 |                   file://CVE-2026-123634-01.patch \
+      13 |                   file://CVE-2026-123634-02.patch \
+      14 |                   file://CVE-2026-123633.patch \
+      15 |                   file://CVE-2026-121810.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:13
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      10 |                   file://CVE-2026-28755.patch \
+      11 |                   file://CVE-2026-123007.patch \
+      12 |                   file://CVE-2026-123634-01.patch \
+    > 13 |                   file://CVE-2026-123634-02.patch \
+      14 |                   file://CVE-2026-123633.patch \
+      15 |                   file://CVE-2026-121810.patch \
+      16 |                   file://CVE-2026-113425-01.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:14
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      11 |                   file://CVE-2026-123007.patch \
+      12 |                   file://CVE-2026-123634-01.patch \
+      13 |                   file://CVE-2026-123634-02.patch \
+    > 14 |                   file://CVE-2026-123633.patch \
+      15 |                   file://CVE-2026-121810.patch \
+      16 |                   file://CVE-2026-113425-01.patch \
+      17 |                   file://CVE-2026-113425-02.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:15
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      12 |                   file://CVE-2026-123634-01.patch \
+      13 |                   file://CVE-2026-123634-02.patch \
+      14 |                   file://CVE-2026-123633.patch \
+    > 15 |                   file://CVE-2026-121810.patch \
+      16 |                   file://CVE-2026-113425-01.patch \
+      17 |                   file://CVE-2026-113425-02.patch \
+      18 |                   file://CVE-2026-113425-03.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:16
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      13 |                   file://CVE-2026-123634-02.patch \
+      14 |                   file://CVE-2026-123633.patch \
+      15 |                   file://CVE-2026-121810.patch \
+    > 16 |                   file://CVE-2026-113425-01.patch \
+      17 |                   file://CVE-2026-113425-02.patch \
+      18 |                   file://CVE-2026-113425-03.patch \
+      19 |                   file://CVE-2026-113425-04.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:17
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      14 |                   file://CVE-2026-123633.patch \
+      15 |                   file://CVE-2026-121810.patch \
+      16 |                   file://CVE-2026-113425-01.patch \
+    > 17 |                   file://CVE-2026-113425-02.patch \
+      18 |                   file://CVE-2026-113425-03.patch \
+      19 |                   file://CVE-2026-113425-04.patch \
+      20 |                   file://CVE-2026-113425-05.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:18
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      15 |                   file://CVE-2026-121810.patch \
+      16 |                   file://CVE-2026-113425-01.patch \
+      17 |                   file://CVE-2026-113425-02.patch \
+    > 18 |                   file://CVE-2026-113425-03.patch \
+      19 |                   file://CVE-2026-113425-04.patch \
+      20 |                   file://CVE-2026-113425-05.patch \
+      21 |                   "
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:19
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      16 |                   file://CVE-2026-113425-01.patch \
+      17 |                   file://CVE-2026-113425-02.patch \
+      18 |                   file://CVE-2026-113425-03.patch \
+    > 19 |                   file://CVE-2026-113425-04.patch \
+      20 |                   file://CVE-2026-113425-05.patch \
+      21 |                   "
+      22 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb:20
+      On a multiline assignment, line indent is desirable. 18 set, 4 desirable
+      17 |                   file://CVE-2026-113425-02.patch \
+      18 |                   file://CVE-2026-113425-03.patch \
+      19 |                   file://CVE-2026-113425-04.patch \
+    > 20 |                   file://CVE-2026-113425-05.patch \
+      21 |                   "
+      22 | 
+      23 | SRC_URI[sha256sum] = "69ee2b237744036e61d24b836668aad3040dda461fe6f570f1787eab570c75aa"
+
+patchtest: 59 pass, 1 fail, 15 skip
+1 findings: 1 errors, 0 warnings, 0 info (11 style, not counted)

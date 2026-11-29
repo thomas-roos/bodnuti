@@ -1,0 +1,27 @@
+bodnuti: [meta-oe][scarthgap][PATCH] php: upgrade 8.2.35 -> 8.2.36
+base: 96c2c78e13ff
+
+[meta-oe][scarthgap][PATCH] php: upgrade 8.2.35 -> 8.2.36
+
+  INFO    oelint oelint.file.upstreamstatus  meta-oe/recipes-devtools/php/php_8.2.36.bb:15
+      Patch '0009-php-don-t-use-broken-wrapper-for-mkdir.patch' should contain an Upstream-Status entry
+      12 | 
+      13 | PHP_MAJOR_VERSION = "${@d.getVar('PV').split('.')[0]}"
+      14 | 
+    > 15 | SRC_URI = "http://php.net/distributions/php-${PV}.tar.bz2 \
+      16 |            file://0002-build-php.m4-don-t-unset-cache-variables.patch \
+      17 |            file://0003-php-remove-host-specific-info-from-header-file.patch \
+      18 |            file://0004-configure.ac-don-t-include-build-libtool.m4.patch \
+
+  INFO    oelint oelint.file.upstreamstatus  meta-oe/recipes-devtools/php/php_8.2.36.bb:25
+      Patch '0005-pear-fix-Makefile.frag-for-Yocto.patch' should contain an Upstream-Status entry
+      22 |            file://0001-Change-whether-to-inline-XXH3_hashLong_withSecret-to.patch \
+      23 |           "
+      24 | 
+    > 25 | SRC_URI:append:class-target = " \
+      26 |             file://0001-ext-opcache-config.m4-enable-opcache.patch \
+      27 |             file://0005-pear-fix-Makefile.frag-for-Yocto.patch \
+      28 |             file://0007-sapi-cli-config.m4-fix-build-directory.patch \
+
+patchtest: 9 pass, 0 fail, 6 skip
+2 findings: 0 errors, 0 warnings, 2 info

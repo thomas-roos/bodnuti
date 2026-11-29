@@ -1,0 +1,57 @@
+bodnuti: [blacksail][PATCH] gcc: Fix for CVE-2026-115456
+base: 5b458838c126
+
+style
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:9
+      Variable 'BINV' is set by 'gcc-common.inc,gcc-16.2.inc'
+       6 | 
+       7 | # BINV should be incremented to a revision after a minor gcc release
+       8 | 
+    >  9 | BINV = "16.2.0"
+      10 | 
+      11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
+      12 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:81
+      Variable 'UNPACKDIR' is set by 'gcc-common.inc,gcc-16.2.inc'
+      78 | 	   file://0027-CVE-2026-115456.patch \
+      79 | "
+      80 | 
+    > 81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      84 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:82
+      Variable 'S' is set by 'gcc-common.inc,gcc-16.2.inc'
+      79 | "
+      80 | 
+      81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+    > 82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      84 | 
+      85 | # Language Overrides
+
+  WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpSqB0Dp/bodnuti-stub0_1.0.bb,/tmp/bodnuti-y7WNdY/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/recipes-devtools/gcc/gcc-16.2.inc
+       8 | 
+       9 | BINV = "16.2.0"
+      10 | 
+    > 11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
+      12 | 
+      13 | TOOLCHAIN = "gcc"
+      14 | TOOLCHAIN_NATIVE = "gcc"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/gcc/gcc-16.2.inc:78
+      On a multiline assignment, line indent is desirable. 4 set, 11 desirable
+      75 |            file://0001-mapper-localhost-might-not-be-known.patch \
+      76 |            file://0001-Fix-check-for-working-assembler-gdwarf-4-option.patch \
+      77 | 	   file://0026-CVE-2026-102010.patch \
+    > 78 | 	   file://0027-CVE-2026-115456.patch \
+      79 | "
+      80 | 
+      81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

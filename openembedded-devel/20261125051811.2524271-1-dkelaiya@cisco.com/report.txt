@@ -1,0 +1,147 @@
+bodnuti: [oe][meta-python][scarthgap][PATCH 0/9] python3-aiohttp: backport fixes for ten CVEs
+base: 96c2c78e13ff
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:39
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      36 |            file://CVE-2026-54279.patch \
+      37 |            file://CVE-2026-54273_p1.patch \
+      38 |            file://CVE-2026-54273_p2.patch \
+    > 39 |            file://CVE-2026-111750.patch \
+      40 |            file://CVE-2026-111749.patch \
+      41 |            file://CVE-2026-111748_p1.patch \
+      42 |            file://CVE-2026-111748_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:40
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      37 |            file://CVE-2026-54273_p1.patch \
+      38 |            file://CVE-2026-54273_p2.patch \
+      39 |            file://CVE-2026-111750.patch \
+    > 40 |            file://CVE-2026-111749.patch \
+      41 |            file://CVE-2026-111748_p1.patch \
+      42 |            file://CVE-2026-111748_p2.patch \
+      43 |            file://CVE-2026-111066_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:41
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      38 |            file://CVE-2026-54273_p2.patch \
+      39 |            file://CVE-2026-111750.patch \
+      40 |            file://CVE-2026-111749.patch \
+    > 41 |            file://CVE-2026-111748_p1.patch \
+      42 |            file://CVE-2026-111748_p2.patch \
+      43 |            file://CVE-2026-111066_p1.patch \
+      44 |            file://CVE-2026-111066_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:42
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      39 |            file://CVE-2026-111750.patch \
+      40 |            file://CVE-2026-111749.patch \
+      41 |            file://CVE-2026-111748_p1.patch \
+    > 42 |            file://CVE-2026-111748_p2.patch \
+      43 |            file://CVE-2026-111066_p1.patch \
+      44 |            file://CVE-2026-111066_p2.patch \
+      45 |            file://CVE-2026-111065.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:43
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      40 |            file://CVE-2026-111749.patch \
+      41 |            file://CVE-2026-111748_p1.patch \
+      42 |            file://CVE-2026-111748_p2.patch \
+    > 43 |            file://CVE-2026-111066_p1.patch \
+      44 |            file://CVE-2026-111066_p2.patch \
+      45 |            file://CVE-2026-111065.patch \
+      46 |            file://CVE-2026-111064.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:44
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      41 |            file://CVE-2026-111748_p1.patch \
+      42 |            file://CVE-2026-111748_p2.patch \
+      43 |            file://CVE-2026-111066_p1.patch \
+    > 44 |            file://CVE-2026-111066_p2.patch \
+      45 |            file://CVE-2026-111065.patch \
+      46 |            file://CVE-2026-111064.patch \
+      47 |            file://CVE-2026-111063_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:45
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      42 |            file://CVE-2026-111748_p2.patch \
+      43 |            file://CVE-2026-111066_p1.patch \
+      44 |            file://CVE-2026-111066_p2.patch \
+    > 45 |            file://CVE-2026-111065.patch \
+      46 |            file://CVE-2026-111064.patch \
+      47 |            file://CVE-2026-111063_p1.patch \
+      48 |            file://CVE-2026-111063_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:46
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      43 |            file://CVE-2026-111066_p1.patch \
+      44 |            file://CVE-2026-111066_p2.patch \
+      45 |            file://CVE-2026-111065.patch \
+    > 46 |            file://CVE-2026-111064.patch \
+      47 |            file://CVE-2026-111063_p1.patch \
+      48 |            file://CVE-2026-111063_p2.patch \
+      49 |            file://CVE-2026-69243_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:47
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      44 |            file://CVE-2026-111066_p2.patch \
+      45 |            file://CVE-2026-111065.patch \
+      46 |            file://CVE-2026-111064.patch \
+    > 47 |            file://CVE-2026-111063_p1.patch \
+      48 |            file://CVE-2026-111063_p2.patch \
+      49 |            file://CVE-2026-69243_p1.patch \
+      50 |            file://CVE-2026-69243_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:48
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      45 |            file://CVE-2026-111065.patch \
+      46 |            file://CVE-2026-111064.patch \
+      47 |            file://CVE-2026-111063_p1.patch \
+    > 48 |            file://CVE-2026-111063_p2.patch \
+      49 |            file://CVE-2026-69243_p1.patch \
+      50 |            file://CVE-2026-69243_p2.patch \
+      51 |            file://CVE-2026-69243_CVE-2026-128129.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:49
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      46 |            file://CVE-2026-111064.patch \
+      47 |            file://CVE-2026-111063_p1.patch \
+      48 |            file://CVE-2026-111063_p2.patch \
+    > 49 |            file://CVE-2026-69243_p1.patch \
+      50 |            file://CVE-2026-69243_p2.patch \
+      51 |            file://CVE-2026-69243_CVE-2026-128129.patch \
+      52 |            file://CVE-2026-69244.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:50
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      47 |            file://CVE-2026-111063_p1.patch \
+      48 |            file://CVE-2026-111063_p2.patch \
+      49 |            file://CVE-2026-69243_p1.patch \
+    > 50 |            file://CVE-2026-69243_p2.patch \
+      51 |            file://CVE-2026-69243_CVE-2026-128129.patch \
+      52 |            file://CVE-2026-69244.patch \
+      53 |            "
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:51
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      48 |            file://CVE-2026-111063_p2.patch \
+      49 |            file://CVE-2026-69243_p1.patch \
+      50 |            file://CVE-2026-69243_p2.patch \
+    > 51 |            file://CVE-2026-69243_CVE-2026-128129.patch \
+      52 |            file://CVE-2026-69244.patch \
+      53 |            "
+      54 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:52
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      49 |            file://CVE-2026-69243_p1.patch \
+      50 |            file://CVE-2026-69243_p2.patch \
+      51 |            file://CVE-2026-69243_CVE-2026-128129.patch \
+    > 52 |            file://CVE-2026-69244.patch \
+      53 |            "
+      54 | 
+      55 | CVE_STATUS[CVE-2026-34515] = "not-applicable-platform: Vulnerability only affects applications running on Windows"
+
+patchtest: 108 pass, 0 fail, 27 skip
+0 findings: 0 errors, 0 warnings, 0 info (14 style, not counted)

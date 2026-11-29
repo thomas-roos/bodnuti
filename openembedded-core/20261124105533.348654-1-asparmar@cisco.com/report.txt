@@ -1,0 +1,17 @@
+bodnuti: [OE-core][blacksail][PATCH 00/10] openssh: Security fixes (2026-11-24)
+base: 5b458838c126
+
+[OE-core][blacksail][PATCH 07/10] openssh: Ignore CVE-2026-106589
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta/recipes-connectivity/openssh/openssh_10.5p1.bb:52
+      line is 218 characters long; patchtest fails a patch that adds a line over 200
+      49 | 
+      50 | CVE_STATUS[CVE-2008-3844] = "not-applicable-platform: Only applies to some distributed RHEL binaries."
+      51 | CVE_STATUS[CVE-2023-51767] = "upstream-wontfix: It was demonstrated on modified sshd and does not exist in upstream openssh https://bugzilla.mindrot.org/show_bug.cgi?id=3656#c1."
+    > 52 | CVE_STATUS[CVE-2026-3497] = "not-applicable-platform: Only affects GSSAPI Key Exchange patches used by some Linux distributions and does not exist in upstream openssh."
+      53 | CVE_STATUS[CVE-2026-55653] = "not-applicable-platform: Only applies to RHEL FIPS patches."
+      54 | CVE_STATUS[CVE-2026-55654] = "not-applicable-platform: Only applies to RHEL patches."
+      55 | CVE_STATUS[CVE-2026-55655] = "not-applicable-platform: Only applies to RHEL patches."
+
+patchtest: 124 pass, 0 fail, 26 skip
+1 findings: 1 errors, 0 warnings, 0 info
