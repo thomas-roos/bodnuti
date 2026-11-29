@@ -1,5 +1,0 @@
-bodnuti: [meta-ti][master/wrynose][PATCH] ti-sgx-ddk-um: upgrade display fd from render to card
-base: adbf7f70136c
-
-patchtest: 9 pass, 0 fail, 6 skip
-0 findings: 0 errors, 0 warnings, 0 info

@@ -1,5 +1,0 @@
-bodnuti: [meta-virtualization][PATCH 1/2] xen-rpi-u-boot-scr: fix UNPACKDIR
-base: 89b00d096a43
-
-patchtest: 18 pass, 0 fail, 12 skip
-0 findings: 0 errors, 0 warnings, 0 info
