@@ -82,7 +82,7 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-1-joaomarcos.costa@bootlin.com/">lore</a></dd>
-<dt>Author</dt><dd>=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?=</dd>
+<dt>Author</dt><dd>João Marcos Costa (Schneider Electric)</dd>
 <dt>Last message</dt><dd>2026-11-25 13:27</dd>
 <dt>Result</dt><dd><span class="clean">clean</span></dd>
 <dt>Checked against</dt><dd>openembedded-core blacksail</dd>
@@ -92,7 +92,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.dependency</code> <span class="where">meta/recipes-support/curl/curl_8.22.0.bb:181</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/recipes-support/curl/curl_8.22.0.bb:181</span></div>
 <div class="message">The backported test adds tests/libtest/test3500.pl, which ptest copies into $&#123;PTEST_PATH&#125;/tests and which the new test3500 case runs as a precheck. The script uses MIME::Base64 (encode_base64), but RDEPENDS:$&#123;PN&#125;-ptest already lists perl-module-digest-sha for Digest::SHA and does not list perl-module-mime-base64, so the test fails at runtime on targets lacking that module.</div>
 </div>
 </details>
@@ -100,7 +100,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92386.patch:13</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92386.patch:13</span></div>
 <div class="message">The Upstream-Status Backport URL cites commit 445aa87e13f91c94bc742f54343a2eac924e1765, but the patch header&#39;s own From line is commit 58eac7dbcf37290774f48b3464266dcc080fd700; the backport reference points to a different commit than the one the patch was taken from.</div>
 </div>
 </details>
@@ -108,7 +108,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92391.patch:5</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92391.patch:5</span></div>
 <div class="message">The patch header&#39;s From commit hash (e1926bb54733cc768d31c4153720f6fb7d927706) does not match the commit URL given in Upstream-Status (d7546809d5bd548b69ec49fca26565c8f6f0d344). For a Backport, the From line should identify the actual upstream commit being backported, so one of the two references is wrong and the provenance of the patch cannot be verified.</div>
 </div>
 </details>
@@ -119,7 +119,7 @@
 </details>
 <p class="muted">patchtest: 52 pass, 0 fail, 8 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

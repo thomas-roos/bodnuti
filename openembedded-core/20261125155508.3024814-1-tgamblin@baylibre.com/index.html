@@ -150,7 +150,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:26</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:26</span></div>
 <div class="message">do_install_ptest copies $&#123;S&#125;/tests but the integration tests are compiled from $&#123;S&#125;/tests/*.rs and run with current_dir(&quot;tests/&quot;) relative to the ptest directory; only top-level *.rs are removed, while any Rust sources in subdirectories (and any build-tree paths they embed) would still be shipped. More importantly, the snapshot files the tests compare against (tests/snapshots) are only present if upstream keeps them under tests/, which the recipe assumes but does not verify; if insta snapshots l</div>
 </div>
 </details>
@@ -164,7 +164,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:133</span></div>
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:133</span></div>
 <div class="message">The patch removes the fakeroot and umask flags that were previously set on do_install_ptest_cargo for target (non-native, non-cross) builds, and does not re-establish them for the postfunc. do_install_ptest_cargo calls shutil.chown(..., &quot;root&quot;, &quot;root&quot;) on every file and directory under $&#123;D&#125;$&#123;PTEST_PATH&#125;; without the fakeroot flag this runs as the normal build user and the chown fails (or ownership is wrong), breaking do_install_ptest_base for all target recipes inheriting ptest-cargo.</div>
 </div>
 </details>
@@ -187,7 +187,7 @@
 </div>
 <p class="muted">patchtest: 62 pass, 1 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -149,7 +149,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:137</span></div>
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:137</span></div>
 <div class="message">The patch removes the fakeroot and umask flags that do_install_ptest_cargo previously had (the anonymous python that set &#39;fakeroot&#39;=&#39;1&#39; and &#39;umask&#39;=&#39;022&#39; for target builds is deleted along with the task flags), but does not set them anywhere else. As a postfunc of do_install_ptest_base, the function now runs in that task&#39;s environment; unless do_install_ptest_base itself is fakeroot (base.bbclass only sets fakeroot on do_install), the shutil.chown(..., &quot;root&quot;, &quot;root&quot;) and os.chmod calls in do_in</div>
 </div>
 </details>
@@ -172,7 +172,7 @@
 </div>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

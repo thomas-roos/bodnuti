@@ -92,7 +92,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.dependency</code> <span class="where">meta/lib/oe/spdx30_tasks.py:473</span></div>
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/lib/oe/spdx30_tasks.py:473</span></div>
 <div class="message">set_package_identity() calls fd.method.package_identity(fd, d) unconditionally for every download file. This API is stated to live in bitbake (&quot;This needs package_identity() in bitbake&quot;), but no corresponding bitbake change is part of this patch. With a bitbake that does not yet provide FetchMethod.package_identity (including on the base FetchMethod used by git, local, http, etc.), every do_create_spdx run raises AttributeError and the SPDX tasks fail for all recipes, not just crate/gomod/npm do</div>
 </div>
 </details>
@@ -117,15 +117,15 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 3 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes-recipe/cargo.bbclass:47</span></div>
+<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes-recipe/cargo.bbclass:47</span></div>
 <div class="message">cargo.bbclass: do_cargo_metadata filters the dependency graph with --filter-platform &quot;$&#123;RUST_HOST_SYS&#125;&quot;, which is the build-host Rust triple, not the target triple. Recipes inheriting cargo build for the target, so the graph is computed for the host platform: crates that are only used on the target can be dropped from the graph and then wrongly annotated as &#39;fetched but not used on the target&#39;, and host-only crates can be kept. The filter should use the target triple (RUST_TARGET_SYS).</div>
 </div>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.python</code> <span class="where">meta/lib/oe/rust.py:55</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oe/rust.py:55</span></div>
 <div class="message">oe/rust.py: get_cargo_scopes expands a non-member package&#39;s dependencies only the first time it is visited, so if a crate is first reached as a build (or test) dependency and later reached as a runtime dependency, the rank check makes it &#39;continue&#39; and its transitive dependencies are never re-walked with the runtime scope. They keep the lower scope (or are missing entirely), so the SPDX output understates runtime dependencies. The scope of the package itself is also never upgraded, since the &#39;co</div>
 </div>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes/create-spdx-3.0.bbclass:297</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes/create-spdx-3.0.bbclass:297</span></div>
 <div class="message">create-spdx-3.0.bbclass: do_create_spdx[vardeps] is a list of variable names, but SPDX_DEPENDENCY_SCOPE_FUNCS contains dotted Python function names such as &#39;oe.rust.cargo_dependency_scopes&#39;. No variable with that name exists, so bitbake records a dependency on nothing and the do_create_spdx task hash does not change when the implementation in meta/lib/oe/rust.py changes, despite the comment claiming this makes bitbake find the functions. The function code should instead be added to the task&#39;s fi</div>
 </div>
 </details>
@@ -141,7 +141,7 @@
 </details>
 <p class="muted">patchtest: 40 pass, 0 fail, 20 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

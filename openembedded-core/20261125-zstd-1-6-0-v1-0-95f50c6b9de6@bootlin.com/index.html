@@ -106,13 +106,13 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/recipes-extended/zstd/zstd_1.6.0.bb:30</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/recipes-extended/zstd/zstd_1.6.0.bb:30</span></div>
 <div class="message">Enabling nocompress (or nodecompress) breaks the unconditional contrib/pzstd build: do_compile always runs `oe_runmake $&#123;PACKAGECONFIG_CONFARGS&#125; ... -C contrib/pzstd`, and pzstd is a compression/decompression tool that cannot link against a libzstd built with ZSTD_NOCOMPRESS=1 (or ZSTD_NODECOMPRESS=1). The patch adds the knobs without gating the pzstd (or ptest fullbench) builds on them, so any configuration that turns these knobs on fails to compile.</div>
 </div>
 </details>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

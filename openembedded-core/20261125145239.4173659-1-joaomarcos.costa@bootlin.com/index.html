@@ -82,7 +82,7 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125145239.4173659-1-joaomarcos.costa@bootlin.com/">lore</a></dd>
-<dt>Author</dt><dd>=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?=</dd>
+<dt>Author</dt><dd>João Marcos Costa (Schneider Electric)</dd>
 <dt>Last message</dt><dd>2026-11-25 14:55</dd>
 <dt>Result</dt><dd><span class="clean">clean</span></dd>
 <dt>Checked against</dt><dd>openembedded-core scarthgap</dd>
@@ -102,13 +102,13 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.cve</code> <span class="where">meta/recipes-support/sqlite/sqlite3/CVE-2026-119379.patch:40</span></div>
+<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">cve</code> <span class="where">meta/recipes-support/sqlite/sqlite3/CVE-2026-119379.patch:40</span></div>
 <div class="message">The backport calls sessionChangesetNext() with four arguments (pIter, 0, 0, &amp;bNew), but this CVE fix was made upstream after 3.54.0 and likely relies on a newer sessionChangesetNext() signature (the extra pbNew out-parameter) that does not exist in the 3.45.3 amalgamation. If the 3.45.3 sessionChangesetNext() takes only (pIter, bInvert), this patch will fail to compile (or the patch will not apply), so the CVE is not actually fixed for the version this recipe builds. The patch should either back</div>
 </div>
 </details>
 <p class="muted">patchtest: 39 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -143,7 +143,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.packaging</code> <span class="where">meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb:19</span></div>
+<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb:19</span></div>
 <div class="message">The rewritten shebang `#!/usr/bin/env python3` still leaves $&#123;PN&#125; shipping a Python script with no runtime dependency on the python3 interpreter. The recipe only sets RDEPENDS:$&#123;PN&#125;-python, so the file-rdeps QA check on $&#123;PN&#125; (which resolves the `env python3` shebang to the python3 package) can still fail or the script will be unusable on target without python3 installed. A `RDEPENDS:$&#123;PN&#125; = &quot;python3&quot;` (or adding it via the shebang handling) is needed for the fix claimed in the commit message to</div>
 </div>
 </details>
@@ -158,7 +158,7 @@
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, high confidence</span> <span class="tool">llm</span> <code class="check">llm.license</code> <span class="where">meta/recipes-sato/rxvt-unicode/rxvt-unicode/xwc.patch:1</span></div>
+<div class="finding-head"><span class="badge">warning, high confidence</span> <span class="tool">model</span> <code class="check">license</code> <span class="where">meta/recipes-sato/rxvt-unicode/rxvt-unicode/xwc.patch:1</span></div>
 <div class="message">The refreshed xwc.patch header carries Upstream-Status: Pending but no Signed-off-by line, which OE-Core contribution rules require for every patch file in the layer.</div>
 </div>
 </details>
@@ -170,7 +170,7 @@
 </details>
 <p class="muted">patchtest: 108 pass, 2 fail, 55 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
