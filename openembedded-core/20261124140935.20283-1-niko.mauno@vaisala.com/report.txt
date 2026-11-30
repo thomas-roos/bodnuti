@@ -1,5 +1,9 @@
 bodnuti: [blacksail][PATCH] archiver: Fix diff mode for recipes without S
 base: 5b458838c126
 
-patchtest: 10 pass, 0 fail, 5 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
 0 findings: 0 errors, 0 warnings, 0 info

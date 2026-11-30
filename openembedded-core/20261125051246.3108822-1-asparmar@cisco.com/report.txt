@@ -1,5 +1,27 @@
 bodnuti: [OE-core][wrynose][PATCH 1/6] git: fix CVE-2026-105437
 base: 16a03ed6c2db
 
-patchtest: 78 pass, 0 fail, 12 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
+
+  bodnuti
+      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpAWmfx7/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpD5X6wb/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmp71x7dY/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 4: git worktree add --detach --quiet /tmp/.tmpJweYAX/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 5: git worktree add --detach --quiet /tmp/.tmpTP2vdl/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 6: git worktree add --detach --quiet /tmp/.tmpjFB7g7/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
 0 findings: 0 errors, 0 warnings, 0 info

@@ -89,18 +89,17 @@
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125213520.3584710-1-peter.marko@siemens.com/">[PATCH] inetutils: patch CVE-2026-95510</a></h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell</code> <span class="where">meta/recipes-connectivity/inetutils/inetutils_2.8.bb:129</span></div>
-<div class="message">&#39;ALTERNATIVE_PRIORITY_&#39; is unknown, maybe you meant &#39;ALTERNATIVE_PRIORITY&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">126</span>ALTERNATIVE_LINK_NAME[uucpd]  = &quot;$&#123;sbindir&#125;/in.uucpd&quot;</span><span class="line"><span class="ln">127</span>ALTERNATIVE_LINK_NAME[dnsdomainname]  = &quot;$&#123;base_bindir&#125;/dnsdomainname&quot;</span><span class="line"><span class="ln">128</span></span><span class="line here"><span class="ln">129</span>ALTERNATIVE_PRIORITY_$&#123;PN&#125;-logger = &quot;60&quot;</span><span class="line"><span class="ln">130</span>ALTERNATIVE:$&#123;PN&#125;-logger = &quot;logger&quot;</span><span class="line"><span class="ln">131</span>ALTERNATIVE:$&#123;PN&#125;-syslogd = &quot;syslogd&quot;</span><span class="line"><span class="ln">132</span>ALTERNATIVE_LINK_NAME[syslogd]  = &quot;$&#123;base_sbindir&#125;/syslogd&quot;</span></pre>
-</div>
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
 <div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
 </div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
+</div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -82,59 +82,11 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127154652.253316-1-ddrake@baylibre.com/">lore</a></dd>
-<dt>Author</dt><dd>Daniel Drake</dd>
 <dt>Last message</dt><dd>2026-11-27 15:47</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 6 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">waiting</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261127154652.253316-2-ddrake@baylibre.com/">[PATCH 1/2] venus-protocol: add recipe</a></h3>
-<details class="style"><summary>Show 6 style findings</summary>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.DEPENDS</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:18</span></div>
-<div class="message">&#39;DEPENDS&#39; should be placed before &#39;SRCREV&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">15</span>SRC_URI = &quot;git://gitlab.freedesktop.org/virgl/venus-protocol.git;protocol=https;branch=main;tag=v$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">16</span>SRCREV = &quot;ca19b6358d7cc491bc3e4de76f04c6700876a8fa&quot;</span><span class="line"><span class="ln">17</span></span><span class="line here"><span class="ln">18</span>DEPENDS = &quot;python3-mako-native&quot;</span><span class="line"><span class="ln">19</span></span><span class="line"><span class="ln">20</span>inherit meson pkgconfig python3native</span></pre>
-</div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.bbclassextend</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:1</span></div>
-<div class="message">BBCLASSEXTEND should be set if possible</div>
-<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Venus protocol headers for Vulkan over virtio-gpu&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Venus is the protocol used to serialize Vulkan commands \</span><span class="line"><span class="ln">3</span>between a guest Vulkan driver and a host renderer over virtio-gpu. This \</span><span class="line"><span class="ln">4</span>package provides the C headers generated from the protocol definition, \</span></pre>
-</div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.CVE_PRODUCT</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:1</span></div>
-<div class="message">Variable &#39;CVE_PRODUCT&#39; should be set</div>
-<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Venus protocol headers for Vulkan over virtio-gpu&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Venus is the protocol used to serialize Vulkan commands \</span><span class="line"><span class="ln">3</span>between a guest Vulkan driver and a host renderer over virtio-gpu. This \</span><span class="line"><span class="ln">4</span>package provides the C headers generated from the protocol definition, \</span></pre>
-</div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:3</span></div>
-<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
-<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Venus protocol headers for Vulkan over virtio-gpu&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Venus is the protocol used to serialize Vulkan commands \</span><span class="line here"><span class="ln">3</span>between a guest Vulkan driver and a host renderer over virtio-gpu. This \</span><span class="line"><span class="ln">4</span>package provides the C headers generated from the protocol definition, \</span><span class="line"><span class="ln">5</span>which are used to build the Mesa Venus Vulkan driver.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://gitlab.freedesktop.org/virgl/venus-protocol&quot;</span></pre>
-</div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:4</span></div>
-<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
-<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Venus protocol headers for Vulkan over virtio-gpu&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Venus is the protocol used to serialize Vulkan commands \</span><span class="line"><span class="ln">3</span>between a guest Vulkan driver and a host renderer over virtio-gpu. This \</span><span class="line here"><span class="ln">4</span>package provides the C headers generated from the protocol definition, \</span><span class="line"><span class="ln">5</span>which are used to build the Mesa Venus Vulkan driver.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://gitlab.freedesktop.org/virgl/venus-protocol&quot;</span><span class="line"><span class="ln">7</span>BUGTRACKER = &quot;https://gitlab.freedesktop.org/virgl/venus-protocol/-/issues&quot;</span></pre>
-</div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-graphics/mesa/venus-protocol_1.1.3.bb:5</span></div>
-<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
-<pre class="excerpt"><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Venus is the protocol used to serialize Vulkan commands \</span><span class="line"><span class="ln">3</span>between a guest Vulkan driver and a host renderer over virtio-gpu. This \</span><span class="line"><span class="ln">4</span>package provides the C headers generated from the protocol definition, \</span><span class="line here"><span class="ln">5</span>which are used to build the Mesa Venus Vulkan driver.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://gitlab.freedesktop.org/virgl/venus-protocol&quot;</span><span class="line"><span class="ln">7</span>BUGTRACKER = &quot;https://gitlab.freedesktop.org/virgl/venus-protocol/-/issues&quot;</span><span class="line"><span class="ln">8</span>SECTION = &quot;graphics&quot;</span></pre>
-</div>
-</details>
-<details class="style model"><summary title="17074 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">17074 tokens read, 13 written; confidence high; prompt v5</p>
-<p class="muted">No findings.</p>
-</details>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261127154652.253316-3-ddrake@baylibre.com/">[PATCH 2/2] mesa: upgrade 26.2.4 -&gt; 26.3.1</a></h3>
-<details class="style model"><summary title="21957 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">21957 tokens read, 13 written; confidence high; prompt v5</p>
-<p class="muted">No findings.</p>
-</details>
-<p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
-<p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

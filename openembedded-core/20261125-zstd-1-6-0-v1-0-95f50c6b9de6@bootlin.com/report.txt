@@ -15,4 +15,10 @@ not checked
   patchtest
       git checkout --quiet --detach b2064c5e34340acb1d39b8711484174cdf9bf7c7 failed: fatal: unable to read tree (b2064c5e34340acb1d39b8711484174cdf9bf7c7)
 
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

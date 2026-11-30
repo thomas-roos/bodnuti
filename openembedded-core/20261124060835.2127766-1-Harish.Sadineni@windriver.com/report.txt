@@ -34,7 +34,7 @@ style
       85 | # Language Overrides
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpSqB0Dp/bodnuti-stub0_1.0.bb,/tmp/bodnuti-y7WNdY/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-y7WNdY/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-y7WNdY/tree/meta/recipes-devtools/gcc/gcc-16.2.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-hFsDUW/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/.tmpNrnTwK/bodnuti-stub0_1.0.bb,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/siteinfo.bbclass
        8 | 
        9 | BINV = "16.2.0"
       10 | 
@@ -53,5 +53,9 @@ style
       80 | 
       81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
 0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124102305.1094501-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 10:23</dd>
-<dt>Result</dt><dd><span class="warn">1 finding</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
@@ -101,9 +101,17 @@
 <pre class="excerpt"><span class="line"><span class="ln">163</span></span><span class="line"><span class="ln">164</span>DEPENDS:append:class-target = &quot;$&#123;@bb.utils.contains(&#39;PTEST_ENABLED&#39;, &#39;1&#39;, &#39; openssl-native&#39;, &#39;&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">165</span></span><span class="line here"><span class="ln">166</span>RDEPENDS:$&#123;PN&#125;-ptest += &quot; \</span><span class="line"><span class="ln">167</span>	locale-base-en-us \</span><span class="line"><span class="ln">168</span>	perl-module-b \</span><span class="line"><span class="ln">169</span>	perl-module-base \</span></pre>
 </div>
 </details>
-<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
+</div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

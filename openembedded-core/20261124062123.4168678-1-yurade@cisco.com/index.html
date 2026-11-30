@@ -84,21 +84,34 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124062123.4168678-1-yurade@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Yogita Urade</dd>
 <dt>Last message</dt><dd>2026-11-24 06:21</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124062123.4168678-2-yurade@cisco.com/">[OE-core][wrynose][PATCH 1/1] glibc: Fix CVE-2026-121758</a></h3>
-<details class="style"><summary>Show 1 style finding</summary>
+<details class="style"><summary>Show 2 style findings</summary>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-core/glibc/glibc_2.43.bb:65</span></div>
+<div class="message">Variable &#39;B&#39; is set by &#39;autotools.bbclass,glibc_2.43.bb&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">62</span>           file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \</span><span class="line"><span class="ln">63</span>           file://CVE-2026-121758.patch \</span><span class="line"><span class="ln">64</span>&quot;</span><span class="line here"><span class="ln">65</span>B = &quot;$&#123;WORKDIR&#125;/build-$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">66</span></span><span class="line"><span class="ln">67</span>PACKAGES_DYNAMIC = &quot;&quot;</span><span class="line"><span class="ln">68</span></span></pre>
+</div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-core/glibc/glibc_2.43.bb:63</span></div>
 <div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
 <pre class="excerpt"><span class="line"><span class="ln">60</span>           file://0020-fix-create-thread-failed-in-unprivileged-process-BZ-.patch \</span><span class="line"><span class="ln">61</span>           file://0021-tests-Skip-2-qemu-tests-that-can-hang-in-oe-selftest.patch \</span><span class="line"><span class="ln">62</span>           file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \</span><span class="line here"><span class="ln">63</span>           file://CVE-2026-121758.patch \</span><span class="line"><span class="ln">64</span>&quot;</span><span class="line"><span class="ln">65</span>B = &quot;$&#123;WORKDIR&#125;/build-$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">66</span></span></pre>
 </div>
 </details>
-<p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmp2jlw7M/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
+</div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

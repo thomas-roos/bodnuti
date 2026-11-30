@@ -6,5 +6,9 @@ base: d521a7d8364f
   ERROR   bodnuti bodnuti.apply
       does not apply to d521a7d8364f: Failed to merge in the changes.
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)
+
 1 findings: 1 errors, 0 warnings, 0 info

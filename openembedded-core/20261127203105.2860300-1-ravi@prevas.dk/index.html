@@ -82,21 +82,11 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127203105.2860300-1-ravi@prevas.dk/">lore</a></dd>
-<dt>Author</dt><dd>Rasmus Villemoes</dd>
 <dt>Last message</dt><dd>2026-11-27 20:31</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
+<dt>Result</dt><dd><span class="muted">waiting</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261127203105.2860300-1-ravi@prevas.dk/">[PATCH] classes/insane: improve HOME checks exceptions more</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/classes-global/insane.bbclass:453</span></div>
-<div class="message">line is 284 characters long; patchtest fails a patch that adds a line over 200</div>
-<pre class="excerpt"><span class="line"><span class="ln">450</span>            parts = file_content.split(homedir)[1:]</span><span class="line"><span class="ln">451</span>            if any(not p[0:1].isalnum() for p in parts):</span><span class="line"><span class="ln">452</span>                path = package_qa_clean_path(path, d, name)</span><span class="line here"><span class="ln">453</span>                oe.qa.handle_error(&quot;buildpaths&quot;, &quot;File %s in package %s contains a reference to the build host HOME directory. If upstream hardcodes a directory path that matches your home, you can se</span><span class="line"><span class="ln">454</span></span><span class="line"><span class="ln">455</span></span><span class="line"><span class="ln">456</span>QAPATHTEST[xorg-driver-abi] = &quot;package_qa_check_xorg_driver_abi&quot;</span></pre>
-</div>
-<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
-<p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

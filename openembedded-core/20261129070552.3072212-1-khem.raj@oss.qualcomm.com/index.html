@@ -82,28 +82,11 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261129070552.3072212-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
-<dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-29 07:05</dd>
-<dt>Result</dt><dd><span class="warn">1 finding</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="muted">waiting</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261129070552.3072212-1-khem.raj@oss.qualcomm.com/">[PATCH] python_flit_core: Drop upper bounds on flit_core in build requires</a></h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.task.nopythonprefix</code> <span class="where">meta/classes-recipe/python_flit_core.bbclass:25</span></div>
-<div class="message">Tasks that don&#39;t contain valid python code (e.g. shell code), should not be prefixed with python in function header</div>
-<pre class="excerpt"><span class="line"><span class="ln">22</span>&#125;</span><span class="line"><span class="ln">23</span>do_configure[prefuncs] += &quot;python_flit_core_relax_requires&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>python_flit_core_do_manual_build () &#123;</span><span class="line"><span class="ln">26</span>    cd $&#123;PEP517_SOURCE_PATH&#125;</span><span class="line"><span class="ln">27</span>    nativepython3 -m flit_core.wheel --outdir $&#123;PEP517_WHEEL_PATH&#125; .</span><span class="line"><span class="ln">28</span>&#125;</span></pre>
-</div>
-<details class="style"><summary>Show 1 style finding</summary>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">meta/classes-recipe/python_flit_core.bbclass:25</span></div>
-<div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">22</span>&#125;</span><span class="line"><span class="ln">23</span>do_configure[prefuncs] += &quot;python_flit_core_relax_requires&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>python_flit_core_do_manual_build () &#123;</span><span class="line"><span class="ln">26</span>    cd $&#123;PEP517_SOURCE_PATH&#125;</span><span class="line"><span class="ln">27</span>    nativepython3 -m flit_core.wheel --outdir $&#123;PEP517_WHEEL_PATH&#125; .</span><span class="line"><span class="ln">28</span>&#125;</span></pre>
-</div>
-</details>
-<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
-<p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

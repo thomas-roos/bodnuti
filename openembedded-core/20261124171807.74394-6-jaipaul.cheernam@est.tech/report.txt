@@ -6,4 +6,34 @@ not checked
   patchtest
       git checkout --quiet --detach bcaeba4184bf7be035ebc9fad2c4a90285e087e6 failed: fatal: unable to read tree (bcaeba4184bf7be035ebc9fad2c4a90285e087e6)
 
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 8: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 9: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 10: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 11: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
 0 findings: 0 errors, 0 warnings, 0 info

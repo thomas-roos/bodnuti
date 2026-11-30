@@ -3,8 +3,48 @@ base: 16a03ed6c2db
 
 style
 
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:9
+      Variable 'BINV' is set by 'gcc-15.3.inc,gcc-common.inc'
+       6 | 
+       7 | # BINV should be incremented to a revision after a minor gcc release
+       8 | 
+    >  9 | BINV = "15.3.0"
+      10 | 
+      11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
+      12 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:82
+      Variable 'UNPACKDIR' is set by 'gcc-15.3.inc,gcc-common.inc'
+      79 | 	   file://0030-CVE-2026-115456.patch \
+      80 | "
+      81 | 
+    > 82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      83 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      84 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      85 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:83
+      Variable 'S' is set by 'gcc-15.3.inc,gcc-common.inc'
+      80 | "
+      81 | 
+      82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+    > 83 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      84 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      85 | 
+      86 | # Language Overrides
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:84
+      Variable 'B' is set by 'gcc-15.3.inc,autotools.bbclass'
+      81 | 
+      82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      83 | S = "${UNPACKDIR}/${SOURCEDIR}"
+    > 84 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      85 | 
+      86 | # Language Overrides
+      87 | FORTRAN ?= ""
+
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-15.3.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-C3wZcI/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-C3wZcI/tree/meta/classes-recipe/texinfo.bbclass,/tmp/.tmpEZDZwc/bodnuti-stub0_1.0.bb
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-45ozLH/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-45ozLH/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-45ozLH/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-45ozLH/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-45ozLH/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-45ozLH/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/.tmpgyOBP6/bodnuti-stub0_1.0.bb
        8 | 
        9 | BINV = "15.3.0"
       10 | 
@@ -23,5 +63,9 @@ style
       81 | 
       82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
-patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)
+not checked
+
+  patchtest
+      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
+
+0 findings: 0 errors, 0 warnings, 0 info (6 style, not counted)

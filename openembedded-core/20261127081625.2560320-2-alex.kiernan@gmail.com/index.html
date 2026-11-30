@@ -82,54 +82,11 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127081625.2560320-2-alex.kiernan@gmail.com/">lore</a></dd>
-<dt>Author</dt><dd>Alex Kiernan</dd>
 <dt>Last message</dt><dd>2026-11-27 08:16</dd>
-<dt>Result</dt><dd><span class="warn">1 finding</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">waiting</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261127081625.2560320-2-alex.kiernan@gmail.com/">[OE-core][PATCH] shadow: split the subordinate id tools into shadow-uidmap and libsubid</a></h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/recipes-extended/shadow/shadow_4.20.3.bb:202</span></div>
-<div class="message">&#39;DEBIAN_NOAUTONAME&#39; is unknown. Consider adding it via --constantmods</div>
-<pre class="excerpt"><span class="line"><span class="ln">199</span></span><span class="line"><span class="ln">200</span>FILES:libsubid = &quot;$&#123;libdir&#125;/libsubid.so.*&quot;</span><span class="line"><span class="ln">201</span># A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.</span><span class="line here"><span class="ln">202</span>DEBIAN_NOAUTONAME:libsubid = &quot;1&quot;</span><span class="line"><span class="ln">203</span></span><span class="line"><span class="ln">204</span>inherit update-alternatives</span><span class="line"><span class="ln">205</span></span></pre>
-</div>
-<p class="explain"><span class="muted">Model, unverified:</span> DEBIAN_NOAUTONAME is a real OE package variable read by debian.bbclass (line 108 of the class shown in the request); oelint simply does not have it in its built-in list of known variables. <span class="muted">Fix:</span> No fix needed in the recipe; if oelint is used in CI, add DEBIAN_NOAUTONAME to the oelint constants config (e.g. `--constantmods` or the layer&#39;s oelint config file) so the linter recognises it as a known package variable.</p>
-<details class="style"><summary>Show 5 style findings</summary>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/classes-recipe/image.bbclass:41</span></div>
-<div class="message">IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-VFydMV/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image.bbclass</div>
-<pre class="excerpt"><span class="line"><span class="ln">38</span>INHIBIT_DEFAULT_DEPS = &quot;1&quot;</span><span class="line"><span class="ln">39</span></span><span class="line"><span class="ln">40</span># IMAGE_FEATURES may contain any available package group</span><span class="line here"><span class="ln">41</span>IMAGE_FEATURES ?= &quot;&quot;</span><span class="line"><span class="ln">42</span>IMAGE_FEATURES[type] = &quot;list&quot;</span><span class="line"><span class="ln">43</span>IMAGE_FEATURES[validitems] += &quot;read-only-rootfs read-only-rootfs-delayed-postinsts stateless-rootfs empty-root-password allow-empty-password allow-root-login serial-autologin-root post-install-logging</span><span class="line"><span class="ln">44</span></span></pre>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.filesoverride</code> <span class="where">meta/recipes-extended/shadow/shadow_4.20.3.bb:191</span></div>
-<div class="message">&#39;FILES&#39; should not be overridden</div>
-<pre class="excerpt"><span class="line"><span class="ln">188</span></span><span class="line"><span class="ln">189</span># The subordinate id tools, on their own for images that need user namespaces</span><span class="line"><span class="ln">190</span># without the rest of shadow&#39;s setuid tools - Debian&#39;s uidmap and libsubid.</span><span class="line here"><span class="ln">191</span>FILES:$&#123;PN&#125;-uidmap = &quot;\</span><span class="line"><span class="ln">192</span>    $&#123;bindir&#125;/newuidmap \</span><span class="line"><span class="ln">193</span>    $&#123;bindir&#125;/newgidmap \</span><span class="line"><span class="ln">194</span>    $&#123;bindir&#125;/getsubids \</span></pre>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.FILES</code> <span class="where">meta/recipes-extended/shadow/shadow_4.20.3.bb:191</span></div>
-<div class="message">&#39;FILES&#39; should be placed before &#39;RDEPENDS&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">188</span></span><span class="line"><span class="ln">189</span># The subordinate id tools, on their own for images that need user namespaces</span><span class="line"><span class="ln">190</span># without the rest of shadow&#39;s setuid tools - Debian&#39;s uidmap and libsubid.</span><span class="line here"><span class="ln">191</span>FILES:$&#123;PN&#125;-uidmap = &quot;\</span><span class="line"><span class="ln">192</span>    $&#123;bindir&#125;/newuidmap \</span><span class="line"><span class="ln">193</span>    $&#123;bindir&#125;/newgidmap \</span><span class="line"><span class="ln">194</span>    $&#123;bindir&#125;/getsubids \</span></pre>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.filesoverride</code> <span class="where">meta/recipes-extended/shadow/shadow_4.20.3.bb:200</span></div>
-<div class="message">&#39;FILES&#39; should not be overridden</div>
-<pre class="excerpt"><span class="line"><span class="ln">197</span>&quot;</span><span class="line"><span class="ln">198</span>RDEPENDS:$&#123;PN&#125; += &quot;$&#123;PN&#125;-uidmap&quot;</span><span class="line"><span class="ln">199</span></span><span class="line here"><span class="ln">200</span>FILES:libsubid = &quot;$&#123;libdir&#125;/libsubid.so.*&quot;</span><span class="line"><span class="ln">201</span># A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.</span><span class="line"><span class="ln">202</span>DEBIAN_NOAUTONAME:libsubid = &quot;1&quot;</span><span class="line"><span class="ln">203</span></span></pre>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.FILES</code> <span class="where">meta/recipes-extended/shadow/shadow_4.20.3.bb:200</span></div>
-<div class="message">&#39;FILES&#39; should be placed before &#39;RDEPENDS&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">197</span>&quot;</span><span class="line"><span class="ln">198</span>RDEPENDS:$&#123;PN&#125; += &quot;$&#123;PN&#125;-uidmap&quot;</span><span class="line"><span class="ln">199</span></span><span class="line here"><span class="ln">200</span>FILES:libsubid = &quot;$&#123;libdir&#125;/libsubid.so.*&quot;</span><span class="line"><span class="ln">201</span># A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.</span><span class="line"><span class="ln">202</span>DEBIAN_NOAUTONAME:libsubid = &quot;1&quot;</span><span class="line"><span class="ln">203</span></span></pre>
-</div>
-</details>
-<details class="style model"><summary title="34279 tokens read, 136 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/image.bbclass): no escalation_model; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">34279 tokens read, 136 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/image.bbclass): no escalation_model; prompt v5</p>
-<p class="muted">No findings.</p>
-</details>
-<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
-<p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

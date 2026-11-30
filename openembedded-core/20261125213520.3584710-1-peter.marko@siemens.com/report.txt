@@ -1,21 +1,12 @@
 bodnuti: [PATCH] inetutils: patch CVE-2026-95510
 base: 39019629a4ad
 
-[PATCH] inetutils: patch CVE-2026-95510
-
-  WARNING oelint oelint.vars.mispell  meta/recipes-connectivity/inetutils/inetutils_2.8.bb:129
-      'ALTERNATIVE_PRIORITY_' is unknown, maybe you meant 'ALTERNATIVE_PRIORITY'
-      126 | ALTERNATIVE_LINK_NAME[uucpd]  = "${sbindir}/in.uucpd"
-      127 | ALTERNATIVE_LINK_NAME[dnsdomainname]  = "${base_bindir}/dnsdomainname"
-      128 | 
-    > 129 | ALTERNATIVE_PRIORITY_${PN}-logger = "60"
-      130 | ALTERNATIVE:${PN}-logger = "logger"
-      131 | ALTERNATIVE:${PN}-syslogd = "syslogd"
-      132 | ALTERNATIVE_LINK_NAME[syslogd]  = "${base_sbindir}/syslogd"
-
 not checked
 
   patchtest
       git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
 
-1 findings: 0 errors, 1 warnings, 0 info
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+0 findings: 0 errors, 0 warnings, 0 info

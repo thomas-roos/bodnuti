@@ -82,21 +82,11 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127030614.3102907-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
-<dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 03:06</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
+<dt>Result</dt><dd><span class="muted">waiting</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>762c4cfa7c48</code></dd>
 </dl>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261127030614.3102907-1-khem.raj@oss.qualcomm.com/">[PATCH] python3-cffi: Add clang to the ptest dependencies with clang toolchain</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta/recipes-devtools/python/python3-cffi_2.1.1.bb:35</span></div>
-<div class="message">&#39;RDEPENDS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
-<pre class="excerpt"><span class="line"><span class="ln">32</span>    gcc-symlinks \</span><span class="line"><span class="ln">33</span>    g++-symlinks \</span><span class="line"><span class="ln">34</span>&quot;</span><span class="line here"><span class="ln">35</span>RDEPENDS:$&#123;PN&#125;-ptest:append:toolchain-clang = &quot; clang&quot;</span><span class="line"><span class="ln">36</span></span><span class="line"><span class="ln">37</span>INSANE_SKIP:$&#123;PN&#125;-ptest = &quot;dev-deps&quot;</span><span class="line"><span class="ln">38</span></span></pre>
-</div>
-<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
-<p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

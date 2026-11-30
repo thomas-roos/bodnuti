@@ -89,11 +89,6 @@
 <dt>Base</dt><dd><code>5b458838c126</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-2-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 1/4] curl: fix CVE-2026-87865</a></h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.backport-hash</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-87865.patch:19</span></div>
-<div class="message">the Backport URL&#39;s commit hash has 29 hexadecimal digits, not 40: it looks cut off</div>
-<pre class="excerpt"><span class="line"><span class="ln">16</span>Closes #22874</span><span class="line"><span class="ln">17</span></span><span class="line"><span class="ln">18</span>CVE: CVE-2026-87865</span><span class="line here"><span class="ln">19</span>Upstream-Status: Backport [https://github.com/curl/curl/commit/323c184b6bdf5b1988a10c0a61560]</span><span class="line"><span class="ln">20</span></span><span class="line"><span class="ln">21</span>Signed-off-by: João Marcos Costa &lt;joaomarcos.costa@bootlin.com&gt;</span><span class="line"><span class="ln">22</span>---</span></pre>
-</div>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-3-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 2/4] curl: fix CVE-2026-92386</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-4-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 3/4] curl: fix CVE-2026-92391</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-5-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 4/4] curl: fix CVE-2026-94266</a></h3>
@@ -102,8 +97,24 @@
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
 <div class="message">git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)</div>
 </div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpyWNk15/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmp32naZp/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmp88nHsT/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 4: git worktree add --detach --quiet /tmp/.tmpDsfKLr/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
+</div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
