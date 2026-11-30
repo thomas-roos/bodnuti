@@ -1,0 +1,147 @@
+bodnuti: [scarthgap][PATCH] bitbake.conf: Remove PR glob part from STAMPCLEAN
+base: d521a7d8364f
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:380
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      377 | # FILESPATH is set in base.bbclass
+      378 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
+      379 | # This default was only used for checking
+    > 380 | FILESEXTRAPATHS ?= "__default:"
+      381 | 
+      382 | # The default list of fs-perms files to process.  If the list is empty only
+      383 | # the builtin definitions will be used.  Builtin definitions included:
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:535
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      532 | HOSTTOOLS += "${@'xz' if (('archiver.bbclass' in (d.getVar('BBINCLUDED') or '')) and (d.getVarFlag('ARCHIVER_MODE', 'compression') == 'xz')) else ''}"
+      533 | 
+      534 | # Link to these if present
+    > 535 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      536 | 
+      537 | # Temporary add few more detected in bitbake world
+      538 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:538
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      535 | HOSTTOOLS_NONFATAL += "aws gcc-ar gpg gpg-agent ld.bfd ld.gold nc pigz sftp socat ssh sudo"
+      536 | 
+      537 | # Temporary add few more detected in bitbake world
+    > 538 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      539 | 
+      540 | # Used by bzr fetcher
+      541 | HOSTTOOLS_NONFATAL += "bzr"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:541
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      538 | HOSTTOOLS_NONFATAL += "join nl size yes zcat"
+      539 | 
+      540 | # Used by bzr fetcher
+    > 541 | HOSTTOOLS_NONFATAL += "bzr"
+      542 | 
+      543 | # Used by ssh fetcher
+      544 | HOSTTOOLS_NONFATAL += "scp"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:544
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      541 | HOSTTOOLS_NONFATAL += "bzr"
+      542 | 
+      543 | # Used by ssh fetcher
+    > 544 | HOSTTOOLS_NONFATAL += "scp"
+      545 | 
+      546 | # Used by Mercurial fetcher
+      547 | HOSTTOOLS_NONFATAL += "hg"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:547
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      544 | HOSTTOOLS_NONFATAL += "scp"
+      545 | 
+      546 | # Used by Mercurial fetcher
+    > 547 | HOSTTOOLS_NONFATAL += "hg"
+      548 | 
+      549 | # Used by gcp fetcher
+      550 | HOSTTOOLS_NONFATAL += "gsutil"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:550
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      547 | HOSTTOOLS_NONFATAL += "hg"
+      548 | 
+      549 | # Used by gcp fetcher
+    > 550 | HOSTTOOLS_NONFATAL += "gsutil"
+      551 | 
+      552 | # Link to git-lfs if present
+      553 | HOSTTOOLS_NONFATAL += "git-lfs"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:553
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      550 | HOSTTOOLS_NONFATAL += "gsutil"
+      551 | 
+      552 | # Link to git-lfs if present
+    > 553 | HOSTTOOLS_NONFATAL += "git-lfs"
+      554 | 
+      555 | CCACHE ??= ""
+      556 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:816
+      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      813 | LIBCOVERRIDE ?= ""
+      814 | CLASSOVERRIDE ?= "class-target"
+      815 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
+    > 816 | MACHINEOVERRIDES ?= "${MACHINE}"
+      817 | 
+      818 | FILESOVERRIDES = "${TRANSLATED_TARGET_ARCH}:${MACHINEOVERRIDES}:${DISTROOVERRIDES}"
+      819 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:900
+      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      897 | # Machine properties and packagegroup-base stuff
+      898 | ##################################################################
+      899 | 
+    > 900 | MACHINE_FEATURES ?= ""
+      901 | SDK_MACHINE_FEATURES ?= ""
+      902 | 
+      903 | DISTRO_FEATURES ?= ""
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:908
+      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      905 | DISTRO_EXTRA_RDEPENDS ?= ""
+      906 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      907 | MACHINE_EXTRA_RDEPENDS ?= ""
+    > 908 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      909 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      910 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      911 | 
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:909
+      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      906 | DISTRO_EXTRA_RRECOMMENDS ?= ""
+      907 | MACHINE_EXTRA_RDEPENDS ?= ""
+      908 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+    > 909 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+      910 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      911 | 
+      912 | EXTRA_IMAGE_FEATURES ??= ""
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:910
+      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      907 | MACHINE_EXTRA_RDEPENDS ?= ""
+      908 | MACHINE_EXTRA_RRECOMMENDS ?= ""
+      909 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
+    > 910 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
+      911 | 
+      912 | EXTRA_IMAGE_FEATURES ??= ""
+      913 | IMAGE_FEATURES += "${EXTRA_IMAGE_FEATURES}"
+
+  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:926
+      MACHINE_FEATURES_BACKFILL should be only set in machine configuration(s) but is used in /tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-versions.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/abi_version.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/licenses.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp2r5oj7/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ktk0q8/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/documentation.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/sanity.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/maintainers.inc,/tmp/bodnuti-ktk0q8/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-ktk0q8/tree/meta/conf/bitbake.conf,/tmp/bodnuti-ktk0q8/tree/meta/conf/distro/include/time64.inc
+      923 | DISTRO_FEATURES_FILTER_NATIVESDK ?= "api-documentation debuginfod opengl wayland"
+      924 | 
+      925 | DISTRO_FEATURES_BACKFILL = "pulseaudio sysvinit gobject-introspection-data ldconfig"
+    > 926 | MACHINE_FEATURES_BACKFILL = "rtc qemu-usermode"
+      927 | 
+      928 | COMBINED_FEATURES = "${@oe.utils.set_intersect('DISTRO_FEATURES', 'MACHINE_FEATURES', d)}"
+      929 | COMBINED_FEATURES[vardeps] += "DISTRO_FEATURES MACHINE_FEATURES"
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info (14 style, not counted)

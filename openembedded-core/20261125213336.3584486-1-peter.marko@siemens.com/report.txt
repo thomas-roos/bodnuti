@@ -1,12 +1,10 @@
 bodnuti: [PATCH] busybox: patch CVE-2026-136411
 base: 39019629a4ad
 
-not checked
+[PATCH] busybox: patch CVE-2026-136411
 
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-core/busybox/busybox/CVE-2026-136411.patch:13
+      upstream commit b67f7b7d14ac98ca84491718d364b955d21a9cd5 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-0 findings: 0 errors, 0 warnings, 0 info
+patchtest: 13 pass, 0 fail, 2 skip
+1 findings: 0 errors, 1 warnings, 0 info
