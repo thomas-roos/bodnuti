@@ -84,27 +84,23 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261128182808.1484263-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-28 18:28</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span></dd>
+<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128182808.1484263-1-khem.raj@oss.qualcomm.com/">[PATCH] nss-myhostname: Remove the recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta/recipes-support/nss-myhostname/nss-myhostname_0.3.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpVdxefM/after/meta/recipes-support/nss-myhostname/nss-myhostname_0.3.bb not found</div>
+</div>
 <details class="style model"><summary title="Took 2 min 1 s; 17031 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 2 min 1 s; 17031 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
+<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 23:45 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -13,12 +13,5 @@ style
       15 |     file://CVE-2026-124851.patch \
       16 | "
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpXpbE2p/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
