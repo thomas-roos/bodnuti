@@ -1,0 +1,5 @@
+bodnuti: [PATCH v2 1/2] picolibc: upgrade 1.8.11 -> 1.8.12
+base: 39019629a4ad
+
+patchtest: 20 pass, 0 fail, 10 skip
+0 findings: 0 errors, 0 warnings, 0 info

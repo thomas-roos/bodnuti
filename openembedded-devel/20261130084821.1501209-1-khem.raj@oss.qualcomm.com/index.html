@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-30 08:48</dd>
-<dt>Result</dt><dd><span class="error">7 findings, 7 errors</span></dd>
+<dt>Result</dt><dd><span class="error">12 findings, 10 errors</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
@@ -106,6 +106,10 @@
 <pre class="excerpt"><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://github.com/ethereum/py_ecc&quot;</span><span class="line"><span class="ln">3</span>SECTION = &quot;devel/python&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;MIT&quot;</span><span class="line here"><span class="ln">5</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=3799286261cc175242ef1b9ef893a6ab&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>SRC_URI[sha256sum] = &quot;56aca19e5dc37294f60c1cc76666c03c2276e7666412b9a559fa0145d099933d&quot;</span><span class="line"><span class="ln">8</span></span></pre>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-14-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 13/22] python3-eth-keyfile: Upgrade 0.8.0 -&gt; 0.10.0</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp2XDVcY/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-15-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 14/22] python3-behave: Update to latest tip on main</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-16-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 15/22] python3-pyruvate: Upgrade 1.2.1 -&gt; 1.6.1</a></h3>
 <div class="finding sev-error">
@@ -117,12 +121,20 @@
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 5</span>BUGTRACKER = &quot;https://gitlab.com/tschorr/pyruvate/-/issues&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE = &quot;GPL-2.0-only&quot;</span><span class="line here"><span class="ln"> 8</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>SRC_URI += &quot;git://gitlab.com/tschorr/pyruvate.git;protocol=https;branch=main;tag=$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">11</span>SRCREV = &quot;e478a71b785f8f2e8e71caebb5b6fe604203820e&quot;</span></pre>
 </div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpSb8Yo3/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-17-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-18-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 17/22] python3-kivy: Fix build with Cython 3.3</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-python/recipes-devtools/python/python3-kivy/0002-graphics-instructions-Drop-the-Python-2-branch-in-Re.patch:14</span></div>
+<div class="message">upstream commit dcd8fb2a6ae3f96789d51e00e1ff2f3c2fc339ef is in no release yet (the branches that do: master and 20 more): its Upstream-Status is Accepted, not Backport</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-19-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 18/22] python3-feedgen: Add recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-feedgen_1.0.0.bb:6</span></div>
@@ -134,6 +146,14 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_signed_off_by_presence</code></div>
 <div class="message">A patch file has been added without a Signed-off-by tag: &#39;0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch&#39;</div>
 </div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpdIkj9w/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-python/recipes-devtools/hotdoc/hotdoc/0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch:35</span></div>
+<div class="message">upstream commit 551472db5280128c1666d5b862d31f6f76c92d00 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-21-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 20/22] python3-cramjam: Add recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-cramjam_2.14.0.bb:7</span></div>
@@ -144,7 +164,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-23-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 22/22] packagegroup-meta-python: Add python3-cramjam and python3-feedgen</a></h3>
 <p class="muted">patchtest: 203 pass, 1 fail, 126 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 18:33 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 19:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

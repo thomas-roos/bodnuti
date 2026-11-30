@@ -1,6 +1,34 @@
 bodnuti: [meta-python][PATCH 00/26] allow building with flit_core 4
 base: 007067ebd8de
 
+[meta-python][PATCH 15/26] python3-ptyprocess: allow building with flit_core 4
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-ptyprocess/0001-Use-PEP-621-metadata-to-fix-flit-core-4-compatibilit.patch:7
+      upstream commit c7fcf9ea8414c2815f7f1b1ae8baf92b1cad9ef4 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+[meta-python][PATCH 18/26] python3-socksio: allow building with flit_core 4
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-socksio/0001-Unpin-flit-core-dependency.patch:6
+      upstream commit b326406915fd98a8185c1c160165c5b8963b30c1 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-socksio/0002-Use-PEP-621-metadata-to-fix-building-with-flit-core.patch:8
+      upstream commit 61bd9df09c3da182f3d73cbff8e6479292ab7687 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+[meta-python][PATCH 19/26] python3-tinycss2: allow building with flit_core 4
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-tinycss2/0001-Permit-building-with-flit-core-4.patch:5
+      upstream commit e905d8c5321be436f1478877bbcf19b0e5b6c7be is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
+
+[meta-python][PATCH 22/26] python3-webargs: allow building with flit_core 4
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-webargs/0001-Update-dependency-flit_core-to-v4.patch:7
+      upstream commit bb5d94cfbd1042cde63b7dee092abf5ddecfe279 is in no release yet (the branches that do: dependabot/uv/setuptools-84.1.0, dev, renovate/pypi-setuptools-vulnerability): its Upstream-Status is Accepted, not Backport
+
+[meta-python][PATCH 26/26] python3-truststore: allow building with flit_core 4
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-truststore/0001-Lock-deployment-dependencies-241.patch:8
+      upstream commit 187fb20e410ee14d9911fc9ce879603674fc6879 is in no release yet (the branches that do: main and 3 more): its Upstream-Status is Accepted, not Backport
+
 style
 
   WARNING oelint oelint.var.order.DEPENDS  meta-python/recipes-devtools/python/python3-python-xmp-toolkit_2.1.0.bb:12
@@ -24,4 +52,4 @@ style
       12 | 
 
 patchtest: 309 pass, 0 fail, 81 skip
-0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)
+6 findings: 0 errors, 6 warnings, 0 info (2 style, not counted)
