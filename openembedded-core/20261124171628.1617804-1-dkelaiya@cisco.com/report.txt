@@ -6,9 +6,5 @@ base: 16a03ed6c2db
   ERROR   bodnuti bodnuti.apply
       does not apply to 16a03ed6c2db: sha1 information is lacking or useless (meta/recipes-core/expat/expat_2.8.3.bb).
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
+patchtest: 13 pass, 0 fail, 2 skip
 1 findings: 1 errors, 0 warnings, 0 info

@@ -1,39 +1,13 @@
 bodnuti: [PATCH 00/11] Upgrades on 24th November
 base: bcaeba4184bf
 
-not checked
+[PATCH 05/11] zstd: upgrade 1.5.7 -> 1.6.0
 
-  patchtest
-      git checkout --quiet --detach bcaeba4184bf7be035ebc9fad2c4a90285e087e6 failed: fatal: unable to read tree (bcaeba4184bf7be035ebc9fad2c4a90285e087e6)
+  ERROR   patchtest test_mbox.test_auh_changelog_truncation_notice
+      Commit message contains the AUH changelog-truncation notice left over from the auto upgrade. Remove it and summarize the relevant changes yourself
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+  ERROR   patchtest test_mbox.test_commit_message_user_tags
+      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
 
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 8: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 9: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 10: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 11: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-0 findings: 0 errors, 0 warnings, 0 info
+patchtest: 108 pass, 2 fail, 55 skip
+2 findings: 2 errors, 0 warnings, 0 info
