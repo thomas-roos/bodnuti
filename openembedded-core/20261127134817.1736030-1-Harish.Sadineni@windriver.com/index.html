@@ -96,6 +96,7 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_cve_tag_format</code></div>
 <div class="message">Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: &quot;CVE: CVE-YYYY-XXXX&quot;</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The patch file has &#39;CVE:CVE-2026-115455&#39; without a space after the colon, which does not match the expected &#39;CVE: CVE-YYYY-XXXX&#39; format used by OE CVE tooling. <span class="muted">Fix:</span> Change &#39;CVE:CVE-2026-115455&#39; to &#39;CVE: CVE-2026-115455&#39; (add a space after the colon) in the patch file header so the CVE tooling recognizes it in the expected format.</p>
 <details class="style"><summary>Show 7 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:9</span></div>
@@ -133,9 +134,13 @@
 <pre class="excerpt"><span class="line"><span class="ln">78</span>	   file://0027-CVE-2026-125709.patch \</span><span class="line"><span class="ln">79</span>	   file://0028-CVE-2026-115456.patch \</span><span class="line"><span class="ln">80</span>	   file://0029-CVE-2026-114691.patch \</span><span class="line here"><span class="ln">81</span>	   file://0030-CVE-2026-115455.patch \</span><span class="line"><span class="ln">82</span>&quot;</span><span class="line"><span class="ln">83</span></span><span class="line"><span class="ln">84</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span></pre>
 </div>
 </details>
+<details class="style model"><summary>Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 25 pass, 1 fail, 4 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 02:00 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 02:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
