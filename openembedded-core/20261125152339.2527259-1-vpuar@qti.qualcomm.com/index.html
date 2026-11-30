@@ -374,9 +374,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">3767</span>FILES:$&#123;PN&#125;-ueagle-atm4-firmware-license = &quot;$&#123;firmwaredir&#125;/LICENCE.ueagle-atm4-firmware&quot;</span><span class="line"><span class="ln">3768</span></span><span class="line"><span class="ln">3769</span>LICENSE:$&#123;PN&#125;-ueagle-atm = &quot;LicenseRef-Firmware-ueagle-atm4-firmware&quot;</span><span class="line here"><span class="ln">3770</span>FILES:$&#123;PN&#125;-ueagle-atm = &quot; \</span><span class="line"><span class="ln">3771</span>    $&#123;firmwaredir&#125;/ueagle-atm/CMV4p.bin.v2* \</span><span class="line"><span class="ln">3772</span>    $&#123;firmwaredir&#125;/ueagle-atm/DSP4p.bin* \</span><span class="line"><span class="ln">3773</span>    $&#123;firmwaredir&#125;/ueagle-atm/eagleIV.fw* \</span></pre>
 </div>
 </details>
-<details class="style model"><summary title="27554 tokens read, 1442 written (thinking included); confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="27554 tokens read, 1442 written; confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">27554 tokens read, 1442 written (thinking included); confidence medium; prompt v2</p>
+<p class="muted">27554 tokens read, 1442 written; confidence medium; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">license</code> <span class="where">meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:2768</span></div>
 <div class="message">linux-firmware: new topology files (shikra-cqs-evk-tplg.bin, shikra-iqs-evk-tplg.bin) are added to $&#123;PN&#125;-qcom-shikra-audio, but unlike every other tplg addition in this patch (eliza, hawi, maili, nord, radxa-dragon, glymur) the LICENSE and RDEPENDS for $&#123;PN&#125;-qcom-shikra-audio were not updated to add LicenseRef-Firmware-linaro / $&#123;PN&#125;-linaro-license, so the package ships linaro-licensed topology files under the wrong license and without the license package dependency.</div>
@@ -384,7 +384,7 @@
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 06:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 06:06 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
