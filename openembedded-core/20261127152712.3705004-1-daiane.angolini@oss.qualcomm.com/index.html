@@ -66,7 +66,9 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
   dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
-  @media (max-width: 40rem) { .wide { display: none; }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
     table.index { table-layout: auto; } table.index th { width: auto !important; }
     table.index td.when { white-space: normal; } }
 </style>
@@ -92,11 +94,13 @@
 <div class="message">&#39;BB_CONF_FRAGMENT_SUMMARY&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>BB_CONF_FRAGMENT_SUMMARY = &quot;Remove recipe work directories after the build to save disk space&quot;</span><span class="line"><span class="ln">2</span>BB_CONF_FRAGMENT_DESCRIPTION = &quot;Remove the work directory of each recipe once its tasks \</span><span class="line"><span class="ln">3</span>complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \</span><span class="line"><span class="ln">4</span>the work directory of recipes you need to inspect or debug.&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> BB_CONF_FRAGMENT_SUMMARY is a standard fragment metadata variable defined in bitbake.conf as part of OE_FRAGMENTS_METADATA_VARS; oelint simply does not have it in its known-variable list. <span class="muted">Fix:</span> No fix needed; the variable is a defined fragment metadata variable (see bitbake.conf:824 OE_FRAGMENTS_METADATA_VARS). Adding it to oelint&#39;s --constantmods list silences the warning.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/fragments/yocto/rm-work.conf:2</span></div>
 <div class="message">&#39;BB_CONF_FRAGMENT_DESCRIPTION&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>BB_CONF_FRAGMENT_SUMMARY = &quot;Remove recipe work directories after the build to save disk space&quot;</span><span class="line here"><span class="ln">2</span>BB_CONF_FRAGMENT_DESCRIPTION = &quot;Remove the work directory of each recipe once its tasks \</span><span class="line"><span class="ln">3</span>complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \</span><span class="line"><span class="ln">4</span>the work directory of recipes you need to inspect or debug.&quot;</span><span class="line"><span class="ln">5</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> BB_CONF_FRAGMENT_DESCRIPTION is a standard fragment metadata variable defined in bitbake.conf as part of OE_FRAGMENTS_METADATA_VARS; oelint simply does not have it in its known-variable list. <span class="muted">Fix:</span> No fix needed; same as above for the SUMMARY variable.</p>
 <details class="style"><summary>Show 2 style findings</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/conf/fragments/yocto/rm-work.conf:3</span></div>
@@ -109,9 +113,13 @@
 <pre class="excerpt"><span class="line"><span class="ln">1</span>BB_CONF_FRAGMENT_SUMMARY = &quot;Remove recipe work directories after the build to save disk space&quot;</span><span class="line"><span class="ln">2</span>BB_CONF_FRAGMENT_DESCRIPTION = &quot;Remove the work directory of each recipe once its tasks \</span><span class="line"><span class="ln">3</span>complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \</span><span class="line here"><span class="ln">4</span>the work directory of recipes you need to inspect or debug.&quot;</span><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>INHERIT += &quot;rm_work&quot;</span></pre>
 </div>
 </details>
+<details class="style model"><summary>Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 02:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:11 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

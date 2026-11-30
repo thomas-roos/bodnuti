@@ -66,7 +66,9 @@
   dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
   dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
   footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
-  @media (max-width: 40rem) { .wide { display: none; }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
     table.index { table-layout: auto; } table.index th { width: auto !important; }
     table.index td.when { white-space: normal; } }
 </style>
@@ -92,14 +94,20 @@
 <div class="message">&#39;CFLAGS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">34</span>ARM_INSTRUCTION_SET:armv6 = &quot;arm&quot;</span><span class="line"><span class="ln">35</span></span><span class="line"><span class="ln">36</span># ASM code for RISCV is not internal assembler ready</span><span class="line here"><span class="ln">37</span>CFLAGS:append:toolchain-clang:riscv64 = &quot; -fno-integrated-as&quot;</span><span class="line"><span class="ln">38</span>CFLAGS:append:toolchain-clang:riscv32 = &quot; -fno-integrated-as&quot;</span><span class="line"><span class="ln">39</span></span><span class="line"><span class="ln">40</span># Should be API compatible with libav (which was a fork of ffmpeg)</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The oelint warning about CFLAGS being set specific to [&#39;toolchain-clang&#39;] is a false positive; toolchain-clang is a standard OE-Core override added when CLANG is enabled. <span class="muted">Fix:</span> No fix needed; the override is intentional and semantically correct. oelint&#39;s check simply doesn&#39;t recognize &#39;toolchain-clang&#39; as a known override source in its database.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta/recipes-multimedia/ffmpeg/ffmpeg_9.1.bb:38</span></div>
 <div class="message">&#39;CFLAGS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">35</span></span><span class="line"><span class="ln">36</span># ASM code for RISCV is not internal assembler ready</span><span class="line"><span class="ln">37</span>CFLAGS:append:toolchain-clang:riscv64 = &quot; -fno-integrated-as&quot;</span><span class="line here"><span class="ln">38</span>CFLAGS:append:toolchain-clang:riscv32 = &quot; -fno-integrated-as&quot;</span><span class="line"><span class="ln">39</span></span><span class="line"><span class="ln">40</span># Should be API compatible with libav (which was a fork of ffmpeg)</span><span class="line"><span class="ln">41</span>PROVIDES = &quot;libav&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Same oelint false positive for the riscv32 variant; toolchain-clang is a valid and well-known override in the OE build system. <span class="muted">Fix:</span> Same as above; no action required.</p>
+<details class="style model"><summary>Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 02:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:11 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
