@@ -94,6 +94,7 @@
 <div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
 <pre class="excerpt"><span class="line"><span class="ln">122</span></span><span class="line"><span class="ln">123</span>do_configure_ptest() &#123;</span><span class="line"><span class="ln">124</span>	install -d $&#123;PTEST_UNIT_BUILD&#125;</span><span class="line here"><span class="ln">125</span>	cd $&#123;PTEST_UNIT_BUILD&#125;</span><span class="line"><span class="ln">126</span>	oe_runconf --disable-shared --enable-static</span><span class="line"><span class="ln">127</span>&#125;</span><span class="line"><span class="ln">128</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The cd into $&#123;PTEST_UNIT_BUILD&#125; in do_configure_ptest lacks an error guard, so if the directory creation or path resolution fails the configure script runs from an unexpected directory. <span class="muted">Fix:</span> Change to &#39;cd $&#123;PTEST_UNIT_BUILD&#125; || exit 1&#39; to abort the task if the directory cannot be entered, preventing a misleading configure error from a wrong directory.</p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.tabs.notabs</code> <span class="where">meta/recipes-support/curl/curl_8.23.0.bb:166</span></div>
@@ -101,9 +102,14 @@
 <pre class="excerpt"><span class="line"><span class="ln">163</span></span><span class="line"><span class="ln">164</span>DEPENDS:append:class-target = &quot;$&#123;@bb.utils.contains(&#39;PTEST_ENABLED&#39;, &#39;1&#39;, &#39; openssl-native&#39;, &#39;&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">165</span></span><span class="line here"><span class="ln">166</span>RDEPENDS:$&#123;PN&#125;-ptest += &quot; \</span><span class="line"><span class="ln">167</span>	locale-base-en-us \</span><span class="line"><span class="ln">168</span>	perl-module-b \</span><span class="line"><span class="ln">169</span>	perl-module-base \</span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Took 9 min 7 s; 21746 tokens read, 100 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 9 min 7 s; 21746 tokens read, 100 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 22:40 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

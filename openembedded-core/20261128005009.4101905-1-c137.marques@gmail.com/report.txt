@@ -1,9 +1,17 @@
 bodnuti: [wrynose][PATCH 0/2] spdx30_tasks: fix missing content in the image and SDK SBOMs
 base: 16a03ed6c2db
 
-not checked
+[wrynose][PATCH 2/2] spdx30_tasks: fix missing SPDX runtime dependencies
 
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
+  ERROR   ruff F821  meta/lib/oe/spdx30_tasks.py:1681
+      Undefined name `bb`
+      1678 |             files,
+      1679 |         )
+      1680 |     else:
+    > 1681 |         bb.warn(f"No SDK output files found in {sdk_deploydir}")
+      1682 | 
+      1683 |     objset, sbom = oe.sbom30.create_sbom(
+      1684 |         d, toolchain_outputname, sorted(list(files)), rootfs_objsets
 
-0 findings: 0 errors, 0 warnings, 0 info
+patchtest: 20 pass, 0 fail, 10 skip
+1 findings: 1 errors, 0 warnings, 0 info

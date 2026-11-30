@@ -1,27 +1,5 @@
 bodnuti: [OE-core][scarthgap][PATCH 1/3] vim: correct CVE_PRODUCT mapping
 base: d521a7d8364f
 
-style
-
-  ERROR   oelint oelint.var.override  meta/recipes-support/vim/vim-tiny_9.1.bb:14
-      Variable 'ALTERNATIVE_TARGET' is set by 'vim.inc,vim-tiny_9.1.bb'
-      11 | }
-      12 | 
-      13 | ALTERNATIVE_PRIORITY = "90"
-    > 14 | ALTERNATIVE_TARGET = "${bindir}/vim.tiny"
-
-not checked
-
-  patchtest
-      git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpytJwFi/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpCSI43X/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmpbA9mXE/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
+patchtest: 30 pass, 0 fail, 15 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -84,39 +84,16 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261128055410.1928584-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-28 05:54</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span></dd>
 <dt>Checked against</dt><dd>openembedded-core scarthgap</dd>
 <dt>Base</dt><dd><code>d521a7d8364f</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128055410.1928584-1-dkelaiya@cisco.com/">[OE-core][scarthgap][PATCH 1/3] vim: correct CVE_PRODUCT mapping</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128055410.1928584-2-dkelaiya@cisco.com/">[OE-core][scarthgap][PATCH 2/3] vim-tiny: add CVE_PRODUCT mapping</a></h3>
-<details class="style"><summary>Show 1 style finding</summary>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-support/vim/vim-tiny_9.1.bb:14</span></div>
-<div class="message">Variable &#39;ALTERNATIVE_TARGET&#39; is set by &#39;vim.inc,vim-tiny_9.1.bb&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">11</span>&#125;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>ALTERNATIVE_PRIORITY = &quot;90&quot;</span><span class="line here"><span class="ln">14</span>ALTERNATIVE_TARGET = &quot;$&#123;bindir&#125;/vim.tiny&quot;</span></pre>
-</div>
-</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128055410.1928584-3-dkelaiya@cisco.com/">[OE-core][scarthgap][PATCH 3/3] vim: move CVE-2025-66476 status to shared include</a></h3>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpytJwFi/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpCSI43X/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmpbA9mXE/bitbake 6b443060ee96a62efb94723c97f22b51c9b20507 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
+<p class="muted">patchtest: 30 pass, 0 fail, 15 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 22:40 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
