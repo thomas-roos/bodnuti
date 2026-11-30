@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [meta-networking][PATCH 00/15] Upgrades and fetch fixes</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[meta-networking][PATCH 00/15] Upgrades and fetch fixes</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Khem Raj</dd>
+<dt>Last message</dt><dd>2026-11-30 16:32</dd>
+<dt>Result</dt><dd><span class="error">5 findings, 1 error</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded master</dd>
+<dt>Base</dt><dd><code>007067ebd8de</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-2-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 01/15] libowfat: Fetch from the GitHub mirror and update to master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-3-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 02/15] ncp: Fetch from the Yocto Project source mirror</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-4-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 03/15] libtevent: upgrade 0.17.3 -&gt; 0.17.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-5-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 04/15] weechat: upgrade 4.10.4 -&gt; 4.10.5</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-6-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 05/15] drbd-utils: upgrade 9.36.0 -&gt; 9.36.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-7-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 06/15] openfortivpn: upgrade 1.24.1 -&gt; 1.24.2</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-8-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 07/15] xl2tpd: upgrade 1.3.20 -&gt; 1.3.21</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-9-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 08/15] relayd: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-10-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 09/15] usrsctp: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-11-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 10/15] python3-scapy: Upgrade 2.7.0 -&gt; 2.8.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-12-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 11/15] freeradius: Upgrade 3.2.10 -&gt; 3.2.11</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-13-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 12/15] tailscale: Upgrade 1.104.7 -&gt; 1.106.1</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-networking/recipes-connectivity/tailscale/tailscale-licenses.inc:15</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln">12</span>    file://pkg/mod/github.com/!kodeworks/golang-image-ico@v0.0.0-20141118225523-73f0f4cfade9/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=BSD-3-Clause \</span><span class="line"><span class="ln">13</span>    file://pkg/mod/github.com/anmitsu/go-shlex@v0.0.0-20200514113438-38f4b401e2be/LICENSE;md5=45a47c50f5b33ff9ab3347c7db1bfb6a;spdx=MIT \</span><span class="line"><span class="ln">14</span>    file://pkg/mod/github.com/atotto/clipboard@v0.1.4/LICENSE;md5=489200b65f13bcbcb890a96b99a58a6f;spdx=BSD-3-Clause \</span><span class="line here"><span class="ln">15</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/config@v1.33.9/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">16</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/credentials@v1.20.9/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">17</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.3/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">18</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.6/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-14-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 13/15] tftp-hpa: Upgrade 5.3 -&gt; 7.2</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-daemons/tftp-hpa/files/0001-autoconf-add-AC_CONFIG_MACRO_DIRS-for-autoreconf-ben.patch:13</span></div>
+<div class="message">upstream commit 563db263a5fe38c7eaf26207e8f0f501e44989c0 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-daemons/tftp-hpa/files/0002-Fix-autoconf-test-for-off_t.patch:15</span></div>
+<div class="message">upstream commit 0659f23cbbf8a853a82cd4117795a519900fba41 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-daemons/tftp-hpa/files/0003-tftp-fix-type-of-r_timeout.patch:13</span></div>
+<div class="message">upstream commit f2d2b5d88ca3f329abe32f6366eae78a2ccb0ae7 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-daemons/tftp-hpa/files/0004-tftp-fix-type-of-r_timeout-in-tftp_recvfile.patch:10</span></div>
+<div class="message">upstream commit 088dfef0979e7e5364c586b60ea49c8fbd3a679d is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-15-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 14/15] ot-br-posix: upgrade 0.3.0+git -&gt; 2026.11.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130163151.1629071-16-khem.raj@oss.qualcomm.com/">[meta-networking][PATCH 15/15] ot-daemon: upgrade 0.1+git -&gt; 2026.11.0</a></h3>
+<p class="muted">patchtest: 144 pass, 0 fail, 81 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 17:20 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

@@ -3,7 +3,8 @@ base: d521a7d8364f
 
 not checked
 
-  patchtest
-      git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: The following required tools (as specified by HOSTTOOLS) appear to be unavailable in PATH, please install them in order to proceed:
 
+patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info

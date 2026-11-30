@@ -1,0 +1,5 @@
+bodnuti: [meta-filesystems][PATCH] ntfs-3g-ntfsprogs: Upgrade 2026.9.28 -> 2026.11.23
+base: 007067ebd8de
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,31 @@
+bodnuti: [meta-networking][PATCH 00/15] Upgrades and fetch fixes
+base: 007067ebd8de
+
+[meta-networking][PATCH 12/15] tailscale: Upgrade 1.104.7 -> 1.106.1
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-networking/recipes-connectivity/tailscale/tailscale-licenses.inc:15
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      12 |     file://pkg/mod/github.com/!kodeworks/golang-image-ico@v0.0.0-20141118225523-73f0f4cfade9/LICENSE;md5=591778525c869cdde0ab5a1bf283cd81;spdx=BSD-3-Clause \
+      13 |     file://pkg/mod/github.com/anmitsu/go-shlex@v0.0.0-20200514113438-38f4b401e2be/LICENSE;md5=45a47c50f5b33ff9ab3347c7db1bfb6a;spdx=MIT \
+      14 |     file://pkg/mod/github.com/atotto/clipboard@v0.1.4/LICENSE;md5=489200b65f13bcbcb890a96b99a58a6f;spdx=BSD-3-Clause \
+    > 15 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/config@v1.33.9/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      16 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/credentials@v1.20.9/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      17 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.3/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      18 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.6/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+
+[meta-networking][PATCH 13/15] tftp-hpa: Upgrade 5.3 -> 7.2
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0001-autoconf-add-AC_CONFIG_MACRO_DIRS-for-autoreconf-ben.patch:13
+      upstream commit 563db263a5fe38c7eaf26207e8f0f501e44989c0 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0002-Fix-autoconf-test-for-off_t.patch:15
+      upstream commit 0659f23cbbf8a853a82cd4117795a519900fba41 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0003-tftp-fix-type-of-r_timeout.patch:13
+      upstream commit f2d2b5d88ca3f329abe32f6366eae78a2ccb0ae7 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0004-tftp-fix-type-of-r_timeout-in-tftp_recvfile.patch:10
+      upstream commit 088dfef0979e7e5364c586b60ea49c8fbd3a679d is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+patchtest: 144 pass, 0 fail, 81 skip
+5 findings: 1 errors, 4 warnings, 0 info

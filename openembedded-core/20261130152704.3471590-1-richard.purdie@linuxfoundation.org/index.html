@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-core</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-1-richard.purdie@linuxfoundation.org/">lore</a></dd>
+<dt>Author</dt><dd>Richard Purdie</dd>
+<dt>Last message</dt><dd>2026-11-30 15:27</dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 21 style findings</span></dd>
+<dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-1-richard.purdie@linuxfoundation.org/">[PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/classes-recipe/testimage.bbclass:98</span></div>
+<div class="message">&#39;RECIPE_HOSTTOOLS&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 95</span></span><span class="line"><span class="ln"> 96</span>TEST_SUITES ?= &quot;$&#123;DEFAULT_TEST_SUITES&#125;&quot;</span><span class="line"><span class="ln"> 97</span></span><span class="line here"><span class="ln"> 98</span>RECIPE_HOSTTOOLS += &quot;ip ping ps scp ssh stty&quot;</span><span class="line"><span class="ln"> 99</span></span><span class="line"><span class="ln">100</span>QEMU_USE_KVM ?= &quot;1&quot;</span><span class="line"><span class="ln">101</span>TEST_QEMUBOOT_TIMEOUT ?= &quot;1000&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/classes-recipe/testsdk.bbclass:24</span></div>
+<div class="message">&#39;RECIPE_HOSTTOOLS&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">21</span>TESTSDKEXT_CLASS_NAME ?= &quot;oeqa.sdkext.testsdk.TestSDKExt&quot;</span><span class="line"><span class="ln">22</span>TESTSDK_CASE_DIRS ?= &quot;sdk&quot;</span><span class="line"><span class="ln">23</span></span><span class="line here"><span class="ln">24</span>RECIPE_HOSTTOOLS += &quot;ip ping ps scp ssh stty&quot;</span><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span>def import_and_run(name, d):</span><span class="line"><span class="ln">27</span>    import importlib</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-2-richard.purdie@linuxfoundation.org/">[PATCH 02/16] bitbake.conf/base: Add recipe hosttools warning to the start of builds</a></h3>
+<details class="style model"><summary title="12888 tokens read, 273 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no escalation_model; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">12888 tokens read, 273 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no escalation_model; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-3-richard.purdie@linuxfoundation.org/">[PATCH 03/16] nfs-utils/bitbake.conf: Drop rpcgen from HOSTTOOLS</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-4-richard.purdie@linuxfoundation.org/">[PATCH 04/16] bitbake.conf: Merge basic HOSTTOOLS from coreutils/gzip</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-5-richard.purdie@linuxfoundation.org/">[PATCH 05/16] bitbake.conf/base: Further HOSTTOOLS cleanup</a></h3>
+<details class="style"><summary>Show 2 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">meta/classes-global/base.bbclass:294</span></div>
+<div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">291</span></span><span class="line"><span class="ln">292</span>addhandler base_task_eventhandler</span><span class="line"><span class="ln">293</span>base_task_eventhandler[eventmask] = &quot;bb.build.TaskStarted&quot;</span><span class="line here"><span class="ln">294</span>python base_task_eventhandler() &#123;</span><span class="line"><span class="ln">295</span>    if d.getVar(&#39;RECIPE_HOSTTOOLS&#39;):</span><span class="line"><span class="ln">296</span>        toolsdir = d.getVar(&#39;RECIPE_HOSTTOOLS_DIR&#39;)</span><span class="line"><span class="ln">297</span>        with bb.utils.fileslocked([toolsdir + &quot;.lock&quot;]):</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">meta/classes-global/base.bbclass:303</span></div>
+<div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">300</span></span><span class="line"><span class="ln">301</span>addhandler base_recipetools_eventhandler</span><span class="line"><span class="ln">302</span>base_recipetools_eventhandler[eventmask] = &quot;bb.runqueue.RecipeCheckEvent&quot;</span><span class="line here"><span class="ln">303</span>python base_recipetools_eventhandler() &#123;</span><span class="line"><span class="ln">304</span>    recipedata = e.recipedata</span><span class="line"><span class="ln">305</span>    needed = set()</span><span class="line"><span class="ln">306</span>    for recipe in recipedata:</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-6-richard.purdie@linuxfoundation.org/">[PATCH 06/16] core: Migrate to new layer format</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.inconspaces</code> <span class="where">meta-selftest/conf/layer.conf:8</span></div>
+<div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>LAYERSERIES_COMPAT_selftest = &quot;garburn&quot;</span><span class="line"><span class="ln">7</span></span><span class="line here"><span class="ln">8</span>OE_FRAGMENTS_BUILTIN += &quot; selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/bitbake.conf:520</span></div>
+<div class="message">line is 297 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">517</span># Toolchain info.</span><span class="line"><span class="ln">518</span>##################################################################</span><span class="line"><span class="ln">519</span></span><span class="line here"><span class="ln">520</span>export PATH = &quot;$&#123;COREBASE&#125;/scripts:$&#123;STAGING_BINDIR_TOOLCHAIN&#125;:$&#123;STAGING_BINDIR_CROSS&#125;:$&#123;STAGING_DIR_NATIVE&#125;$&#123;sbindir_native&#125;:$&#123;STAGING_BINDIR_NATIVE&#125;:$&#123;STAGING_DIR_NATIVE&#125;$&#123;base_sbindir_native&#125;:$&#123;STA</span><span class="line"><span class="ln">521</span></span><span class="line"><span class="ln">522</span>##################################################################</span><span class="line"><span class="ln">523</span># Build utility info.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span></span><span class="line here"><span class="ln">2</span>LAYERNAME = &quot;selftest&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span></span><span class="line here"><span class="ln">2</span>LAYERNAME = &quot;selftest&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-selftest/conf/layer.conf:6</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT_selftest&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span><span class="line here"><span class="ln">6</span>LAYERSERIES_COMPAT_selftest = &quot;garburn&quot;</span><span class="line"><span class="ln">7</span></span><span class="line"><span class="ln">8</span>OE_FRAGMENTS_BUILTIN += &quot; selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-skeleton/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:2</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line here"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:3</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line here"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:4</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line here"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-skeleton/conf/layer.conf:4</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line here"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/bitbake.conf:526</span></div>
+<div class="message">&#39;BB_CACHE_EXTRAVARS&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">523</span># Build utility info.</span><span class="line"><span class="ln">524</span>##################################################################</span><span class="line"><span class="ln">525</span></span><span class="line here"><span class="ln">526</span>BB_CACHE_EXTRAVARS += &quot;RECIPE_HOSTTOOLS&quot;</span><span class="line"><span class="ln">527</span># Directory with symlinks to host tools used by build</span><span class="line"><span class="ln">528</span>HOSTTOOLS_DIR = &quot;$&#123;TMPDIR&#125;/hosttools&quot;</span><span class="line"><span class="ln">529</span>RECIPE_HOSTTOOLS_DIR = &quot;$&#123;WORKDIR&#125;/recipe-hosttools&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;oe-core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;oe-core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:7</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span></span><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:8</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:8</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:10</span></div>
+<div class="message">LAYER_PASSTHROUGH_VARS_PREFIXES should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span><span class="line"><span class="ln">12</span>    PREFERRED_RPROVIDER \</span><span class="line"><span class="ln">13</span>    PREFERRED_PROVIDER \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:10</span></div>
+<div class="message">&#39;LAYER_PASSTHROUGH_VARS_PREFIXES&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span><span class="line"><span class="ln">12</span>    PREFERRED_RPROVIDER \</span><span class="line"><span class="ln">13</span>    PREFERRED_PROVIDER \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:26</span></div>
+<div class="message">BBLAYERS_LAYERINDEX_NAME_oe-core should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">23</span>    DISTRO_FEATURES_FILTER_NATIVESDK \</span><span class="line"><span class="ln">24</span>&quot;</span><span class="line"><span class="ln">25</span></span><span class="line here"><span class="ln">26</span>BBLAYERS_LAYERINDEX_NAME_oe-core = &quot;openembedded-core&quot;</span><span class="line"><span class="ln">27</span></span><span class="line"><span class="ln">28</span># opkg-utils is for update-alternatives :(</span><span class="line"><span class="ln">29</span>SIGGEN_EXCLUDERECIPES_ABISAFE += &quot; \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:26</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_oe-core&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">23</span>    DISTRO_FEATURES_FILTER_NATIVESDK \</span><span class="line"><span class="ln">24</span>&quot;</span><span class="line"><span class="ln">25</span></span><span class="line here"><span class="ln">26</span>BBLAYERS_LAYERINDEX_NAME_oe-core = &quot;openembedded-core&quot;</span><span class="line"><span class="ln">27</span></span><span class="line"><span class="ln">28</span># opkg-utils is for update-alternatives :(</span><span class="line"><span class="ln">29</span>SIGGEN_EXCLUDERECIPES_ABISAFE += &quot; \</span></pre>
+</div>
+<details class="style"><summary>Show 19 style findings</summary>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span></span><span class="line here"><span class="ln">2</span>LAYERNAME = &quot;selftest&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-skeleton/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-skeleton/conf/layer.conf:2</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line here"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-skeleton/conf/layer.conf:3</span></div>
+<div class="message">Variable &#39;LAYERDEPENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line here"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-skeleton/conf/layer.conf:4</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line here"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;oe-core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/conf/layer.conf:7</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span></span><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/conf/layer.conf:8</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/conf/layer.conf:10</span></div>
+<div class="message">Variable &#39;LAYER_PASSTHROUGH_VARS_PREFIXES&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span><span class="line"><span class="ln">12</span>    PREFERRED_RPROVIDER \</span><span class="line"><span class="ln">13</span>    PREFERRED_PROVIDER \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/conf/layer.conf:26</span></div>
+<div class="message">Variable &#39;BBLAYERS_LAYERINDEX_NAME_oe-core&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">23</span>    DISTRO_FEATURES_FILTER_NATIVESDK \</span><span class="line"><span class="ln">24</span>&quot;</span><span class="line"><span class="ln">25</span></span><span class="line here"><span class="ln">26</span>BBLAYERS_LAYERINDEX_NAME_oe-core = &quot;openembedded-core&quot;</span><span class="line"><span class="ln">27</span></span><span class="line"><span class="ln">28</span># opkg-utils is for update-alternatives :(</span><span class="line"><span class="ln">29</span>SIGGEN_EXCLUDERECIPES_ABISAFE += &quot; \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:393</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">390</span># FILESPATH is set in base.bbclass</span><span class="line"><span class="ln">391</span>#FILESPATH = &quot;$&#123;FILE_DIRNAME&#125;/$&#123;PF&#125;:$&#123;FILE_DIRNAME&#125;/$&#123;P&#125;:$&#123;FILE_DIRNAME&#125;/$&#123;PN&#125;:$&#123;FILE_DIRNAME&#125;/$&#123;BP&#125;:$&#123;FILE_DIRNAME&#125;/$&#123;BPN&#125;:$&#123;FILE_DIRNAME&#125;/files:$&#123;FILE_DIRNAME&#125;&quot;</span><span class="line"><span class="ln">392</span># This default was only used for checking</span><span class="line here"><span class="ln">393</span>FILESEXTRAPATHS ?= &quot;__default:&quot;</span><span class="line"><span class="ln">394</span></span><span class="line"><span class="ln">395</span># The default list of fs-perms files to process.  If the list is empty only</span><span class="line"><span class="ln">396</span># the builtin definitions will be used.  Builtin definitions included:</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:545</span></div>
+<div class="message">HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">542</span>&quot;</span><span class="line"><span class="ln">543</span></span><span class="line"><span class="ln">544</span># Link to these if present</span><span class="line here"><span class="ln">545</span>HOSTTOOLS_NONFATAL += &quot;gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat sudo&quot;</span><span class="line"><span class="ln">546</span></span><span class="line"><span class="ln">547</span>CCACHE ??= &quot;&quot;</span><span class="line"><span class="ln">548</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:791</span></div>
+<div class="message">MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">788</span>LIBCOVERRIDE ?= &quot;&quot;</span><span class="line"><span class="ln">789</span>CLASSOVERRIDE ?= &quot;class-target&quot;</span><span class="line"><span class="ln">790</span>DISTROOVERRIDES ?= &quot;$&#123;@d.getVar(&#39;DISTRO&#39;) or &#39;&#39;&#125;&quot;</span><span class="line here"><span class="ln">791</span>MACHINEOVERRIDES ?= &quot;$&#123;MACHINE&#125;&quot;</span><span class="line"><span class="ln">792</span></span><span class="line"><span class="ln">793</span>FILESOVERRIDES = &quot;$&#123;TRANSLATED_TARGET_ARCH&#125;:$&#123;MACHINEOVERRIDES&#125;:$&#123;DISTROOVERRIDES&#125;&quot;</span><span class="line"><span class="ln">794</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:882</span></div>
+<div class="message">MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">879</span># Machine properties and packagegroup-base stuff</span><span class="line"><span class="ln">880</span>##################################################################</span><span class="line"><span class="ln">881</span></span><span class="line here"><span class="ln">882</span>MACHINE_FEATURES:append = &quot; $&#123;@oe.utils.filter_default_features(&#39;MACHINE_FEATURES&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">883</span>SDK_MACHINE_FEATURES ?= &quot;&quot;</span><span class="line"><span class="ln">884</span>SDK_FEATURES ?= &quot;&quot;</span><span class="line"><span class="ln">885</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:891</span></div>
+<div class="message">MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">888</span>DISTRO_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line"><span class="ln">889</span>DISTRO_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">890</span>MACHINE_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line here"><span class="ln">891</span>MACHINE_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">892</span>MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line"><span class="ln">893</span>MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">894</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:892</span></div>
+<div class="message">MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">889</span>DISTRO_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">890</span>MACHINE_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line"><span class="ln">891</span>MACHINE_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line here"><span class="ln">892</span>MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line"><span class="ln">893</span>MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">894</span></span><span class="line"><span class="ln">895</span>EXTRA_IMAGE_FEATURES ??= &quot;&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:893</span></div>
+<div class="message">MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-lDWbUf/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/bitbake.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/sanity.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/documentation.conf,/tmp/bodnuti-lDWbUf/tree/meta/conf/abi_version.conf,/tmp/.tmp6INkVm/bodnuti-stub5_1.0.bb,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-lDWbUf/tree/meta/conf/licenses.conf</div>
+<pre class="excerpt"><span class="line"><span class="ln">890</span>MACHINE_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line"><span class="ln">891</span>MACHINE_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">892</span>MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= &quot;&quot;</span><span class="line here"><span class="ln">893</span>MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= &quot;&quot;</span><span class="line"><span class="ln">894</span></span><span class="line"><span class="ln">895</span>EXTRA_IMAGE_FEATURES ??= &quot;&quot;</span><span class="line"><span class="ln">896</span>IMAGE_FEATURES += &quot;$&#123;EXTRA_IMAGE_FEATURES&#125;&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta-selftest/conf/layer.conf:8</span></div>
+<div class="message">Space at the beginning of the var is not needed</div>
+<pre class="excerpt"><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>LAYERSERIES_COMPAT_selftest = &quot;garburn&quot;</span><span class="line"><span class="ln">7</span></span><span class="line here"><span class="ln">8</span>OE_FRAGMENTS_BUILTIN += &quot; selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta/conf/layer.conf:57</span></div>
+<div class="message">Space at the beginning of the var is not needed</div>
+<pre class="excerpt"><span class="line"><span class="ln">54</span>  os-release \</span><span class="line"><span class="ln">55</span>&quot;</span><span class="line"><span class="ln">56</span></span><span class="line here"><span class="ln">57</span>SIGGEN_EXCLUDE_SAFE_RECIPE_DEPS += &quot; \</span><span class="line"><span class="ln">58</span>  *-&gt;patch-native \</span><span class="line"><span class="ln">59</span>  *-&gt;quilt-native \</span><span class="line"><span class="ln">60</span>  *-&gt;subversion-native \</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-7-richard.purdie@linuxfoundation.org/">[PATCH 07/16] documentation.conf: Update layer variables for new layer handling</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:83</span></div>
+<div class="message">line is 209 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">80</span>BB_GENERATE_MIRROR_TARBALLS[doc] = &quot;Causes tarballs of the Git repositories to be placed in the DL_DIR directory.&quot;</span><span class="line"><span class="ln">81</span>BB_NUMBER_THREADS[doc] = &quot;The maximum number of tasks BitBake should run in parallel at any one time. A good rule of thumb is to set this variable to twice the number of cores.&quot;</span><span class="line"><span class="ln">82</span>BBCLASSEXTEND[doc] = &quot;Allows you to extend a recipe so that it builds variants of the software. Common variants for recipes are &#39;native&#39;, &#39;cross&#39;, &#39;nativesdk&#39; and multilibs.&quot;</span><span class="line here"><span class="ln">83</span>BBFILES[doc] = &quot;List of recipe files used by BitBake to build software. This is constructed automatically by BitBake from the recipes* directories of the configured layers and should not be set in lay</span><span class="line"><span class="ln">84</span>BBINCLUDELOGS[doc] = &quot;Variable that controls how BitBake displays logs on build failure.&quot;</span><span class="line"><span class="ln">85</span>BBINCLUDELOGS_LINES[doc] = &quot;Amount of log lines printed on failure.&quot;</span><span class="line"><span class="ln">86</span>BBLAYERS[doc] = &quot;Lists the layers to enable during the build. This variable is defined in the bblayers.conf configuration file.&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:88</span></div>
+<div class="message">line is 263 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">85</span>BBINCLUDELOGS_LINES[doc] = &quot;Amount of log lines printed on failure.&quot;</span><span class="line"><span class="ln">86</span>BBLAYERS[doc] = &quot;Lists the layers to enable during the build. This variable is defined in the bblayers.conf configuration file.&quot;</span><span class="line"><span class="ln">87</span>BBMASK[doc] = &quot;Prevents BitBake from processing specific recipes or recipe append files.&quot;</span><span class="line here"><span class="ln">88</span>BBPATH[doc] = &quot;Used by BitBake to locate .bbclass and configuration files. This variable is analogous to the PATH variable. It is constructed automatically by BitBake from the configured layers, order</span><span class="line"><span class="ln">89</span>BBSERVER[doc] = &quot;Points to the server that runs memory-resident BitBake.&quot;</span><span class="line"><span class="ln">90</span>BINCONFIG_GLOB[doc] = &quot;When inheriting binconfig.bbclass from a recipe, this variable specifies a wildcard for configuration scripts that need editing.&quot;</span><span class="line"><span class="ln">91</span>BP[doc] = &quot;The base recipe name and version but without any special recipe name suffix (i.e. -native, lib64-, and so forth). BP is comprised of $&#123;BPN&#125;-$&#123;PV&#125;&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:250</span></div>
+<div class="message">line is 284 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">247</span></span><span class="line"><span class="ln">248</span>#L</span><span class="line"><span class="ln">249</span></span><span class="line here"><span class="ln">250</span>LAYERDEPENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers</span><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:251</span></div>
+<div class="message">line is 209 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">248</span>#L</span><span class="line"><span class="ln">249</span></span><span class="line"><span class="ln">250</span>LAYERDEPENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers</span><span class="line here"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:252</span></div>
+<div class="message">line is 207 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">249</span></span><span class="line"><span class="ln">250</span>LAYERDEPENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers</span><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line here"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">255</span>LAYERVERSION[doc] = &quot;Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file.&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/documentation.conf:252</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">249</span></span><span class="line"><span class="ln">250</span>LAYERDEPENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers</span><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line here"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">255</span>LAYERVERSION[doc] = &quot;Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file.&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell</code> <span class="where">meta/conf/documentation.conf:253</span></div>
+<div class="message">&#39;LAYERRECOMMENDS&#39; is unknown, maybe you meant &#39;RRECOMMENDS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">250</span>LAYERDEPENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers</span><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line here"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">255</span>LAYERVERSION[doc] = &quot;Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">256</span>LEAD_SONAME[doc] = &quot;Specifies the lead (or primary) compiled library file (.so) that the debian class applies its naming policy to given a recipe that packages multiple libraries.&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/documentation.conf:254</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line here"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">255</span>LAYERVERSION[doc] = &quot;Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">256</span>LEAD_SONAME[doc] = &quot;Specifies the lead (or primary) compiled library file (.so) that the debian class applies its naming policy to given a recipe that packages multiple libraries.&quot;</span><span class="line"><span class="ln">257</span>LIC_FILES_CHKSUM[doc] = &quot;Checksums of the license text in the recipe source code.&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-8-richard.purdie@linuxfoundation.org/">[PATCH 08/16] configfragments: Switch to use layerdata</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-9-richard.purdie@linuxfoundation.org/">[PATCH 09/16] devtool: Update to match layer.conf changes from bitbake</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-10-richard.purdie@linuxfoundation.org/">[PATCH 10/16] devtool: Prefer workspace recipes now layer priorities are gone</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">scripts/lib/devtool/upgrade.py:29</span></div>
+<div class="message">line is 207 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">26</span></span><span class="line"><span class="ln">27</span>import oe.recipeutils</span><span class="line"><span class="ln">28</span>from devtool import standard</span><span class="line here"><span class="ln">29</span>from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version, get_workspace_appends_dir, WORKSPACE_PREFERENC</span><span class="line"><span class="ln">30</span></span><span class="line"><span class="ln">31</span>logger = logging.getLogger(&#39;devtool&#39;)</span><span class="line"><span class="ln">32</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-11-richard.purdie@linuxfoundation.org/">[PATCH 11/16] bitbake-layers: Update to match new layer format</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-12-richard.purdie@linuxfoundation.org/">[PATCH 12/16] oeqa: Update test layers for the new layer.conf format</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-13-richard.purdie@linuxfoundation.org/">[PATCH 13/16] oeqa/selftest/devtool: Don&#39;t nest the temp layer around the OE-Core copy</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-14-richard.purdie@linuxfoundation.org/">[PATCH 14/16] recipetool: Fix temporary fetch recipe location after layer.conf changes</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-15-richard.purdie@linuxfoundation.org/">[PATCH 15/16] lib/oe/recipeutils: Find recipe and bbappend locations from layer structure</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-16-richard.purdie@linuxfoundation.org/">[PATCH 16/16] checklayer: Update for layer format changes and removal of collections</a></h3>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: Unable to parse /bitbake/lib/bb/parse/__init__.py</div>
+</div>
+<p class="muted">patchtest: 160 pass, 0 fail, 80 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 17:20 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

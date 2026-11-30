@@ -1,15 +1,23 @@
 bodnuti: [RFC PATCH 0/3] Auto-generated Python dependencies
 base: 39019629a4ad
 
-not checked
+[RFC PATCH 1/3] pypi: add provides for the pypi package name
 
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+  ERROR   patchtest test_mbox.test_signed_off_by_presence
+      Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s"
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+[RFC PATCH 2/3] classes: add pydeps class
 
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+  ERROR   patchtest test_mbox.test_signed_off_by_presence
+      Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s"
 
-0 findings: 0 errors, 0 warnings, 0 info
+[RFC PATCH 3/3] license-expression: use class
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+  ERROR   patchtest test_mbox.test_signed_off_by_presence
+      Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s"
+
+patchtest: 26 pass, 4 fail, 15 skip
+4 findings: 4 errors, 0 warnings, 0 info
