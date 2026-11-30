@@ -23,12 +23,5 @@ base: 39019629a4ad
       40 | # Should be API compatible with libav (which was a fork of ffmpeg)
       41 | PROVIDES = "libav"
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
+patchtest: 10 pass, 0 fail, 5 skip
 2 findings: 2 errors, 0 warnings, 0 info

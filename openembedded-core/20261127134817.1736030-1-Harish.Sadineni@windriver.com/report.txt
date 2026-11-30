@@ -1,50 +1,15 @@
 bodnuti: [PATCH 1/2] gcc: Fix for CVE-2026-114691
 base: 39019629a4ad
 
+[PATCH 2/2] gcc: Fix for CVE-2026-115455
+
+  ERROR   patchtest test_patch.test_cve_tag_format
+      Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
+
 style
 
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:9
-      Variable 'BINV' is set by 'gcc-16.2.inc,gcc-common.inc'
-       6 | 
-       7 | # BINV should be incremented to a revision after a minor gcc release
-       8 | 
-    >  9 | BINV = "16.2.0"
-      10 | 
-      11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
-      12 | 
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:84
-      Variable 'UNPACKDIR' is set by 'gcc-16.2.inc,gcc-common.inc'
-      81 | 	   file://0030-CVE-2026-115455.patch \
-      82 | "
-      83 | 
-    > 84 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-      85 | S = "${UNPACKDIR}/${SOURCEDIR}"
-      86 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
-      87 | 
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:85
-      Variable 'S' is set by 'gcc-16.2.inc,gcc-common.inc'
-      82 | "
-      83 | 
-      84 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-    > 85 | S = "${UNPACKDIR}/${SOURCEDIR}"
-      86 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
-      87 | 
-      88 | # Language Overrides
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:86
-      Variable 'B' is set by 'gcc-16.2.inc,autotools.bbclass'
-      83 | 
-      84 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-      85 | S = "${UNPACKDIR}/${SOURCEDIR}"
-    > 86 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
-      87 | 
-      88 | # Language Overrides
-      89 | FORTRAN ?= ""
-
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-FvUGKH/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-FvUGKH/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-FvUGKH/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-FvUGKH/tree/meta/classes-recipe/texinfo.bbclass,/tmp/.tmp7zSiRl/bodnuti-stub0_1.0.bb,/tmp/bodnuti-FvUGKH/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-FvUGKH/tree/meta/classes-recipe/autotools.bbclass
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-dicAQr/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-dicAQr/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-dicAQr/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpgLyFDg/bodnuti-stub0_1.0.bb
        8 | 
        9 | BINV = "16.2.0"
       10 | 
@@ -73,9 +38,5 @@ style
       83 | 
       84 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
-
-0 findings: 0 errors, 0 warnings, 0 info (7 style, not counted)
+patchtest: 25 pass, 1 fail, 4 skip
+1 findings: 1 errors, 0 warnings, 0 info (3 style, not counted)
