@@ -1,0 +1,188 @@
+bodnuti: [meta-oe][PATCH 00/72] Upgrades, tip updates, removals and build fixes
+base: 007067ebd8de
+
+[meta-oe][PATCH 03/72] ttf-noto-emoji: upgrade 2.051 -> 2.057
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb:6
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      3 | SUMMARY = "Google noto emoji font pack"
+      4 | HOMEPAGE = "https://github.com/googlefonts/noto-emoji"
+      5 | LICENSE = "OFL-1.1"
+    > 6 | LIC_FILES_CHKSUM = "file://2D/fonts/LICENSE;md5=55719faa0112708e946b820b24b14097"
+      7 | 
+      8 | SRC_URI = "git://github.com/googlefonts/noto-emoji;branch=main;protocol=https;lfs=0;tag=v2026-09-24-unicode18_0"
+      9 | SRCREV = "e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e"
+
+[meta-oe][PATCH 04/72] ttf-droid: Remove the recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-graphics/ttf-fonts/ttf-droid_git.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+[meta-oe][PATCH 05/72] ctapi-common: Remove the recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+[meta-oe][PATCH 59/72] qad: Update to latest tip on main
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/qad/qad_git.bb:11
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       8 | LICENSE = "GPL-2.0-or-later AND MIT"
+       9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=402cce7fbcb6ea9ab5a0378dd7f40806 \
+      10 |                     file://openqa/COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+    > 11 |                     file://src/cjson/LICENSE;md5=218947f77e8cb8e2fa02918dc41c50d0 \
+      12 |                    "
+      13 | SRC_URI = "git://gitlab.com/CodethinkLabs/qad/qad;branch=main;protocol=https;name=qad \
+      14 |            git://github.com/DaveGamble/cJSON.git;branch=master;protocol=https;name=cjson;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/src/cjson \
+
+[meta-oe][PATCH 61/72] syzkaller: Update to latest tip on master
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-test/syzkaller/syzkaller-licenses.inc:10
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       7 | LICENSE += "AND Apache-2.0 AND BSD-3-Clause AND ISC AND MIT"
+       8 | 
+       9 | LIC_FILES_CHKSUM += "\
+    > 10 |     file://pkg/mod/cel.dev/expr@v0.25.2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      11 |     file://pkg/mod/cloud.google.com/go/auth/oauth2adapt@v0.3.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      12 |     file://pkg/mod/cloud.google.com/go/auth@v0.24.1-0.20261001053825-dbc26066f70a/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      13 |     file://pkg/mod/cloud.google.com/go/compute/metadata@v0.10.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+
+[meta-oe][PATCH 64/72] edid-decode: Remove in favor of the copy in v4l-utils
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-multimedia/v4l2apps/v4l-utils_1.32.0.bb:6
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      3 | LICENSE = "GPL-2.0-only AND LGPL-2.1-only AND MIT"
+      4 | LICENSE:edid-decode = "MIT"
+      5 | LIC_FILES_CHKSUM = "file://COPYING;md5=0ebceacbd7029b5e7051e9f529542b7c \
+    > 6 |                     file://COPYING.libv4l;md5=88b8889c2c4329d4cf18ce5895e64c16 \
+      7 |                     file://utils/edid-decode/LICENSE;md5=de537142868e19a8ec361b70bd96aa8c"
+      8 | PROVIDES = "libv4l media-ctl"
+      9 | 
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-support/edid-decode/edid-decode_git.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+[meta-oe][PATCH 65/72] minio: Build the server from the PGSTY silo fork
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-extended/minio/minio-licenses.inc:7
+      line is 222 characters long; patchtest fails a patch that adds a line over 200
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | LICENSE += "AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND CC0-1.0 AND EPL-2.0 AND ISC AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND 
+       8 | 
+       9 | LIC_FILES_CHKSUM += "\
+      10 |     file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-licenses.inc:9
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       6 | 
+       7 | LICENSE += "AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND CC0-1.0 AND EPL-2.0 AND ISC AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND 
+       8 | 
+    >  9 | LIC_FILES_CHKSUM += "\
+      10 |     file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \
+      11 |     file://pkg/mod/aead.dev/minisign@v0.3.0/LICENSE;md5=dc2090b454a6572cd35920c952f1f18c;spdx=MIT \
+      12 |     file://pkg/mod/aead.dev/mtls@v0.4.0/LICENSE;md5=c446a1e15f69fd9149c22181d1c1e8a9;spdx=MIT \
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:9
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       6 | SECTION = "net"
+       7 | 
+       8 | LICENSE = "AGPL-3.0-or-later"
+    >  9 | LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
+      10 | require ${BPN}-licenses.inc
+      11 | 
+      12 | RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio_git.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+[meta-oe][PATCH 66/72] minio-client: Add recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-client-licenses.inc:9
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       6 | 
+       7 | LICENSE += "AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND MPL-2.0 AND Unlicense"
+       8 | 
+    >  9 | LIC_FILES_CHKSUM += "\
+      10 |     file://pkg/mod/github.com/!vivid!cortex/ewma@v1.2.0/LICENSE;md5=02f9c958f7269e29e5a7bcb918fce9d5;spdx=MIT \
+      11 |     file://pkg/mod/github.com/acarl005/stripansi@v0.0.0-20180116102854-5a71ef0e047d/LICENSE;md5=79b5f699d6d4dacfd73b90d3d02967b6;spdx=MIT \
+      12 |     file://pkg/mod/github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE;md5=1a0d772267e294ecc2591f71600b31be;spdx=MIT \
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:9
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       6 | SECTION = "net"
+       7 | 
+       8 | LICENSE = "AGPL-3.0-or-later"
+    >  9 | LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
+      10 | require ${BPN}-licenses.inc
+      11 | 
+      12 | RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
+
+[meta-oe][PATCH 67/72] vulkan-cts: upgrade 1.4.5.2 -> 1.4.7.1
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:19
+      line is 211 characters long; patchtest fails a patch that adds a line over 200
+      16 |     git://github.com/KhronosGroup/glslang.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/glslang/src;rev=2ff6f609379ce43c4291c732cf6a19dd2461a680 \
+      17 |     git://github.com/KhronosGroup/SPIRV-Headers.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/spirv-headers/src;rev=cb42dec3830d3ac67fa449ecdc0c0f73d5e74498 \
+      18 |     git://github.com/KhronosGroup/Vulkan-Docs.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/vulkan-docs/src;rev=01aaacd99480487bf63830959513c5ca8ceb996d \
+    > 19 |     git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/vulkan-validationlayers/src;rev=1a06355117c974d9d8034e27e08e45f
+      20 |     git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \
+      21 |     git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \
+      22 |     git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:23
+      line is 205 characters long; patchtest fails a patch that adds a line over 200
+      20 |     git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \
+      21 |     git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \
+      22 |     git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \
+    > 23 |     git://github.com/KhronosGroup/Vulkan-Video-Samples.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/vulkan-video-samples/src;rev=a193f6496760d69afcd39eab4ae63bf32ec8b
+      24 |     git://github.com/Igalia/video_generator.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/video_generator/src;rev=fc9c40136a8ca36706f138b9e3d67a0cbac25767 \
+      25 | "
+
+[meta-oe][PATCH 70/72] libflux: Add recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:9
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       6 | SECTION = "libs"
+       7 | 
+       8 | LICENSE = "MIT"
+    >  9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=f39a8d10930fb37bd59adabb3b9d0bd6"
+      10 | 
+      11 | SRC_URI = "git://github.com/influxdata/flux.git;protocol=https;branch=master;tag=v${PV}"
+      12 | SRCREV = "b03b6bce7c27b8accc0cd00b12e32439a8fe19c3"
+
+[meta-oe][PATCH 71/72] influxdb: upgrade 1.8.10 -> 1.13.2
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:7
+      line is 221 characters long; patchtest fails a patch that adds a line over 200
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | LICENSE += "AND Apache-2.0 AND Apache-2.0-with-LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND NCSA AND OpenSSL AND SSLeay-standalone AND ZPL-2
+       8 | 
+       9 | LIC_FILES_CHKSUM += "\
+      10 |     file://pkg/mod/cel.dev/expr@v0.25.1/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:10
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       7 | LICENSE += "AND Apache-2.0 AND Apache-2.0-with-LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND NCSA AND OpenSSL AND SSLeay-standalone AND ZPL-2
+       8 | 
+       9 | LIC_FILES_CHKSUM += "\
+    > 10 |     file://pkg/mod/cel.dev/expr@v0.25.1/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      11 |     file://pkg/mod/cloud.google.com/go/auth/oauth2adapt@v0.2.8/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      12 |     file://pkg/mod/cloud.google.com/go/auth@v0.16.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      13 |     file://pkg/mod/cloud.google.com/go/bigquery@v1.66.2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:31
+      line is 251 characters long; patchtest fails a patch that adds a line over 200
+      28 |     file://pkg/mod/github.com/!d!a!t!a-!d!o!g/go-sqlmock@v1.4.1/LICENSE;md5=bfa71b5b612d2900de8c57a5eda393ac;spdx=BSD-3-Clause \
+      29 |     file://pkg/mod/github.com/!s!a!p/go-hdb@v1.15.2/LICENSE.md;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
+      30 |     file://pkg/mod/github.com/andreyvit/diff@v0.0.0-20170406064948-c7f18ee00883/LICENSE;md5=574c6c227bafcff755eb1531139e6702;spdx=MIT \
+    > 31 |     file://pkg/mod/github.com/apache/arrow/go/v15@v15.0.2/LICENSE.txt;md5=9046099156f93a7f0ac340571476a58b;spdx=Apache-2.0+AND+BSD-2-Clause+AND+BSD-3-Clause+AND+BSL-1.0+AND+MIT+AND+NCSA+AND+OpenSSL+AN
+      32 |     file://pkg/mod/github.com/apache/arrow-go/v18@v18.4.0/LICENSE.txt;md5=6809686fee171a5b91c0fa6a6600ff14;spdx=Apache-2.0+AND+Apache-2.0-with-LLVM-exception+AND+BSD-3-Clause+AND+MIT \
+      33 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.6.2/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+      34 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/config@v1.32.12/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
+
+patchtest: 657 pass, 0 fail, 423 skip
+19 findings: 19 errors, 0 warnings, 0 info

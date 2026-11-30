@@ -1,5 +1,9 @@
 bodnuti: [PATCH 01/18] python3: fix packaging of libdir/python3.15/config/
-base: 762c4cfa7c48
+base: c88df9d0ef9b
 
-patchtest: 180 pass, 0 fail, 90 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach c88df9d0ef9b1418d96fea347475c331e54d5dd0 failed: fatal: unable to read tree (c88df9d0ef9b1418d96fea347475c331e54d5dd0)
+
 0 findings: 0 errors, 0 warnings, 0 info

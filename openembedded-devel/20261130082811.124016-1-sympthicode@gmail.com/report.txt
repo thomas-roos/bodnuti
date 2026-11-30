@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][wrynose][PATCH 0/2] gpsd: backport upgrade to 3.28
+base: c0fcd7cca376
+
+patchtest: 18 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info

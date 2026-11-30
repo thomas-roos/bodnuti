@@ -1,5 +1,5 @@
 bodnuti: [OE-core][PATCH 0/6 v2] add hyperfine recipe, improve ptest-cargo.bbclass
-base: 762c4cfa7c48
+base: 2c6f137c23b7
 
 [OE-core][PATCH 1/6 v2] hyperfine: add recipe
 
@@ -73,8 +73,10 @@ style
 
 not checked
 
+  patchtest
+      git checkout --quiet --detach 2c6f137c23b702e681f0a3f5c5da5ae3c0697f26 failed: fatal: unable to read tree (2c6f137c23b702e681f0a3f5c5da5ae3c0697f26)
+
   shellcheck
       shellcheck could not parse meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb at line 22: Couldn't parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked
 
-patchtest: 63 pass, 0 fail, 27 skip
 3 findings: 1 errors, 1 warnings, 1 info (4 style, not counted)

@@ -1,5 +1,21 @@
 bodnuti: [blacksail][PATCH v2 0/4] curl: fix High scored CVEs
 base: 5b458838c126
 
-patchtest: 52 pass, 0 fail, 8 skip
-0 findings: 0 errors, 0 warnings, 0 info
+[blacksail][PATCH v2 1/4] curl: fix CVE-2026-87865
+
+  WARNING bodnuti bodnuti.metadata.backport-hash  meta/recipes-support/curl/curl/CVE-2026-87865.patch:19
+      the Backport URL's commit hash has 29 hexadecimal digits, not 40: it looks cut off
+      16 | Closes #22874
+      17 | 
+      18 | CVE: CVE-2026-87865
+    > 19 | Upstream-Status: Backport [https://github.com/curl/curl/commit/323c184b6bdf5b1988a10c0a61560]
+      20 | 
+      21 | Signed-off-by: João Marcos Costa <joaomarcos.costa@bootlin.com>
+      22 | ---
+
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
+1 findings: 0 errors, 1 warnings, 0 info

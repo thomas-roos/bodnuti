@@ -1,0 +1,9 @@
+bodnuti: [poky][scarthgap][PATCH] python3-urllib3: fix CVE-2025-50182
+base: d521a7d8364f
+
+not checked
+
+  patchtest
+      git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)
+
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,5 +1,9 @@
 bodnuti: [PATCH 0/3] Upgrades on 25yh November
-base: 762c4cfa7c48
+base: 563a78c63a6a
 
-patchtest: 30 pass, 0 fail, 15 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 563a78c63a6aa8f9e7f2b68bd876e7b730fa12fd failed: fatal: unable to read tree (563a78c63a6aa8f9e7f2b68bd876e7b730fa12fd)
+
 0 findings: 0 errors, 0 warnings, 0 info

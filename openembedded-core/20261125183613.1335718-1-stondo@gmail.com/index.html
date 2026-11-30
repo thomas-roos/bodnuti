@@ -84,19 +84,11 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-1-stondo@gmail.com/">lore</a></dd>
 <dt>Author</dt><dd>Stefano Tondo</dd>
 <dt>Last message</dt><dd>2026-11-25 18:36</dd>
-<dt>Result</dt><dd><span class="warn">1 finding</span> <span class="muted">· 2 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>762c4cfa7c48</code></dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-2-stondo@gmail.com/">[PATCH v4 1/4] spdx30: Take name, version and PURL of downloads from the fetcher</a></h3>
-<details class="style model"><summary title="9509 tokens read, 988 written; confidence medium; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">9509 tokens read, 988 written; confidence medium; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no escalation_model; prompt v2</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/lib/oe/spdx30_tasks.py:473</span></div>
-<div class="message">set_package_identity() calls fd.method.package_identity(fd, d) unconditionally for every download file. This API is stated to live in bitbake (&quot;This needs package_identity() in bitbake&quot;), but no corresponding bitbake change is part of this patch. With a bitbake that does not yet provide FetchMethod.package_identity (including on the base FetchMethod used by git, local, http, etc.), every do_create_spdx run raises AttributeError and the SPDX tasks fail for all recipes, not just crate/gomod/npm do</div>
-</div>
-</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-3-stondo@gmail.com/">[PATCH v4 2/4] spdx30: Record the lifecycle scope of dependencies</a></h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/classes-recipe/cargo.bbclass:54</span></div>
@@ -115,37 +107,15 @@
 <pre class="excerpt"><span class="line"><span class="ln">33</span># feature uses it on the target.</span><span class="line"><span class="ln">34</span>CARGO_METADATA_FILE = &quot;$&#123;WORKDIR&#125;/cargo-metadata.json&quot;</span><span class="line"><span class="ln">35</span></span><span class="line here"><span class="ln">36</span>do_cargo_metadata () &#123;</span><span class="line"><span class="ln">37</span>	rm -f &quot;$&#123;CARGO_METADATA_FILE&#125;&quot;</span><span class="line"><span class="ln">38</span>	# Some recipes inherit cargo without being a cargo project</span><span class="line"><span class="ln">39</span>	if [ ! -f &quot;$&#123;CARGO_MANIFEST_PATH&#125;&quot; ]; then</span></pre>
 </div>
 </details>
-<details class="style model"><summary title="16351 tokens read, 1855 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/cargo.bbclass): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 3 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">16351 tokens read, 1855 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/cargo.bbclass): no escalation_model; prompt v2</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes-recipe/cargo.bbclass:47</span></div>
-<div class="message">cargo.bbclass: do_cargo_metadata filters the dependency graph with --filter-platform &quot;$&#123;RUST_HOST_SYS&#125;&quot;, which is the build-host Rust triple, not the target triple. Recipes inheriting cargo build for the target, so the graph is computed for the host platform: crates that are only used on the target can be dropped from the graph and then wrongly annotated as &#39;fetched but not used on the target&#39;, and host-only crates can be kept. The filter should use the target triple (RUST_TARGET_SYS).</div>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oe/rust.py:55</span></div>
-<div class="message">oe/rust.py: get_cargo_scopes expands a non-member package&#39;s dependencies only the first time it is visited, so if a crate is first reached as a build (or test) dependency and later reached as a runtime dependency, the rank check makes it &#39;continue&#39; and its transitive dependencies are never re-walked with the runtime scope. They keep the lower scope (or are missing entirely), so the SPDX output understates runtime dependencies. The scope of the package itself is also never upgraded, since the &#39;co</div>
-</div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/classes/create-spdx-3.0.bbclass:297</span></div>
-<div class="message">create-spdx-3.0.bbclass: do_create_spdx[vardeps] is a list of variable names, but SPDX_DEPENDENCY_SCOPE_FUNCS contains dotted Python function names such as &#39;oe.rust.cargo_dependency_scopes&#39;. No variable with that name exists, so bitbake records a dependency on nothing and the do_create_spdx task hash does not change when the implementation in meta/lib/oe/rust.py changes, despite the comment claiming this makes bitbake find the functions. The function code should instead be added to the task&#39;s fi</div>
-</div>
-</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-4-stondo@gmail.com/">[PATCH v4 3/4] spdx30: Add the PURLs of the source downloads to the output packages</a></h3>
-<details class="style model"><summary title="7474 tokens read, 1564 written; confidence high; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">7474 tokens read, 1564 written; confidence high; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no escalation_model; prompt v2</p>
-<p class="muted">No findings.</p>
-</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-5-stondo@gmail.com/">[PATCH v4 4/4] oeqa/selftest: spdx: Test crate identity, scope and output PURLs</a></h3>
-<details class="style model"><summary title="8585 tokens read, 1285 written; confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">8585 tokens read, 1285 written; confidence high; prompt v2</p>
-<p class="muted">No findings.</p>
-</details>
-<p class="muted">patchtest: 40 pass, 0 fail, 20 skip</p>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
+</div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 06:06 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 14:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

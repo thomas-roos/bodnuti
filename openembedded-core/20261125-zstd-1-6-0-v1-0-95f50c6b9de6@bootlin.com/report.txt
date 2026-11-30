@@ -1,5 +1,5 @@
 bodnuti: [PATCH 0/2] zstd: upgrade 1.5.7 -> 1.6.0 and PACKAGECONFIG update
-base: 762c4cfa7c48
+base: b2064c5e3434
 
 style
 
@@ -10,5 +10,9 @@ style
       88 | # we need coreutils' dd for the cli-tests because busybox's dd doesn't support "status=none"
     > 89 | RDEPENDS:${PN}-ptest += "bash grep less python3-core python3-modules coreutils"
 
-patchtest: 20 pass, 0 fail, 10 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach b2064c5e34340acb1d39b8711484174cdf9bf7c7 failed: fatal: unable to read tree (b2064c5e34340acb1d39b8711484174cdf9bf7c7)
+
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

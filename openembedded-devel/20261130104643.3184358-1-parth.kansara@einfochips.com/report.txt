@@ -1,0 +1,17 @@
+bodnuti: [oe][meta-multimedia][blacksail][PATCH] vlc: Fix for CVE-2017-8312
+base: a0413b03fe80
+
+[oe][meta-multimedia][blacksail][PATCH] vlc: Fix for CVE-2017-8312
+
+  WARNING oelint oelint.vars.mispell  meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb:114
+      'LEAD_SONAME_lib' is unknown, maybe you meant 'LEAD_SONAME'
+      111 | # can be avoided when only the library is installed.
+      112 | PACKAGES =+ "libvlc"
+      113 | 
+    > 114 | LEAD_SONAME_libvlc = "libvlc.so.5"
+      115 | FILES:libvlc = "${libdir}/lib*.so.*"
+      116 | 
+      117 | FILES:${PN} += "\
+
+patchtest: 12 pass, 0 fail, 3 skip
+1 findings: 0 errors, 1 warnings, 0 info

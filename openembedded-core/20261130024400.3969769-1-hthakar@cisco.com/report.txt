@@ -1,0 +1,9 @@
+bodnuti: [OE-core][wrynose][PATCH] libical: fix CVE-2026-111269
+base: 16a03ed6c2db
+
+not checked
+
+  patchtest
+      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
+
+0 findings: 0 errors, 0 warnings, 0 info

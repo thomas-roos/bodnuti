@@ -1,5 +1,9 @@
 bodnuti: [blacksail][PATCH] busybox: patch CVE-2026-136411
 base: 5b458838c126
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
 0 findings: 0 errors, 0 warnings, 0 info

@@ -94,11 +94,13 @@
 <div class="message">Variable &#39;DESCRIPTION&#39; should be set</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Doxygen is the de facto standard tool for generating documentation from annotated C++ sources.&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;http://www.doxygen.org/&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>LICENSE = &quot;GPL-2.0-only&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> In OE-core, bitbake.conf sets `DESCRIPTION ?= &quot;$&#123;SUMMARY&#125;&quot;`, so the absence of an explicit DESCRIPTION is not a functional problem—it is only an oelint style warning. <span class="muted">Fix:</span> Add an explicit DESCRIPTION line (e.g. `DESCRIPTION = &quot;Doxygen is the de facto standard tool for generating documentation from annotated C++ sources.&quot;`), or suppress the oelint check if the SUMMARY-derived default is acceptable.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.summary80chars</code> <span class="where">meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:1</span></div>
 <div class="message">&#39;SUMMARY&#39; should not be longer than 80 characters</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Doxygen is the de facto standard tool for generating documentation from annotated C++ sources.&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;http://www.doxygen.org/&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>LICENSE = &quot;GPL-2.0-only&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The SUMMARY string is 89 characters, exceeding the 80-character limit enforced by oelint for OE recipes. <span class="muted">Fix:</span> Shorten SUMMARY to 80 characters or fewer, e.g. `SUMMARY = &quot;Standard tool for generating documentation from annotated C++ sources.&quot;`</p>
 <details class="style"><summary>Show 4 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.newline.consecutive</code> <span class="where">meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:15</span></div>
@@ -120,6 +122,11 @@
 <div class="message">Variable &#39;SECTION&#39; should be set</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Doxygen is the de facto standard tool for generating documentation from annotated C++ sources.&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;http://www.doxygen.org/&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>LICENSE = &quot;GPL-2.0-only&quot;</span></pre>
 </div>
+</details>
+<details class="style model"><summary title="Took 15 min 1 s; 29889 tokens read, 181 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 15 min 1 s; 29889 tokens read, 181 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-2-alex.kanavin@gmail.com/">[PATCH 2/6] pipewire/wireplumber: move from meta-oe</a></h3>
 <div class="finding sev-error">
@@ -604,6 +611,11 @@
 <pre class="excerpt"><span class="line"><span class="ln">179</span></span><span class="line"><span class="ln">180</span>FILES:$&#123;PN&#125;-ptest += &quot;$&#123;datadir&#125;/wireplumber/scripts/lib/test-utils.lua $&#123;datadir&#125;/wireplumber/scripts/lib/suspend-test-utils.lua $&#123;datadir&#125;/wireplumber/scripts/testlib.lua&quot;</span><span class="line"><span class="ln">181</span>RDEPENDS:$&#123;PN&#125;-ptest += &quot;$&#123;MLPREFIX&#125;pipewire-modules-protocol-native $&#123;PN&#125;-scripts \</span><span class="line here"><span class="ln">182</span>    $&#123;@&#39;dbus&#39; if d.getVar(&#39;WP_DBUS_TESTS&#39;) == &#39;true&#39; else &#39;&#39;&#125; \</span><span class="line"><span class="ln">183</span>&quot;</span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Prompt v5</p>
+<p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-3-alex.kanavin@gmail.com/">[PATCH 3/6] qemu: add a pipewire PACKAGECONFIG</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-4-alex.kanavin@gmail.com/">[PATCH 4/6] packagegroup-core-x11-sato.bb: replace pulseaudio with pipewire</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-5-alex.kanavin@gmail.com/">[PATCH 5/6] default-distrovars.inc: replace pulseaudio with pipewire in DISTRO_FEATURES</a></h3>
@@ -617,7 +629,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-6-alex.kanavin@gmail.com/">[PATCH 6/6] pulseaudio: remove the recipe</a></h3>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 06:06 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 14:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

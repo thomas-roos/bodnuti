@@ -1,5 +1,5 @@
 bodnuti: [PATCH] glib-2.0: Fix gdbus-server-auth ptest when run as non-root
-base: 762c4cfa7c48
+base: 39019629a4ad
 
 style
 
@@ -13,5 +13,9 @@ style
       240 | SRC_URI:append:class-native = " file://relocate-modules.patch \
       241 |                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

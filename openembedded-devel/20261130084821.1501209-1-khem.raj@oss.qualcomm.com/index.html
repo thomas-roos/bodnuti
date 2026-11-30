@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [meta-python][PATCH 00/22] Upgrades, new recipes and build fixes</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[meta-python][PATCH 00/22] Upgrades, new recipes and build fixes</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Khem Raj</dd>
+<dt>Last message</dt><dd>2026-11-30 08:48</dd>
+<dt>Result</dt><dd><span class="error">7 findings, 7 errors</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded master</dd>
+<dt>Base</dt><dd><code>007067ebd8de</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-2-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 01/22] python3-discovery: upgrade 1.9.7 -&gt; 1.9.8</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-3-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 02/22] python3-filelock: upgrade 4.3.1 -&gt; 4.3.2</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-4-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 03/22] python3-imgtool: upgrade 2.5.0 -&gt; 2.5.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-5-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 04/22] python3-pikepdf: upgrade 10.18.2 -&gt; 10.18.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-6-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 05/22] python3-platformdirs: upgrade 4.14.8 -&gt; 4.14.9</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-7-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 06/22] python3-texttable: upgrade 1.7.3 -&gt; 1.7.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-8-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 07/22] python3-tox: upgrade 4.67.16 -&gt; 4.67.17</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-9-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 08/22] python3-virtualenv: upgrade 21.15.13 -&gt; 21.15.14</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-10-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 09/22] gyp: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-11-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 10/22] python3-msgspec: Upgrade 0.22.0 -&gt; 0.23.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-12-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 11/22] python3-uvicorn: Upgrade 0.54.0 -&gt; 0.55.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-13-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 12/22] python3-py-ecc: Add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-py-ecc_8.0.0.bb:5</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://github.com/ethereum/py_ecc&quot;</span><span class="line"><span class="ln">3</span>SECTION = &quot;devel/python&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;MIT&quot;</span><span class="line here"><span class="ln">5</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=3799286261cc175242ef1b9ef893a6ab&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>SRC_URI[sha256sum] = &quot;56aca19e5dc37294f60c1cc76666c03c2276e7666412b9a559fa0145d099933d&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-14-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 13/22] python3-eth-keyfile: Upgrade 0.8.0 -&gt; 0.10.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-15-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 14/22] python3-behave: Update to latest tip on main</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-16-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 15/22] python3-pyruvate: Upgrade 1.2.1 -&gt; 1.6.1</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.6.1.bb:8</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span>BUGTRACKER = &quot;https://gitlab.com/tschorr/pyruvate/-/issues&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE = &quot;GPL-2.0-only&quot;</span><span class="line here"><span class="ln"> 8</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>SRC_URI += &quot;git://gitlab.com/tschorr/pyruvate.git;protocol=https;branch=main;tag=$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">11</span>SRCREV = &quot;e478a71b785f8f2e8e71caebb5b6fe604203820e&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-17-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-18-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 17/22] python3-kivy: Fix build with Cython 3.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-19-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 18/22] python3-feedgen: Add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-feedgen_1.0.0.bb:6</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span>an extension API, including the podcast extension.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/lkiesow/python-feedgen&quot;</span><span class="line"><span class="ln">5</span>LICENSE = &quot;BSD-2-Clause OR LGPL-3.0-or-later&quot;</span><span class="line here"><span class="ln">6</span>LIC_FILES_CHKSUM = &quot;file://license.bsd;md5=3628f96d4fc9f9324229327fc88c5ebc \</span><span class="line"><span class="ln">7</span>                    file://license.lgpl;md5=e6a600fd5e1d9cbde2d983680233ad02 \</span><span class="line"><span class="ln">8</span>                    &quot;</span><span class="line"><span class="ln">9</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-20-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 19/22] hotdoc: upgrade 0.17.4 -&gt; 0.18.3</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_signed_off_by_presence</code></div>
+<div class="message">A patch file has been added without a Signed-off-by tag: &#39;0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch&#39;</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-21-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 20/22] python3-cramjam: Add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-cramjam_2.14.0.bb:7</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span>deflate compression.&quot;</span><span class="line"><span class="ln"> 5</span>HOMEPAGE = &quot;https://github.com/milesgranger/cramjam&quot;</span><span class="line"><span class="ln"> 6</span>LICENSE = &quot;MIT&quot;</span><span class="line here"><span class="ln"> 7</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=a73b65c6322eb0466b467634152cb7be&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>SRC_URI[sha256sum] = &quot;050095380dc01a7f3dc2b8bcd9de2cbf4a208a8aab32301c760ea3c280d641bd&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-22-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 21/22] python3-snappy: upgrade 0.6.1 -&gt; 0.7.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-23-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 22/22] packagegroup-meta-python: Add python3-cramjam and python3-feedgen</a></h3>
+<p class="muted">patchtest: 203 pass, 1 fail, 126 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 14:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

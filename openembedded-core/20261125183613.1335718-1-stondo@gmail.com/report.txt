@@ -1,5 +1,5 @@
 bodnuti: [PATCH v4 0/4] spdx30: identity and purls of dependency downloads
-base: 762c4cfa7c48
+base: 39019629a4ad
 
 [PATCH v4 2/4] spdx30: Record the lifecycle scope of dependencies
 
@@ -35,5 +35,9 @@ style
       38 | 	# Some recipes inherit cargo without being a cargo project
       39 | 	if [ ! -f "${CARGO_MANIFEST_PATH}" ]; then
 
-patchtest: 40 pass, 0 fail, 20 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
 1 findings: 0 errors, 1 warnings, 0 info (2 style, not counted)

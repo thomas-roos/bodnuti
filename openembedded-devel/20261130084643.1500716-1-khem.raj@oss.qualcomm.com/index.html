@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [meta-oe][PATCH 00/72] Upgrades, tip updates, removals and build fixes</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[meta-oe][PATCH 00/72] Upgrades, tip updates, removals and build fixes</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Khem Raj</dd>
+<dt>Last message</dt><dd>2026-11-30 08:48</dd>
+<dt>Result</dt><dd><span class="error">19 findings, 19 errors</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded master</dd>
+<dt>Base</dt><dd><code>007067ebd8de</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-2-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 01/72] libperfetto-c: Add upstream version check</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 02/72] ttf-lklug: Use the upstream tarball date as the version</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 03/72] ttf-noto-emoji: upgrade 2.051 -&gt; 2.057</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb:6</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span>SUMMARY = &quot;Google noto emoji font pack&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/googlefonts/noto-emoji&quot;</span><span class="line"><span class="ln">5</span>LICENSE = &quot;OFL-1.1&quot;</span><span class="line here"><span class="ln">6</span>LIC_FILES_CHKSUM = &quot;file://2D/fonts/LICENSE;md5=55719faa0112708e946b820b24b14097&quot;</span><span class="line"><span class="ln">7</span></span><span class="line"><span class="ln">8</span>SRC_URI = &quot;git://github.com/googlefonts/noto-emoji;branch=main;protocol=https;lfs=0;tag=v2026-09-24-unicode18_0&quot;</span><span class="line"><span class="ln">9</span>SRCREV = &quot;e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 04/72] ttf-droid: Remove the recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-graphics/ttf-fonts/ttf-droid_git.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 05/72] ctapi-common: Remove the recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 06/72] proj: Fetch from GitHub releases</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 07/72] geos: Fetch from GitHub releases</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 08/72] bpftool-native: upgrade 7.3.5 -&gt; 7.3.6</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-10-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 09/72] libmikmod: upgrade 3.3.16 -&gt; 3.3.17</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-11-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 10/72] pdfio: upgrade 1.6.6 -&gt; 1.6.7</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-12-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 11/72] gphoto2: Fix upstream version check</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-13-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 12/72] libmxml: upgrade 4.0.6 -&gt; 4.0.7</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-14-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 13/72] libtorrent: upgrade 0.16.28 -&gt; 0.16.29</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-15-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 14/72] rtorrent: upgrade 0.16.28 -&gt; 0.16.29</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-16-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 15/72] libtsm: upgrade 4.8.0 -&gt; 4.8.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-17-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 16/72] pstack: upgrade 2.19.1 -&gt; 2.19.2</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-18-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 17/72] rasdaemon: upgrade 1.0.0 -&gt; 1.0.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-19-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 18/72] smarty: upgrade 5.9.0 -&gt; 5.9.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-20-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 19/72] spirv-shader-generator: upgrade 1.4.328.1 -&gt; 1.4.363.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-21-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 20/72] valkey: upgrade 9.2.0 -&gt; 9.2.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-22-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 21/72] tesseract: upgrade 5.5.4 -&gt; 5.5.5</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-23-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 22/72] lemon: upgrade 3.53.4 -&gt; 3.54.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-24-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 23/72] ace-cloud-editor: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-25-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 24/72] blktests: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-26-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 25/72] cppgenerate: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-27-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 26/72] firmwared: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-28-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 27/72] icyque: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-29-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 28/72] idevicerestore: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-30-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 29/72] kconfig-frontends: Update to latest tip on 4.11.x</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-31-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 30/72] linux-serial-test: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-32-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 31/72] lvgl-demo-fb: Update to latest tip on release/v9.6</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-33-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 32/72] mce-test: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-34-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 33/72] nlohmann-fifo: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-35-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 34/72] parallel-deqp-runner: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-36-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 35/72] pty-forward-native: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-37-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 36/72] reboot-mode: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-38-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 37/72] serialcheck: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-39-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 38/72] socketcand: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-40-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 39/72] ssd1306: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-41-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 40/72] s-suite: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-42-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 41/72] ttf-google-fira: Update to latest tip on main</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-43-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 42/72] usbids: Upgrade to 2026.11.25</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-44-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 43/72] yavta: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-45-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 44/72] ttf-sazanami: Upgrade to 20061016</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-46-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 45/72] fastfetch: Upgrade 2.71.0 -&gt; 2.72.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-47-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 46/72] librelp: Upgrade 1.13 -&gt; 1.14.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-48-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 47/72] magic-enum: Upgrade 0.9.8 -&gt; 0.10.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-49-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 48/72] sdbus-c++: Upgrade 2.3.1 -&gt; 2.4.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-50-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 49/72] sdbus-c++-tools: Upgrade 2.3.1 -&gt; 2.4.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-51-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 50/72] trace-cmd: Upgrade 3.1.5 -&gt; 3.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-52-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 51/72] include-what-you-use: Upgrade 0.26 -&gt; 0.27</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-53-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 52/72] kmsxx: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-54-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 53/72] libbacktrace: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-55-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 54/72] libubox: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-56-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 55/72] luajit: Update to latest tip on v2.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-57-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 56/72] spdm-emu: Update to latest tip on main</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-58-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 57/72] usbmuxd: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-59-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 58/72] ttf-mplus: Update to latest tip on master</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-60-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 59/72] qad: Update to latest tip on main</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/qad/qad_git.bb:11</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-2.0-or-later AND MIT&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=402cce7fbcb6ea9ab5a0378dd7f40806 \</span><span class="line"><span class="ln">10</span>                    file://openqa/COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \</span><span class="line here"><span class="ln">11</span>                    file://src/cjson/LICENSE;md5=218947f77e8cb8e2fa02918dc41c50d0 \</span><span class="line"><span class="ln">12</span>                   &quot;</span><span class="line"><span class="ln">13</span>SRC_URI = &quot;git://gitlab.com/CodethinkLabs/qad/qad;branch=main;protocol=https;name=qad \</span><span class="line"><span class="ln">14</span>           git://github.com/DaveGamble/cJSON.git;branch=master;protocol=https;name=cjson;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/src/cjson \</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-61-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 60/72] ripgrep: Upgrade 15.2.0 -&gt; 16.0.0</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-62-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 61/72] syzkaller: Update to latest tip on master</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-test/syzkaller/syzkaller-licenses.inc:10</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND Apache-2.0 AND BSD-3-Clause AND ISC AND MIT&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line here"><span class="ln">10</span>    file://pkg/mod/cel.dev/expr@v0.25.2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/cloud.google.com/go/auth/oauth2adapt@v0.3.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/cloud.google.com/go/auth@v0.24.1-0.20261001053825-dbc26066f70a/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">13</span>    file://pkg/mod/cloud.google.com/go/compute/metadata@v0.10.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-63-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 62/72] gnulib: Upgrade 202601 -&gt; 202607</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-64-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 63/72] breakpad: Upgrade 2024.02.16 -&gt; 2026.07.24</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-65-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 64/72] edid-decode: Remove in favor of the copy in v4l-utils</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-multimedia/v4l2apps/v4l-utils_1.32.0.bb:6</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span>LICENSE = &quot;GPL-2.0-only AND LGPL-2.1-only AND MIT&quot;</span><span class="line"><span class="ln">4</span>LICENSE:edid-decode = &quot;MIT&quot;</span><span class="line"><span class="ln">5</span>LIC_FILES_CHKSUM = &quot;file://COPYING;md5=0ebceacbd7029b5e7051e9f529542b7c \</span><span class="line here"><span class="ln">6</span>                    file://COPYING.libv4l;md5=88b8889c2c4329d4cf18ce5895e64c16 \</span><span class="line"><span class="ln">7</span>                    file://utils/edid-decode/LICENSE;md5=de537142868e19a8ec361b70bd96aa8c&quot;</span><span class="line"><span class="ln">8</span>PROVIDES = &quot;libv4l media-ctl&quot;</span><span class="line"><span class="ln">9</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/edid-decode/edid-decode_git.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-66-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 65/72] minio: Build the server from the PGSTY silo fork</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-extended/minio/minio-licenses.inc:7</span></div>
+<div class="message">line is 222 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># Do not modify it by hand, as the contents will be replaced when</span><span class="line"><span class="ln"> 5</span># running the update-modules task.</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LICENSE += &quot;AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND CC0-1.0 AND EPL-2.0 AND ISC AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND </span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line"><span class="ln">10</span>    file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio-licenses.inc:9</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND CC0-1.0 AND EPL-2.0 AND ISC AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND </span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line"><span class="ln">10</span>    file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/aead.dev/minisign@v0.3.0/LICENSE;md5=dc2090b454a6572cd35920c952f1f18c;spdx=MIT \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/aead.dev/mtls@v0.4.0/LICENSE;md5=c446a1e15f69fd9149c22181d1c1e8a9;spdx=MIT \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio_2026-11-12.bb:9</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span>SECTION = &quot;net&quot;</span><span class="line"><span class="ln"> 7</span></span><span class="line"><span class="ln"> 8</span>LICENSE = &quot;AGPL-3.0-or-later&quot;</span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://src/$&#123;GO_IMPORT&#125;/LICENSE;md5=eb1e647870add0502f8f010b19de32af&quot;</span><span class="line"><span class="ln">10</span>require $&#123;BPN&#125;-licenses.inc</span><span class="line"><span class="ln">11</span></span><span class="line"><span class="ln">12</span>RELEASE_TAG = &quot;RELEASE.$&#123;PV&#125;T00-00-00Z&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio_git.bb:0</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-67-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 66/72] minio-client: Add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio-client-licenses.inc:9</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND MPL-2.0 AND Unlicense&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line"><span class="ln">10</span>    file://pkg/mod/github.com/!vivid!cortex/ewma@v1.2.0/LICENSE;md5=02f9c958f7269e29e5a7bcb918fce9d5;spdx=MIT \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/github.com/acarl005/stripansi@v0.0.0-20180116102854-5a71ef0e047d/LICENSE;md5=79b5f699d6d4dacfd73b90d3d02967b6;spdx=MIT \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE;md5=1a0d772267e294ecc2591f71600b31be;spdx=MIT \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:9</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span>SECTION = &quot;net&quot;</span><span class="line"><span class="ln"> 7</span></span><span class="line"><span class="ln"> 8</span>LICENSE = &quot;AGPL-3.0-or-later&quot;</span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://src/$&#123;GO_IMPORT&#125;/LICENSE;md5=eb1e647870add0502f8f010b19de32af&quot;</span><span class="line"><span class="ln">10</span>require $&#123;BPN&#125;-licenses.inc</span><span class="line"><span class="ln">11</span></span><span class="line"><span class="ln">12</span>RELEASE_TAG = &quot;RELEASE.$&#123;PV&#125;T00-00-00Z&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-68-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 67/72] vulkan-cts: upgrade 1.4.5.2 -&gt; 1.4.7.1</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:19</span></div>
+<div class="message">line is 211 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">16</span>    git://github.com/KhronosGroup/glslang.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/glslang/src;rev=2ff6f609379ce43c4291c732cf6a19dd2461a680 \</span><span class="line"><span class="ln">17</span>    git://github.com/KhronosGroup/SPIRV-Headers.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/spirv-headers/src;rev=cb42dec3830d3ac67fa449ecdc0c0f73d5e74498 \</span><span class="line"><span class="ln">18</span>    git://github.com/KhronosGroup/Vulkan-Docs.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-docs/src;rev=01aaacd99480487bf63830959513c5ca8ceb996d \</span><span class="line here"><span class="ln">19</span>    git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-validationlayers/src;rev=1a06355117c974d9d8034e27e08e45f</span><span class="line"><span class="ln">20</span>    git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \</span><span class="line"><span class="ln">21</span>    git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \</span><span class="line"><span class="ln">22</span>    git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:23</span></div>
+<div class="message">line is 205 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">20</span>    git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \</span><span class="line"><span class="ln">21</span>    git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \</span><span class="line"><span class="ln">22</span>    git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \</span><span class="line here"><span class="ln">23</span>    git://github.com/KhronosGroup/Vulkan-Video-Samples.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-video-samples/src;rev=a193f6496760d69afcd39eab4ae63bf32ec8b</span><span class="line"><span class="ln">24</span>    git://github.com/Igalia/video_generator.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/video_generator/src;rev=fc9c40136a8ca36706f138b9e3d67a0cbac25767 \</span><span class="line"><span class="ln">25</span>&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-69-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 68/72] rasdaemon: Do not leave an empty /usr/lib without usrmerge</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-70-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 69/72] coremark-pro: Fix races in parallel builds</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-71-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 70/72] libflux: Add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:9</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span>SECTION = &quot;libs&quot;</span><span class="line"><span class="ln"> 7</span></span><span class="line"><span class="ln"> 8</span>LICENSE = &quot;MIT&quot;</span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=f39a8d10930fb37bd59adabb3b9d0bd6&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>SRC_URI = &quot;git://github.com/influxdata/flux.git;protocol=https;branch=master;tag=v$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">12</span>SRCREV = &quot;b03b6bce7c27b8accc0cd00b12e32439a8fe19c3&quot;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-72-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 71/72] influxdb: upgrade 1.8.10 -&gt; 1.13.2</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:7</span></div>
+<div class="message">line is 221 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># Do not modify it by hand, as the contents will be replaced when</span><span class="line"><span class="ln"> 5</span># running the update-modules task.</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LICENSE += &quot;AND Apache-2.0 AND Apache-2.0-with-LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND NCSA AND OpenSSL AND SSLeay-standalone AND ZPL-2</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line"><span class="ln">10</span>    file://pkg/mod/cel.dev/expr@v0.25.1/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:10</span></div>
+<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND Apache-2.0 AND Apache-2.0-with-LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND EPL-2.0 AND ISC AND MIT AND MPL-2.0 AND NCSA AND OpenSSL AND SSLeay-standalone AND ZPL-2</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line here"><span class="ln">10</span>    file://pkg/mod/cel.dev/expr@v0.25.1/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/cloud.google.com/go/auth/oauth2adapt@v0.2.8/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/cloud.google.com/go/auth@v0.16.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">13</span>    file://pkg/mod/cloud.google.com/go/bigquery@v1.66.2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-dbs/influxdb/influxdb-licenses.inc:31</span></div>
+<div class="message">line is 251 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">28</span>    file://pkg/mod/github.com/!d!a!t!a-!d!o!g/go-sqlmock@v1.4.1/LICENSE;md5=bfa71b5b612d2900de8c57a5eda393ac;spdx=BSD-3-Clause \</span><span class="line"><span class="ln">29</span>    file://pkg/mod/github.com/!s!a!p/go-hdb@v1.15.2/LICENSE.md;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \</span><span class="line"><span class="ln">30</span>    file://pkg/mod/github.com/andreyvit/diff@v0.0.0-20170406064948-c7f18ee00883/LICENSE;md5=574c6c227bafcff755eb1531139e6702;spdx=MIT \</span><span class="line here"><span class="ln">31</span>    file://pkg/mod/github.com/apache/arrow/go/v15@v15.0.2/LICENSE.txt;md5=9046099156f93a7f0ac340571476a58b;spdx=Apache-2.0+AND+BSD-2-Clause+AND+BSD-3-Clause+AND+BSL-1.0+AND+MIT+AND+NCSA+AND+OpenSSL+AN</span><span class="line"><span class="ln">32</span>    file://pkg/mod/github.com/apache/arrow-go/v18@v18.4.0/LICENSE.txt;md5=6809686fee171a5b91c0fa6a6600ff14;spdx=Apache-2.0+AND+Apache-2.0-with-LLVM-exception+AND+BSD-3-Clause+AND+MIT \</span><span class="line"><span class="ln">33</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.6.2/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">34</span>    file://pkg/mod/github.com/aws/aws-sdk-go-v2/config@v1.32.12/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-73-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 72/72] hunspell-dictionaries: Update to latest tip on main</a></h3>
+<p class="muted">patchtest: 657 pass, 0 fail, 423 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 14:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

@@ -1,5 +1,9 @@
 bodnuti: [scarthgap][PATCH] busybox: patch CVE-2026-136411
 base: d521a7d8364f
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach d521a7d8364fe038ce5205003170e80de218a83a failed: fatal: unable to read tree (d521a7d8364fe038ce5205003170e80de218a83a)
+
 0 findings: 0 errors, 0 warnings, 0 info

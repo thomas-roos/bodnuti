@@ -1,0 +1,66 @@
+bodnuti: [meta-python][PATCH 00/22] Upgrades, new recipes and build fixes
+base: 007067ebd8de
+
+[meta-python][PATCH 12/22] python3-py-ecc: Add recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-py-ecc_8.0.0.bb:5
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      2 | HOMEPAGE = "https://github.com/ethereum/py_ecc"
+      3 | SECTION = "devel/python"
+      4 | LICENSE = "MIT"
+    > 5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=3799286261cc175242ef1b9ef893a6ab"
+      6 | 
+      7 | SRC_URI[sha256sum] = "56aca19e5dc37294f60c1cc76666c03c2276e7666412b9a559fa0145d099933d"
+      8 | 
+
+[meta-python][PATCH 15/22] python3-pyruvate: Upgrade 1.2.1 -> 1.6.1
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-pyruvate_1.6.1.bb:8
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       5 | BUGTRACKER = "https://gitlab.com/tschorr/pyruvate/-/issues"
+       6 | 
+       7 | LICENSE = "GPL-2.0-only"
+    >  8 | LIC_FILES_CHKSUM = "file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263"
+       9 | 
+      10 | SRC_URI += "git://gitlab.com/tschorr/pyruvate.git;protocol=https;branch=main;tag=${PV}"
+      11 | SRCREV = "e478a71b785f8f2e8e71caebb5b6fe604203820e"
+
+[meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+[meta-python][PATCH 18/22] python3-feedgen: Add recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-feedgen_1.0.0.bb:6
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      3 | an extension API, including the podcast extension."
+      4 | HOMEPAGE = "https://github.com/lkiesow/python-feedgen"
+      5 | LICENSE = "BSD-2-Clause OR LGPL-3.0-or-later"
+    > 6 | LIC_FILES_CHKSUM = "file://license.bsd;md5=3628f96d4fc9f9324229327fc88c5ebc \
+      7 |                     file://license.lgpl;md5=e6a600fd5e1d9cbde2d983680233ad02 \
+      8 |                     "
+      9 | 
+
+[meta-python][PATCH 19/22] hotdoc: upgrade 0.17.4 -> 0.18.3
+
+  ERROR   patchtest test_patch.test_signed_off_by_presence
+      A patch file has been added without a Signed-off-by tag: '0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch'
+
+[meta-python][PATCH 20/22] python3-cramjam: Add recipe
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-cramjam_2.14.0.bb:7
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+       4 | deflate compression."
+       5 | HOMEPAGE = "https://github.com/milesgranger/cramjam"
+       6 | LICENSE = "MIT"
+    >  7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=a73b65c6322eb0466b467634152cb7be"
+       8 | 
+       9 | SRC_URI[sha256sum] = "050095380dc01a7f3dc2b8bcd9de2cbf4a208a8aab32301c760ea3c280d641bd"
+      10 | 
+
+patchtest: 203 pass, 1 fail, 126 skip
+7 findings: 7 errors, 0 warnings, 0 info

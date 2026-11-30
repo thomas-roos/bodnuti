@@ -13,5 +13,9 @@ base: 5b458838c126
       131 | ALTERNATIVE:${PN}-syslogd = "syslogd"
       132 | ALTERNATIVE_LINK_NAME[syslogd]  = "${base_sbindir}/syslogd"
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
 1 findings: 0 errors, 1 warnings, 0 info

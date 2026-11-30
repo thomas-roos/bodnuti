@@ -1,13 +1,9 @@
 bodnuti: [PATCH 00/11] Upgrades on 24th November
-base: 762c4cfa7c48
+base: bcaeba4184bf
 
-[PATCH 05/11] zstd: upgrade 1.5.7 -> 1.6.0
+not checked
 
-  ERROR   patchtest test_mbox.test_auh_changelog_truncation_notice
-      Commit message contains the AUH changelog-truncation notice left over from the auto upgrade. Remove it and summarize the relevant changes yourself
+  patchtest
+      git checkout --quiet --detach bcaeba4184bf7be035ebc9fad2c4a90285e087e6 failed: fatal: unable to read tree (bcaeba4184bf7be035ebc9fad2c4a90285e087e6)
 
-  ERROR   patchtest test_mbox.test_commit_message_user_tags
-      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
-
-patchtest: 108 pass, 2 fail, 55 skip
-2 findings: 2 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info
