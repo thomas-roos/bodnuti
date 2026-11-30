@@ -93,20 +93,42 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
 <div class="message">Please include a commit message on your patch explaining the change</div>
 </div>
+<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Prompt v5</p>
+<p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127201213.914864-2-alex@linutronix.de/">[PATCH 2/4] doxygen: move to oe-core</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
 <div class="message">Please include a commit message on your patch explaining the change</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The commit message is present and explains the change, but the automated check flagged it as missing, likely because the body between Subject and Signed-off-by is empty (no descriptive paragraph). <span class="muted">Fix:</span> The patch does carry a subject line (&#39;doxygen: move to oe-core&#39;) and a body with a Signed-off-by trailer; ensure the full message (subject + body + sign-off) is present in the mbox body, not just in the Subject: header.</p>
+<details class="style model"><summary title="Took 2 min 10 s; 10407 tokens read, 145 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 10 s; 10407 tokens read, 145 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127201213.914864-3-alex@linutronix.de/">[PATCH 3/4] paprefs/pavucontrol/python3-pulsectl: remove the recipes</a></h3>
+<details class="style model"><summary title="Took 3 min 16 s; 18397 tokens read, 15 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 16 s; 18397 tokens read, 15 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127201213.914864-4-alex@linutronix.de/">[PATCH 4/4] gtk-vnc: enable pulseaudio subject to DISTRO_FEATURES</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
 <div class="message">Please include a commit message on your patch explaining the change</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The known finding reports a missing commit message, but the patch does include one. <span class="muted">Fix:</span> No action needed; the patch does carry a subject line and body, so this automated test flag appears to be a false positive.</p>
+<details class="style model"><summary title="Took 1 min 5 s; 7100 tokens read, 69 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 5 s; 7100 tokens read, 69 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 33 pass, 3 fail, 24 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 20:45 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 21:13 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
