@@ -92,7 +92,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125-zstd-1-6-0-v1-1-95f50c6b9de6@bootlin.com/">[PATCH 1/2] zstd: upgrade 1.5.7 -&gt; 1.6.0</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=5a4cdd2ee7ee58bd1f742c6e0aea2cd387910476"><code>5a4cdd2ee7ee</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125-zstd-1-6-0-v1-2-95f50c6b9de6@bootlin.com/">[PATCH 2/2] zstd: add nobench, nocompress, nodecompress, nodict to PACKAGECONFIG</a></h3>
@@ -104,7 +104,7 @@
 </div>
 </details>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/recipes-extended/zstd/zstd_1.6.0.bb:30</span></div>
 <div class="message">Enabling nocompress (or nodecompress) breaks the unconditional contrib/pzstd build: do_compile always runs `oe_runmake $&#123;PACKAGECONFIG_CONFARGS&#125; ... -C contrib/pzstd`, and pzstd is a compression/decompression tool that cannot link against a libzstd built with ZSTD_NOCOMPRESS=1 (or ZSTD_NODECOMPRESS=1). The patch adds the knobs without gating the pzstd (or ptest fullbench) builds on them, so any configuration that turns these knobs on fails to compile.</div>
@@ -112,7 +112,7 @@
 </details>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:12 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -103,7 +103,7 @@
 </div>
 </details>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125160821.3028875-3-tgamblin@baylibre.com/">[OE-core][PATCH 2/6 v2] hyperfine: add ptest support</a></h3>
@@ -136,18 +136,18 @@
 </div>
 </details>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125160821.3028875-4-tgamblin@baylibre.com/">[OE-core][PATCH 3/6 v2] ptest-cargo.bbclass: improve test binary matching</a></h3>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125160821.3028875-5-tgamblin@baylibre.com/">[OE-core][PATCH 4/6 v2] ptest-cargo.bbclass: run do_install_ptest_cargo as a postfunc</a></h3>
 <p class="clean">probably applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=24a1b261834bbbe1b131dd31e5e2454f130250b3"><code>24a1b261834b</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:137</span></div>
 <div class="message">The patch removes the fakeroot and umask flags that do_install_ptest_cargo previously had (the anonymous python that set &#39;fakeroot&#39;=&#39;1&#39; and &#39;umask&#39;=&#39;022&#39; for target builds is deleted along with the task flags), but does not set them anywhere else. As a postfunc of do_install_ptest_base, the function now runs in that task&#39;s environment; unless do_install_ptest_base itself is fakeroot (base.bbclass only sets fakeroot on do_install), the shutil.chown(..., &quot;root&quot;, &quot;root&quot;) and os.chmod calls in do_in</div>
@@ -156,13 +156,13 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125160821.3028875-6-tgamblin@baylibre.com/">[OE-core][PATCH 5/6 v2] librsvg: make ptest symlink creation idempotent</a></h3>
 <p class="clean">probably applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=ae48606b96535839faa919765721b0de3a22a7d9"><code>ae48606b9653</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125160821.3028875-7-tgamblin@baylibre.com/">[OE-core][PATCH 6/6 v2] ptest-cargo.bbclass: don&#39;t follow symlinks when chowning</a></h3>
 <p class="clean">probably applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=c88df9d0ef9b1418d96fea347475c331e54d5dd0"><code>c88df9d0ef9b</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3>Not checked</h3>
@@ -172,7 +172,7 @@
 </div>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:12 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -103,7 +103,7 @@
 </div>
 </details>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-3-tgamblin@baylibre.com/">[OE-core][PATCH 2/6] hyperfine: add ptest support</a></h3>
@@ -148,7 +148,7 @@
 </div>
 </details>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:26</span></div>
 <div class="message">do_install_ptest copies $&#123;S&#125;/tests but the integration tests are compiled from $&#123;S&#125;/tests/*.rs and run with current_dir(&quot;tests/&quot;) relative to the ptest directory; only top-level *.rs are removed, while any Rust sources in subdirectories (and any build-tree paths they embed) would still be shipped. More importantly, the snapshot files the tests compare against (tests/snapshots) are only present if upstream keeps them under tests/, which the recipe assumes but does not verify; if insta snapshots l</div>
@@ -156,13 +156,13 @@
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-4-tgamblin@baylibre.com/">[OE-core][PATCH 3/6] ptest-cargo.bbclass: improve test binary matching</a></h3>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-5-tgamblin@baylibre.com/">[OE-core][PATCH 4/6] ptest-cargo.bbclass: run do_install_ptest_cargo as a postfunc</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=24a1b261834bbbe1b131dd31e5e2454f130250b3"><code>24a1b261834b</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">llm</span> <code class="check">llm.other</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass:133</span></div>
 <div class="message">The patch removes the fakeroot and umask flags that were previously set on do_install_ptest_cargo for target (non-native, non-cross) builds, and does not re-establish them for the postfunc. do_install_ptest_cargo calls shutil.chown(..., &quot;root&quot;, &quot;root&quot;) on every file and directory under $&#123;D&#125;$&#123;PTEST_PATH&#125;; without the fakeroot flag this runs as the normal build user and the chown fails (or ownership is wrong), breaking do_install_ptest_base for all target recipes inheriting ptest-cargo.</div>
@@ -171,13 +171,13 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-6-tgamblin@baylibre.com/">[OE-core][PATCH 5/6] librsvg: make ptest symlink creation idempotent</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=ae48606b96535839faa919765721b0de3a22a7d9"><code>ae48606b9653</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-7-tgamblin@baylibre.com/">[OE-core][PATCH 6/6] ptest-cargo.bbclass: don&#39;t follow symlinks when chowning</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=c88df9d0ef9b1418d96fea347475c331e54d5dd0"><code>c88df9d0ef9b</code></a></p>
 <details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model and not verified; not counted in the result.</p>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">No findings.</p>
 </details>
 <h3>Not checked</h3>
@@ -187,7 +187,7 @@
 </div>
 <p class="muted">patchtest: 62 pass, 1 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:12 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 05:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
