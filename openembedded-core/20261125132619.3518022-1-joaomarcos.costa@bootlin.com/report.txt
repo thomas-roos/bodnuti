@@ -1,21 +1,5 @@
 bodnuti: [blacksail][PATCH v2 0/4] curl: fix High scored CVEs
 base: 5b458838c126
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpyWNk15/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmp32naZp/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmp88nHsT/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 4: git worktree add --detach --quiet /tmp/.tmpDsfKLr/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 52 pass, 0 fail, 8 skip
 0 findings: 0 errors, 0 warnings, 0 info

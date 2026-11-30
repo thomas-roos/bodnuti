@@ -73,28 +73,8 @@ style
 
 not checked
 
-  patchtest
-      git checkout --quiet --detach 2c6f137c23b702e681f0a3f5c5da5ae3c0697f26 failed: fatal: unable to read tree (2c6f137c23b702e681f0a3f5c5da5ae3c0697f26)
-
   shellcheck
       shellcheck could not parse meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb at line 22: Couldn't parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
+patchtest: 63 pass, 0 fail, 27 skip
 3 findings: 1 errors, 1 warnings, 1 info (4 style, not counted)

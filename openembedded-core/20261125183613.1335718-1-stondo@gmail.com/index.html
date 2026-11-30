@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-1-stondo@gmail.com/">lore</a></dd>
 <dt>Author</dt><dd>Stefano Tondo</dd>
 <dt>Last message</dt><dd>2026-11-25 18:36</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 2 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">4 findings, 3 errors</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
@@ -108,18 +108,25 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-4-stondo@gmail.com/">[PATCH v4 3/4] spdx30: Add the PURLs of the source downloads to the output packages</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1844</span></div>
+<div class="message">Undefined name `bb`</div>
+<pre class="excerpt"><span class="line"><span class="ln">1841</span>        )</span><span class="line"><span class="ln">1842</span>        root = objset.find_root(oe.spdx30.software_Package)</span><span class="line"><span class="ln">1843</span>        if root is None:</span><span class="line here"><span class="ln">1844</span>            bb.fatal(&quot;Unable to find %s rootfs artifact&quot; % sdk_type)</span><span class="line"><span class="ln">1845</span>        rootfs_objsets.append(objset)</span><span class="line"><span class="ln">1846</span>        rootfs.append(root)</span><span class="line"><span class="ln">1847</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1902</span></div>
+<div class="message">Undefined name `bb`</div>
+<pre class="excerpt"><span class="line"><span class="ln">1899</span>            files,</span><span class="line"><span class="ln">1900</span>        )</span><span class="line"><span class="ln">1901</span>    else:</span><span class="line here"><span class="ln">1902</span>        bb.warn(f&quot;No SDK output files found in &#123;sdk_deploydir&#125;&quot;)</span><span class="line"><span class="ln">1903</span></span><span class="line"><span class="ln">1904</span>    objset, sbom = oe.sbom30.create_sbom(</span><span class="line"><span class="ln">1905</span>        d, toolchain_outputname, sorted(list(files)), rootfs_objsets</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1970</span></div>
+<div class="message">Undefined name `bb`</div>
+<pre class="excerpt"><span class="line"><span class="ln">1967</span>        if (</span><span class="line"><span class="ln">1968</span>            d.getVar(&quot;SPDX_DEPLOY_ALLOW_EMPTY:task-&quot; + d.getVar(&quot;BB_CURRENTTASK&quot;)) or &quot;&quot;</span><span class="line"><span class="ln">1969</span>        ) != &quot;1&quot;:</span><span class="line here"><span class="ln">1970</span>            bb.fatal(f&quot;No deployed artifacts found in &#123;artifactsdir&#125;&quot;)</span><span class="line"><span class="ln">1971</span>            return</span><span class="line"><span class="ln">1972</span></span><span class="line"><span class="ln">1973</span>    create_deploy_package(</span></pre>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-5-stondo@gmail.com/">[PATCH v4 4/4] oeqa/selftest: spdx: Test crate identity, scope and output PURLs</a></h3>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
+<p class="muted">patchtest: 40 pass, 0 fail, 20 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 19:49 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 20:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

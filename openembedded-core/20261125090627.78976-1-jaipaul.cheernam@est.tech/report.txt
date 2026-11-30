@@ -1,18 +1,5 @@
 bodnuti: [PATCH 0/3] Upgrades on 25yh November
 base: 563a78c63a6a
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 563a78c63a6aa8f9e7f2b68bd876e7b730fa12fd failed: fatal: unable to read tree (563a78c63a6aa8f9e7f2b68bd876e7b730fa12fd)
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
+patchtest: 30 pass, 0 fail, 15 skip
 0 findings: 0 errors, 0 warnings, 0 info

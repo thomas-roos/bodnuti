@@ -1,0 +1,10 @@
+bodnuti: [meta-python][PATCH 1/3] python3-cachetools: Upgrade 8.0.3 -> 8.0.4
+base: 007067ebd8de
+
+[meta-python][PATCH 1/3] python3-cachetools: Upgrade 8.0.3 -> 8.0.4
+
+  ERROR   patchtest test_mbox.test_commit_message_user_tags
+      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
+
+patchtest: 26 pass, 1 fail, 18 skip
+1 findings: 1 errors, 0 warnings, 0 info

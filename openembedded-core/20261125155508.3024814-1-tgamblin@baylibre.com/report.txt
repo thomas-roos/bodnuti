@@ -15,6 +15,9 @@ base: 2c6f137c23b7
 
 [OE-core][PATCH 2/6] hyperfine: add ptest support
 
+  ERROR   patchtest test_patch.test_signed_off_by_presence
+      A patch file has been added without a Signed-off-by tag: '0001-tests-allow-overriding-the-hyperfine-binary-with-HYP.patch'
+
   WARNING oelint oelint.file.patchsignedoff  meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:9
       Patch '0001-tests-allow-overriding-the-hyperfine-binary-with-HYP.patch' should contain a Signed-off-by entry
        6 | 
@@ -83,28 +86,8 @@ style
 
 not checked
 
-  patchtest
-      git checkout --quiet --detach 2c6f137c23b702e681f0a3f5c5da5ae3c0697f26 failed: fatal: unable to read tree (2c6f137c23b702e681f0a3f5c5da5ae3c0697f26)
-
   shellcheck
       shellcheck could not parse meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb at line 22: Couldn't parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-4 findings: 1 errors, 2 warnings, 1 info (4 style, not counted)
+patchtest: 62 pass, 1 fail, 27 skip
+5 findings: 2 errors, 2 warnings, 1 info (4 style, not counted)

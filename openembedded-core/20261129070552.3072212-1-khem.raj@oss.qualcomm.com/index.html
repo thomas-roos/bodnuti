@@ -94,12 +94,18 @@
 <div class="message">Tasks that don&#39;t contain valid python code (e.g. shell code), should not be prefixed with python in function header</div>
 <pre class="excerpt"><span class="line"><span class="ln">22</span>&#125;</span><span class="line"><span class="ln">23</span>do_configure[prefuncs] += &quot;python_flit_core_relax_requires&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>python_flit_core_do_manual_build () &#123;</span><span class="line"><span class="ln">26</span>    cd $&#123;PEP517_SOURCE_PATH&#125;</span><span class="line"><span class="ln">27</span>    nativepython3 -m flit_core.wheel --outdir $&#123;PEP517_WHEEL_PATH&#125; .</span><span class="line"><span class="ln">28</span>&#125;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The function body is plain shell (if/sed), not Python, so the `python_` prefix in the function name is misleading per OE naming conventions. <span class="muted">Fix:</span> Rename the function to something like `flit_core_relax_requires` (without the `python_` prefix) since the body is pure shell, or add a `# shell` comment if the naming convention requires the class-name prefix for namespacing.</p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">meta/classes-recipe/python_flit_core.bbclass:25</span></div>
 <div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">22</span>&#125;</span><span class="line"><span class="ln">23</span>do_configure[prefuncs] += &quot;python_flit_core_relax_requires&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>python_flit_core_do_manual_build () &#123;</span><span class="line"><span class="ln">26</span>    cd $&#123;PEP517_SOURCE_PATH&#125;</span><span class="line"><span class="ln">27</span>    nativepython3 -m flit_core.wheel --outdir $&#123;PEP517_WHEEL_PATH&#125; .</span><span class="line"><span class="ln">28</span>&#125;</span></pre>
 </div>
+</details>
+<details class="style model"><summary title="Took 8 min 2 s; 11435 tokens read, 111 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/python_flit_core.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 8 min 2 s; 11435 tokens read, 111 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/python_flit_core.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
 </details>
 <h3>Not checked</h3>
 <div class="finding toolerror">
@@ -111,7 +117,7 @@
 <div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
 </div>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 19:49 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 20:18 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

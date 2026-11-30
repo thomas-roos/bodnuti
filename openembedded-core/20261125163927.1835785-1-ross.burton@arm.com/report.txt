@@ -1,18 +1,5 @@
 bodnuti: [PATCH 01/18] python3: fix packaging of libdir/python3.15/config/
 base: c88df9d0ef9b
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach c88df9d0ef9b1418d96fea347475c331e54d5dd0 failed: fatal: unable to read tree (c88df9d0ef9b1418d96fea347475c331e54d5dd0)
-
-  bodnuti
-      BitBake values for patch 16: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 17: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 18: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
+patchtest: 180 pass, 0 fail, 90 skip
 0 findings: 0 errors, 0 warnings, 0 info
