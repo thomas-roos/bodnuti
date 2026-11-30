@@ -617,6 +617,14 @@
 <p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-3-alex.kanavin@gmail.com/">[PATCH 3/6] qemu: add a pipewire PACKAGECONFIG</a></h3>
+<details class="style model"><summary title="Took 26 min 52 s; 95894 tokens read, 8365 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 26 min 52 s; 95894 tokens read, 8365 written; confidence high; prompt v5</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/recipes-devtools/qemu/qemu.inc</span></div>
+<div class="message">The patch adds `PACKAGECONFIG[pipewire]` after the `libnfs` entry, but the file already defines `PACKAGECONFIG[pipewire]` further down (after `PACKAGECONFIG[debuginfo]`). This creates a duplicate variable-flag assignment. In BitBake the last `=` wins, so the second occurrence is the effective one; the line added by this patch is dead/redundant. The commit message states the recipe does not &quot;(yet)&quot; include pipewire support, but it already does — just at a different location in the same `.inc` file.</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-4-alex.kanavin@gmail.com/">[PATCH 4/6] packagegroup-core-x11-sato.bb: replace pulseaudio with pipewire</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-5-alex.kanavin@gmail.com/">[PATCH 5/6] default-distrovars.inc: replace pulseaudio with pipewire in DISTRO_FEATURES</a></h3>
 <details class="style"><summary>Show 1 style finding</summary>
@@ -629,7 +637,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-6-alex.kanavin@gmail.com/">[PATCH 6/6] pulseaudio: remove the recipe</a></h3>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 14:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 14:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
