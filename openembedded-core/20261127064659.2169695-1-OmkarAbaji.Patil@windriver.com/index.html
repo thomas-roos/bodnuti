@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127064659.2169695-1-OmkarAbaji.Patil@windriver.com/">lore</a></dd>
 <dt>Author</dt><dd>Omkar Patil</dd>
 <dt>Last message</dt><dd>2026-11-27 06:47</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 10 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 10 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
@@ -148,45 +148,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">14</span>	   file://CVE-2026-126956.patch \</span><span class="line"><span class="ln">15</span>	   file://CVE-2026-131868.patch \</span><span class="line"><span class="ln">16</span>	   file://CVE-2026-131877.patch \</span><span class="line here"><span class="ln">17</span>	   &quot;</span><span class="line"><span class="ln">18</span></span><span class="line"><span class="ln">19</span>SRC_URI[sha256sum] = &quot;a628d7c9d390568fb76359975fa03f626ce57f10dc17980e8e3587d7713e4ee7&quot;</span><span class="line"><span class="ln">20</span></span></pre>
 </div>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpS0MbNQ/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpjlvFmM/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmpQ4rUep/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 4: git worktree add --detach --quiet /tmp/.tmpFToe7V/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 5: git worktree add --detach --quiet /tmp/.tmp0EOnlH/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 6: git worktree add --detach --quiet /tmp/.tmppPBpY6/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 7: git worktree add --detach --quiet /tmp/.tmpOAYNAX/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 8: git worktree add --detach --quiet /tmp/.tmprqgx4T/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of &#39;.git/worktrees/bitbake&#39;: Read-only file system</div>
-</div>
+<p class="muted">patchtest: 104 pass, 0 fail, 16 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 21:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 22:08 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

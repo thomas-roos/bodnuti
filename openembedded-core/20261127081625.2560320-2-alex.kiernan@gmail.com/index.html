@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127081625.2560320-2-alex.kiernan@gmail.com/">lore</a></dd>
 <dt>Author</dt><dd>Alex Kiernan</dd>
 <dt>Last message</dt><dd>2026-11-27 08:16</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="warn">1 finding</span> <span class="muted">· 5 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
@@ -98,7 +98,7 @@
 <details class="style"><summary>Show 5 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/classes-recipe/image.bbclass:41</span></div>
-<div class="message">IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/nopackages.bbclass</div>
+<div class="message">IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image-artifact-names.bbclass</div>
 <pre class="excerpt"><span class="line"><span class="ln">38</span>INHIBIT_DEFAULT_DEPS = &quot;1&quot;</span><span class="line"><span class="ln">39</span></span><span class="line"><span class="ln">40</span># IMAGE_FEATURES may contain any available package group</span><span class="line here"><span class="ln">41</span>IMAGE_FEATURES ?= &quot;&quot;</span><span class="line"><span class="ln">42</span>IMAGE_FEATURES[type] = &quot;list&quot;</span><span class="line"><span class="ln">43</span>IMAGE_FEATURES[validitems] += &quot;read-only-rootfs read-only-rootfs-delayed-postinsts stateless-rootfs empty-root-password allow-empty-password allow-root-login serial-autologin-root post-install-logging</span><span class="line"><span class="ln">44</span></span></pre>
 </div>
 <div class="finding sev-warn">
@@ -127,17 +127,9 @@
 <p class="muted">34279 tokens read, 136 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/image.bbclass): no escalation_model; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
+<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 21:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 22:08 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

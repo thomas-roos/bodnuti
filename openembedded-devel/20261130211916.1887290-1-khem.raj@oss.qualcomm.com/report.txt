@@ -1,0 +1,10 @@
+bodnuti: [meta-oe][PATCH 0/9] Upgrades, tip updates and _git recipe removal
+base: 007067ebd8de
+
+[meta-oe][PATCH 4/9] librelp: upgrade 1.14.0 -> 1.15.0
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: Failed to merge in the changes.
+
+patchtest: 84 pass, 0 fail, 51 skip
+1 findings: 1 errors, 0 warnings, 0 info

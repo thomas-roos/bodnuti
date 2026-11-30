@@ -103,33 +103,5 @@ style
       19 | SRC_URI[sha256sum] = "a628d7c9d390568fb76359975fa03f626ce57f10dc17980e8e3587d7713e4ee7"
       20 | 
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpS0MbNQ/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpjlvFmM/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmpQ4rUep/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 4: git worktree add --detach --quiet /tmp/.tmpFToe7V/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 5: git worktree add --detach --quiet /tmp/.tmp0EOnlH/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 6: git worktree add --detach --quiet /tmp/.tmppPBpY6/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 7: git worktree add --detach --quiet /tmp/.tmpOAYNAX/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 8: git worktree add --detach --quiet /tmp/.tmprqgx4T/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 104 pass, 0 fail, 16 skip
 0 findings: 0 errors, 0 warnings, 0 info (10 style, not counted)
