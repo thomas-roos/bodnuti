@@ -91,101 +91,117 @@
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-1-ross.burton@arm.com/">[PATCH 01/18] python3: fix packaging of libdir/python3.15/config/</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=39019629a4ad25557f120ec98305a4a2ad6a8558"><code>39019629a4ad</code></a></p>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="1952 tokens read, 126 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">1952 tokens read, 126 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-2-ross.burton@arm.com/">[PATCH 02/18] python3: remove non-existing and duplicate files from manifest</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="2779 tokens read, 603 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2779 tokens read, 603 written (thinking included); confidence high; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:117</span></div>
 <div class="message">The commit message says the removed entries are &#39;non-existing or duplicate&#39;, but lib-dynload/_asyncio.*.so is a real extension module (Modules/_asynciomodule.c) that exists in the build. Removing it from the asyncio package means the _asyncio shared object is no longer claimed by python3-asyncio, so it will either be unpackaged or silently fall into another package, breaking &#39;import asyncio&#39; at runtime for python3-asyncio users.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-3-ross.burton@arm.com/">[PATCH 03/18] python3: hide stdout when importing modules during module dependency generation</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="3591 tokens read, 409 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">3591 tokens read, 409 written (thinking included); confidence high; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/recipes-devtools/python/python3/get_module_deps3.py:60</span></div>
 <div class="message">Setting sys.stdout = None does not silence output from imported modules; it makes any print() call during import raise AttributeError (&#39;NoneType&#39; has no &#39;write&#39;), which is not caught by the &#39;except ImportError&#39; handler. Modules that print at import time (the very case this patch targets, e.g. this.py) will now abort the whole script instead of merely polluting stdout. Redirect to os.devnull or io.StringIO instead.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-4-ross.burton@arm.com/">[PATCH 04/18] python3: merge -stringold to -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="2738 tokens read, 170 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2738 tokens read, 170 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-5-ross.burton@arm.com/">[PATCH 05/18] python3: move base64 into -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="2375 tokens read, 189 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2375 tokens read, 189 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-6-ross.burton@arm.com/">[PATCH 06/18] python3: merge -mime into -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="2364 tokens read, 370 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2364 tokens read, 370 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-7-ross.burton@arm.com/">[PATCH 07/18] python3: package turtle and turtledemo into their own package</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="1984 tokens read, 1017 written (thinking included); confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">1984 tokens read, 1017 written (thinking included); confidence medium; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:641</span></div>
 <div class="message">python3: the patch adds the &quot;turtle&quot; module to the modules list of the package whose modules include threading/tkinter/tomllib/unittest/unixadmin/venv (i.e. python3-misc), while also creating a new &quot;turtle&quot; package that claims $&#123;libdir&#125;/python$&#123;PYTHON_MAJMIN&#125;/turtle.py and turtledemo/. The manifest generator assigns a module&#39;s files to every package that lists it, so turtle.py/turtledemo would be claimed by both python3-misc and python3-turtle, producing duplicate-file packaging errors and contr</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-8-ross.burton@arm.com/">[PATCH 08/18] python3: add test files from -misc to -tests</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="1996 tokens read, 638 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">1996 tokens read, 638 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-9-ross.burton@arm.com/">[PATCH 09/18] python3: package the codec binary modules into -codecs</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="1866 tokens read, 1003 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">1866 tokens read, 1003 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-10-ross.burton@arm.com/">[PATCH 10/18] python3: move more files from -misc to -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="3115 tokens read, 801 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">3115 tokens read, 801 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-11-ross.burton@arm.com/">[PATCH 11/18] python3: merge -math into -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="2923 tokens read, 251 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2923 tokens read, 251 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-12-ross.burton@arm.com/">[PATCH 12/18] python3: merge -io into -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="3825 tokens read, 961 written (thinking included); confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">3825 tokens read, 961 written (thinking included); confidence medium; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:197</span></div>
 <div class="message">Merging io into core moves _pyio.py into the core package, and _pyio.py imports bz2, lzma and zlib (in try/except blocks). The manifest dependency scanner will therefore make python3-core rdepend on python3-compression, which itself rdepends on core — a circular dependency. Only tempfile is added to the dependency-exclude list; an equivalent exclude for _pyio (and any other newly moved module importing compression modules) is missing, so the manifest regeneration will either fail or silently add</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-13-ross.burton@arm.com/">[PATCH 13/18] python3: merge -numbers into -core</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="3177 tokens read, 296 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">3177 tokens read, 296 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-14-ross.burton@arm.com/">[PATCH 14/18] python3: add wsgiref to -netserver</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="1879 tokens read, 500 written (thinking included); confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">1879 tokens read, 500 written (thinking included); confidence medium; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:699</span></div>
 <div class="message">The commit message says wsgiref was previously in -misc, but the patch only adds it to -netserver and never removes it from the -misc entry. If wsgiref is still listed under -misc, the file will be packaged by python3-misc (or cause a duplicate/conflict) rather than moving to python3-netserver, so the change does less than the commit message claims.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-15-ross.burton@arm.com/">[PATCH 15/18] python3: move the rest of -misc to other packages</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="2517 tokens read, 580 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">2517 tokens read, 580 written (thinking included); confidence high; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:422</span></div>
 <div class="message">The commit message says &#39;This empties the -misc package&#39;, but the diff only adds files to other packages and never removes them from the &#39;misc&#39; entry. Files such as _pydatetime.py, sched.py, netrc.py, webbrowser.py, timeit.py, trace.py and tracemalloc.py are now listed in both &#39;misc&#39; and their new packages, so they are still packaged in -misc (or cause duplicate-ownership conflicts) and -misc is not emptied.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-16-ross.burton@arm.com/">[PATCH 16/18] python3: remove the -misc package</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 2 findings</summary>
+<details class="style model"><summary title="17940 tokens read, 7598 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 2 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">17940 tokens read, 7598 written (thinking included); confidence high; prompt v2</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-devtools/python/python3/python3-manifest.json:182</span></div>
 <div class="message">&quot;misc&quot; is added to a package&#39;s rdepends list in the manifest, but the same patch deletes the $&#123;PN&#125;-misc package from the recipe. The recipe&#39;s anonymous python() builds RDEPENDS from these manifest rdepends entries (RDEPENDS:python3-&lt;pkg&gt; += python3-&lt;dep&gt;), so this creates a runtime dependency on the now non-existent python3-misc package. Nothing RPROVIDES python3-misc any more (the manifest loop only provides python3-&lt;key&gt; for top-level manifest keys, and &quot;misc&quot; is not a key), so image builds pu</div>
@@ -196,18 +212,20 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-17-ross.burton@arm.com/">[PATCH 17/18] python3-pytest: add missing runtime dependencies</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="8192 tokens read, 105 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">8192 tokens read, 105 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-18-ross.burton@arm.com/">[PATCH 18/18] python3-pygobject: ptests need pydoc</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="6788 tokens read, 81 written (thinking included); confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">6788 tokens read, 81 written (thinking included); confidence high; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <p class="muted">patchtest: 180 pass, 0 fail, 90 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 06:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

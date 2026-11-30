@@ -102,8 +102,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">133</span></span><span class="line"><span class="ln">134</span># Remove the work directories of the recipes do_populate_sdk depends on.</span><span class="line"><span class="ln">135</span># Only the dependencies on other recipes are copied, so the image isn&#39;t built.</span><span class="line here"><span class="ln">136</span>do_rm_work_populate_sdk () &#123;</span><span class="line"><span class="ln">137</span>    :</span><span class="line"><span class="ln">138</span>&#125;</span><span class="line"><span class="ln">139</span>do_rm_work_populate_sdk[recrdeptask] = &quot;do_rm_work&quot;</span></pre>
 </div>
 </details>
-<details class="style model"><summary>Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<details class="style model"><summary title="10793 tokens read, 87 written (thinking included); confidence high; layer 4: not escalated (touches meta/classes-global/staging.bbclass): no escalation_model; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">10793 tokens read, 87 written (thinking included); confidence high; layer 4: not escalated (touches meta/classes-global/staging.bbclass): no escalation_model; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127124657.769093-3-sean@geanix.com/">[PATCH 2/2] documentation.conf: add do_rm_work_populate_sdk doc</a></h3>
@@ -113,8 +114,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">42</span>do_populate_sysroot[doc] = &quot;Copies a subset of files installed by do_install into the sysroot in order to make them available to other recipes&quot;</span><span class="line"><span class="ln">43</span>do_rm_work[doc] = &quot;Removes work files after the build system has finished with them&quot;</span><span class="line"><span class="ln">44</span>do_rm_work_all[doc] = &quot;Top-level task for removing work files after the build system has finished with them&quot;</span><span class="line here"><span class="ln">45</span>do_rm_work_populate_sdk[doc] = &quot;Removes work files of the recipes do_populate_sdk depends upon&quot;</span><span class="line"><span class="ln">46</span>do_rootfs[doc] = &quot;Creates the root filesystem (file and directory structure) for an image&quot;</span><span class="line"><span class="ln">47</span>do_savedefconfig[doc] = &quot;Creates a minimal Linux kernel configuration file&quot;</span><span class="line"><span class="ln">48</span>do_sizecheck[doc] = &quot;Checks the size of the kernel image against KERNEL_IMAGE_MAXSIZE (if set)&quot;</span></pre>
 </div>
 <p class="explain"><span class="muted">Model, unverified:</span> The oelint spell-check module doesn&#39;t yet know the new task name &#39;do_rm_work_populate_sdk&#39; because it was just introduced by patch 1/2 in this series. <span class="muted">Fix:</span> No fix needed; the task is added in the preceding patch of the series (rm_work.bbclass), so oelint&#39;s constant list simply hasn&#39;t been regenerated yet.</p>
-<details class="style model"><summary>Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<details class="style model"><summary title="8391 tokens read, 97 written (thinking included); confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">8391 tokens read, 97 written (thinking included); confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3>Not checked</h3>
@@ -124,7 +126,7 @@
 </div>
 <p class="muted">patchtest: 21 pass, 0 fail, 9 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 06:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

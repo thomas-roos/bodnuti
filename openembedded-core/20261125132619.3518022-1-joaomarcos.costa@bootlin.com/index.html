@@ -89,37 +89,41 @@
 <dt>Base</dt><dd><code>5b458838c126</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-2-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 1/4] curl: fix CVE-2026-87865</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="14979 tokens read, 750 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">14979 tokens read, 750 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/recipes-support/curl/curl_8.22.0.bb:181</span></div>
 <div class="message">The backported test adds tests/libtest/test3500.pl, which ptest copies into $&#123;PTEST_PATH&#125;/tests and which the new test3500 case runs as a precheck. The script uses MIME::Base64 (encode_base64), but RDEPENDS:$&#123;PN&#125;-ptest already lists perl-module-digest-sha for Digest::SHA and does not list perl-module-mime-base64, so the test fails at runtime on targets lacking that module.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-3-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 2/4] curl: fix CVE-2026-92386</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="13029 tokens read, 385 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">13029 tokens read, 385 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92386.patch:13</span></div>
 <div class="message">The Upstream-Status Backport URL cites commit 445aa87e13f91c94bc742f54343a2eac924e1765, but the patch header&#39;s own From line is commit 58eac7dbcf37290774f48b3464266dcc080fd700; the backport reference points to a different commit than the one the patch was taken from.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-4-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 3/4] curl: fix CVE-2026-92391</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="14443 tokens read, 1038 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">14443 tokens read, 1038 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">docs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-92391.patch:5</span></div>
 <div class="message">The patch header&#39;s From commit hash (e1926bb54733cc768d31c4153720f6fb7d927706) does not match the commit URL given in Upstream-Status (d7546809d5bd548b69ec49fca26565c8f6f0d344). For a Backport, the From line should identify the actual upstream commit being backported, so one of the two references is wrong and the provenance of the patch cannot be verified.</div>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125132619.3518022-5-joaomarcos.costa@bootlin.com/">[blacksail][PATCH v2 4/4] curl: fix CVE-2026-94266</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 0 findings</summary>
+<details class="style model"><summary title="14754 tokens read, 452 written (thinking included); confidence high; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">14754 tokens read, 452 written (thinking included); confidence high; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <p class="muted">No findings.</p>
 </details>
 <p class="muted">patchtest: 52 pass, 0 fail, 8 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 06:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

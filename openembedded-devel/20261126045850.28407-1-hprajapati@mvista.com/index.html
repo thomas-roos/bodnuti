@@ -89,8 +89,9 @@
 <dt>Base</dt><dd><code>96c2c78e13ff</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261126045850.28407-1-hprajapati@mvista.com/">[meta-python][scarthgap][PATCH 1/2] python3-pillow: Fix CVE-2026-54059 CVE-2026-54060 CVE-2026-55379</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 2 findings</summary>
+<details class="style model"><summary title="6843 tokens read, 805 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 2 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">6843 tokens read, 805 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">cve</code> <span class="where">meta-python/recipes-devtools/python/python3-pillow/CVE-2026-54059-CVE-2026-54060-CVE-2026-55379.patch:44</span></div>
 <div class="message">The new test in Tests/test_font_bdf.py uses io.BytesIO but the patch only adds Image to the imports; no `import io` is added, so the ptest test_decompression_bomb fails with NameError.</div>
@@ -101,8 +102,9 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261126045850.28407-2-hprajapati@mvista.com/">[meta-python][scarthgap][PATCH 2/2] python3-pillow: Fix CVE-2026-55380</a></h3>
-<details class="style model"><summary>Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="5443 tokens read, 899 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">5443 tokens read, 899 written (thinking included); confidence medium; layer 4: not escalated (a CVE fix): no escalation_model; prompt v2</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta-python/recipes-devtools/python/python3-pillow/CVE-2026-55380.patch:40</span></div>
 <div class="message">The new ptest test_decompression_bomb uses BytesIO, but the hunk context showing the top of Tests/test_file_gd.py (lines 1-7) contains no `from io import BytesIO` import, so when the patch is applied to the 10.3.0 checkout the test raises NameError and python3-pillow-ptest fails.</div>
@@ -110,7 +112,7 @@
 </details>
 <p class="muted">patchtest: 24 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 05:35 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 06:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
