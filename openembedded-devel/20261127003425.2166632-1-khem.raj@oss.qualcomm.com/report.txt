@@ -1,10 +1,17 @@
 bodnuti: [meta-oe][PATCH 00/69] Upstream version check fixes
-base: e90cdc7fcbe3
+base: 123feeaa1da5
 
-[meta-oe][PATCH 68/69] protobuf: Fix upstream version check
+style
 
-  ERROR   bodnuti bodnuti.apply
-      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+  WARNING oelint oelint.vars.outofcontext  meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb:16
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-wM2W40/tree/meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb,/tmp/bodnuti-wM2W40/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc
+      13 | # The 2.x series is packaged in libgpiod_2.x.bb
+      14 | UPSTREAM_CHECK_REGEX = "libgpiod-(?P<pver>1(\.\d+)+)\.tar"
+      15 | 
+    > 16 | FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}-1.x:"
+      17 | 
+      18 | inherit autotools python3native
+      19 | inherit_defer ${@bb.utils.contains('PACKAGECONFIG', 'python3', 'python3targetconfig', '', d)}
 
 patchtest: 621 pass, 0 fail, 414 skip
-1 findings: 1 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

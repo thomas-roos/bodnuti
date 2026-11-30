@@ -1,5 +1,10 @@
 bodnuti: [meta-oe][wrynose][PATCH] cyrus-sasl: fix CVE-2026-129483
 base: c0fcd7cca376
 
+[meta-oe][wrynose][PATCH] cyrus-sasl: fix CVE-2026-129483
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-networking/cyrus-sasl/cyrus-sasl/CVE-2026-129483.patch:18
+      upstream commit fb3724f43dc50247ff2bf02135457d6d77031654 is in no release yet (the branches that do: master and 19 more): its Upstream-Status is Accepted, not Backport
+
 patchtest: 12 pass, 0 fail, 3 skip
-0 findings: 0 errors, 0 warnings, 0 info
+1 findings: 0 errors, 1 warnings, 0 info

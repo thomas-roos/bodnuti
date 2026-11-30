@@ -84,40 +84,65 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 04:14</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
+<dt>Result</dt><dd><span class="error">4 findings, 1 error</span> <span class="muted">· 4 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
-<dt>Base</dt><dd><code>e90cdc7fcbe3</code></dd>
-<dt>Upstream</dt><dd>10/39 applied</dd>
+<dt>Base</dt><dd><code>68309e6561bb</code></dd>
+<dt>Note</dt><dd>checked against master at 68309e6561bb, before the first of its patches that had landed</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-1-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 29/39] simpleiot: upgrade 0.36.1 -&gt; 0.36.2</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=43034007c26d2482e508859fda194b7b774a3651"><code>43034007c26d</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_user_tags</code></div>
 <div class="message">Mbox includes one or more GitHub-style username tags. Ensure that any &quot;@&quot; symbols are stripped out of usernames</div>
 </div>
-<p class="muted">Did not apply to the base, which already has it.</p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-2-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 30/39] libunibreak: Add recipe</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=55286c8078f4c021d0336bf0ab5faf451f80ddfd"><code>55286c8078f4</code></a></p>
+<details class="style"><summary>Show 4 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.bbclassextend</code> <span class="where">meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1</span></div>
+<div class="message">BBCLASSEXTEND should be set if possible</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Unicode line breaking and word breaking algorithms library&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;libunibreak is an implementation of the line breaking and word \</span><span class="line"><span class="ln">3</span>breaking algorithms as described in Unicode Standard Annex 14 and 29.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/adah1972/libunibreak&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.BUGTRACKER</code> <span class="where">meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1</span></div>
+<div class="message">Variable &#39;BUGTRACKER&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Unicode line breaking and word breaking algorithms library&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;libunibreak is an implementation of the line breaking and word \</span><span class="line"><span class="ln">3</span>breaking algorithms as described in Unicode Standard Annex 14 and 29.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/adah1972/libunibreak&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.CVE_PRODUCT</code> <span class="where">meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1</span></div>
+<div class="message">Variable &#39;CVE_PRODUCT&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Unicode line breaking and word breaking algorithms library&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;libunibreak is an implementation of the line breaking and word \</span><span class="line"><span class="ln">3</span>breaking algorithms as described in Unicode Standard Annex 14 and 29.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/adah1972/libunibreak&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:3</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Unicode line breaking and word breaking algorithms library&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;libunibreak is an implementation of the line breaking and word \</span><span class="line here"><span class="ln">3</span>breaking algorithms as described in Unicode Standard Annex 14 and 29.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/adah1972/libunibreak&quot;</span><span class="line"><span class="ln">5</span>SECTION = &quot;libs&quot;</span><span class="line"><span class="ln">6</span>LICENSE = &quot;Zlib&quot;</span></pre>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 31/39] taisei: upgrade 1.4.4 -&gt; 1.4.6</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=33fc72f3655c7fa990a8806fde2452c5a2a133e0"><code>33fc72f3655c</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 32/39] tomlplusplus: upgrade 3.4.0 -&gt; 3.5.1</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=3ca1521279cdde71975f946e56d1b546d09440bc"><code>3ca1521279cd</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 33/39] valijson: upgrade 1.1.4 -&gt; 1.1.5</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=22db876c4021bd2d9db31b0471b0b2d738c310b9"><code>22db876c4021</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 34/39] ctre: upgrade 3.9.0 -&gt; 3.11.0</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=bbefb3ccac880761d7e73ce21092f73187d940b1"><code>bbefb3ccac88</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 35/39] safec: upgrade 3.9.1 -&gt; 3.16</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=0856c581aafd0db78a1659e8657699a0837abe9f"><code>0856c581aafd</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 36/39] minini: upgrade 1.2.b -&gt; 1.5</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=130b30ae66044d6a3eff45cb3e34935845dad505"><code>130b30ae6604</code></a></p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2164</code> <span class="where">meta-oe/recipes-support/minini/minini_1.5.bb:30</span></div>
+<div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
+<pre class="excerpt"><span class="line"><span class="ln">27</span>do_configure[noexec] = &quot;1&quot;</span><span class="line"><span class="ln">28</span></span><span class="line"><span class="ln">29</span>do_compile() &#123;</span><span class="line here"><span class="ln">30</span>    cd $&#123;S&#125;/dev</span><span class="line"><span class="ln">31</span>    $&#123;CC&#125; $&#123;CFLAGS&#125; -fPIC -c minIni.c -o minIni.o</span><span class="line"><span class="ln">32</span>    $&#123;CC&#125; $&#123;LDFLAGS&#125; -shared -Wl,-soname,libminini.so.0 minIni.o -o libminini.so.0.0</span><span class="line"><span class="ln">33</span>&#125;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2164</code> <span class="where">meta-oe/recipes-support/minini/minini_1.5.bb:36</span></div>
+<div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
+<pre class="excerpt"><span class="line"><span class="ln">33</span>&#125;</span><span class="line"><span class="ln">34</span></span><span class="line"><span class="ln">35</span>do_install () &#123;</span><span class="line here"><span class="ln">36</span>    cd $&#123;S&#125;/dev</span><span class="line"><span class="ln">37</span></span><span class="line"><span class="ln">38</span>    install -d $&#123;D&#125;$&#123;libdir&#125;</span><span class="line"><span class="ln">39</span>    install -m 0644 libminini.so.0.0 $&#123;D&#125;$&#123;libdir&#125;/</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-oe/recipes-support/minini/minini/0001-BUG-fix-wrong-type-used-in-prototype-for-ini_putbool.patch:7</span></div>
+<div class="message">upstream commit 797be9d2b883222d387732df73945d52c99ec994 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 37/39] sdbus-c++: Fix intermittent segfault in the awaitable integration tests</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-10-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 38/39] kernel-selftest: Depend on clang-native for the net BPF objects</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=4f970be71a92d8f1ef0cd9bd423769214f1e5187"><code>4f970be71a92</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041343.1772294-11-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 39/39] libraqm: Extend to native</a></h3>
-<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=4e02f8dc673470523a562b6fc8b7bc3303e6a209"><code>4e02f8dc6734</code></a></p>
 <p class="muted">patchtest: 104 pass, 1 fail, 60 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 17:55 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-11-30 18:33 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

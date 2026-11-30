@@ -1,13 +1,67 @@
 bodnuti: [meta-oe][PATCH 29/39] simpleiot: upgrade 0.36.1 -> 0.36.2
-base: e90cdc7fcbe3
+base: 68309e6561bb
 
 [meta-oe][PATCH 29/39] simpleiot: upgrade 0.36.1 -> 0.36.2
 
   ERROR   patchtest test_mbox.test_commit_message_user_tags
       Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
 
-  ERROR   bodnuti bodnuti.apply
-      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+[meta-oe][PATCH 36/39] minini: upgrade 1.2.b -> 1.5
+
+  WARNING shellcheck SC2164  meta-oe/recipes-support/minini/minini_1.5.bb:30
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      27 | do_configure[noexec] = "1"
+      28 | 
+      29 | do_compile() {
+    > 30 |     cd ${S}/dev
+      31 |     ${CC} ${CFLAGS} -fPIC -c minIni.c -o minIni.o
+      32 |     ${CC} ${LDFLAGS} -shared -Wl,-soname,libminini.so.0 minIni.o -o libminini.so.0.0
+      33 | }
+
+  WARNING shellcheck SC2164  meta-oe/recipes-support/minini/minini_1.5.bb:36
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      33 | }
+      34 | 
+      35 | do_install () {
+    > 36 |     cd ${S}/dev
+      37 | 
+      38 |     install -d ${D}${libdir}
+      39 |     install -m 0644 libminini.so.0.0 ${D}${libdir}/
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-support/minini/minini/0001-BUG-fix-wrong-type-used-in-prototype-for-ini_putbool.patch:7
+      upstream commit 797be9d2b883222d387732df73945d52c99ec994 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
+style
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Unicode line breaking and word breaking algorithms library"
+      2 | DESCRIPTION = "libunibreak is an implementation of the line breaking and word \
+      3 | breaking algorithms as described in Unicode Standard Annex 14 and 29."
+      4 | HOMEPAGE = "https://github.com/adah1972/libunibreak"
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "Unicode line breaking and word breaking algorithms library"
+      2 | DESCRIPTION = "libunibreak is an implementation of the line breaking and word \
+      3 | breaking algorithms as described in Unicode Standard Annex 14 and 29."
+      4 | HOMEPAGE = "https://github.com/adah1972/libunibreak"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Unicode line breaking and word breaking algorithms library"
+      2 | DESCRIPTION = "libunibreak is an implementation of the line breaking and word \
+      3 | breaking algorithms as described in Unicode Standard Annex 14 and 29."
+      4 | HOMEPAGE = "https://github.com/adah1972/libunibreak"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Unicode line breaking and word breaking algorithms library"
+      2 | DESCRIPTION = "libunibreak is an implementation of the line breaking and word \
+    > 3 | breaking algorithms as described in Unicode Standard Annex 14 and 29."
+      4 | HOMEPAGE = "https://github.com/adah1972/libunibreak"
+      5 | SECTION = "libs"
+      6 | LICENSE = "Zlib"
 
 patchtest: 104 pass, 1 fail, 60 skip
-2 findings: 2 errors, 0 warnings, 0 info
+4 findings: 1 errors, 3 warnings, 0 info (4 style, not counted)
