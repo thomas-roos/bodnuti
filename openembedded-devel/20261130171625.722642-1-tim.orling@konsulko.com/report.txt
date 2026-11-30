@@ -1,0 +1,5 @@
+bodnuti: [meta-perl][PATCH 00/10] meta-perl: add RDEPENDS no longer pulled in by perl-module packages
+base: 007067ebd8de
+
+patchtest: 90 pass, 0 fail, 60 skip
+0 findings: 0 errors, 0 warnings, 0 info

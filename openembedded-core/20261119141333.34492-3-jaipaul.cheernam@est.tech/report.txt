@@ -6,28 +6,5 @@ base: bc95e2bc5ee7
   WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-sato/webkit/webkitgtk/t6-not-declared.patch:17
       upstream commit 3d5373575695b293b8559155431d0079a6153aff is in no release yet (the branches that do: webkitglib/2.42): its Upstream-Status is Accepted, not Backport
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 7: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
 patchtest: 73 pass, 0 fail, 32 skip
 1 findings: 0 errors, 1 warnings, 0 info

@@ -14,16 +14,6 @@ base: 16a03ed6c2db
       7 |            file://arch_pm.patch \
 
   WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
-      CVE-2026-91094_p3.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
-      1 | require dpkg.inc
-      2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
-      3 | 
-    > 4 | SRC_URI = "git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=${PV} \
-      5 |            file://noman.patch \
-      6 |            file://remove-tar-no-timestamp.patch \
-      7 |            file://arch_pm.patch \
-
-  WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
       CVE-2026-91094_p2.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
       1 | require dpkg.inc
       2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
@@ -33,12 +23,15 @@ base: 16a03ed6c2db
       6 |            file://remove-tar-no-timestamp.patch \
       7 |            file://arch_pm.patch \
 
-not checked
+  WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
+      CVE-2026-91094_p3.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
+      1 | require dpkg.inc
+      2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
+      3 | 
+    > 4 | SRC_URI = "git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=${PV} \
+      5 |            file://noman.patch \
+      6 |            file://remove-tar-no-timestamp.patch \
+      7 |            file://arch_pm.patch \
 
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpNouGw7/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 13 pass, 0 fail, 2 skip
 3 findings: 0 errors, 3 warnings, 0 info

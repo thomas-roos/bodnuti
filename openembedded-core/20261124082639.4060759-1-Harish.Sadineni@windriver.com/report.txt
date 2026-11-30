@@ -34,7 +34,7 @@ style
       86 | # Language Overrides
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:84
-      Variable 'B' is set by 'gcc-15.3.inc,autotools.bbclass'
+      Variable 'B' is set by 'autotools.bbclass,gcc-15.3.inc'
       81 | 
       82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
       83 | S = "${UNPACKDIR}/${SOURCEDIR}"
@@ -44,7 +44,7 @@ style
       87 | FORTRAN ?= ""
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-15.3.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpCZN4xL/bodnuti-stub0_1.0.bb,/tmp/bodnuti-VTea6A/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-VTea6A/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-VTea6A/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-VTea6A/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-VTea6A/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-VTea6A/tree/meta/recipes-devtools/gcc/gcc-15.3.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-MrurvS/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-MrurvS/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-MrurvS/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-MrurvS/tree/meta/classes-recipe/gettext.bbclass,/tmp/.tmpGr2uC5/bodnuti-stub0_1.0.bb,/tmp/bodnuti-MrurvS/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-MrurvS/tree/meta/recipes-devtools/gcc/gcc-common.inc
        8 | 
        9 | BINV = "15.3.0"
       10 | 
@@ -63,12 +63,5 @@ style
       81 | 
       82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      meta/recipes-devtools/gcc/gcc/0030-CVE-2026-115456.patch: which releases contain 816c1a39ca9b656ba2d001c7b6fa421ebe44b3a0: the history fetch failed
-
+patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info (6 style, not counted)

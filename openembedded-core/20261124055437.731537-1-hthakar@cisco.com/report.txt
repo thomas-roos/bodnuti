@@ -1,15 +1,5 @@
 bodnuti: [OE-core][wrynose][PATCH 1/2] attr: upgrade 2.5.2 -> 2.6.0
 base: 16a03ed6c2db
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpUU0lhy/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
-  bodnuti
-      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpiipxdR/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 23 pass, 0 fail, 7 skip
 0 findings: 0 errors, 0 warnings, 0 info

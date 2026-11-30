@@ -6,12 +6,5 @@ base: 16a03ed6c2db
   WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fix-use-after-free-in-connection_lost.patch:17
       upstream commit 43de1efcb453ec401c2f2ae09682486b4f3e1ff3 is in no release yet (the branches that do: master and 40 more): its Upstream-Status is Accepted, not Backport
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
-
-  bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmp3zAFBD/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
-
+patchtest: 13 pass, 0 fail, 2 skip
 1 findings: 0 errors, 1 warnings, 0 info
