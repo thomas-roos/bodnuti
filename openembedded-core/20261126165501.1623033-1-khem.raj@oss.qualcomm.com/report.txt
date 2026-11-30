@@ -1,5 +1,5 @@
 bodnuti: [PATCH v2] packagegroup-core-buildessential: Add clang with clang toolchain
-base: 762c4cfa7c48
+base: 39019629a4ad
 
 [PATCH v2] packagegroup-core-buildessential: Add clang with clang toolchain
 
@@ -10,5 +10,12 @@ base: 762c4cfa7c48
       31 | 
     > 32 | RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang = " clang"
 
-patchtest: 10 pass, 0 fail, 5 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
 1 findings: 1 errors, 0 warnings, 0 info

@@ -320,6 +320,9 @@ base: 39019629a4ad
       71 | 
       72 |     install -m 644 ${S}/tests/wp/component-loader.conf ${D}${PTEST_PATH}/data/
 
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/pipewire/pipewire/0002-spa-plugins-alsa-acp-compat.h-p-is-already-const-do-.patch:7
+      upstream commit 1a37f445a20e67976c83360ab5830887fffe37e2 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+
 style
 
   WARNING oelint oelint.newline.consecutive  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:15
@@ -352,6 +355,16 @@ style
       2 | HOMEPAGE = "http://www.doxygen.org/"
       3 | 
       4 | LICENSE = "GPL-2.0-only"
+
+  INFO    oelint bodnuti.git-tag  meta/recipes-devtools/doxygen/doxygen_1.18.0.bb:9
+      the git URI has no tag=: name the release tag, such as tag=v${PV}, so the fetcher checks SRCREV against it
+       6 | 
+       7 | DEPENDS = "bison-native flex-native"
+       8 | 
+    >  9 | SRC_URI = "\
+      10 |     git://github.com/doxygen/doxygen.git;branch=master;protocol=https \
+      11 | "
+      12 | 
 
   WARNING oelint oelint.var.order.SRC_URI  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:17
       'SRC_URI' should be placed before 'SRCREV'
@@ -648,6 +661,66 @@ style
       95 |     ${@bb.utils.contains('DISTRO_FEATURES', 'zeroconf', 'avahi', '', d)} \
       96 |     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluez', '', d)} \
       97 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130
+      PACKAGECONFIG[media-session] has no enable option, so the build system may detect the feature by itself
+      127 | PACKAGECONFIG[libcamera] = "-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm"
+      128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
+      129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
+    > 130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
+      131 | PACKAGECONFIG[ncurses] = ",,ncurses"
+      132 | PACKAGECONFIG[pulseaudio] = "-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,${MLPREFIX}pipewire-pulse"
+      133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130
+      PACKAGECONFIG[media-session] has no disable option, so the build system may detect the feature by itself
+      127 | PACKAGECONFIG[libcamera] = "-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm"
+      128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
+      129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
+    > 130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
+      131 | PACKAGECONFIG[ncurses] = ",,ncurses"
+      132 | PACKAGECONFIG[pulseaudio] = "-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,${MLPREFIX}pipewire-pulse"
+      133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
+      PACKAGECONFIG[ncurses] has no disable option, so the build system may detect the feature by itself
+      128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
+      129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
+      130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
+    > 131 | PACKAGECONFIG[ncurses] = ",,ncurses"
+      132 | PACKAGECONFIG[pulseaudio] = "-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,${MLPREFIX}pipewire-pulse"
+      133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
+      134 | PACKAGECONFIG[pipewire-jack] = "-Dpipewire-jack=enabled -Dlibjack-path=${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=disabled,jack,,${MLPREFIX}pipewire-jack,jack"
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
+      PACKAGECONFIG[ncurses] has no enable option, so the build system may detect the feature by itself
+      128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
+      129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
+      130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
+    > 131 | PACKAGECONFIG[ncurses] = ",,ncurses"
+      132 | PACKAGECONFIG[pulseaudio] = "-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,${MLPREFIX}pipewire-pulse"
+      133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
+      134 | PACKAGECONFIG[pipewire-jack] = "-Dpipewire-jack=enabled -Dlibjack-path=${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=disabled,jack,,${MLPREFIX}pipewire-jack,jack"
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154
+      PACKAGECONFIG[wireplumber] has no enable option, so the build system may detect the feature by itself
+      151 | PACKAGECONFIG[volume] = "-Dvolume=enabled,-Dvolume=disabled"
+      152 | PACKAGECONFIG[vulkan] = "-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader"
+      153 | PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
+    > 154 | PACKAGECONFIG[wireplumber] = ",,,wireplumber,,media-session"
+      155 | 
+      156 | PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
+      157 | PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
+
+  INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154
+      PACKAGECONFIG[wireplumber] has no disable option, so the build system may detect the feature by itself
+      151 | PACKAGECONFIG[volume] = "-Dvolume=enabled,-Dvolume=disabled"
+      152 | PACKAGECONFIG[vulkan] = "-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader"
+      153 | PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
+    > 154 | PACKAGECONFIG[wireplumber] = ",,,wireplumber,,media-session"
+      155 | 
+      156 | PACKAGESPLITFUNCS:prepend = " split_dynamic_packages "
+      157 | PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
 
   INFO    oelint oelint.vars.notneededspace  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:156
       Space at the beginning of the var is not needed
@@ -992,7 +1065,7 @@ style
       183 | "
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
-      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/.tmpiwFnpH/conf/distro/bodnuti-stub8.conf,/tmp/bodnuti-cz7Psz/tree/meta/conf/distro/include/default-distrovars.inc
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-Jc41Gg/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpSq1w9f/conf/distro/bodnuti-stub8.conf
       38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
       39 | # Set of common licenses used for license.bbclass
       40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"
@@ -1001,5 +1074,24 @@ style
       43 | BB_GENERATE_MIRROR_TARBALLS ??= "0"
       44 | 
 
-patchtest: 63 pass, 0 fail, 27 skip
-33 findings: 12 errors, 21 warnings, 0 info (70 style, not counted)
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+34 findings: 12 errors, 22 warnings, 0 info (77 style, not counted)

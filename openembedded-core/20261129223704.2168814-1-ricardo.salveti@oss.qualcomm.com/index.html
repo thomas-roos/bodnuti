@@ -82,11 +82,33 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261129223704.2168814-1-ricardo.salveti@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Ricardo Salveti</dd>
 <dt>Last message</dt><dd>2026-11-29 22:37</dd>
-<dt>Result</dt><dd><span class="muted">waiting</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261129223704.2168814-1-ricardo.salveti@oss.qualcomm.com/">[OE-core][PATCH 1/3] uki.bbclass: skip overlays and select between several devicetrees</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261129223704.2168814-2-ricardo.salveti@oss.qualcomm.com/">[OE-core][PATCH 2/3] systemd-boot-native: install the hwids tables</a></h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/recipes-core/systemd/systemd-boot-native_262.2.bb:2</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-rrOD11/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-rrOD11/tree/meta/recipes-core/systemd/systemd.inc,/tmp/bodnuti-rrOD11/tree/meta/recipes-core/systemd/systemd-boot-native_262.2.bb,/tmp/bodnuti-rrOD11/tree/meta/classes-recipe/upstream-stable-release-point.bbclass,/tmp/bodnuti-rrOD11/tree/meta/classes/relocatable.bbclass,/tmp/bodnuti-rrOD11/tree/meta/classes-recipe/native.bbclass</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>require systemd.inc</span><span class="line here"><span class="ln">2</span>FILESEXTRAPATHS =. &quot;$&#123;FILE_DIRNAME&#125;/systemd:&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>inherit native</span><span class="line"><span class="ln">5</span></span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261129223704.2168814-3-ricardo.salveti@oss.qualcomm.com/">[OE-core][PATCH 3/3] uki.bbclass: do not take hwids from the build host</a></h3>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
+</div>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

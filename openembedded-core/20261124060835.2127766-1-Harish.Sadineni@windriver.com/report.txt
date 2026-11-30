@@ -4,7 +4,7 @@ base: 5b458838c126
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:9
-      Variable 'BINV' is set by 'gcc-common.inc,gcc-16.2.inc'
+      Variable 'BINV' is set by 'gcc-16.2.inc,gcc-common.inc'
        6 | 
        7 | # BINV should be incremented to a revision after a minor gcc release
        8 | 
@@ -14,7 +14,7 @@ style
       12 | 
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:81
-      Variable 'UNPACKDIR' is set by 'gcc-common.inc,gcc-16.2.inc'
+      Variable 'UNPACKDIR' is set by 'gcc-16.2.inc,gcc-common.inc'
       78 | 	   file://0027-CVE-2026-115456.patch \
       79 | "
       80 | 
@@ -24,7 +24,7 @@ style
       84 | 
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:82
-      Variable 'S' is set by 'gcc-common.inc,gcc-16.2.inc'
+      Variable 'S' is set by 'gcc-16.2.inc,gcc-common.inc'
       79 | "
       80 | 
       81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
@@ -33,8 +33,18 @@ style
       84 | 
       85 | # Language Overrides
 
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:83
+      Variable 'B' is set by 'gcc-16.2.inc,autotools.bbclass'
+      80 | 
+      81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+    > 83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      84 | 
+      85 | # Language Overrides
+      86 | FORTRAN ?= ""
+
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-hFsDUW/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/.tmpNrnTwK/bodnuti-stub0_1.0.bb,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-hFsDUW/tree/meta/classes-recipe/siteinfo.bbclass
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-YKr3DT/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-YKr3DT/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-YKr3DT/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-YKr3DT/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-YKr3DT/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-YKr3DT/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpQKEmE5/bodnuti-stub0_1.0.bb
        8 | 
        9 | BINV = "16.2.0"
       10 | 
@@ -58,4 +68,7 @@ not checked
   patchtest
       git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
 
-0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)
+  bodnuti
+      meta/recipes-devtools/gcc/gcc/0027-CVE-2026-115456.patch: which releases contain f69969225a091c2dc6c70f0cf2a43cca1ec25318: the history fetch failed
+
+0 findings: 0 errors, 0 warnings, 0 info (6 style, not counted)

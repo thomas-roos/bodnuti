@@ -1,5 +1,12 @@
 bodnuti: [blacksail][PATCH] zstd: patch CVE-2026-124851
 base: 5b458838c126
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
+  bodnuti
+      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmps0l2bz/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
 0 findings: 0 errors, 0 warnings, 0 info

@@ -6,5 +6,9 @@ base: 39019629a4ad
   ERROR   bodnuti bodnuti.apply
       does not apply to 39019629a4ad: Failed to merge in the changes.
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
 1 findings: 1 errors, 0 warnings, 0 info

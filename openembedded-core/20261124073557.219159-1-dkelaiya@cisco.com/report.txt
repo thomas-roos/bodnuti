@@ -7,6 +7,6 @@ not checked
       git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
 
   bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpjpkSjv/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpt3zpJV/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
 
 0 findings: 0 errors, 0 warnings, 0 info

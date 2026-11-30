@@ -1,5 +1,18 @@
 bodnuti: [blacksail][PATCH 1/3] gnutls: patch CVE-2026-127039
 base: 5b458838c126
 
-patchtest: 39 pass, 0 fail, 6 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 5b458838c126051c884c8cb5225c7265d1483ea6 failed: fatal: unable to read tree (5b458838c126051c884c8cb5225c7265d1483ea6)
+
+  bodnuti
+      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmp1ycR2V/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 2: git worktree add --detach --quiet /tmp/.tmpz0xajj/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
+  bodnuti
+      BitBake values for patch 3: git worktree add --detach --quiet /tmp/.tmpo6UY8C/bitbake 7f7ae8cd58993a389adbd130b07ea5de8415d2f9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+
 0 findings: 0 errors, 0 warnings, 0 info

@@ -4,7 +4,7 @@ base: 39019629a4ad
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-core/systemd/systemd-boot-native_262.2.bb:2
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-rTZAgN/tree/meta/recipes-core/systemd/systemd.inc,/tmp/bodnuti-rTZAgN/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-rTZAgN/tree/meta/classes-recipe/upstream-stable-release-point.bbclass,/tmp/bodnuti-rTZAgN/tree/meta/classes/relocatable.bbclass,/tmp/bodnuti-rTZAgN/tree/meta/recipes-core/systemd/systemd-boot-native_262.2.bb,/tmp/bodnuti-rTZAgN/tree/meta/classes-recipe/native.bbclass
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-rrOD11/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-rrOD11/tree/meta/recipes-core/systemd/systemd.inc,/tmp/bodnuti-rrOD11/tree/meta/recipes-core/systemd/systemd-boot-native_262.2.bb,/tmp/bodnuti-rrOD11/tree/meta/classes-recipe/upstream-stable-release-point.bbclass,/tmp/bodnuti-rrOD11/tree/meta/classes/relocatable.bbclass,/tmp/bodnuti-rrOD11/tree/meta/classes-recipe/native.bbclass
       1 | require systemd.inc
     > 2 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/systemd:"
       3 | 
@@ -15,5 +15,8 @@ not checked
 
   patchtest
       git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
 
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

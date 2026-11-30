@@ -82,11 +82,29 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127222531.3233733-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 22:25</dd>
-<dt>Result</dt><dd><span class="muted">waiting</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261127222531.3233733-1-khem.raj@oss.qualcomm.com/">[PATCH] linux-firmware: Skip the vendor home paths in the buildpaths QA check</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3982</span></div>
+<div class="message">&#39;OEQA_BUILDPATHS_SKIP&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">3979</span>INSANE_SKIP:$&#123;PN&#125; = &quot;already-stripped&quot;</span><span class="line"><span class="ln">3980</span></span><span class="line"><span class="ln">3981</span># Some prebuilt Qualcomm firmware embeds paths from the vendor build hosts</span><span class="line here"><span class="ln">3982</span>OEQA_BUILDPATHS_SKIP = &quot;/home/scm /home/ubuntu&quot;</span><span class="line"><span class="ln">3983</span></span><span class="line"><span class="ln">3984</span># No need to put firmware into the sysroot</span><span class="line"><span class="ln">3985</span>SYSROOT_DIRS_IGNORE += &quot;$&#123;firmwaredir&#125;&quot;</span></pre>
+</div>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
+</div>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

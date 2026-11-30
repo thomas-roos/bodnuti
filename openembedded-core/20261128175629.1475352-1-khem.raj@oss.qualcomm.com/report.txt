@@ -1,5 +1,15 @@
 bodnuti: [PATCH 1/2] libtoml11: Add upstream version check
 base: 39019629a4ad
 
-patchtest: 20 pass, 0 fail, 10 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
 0 findings: 0 errors, 0 warnings, 0 info

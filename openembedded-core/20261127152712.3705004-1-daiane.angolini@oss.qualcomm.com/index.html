@@ -82,11 +82,37 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-core</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127152712.3705004-1-daiane.angolini@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Daiane Angolini</dd>
 <dt>Last message</dt><dd>2026-11-27 15:27</dd>
-<dt>Result</dt><dd><span class="muted">waiting</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
+<dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
-<footer>Generated 2026-11-30 15:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261127152712.3705004-1-daiane.angolini@oss.qualcomm.com/">[PATCH] meta/conf/fragments/yocto/rm-work.conf: add fragment</a></h3>
+<details class="style"><summary>Show 2 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/conf/fragments/yocto/rm-work.conf:3</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 32 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>BB_CONF_FRAGMENT_SUMMARY = &quot;Remove recipe work directories after the build to save disk space&quot;</span><span class="line"><span class="ln">2</span>BB_CONF_FRAGMENT_DESCRIPTION = &quot;Remove the work directory of each recipe once its tasks \</span><span class="line here"><span class="ln">3</span>complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \</span><span class="line"><span class="ln">4</span>the work directory of recipes you need to inspect or debug.&quot;</span><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>INHERIT += &quot;rm_work&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/conf/fragments/yocto/rm-work.conf:4</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 32 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>BB_CONF_FRAGMENT_SUMMARY = &quot;Remove recipe work directories after the build to save disk space&quot;</span><span class="line"><span class="ln">2</span>BB_CONF_FRAGMENT_DESCRIPTION = &quot;Remove the work directory of each recipe once its tasks \</span><span class="line"><span class="ln">3</span>complete, keeping only the logs in temp, to reduce disk usage. Use RM_WORK_EXCLUDE to keep \</span><span class="line here"><span class="ln">4</span>the work directory of recipes you need to inspect or debug.&quot;</span><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>INHERIT += &quot;rm_work&quot;</span></pre>
+</div>
+</details>
+<details class="style model"><summary title="11959 tokens read, 220 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">11959 tokens read, 220 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
+<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
+</div>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-11-30 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

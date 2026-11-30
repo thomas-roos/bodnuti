@@ -16,7 +16,7 @@ base: 39019629a4ad
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/classes-recipe/image.bbclass:41
-      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-VFydMV/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-VFydMV/tree/meta/classes-recipe/image.bbclass
+      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-g0U3ih/tree/meta/classes-recipe/nopackages.bbclass
       38 | INHIBIT_DEFAULT_DEPS = "1"
       39 | 
       40 | # IMAGE_FEATURES may contain any available package group
@@ -65,5 +65,12 @@ style
       202 | DEBIAN_NOAUTONAME:libsubid = "1"
       203 | 
 
-patchtest: 10 pass, 0 fail, 5 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
 1 findings: 0 errors, 1 warnings, 0 info (5 style, not counted)

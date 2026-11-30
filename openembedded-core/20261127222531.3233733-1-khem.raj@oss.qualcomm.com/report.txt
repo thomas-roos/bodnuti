@@ -3,16 +3,6 @@ base: 39019629a4ad
 
 [PATCH] linux-firmware: Skip the vendor home paths in the buildpaths QA check
 
-  WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277
-      '' is unknown. Consider adding it via --constantmods
-      3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
-      3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
-      3276 | 
-    > 3277 | ${PN}-awinic-aw88399 = "LicenseRef-Firmware-awinic"
-      3278 | FILES:${PN}-awinic-aw88399 = "${firmwaredir}/awinic/aw88399_acf_*bin*"
-      3279 | RDEPENDS:${PN}-awinic-aw88399 = "${PN}-awinic-license"
-      3280 | 
-
   WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3982
       'OEQA_BUILDPATHS_SKIP' is unknown. Consider adding it via --constantmods
       3979 | INSANE_SKIP:${PN} = "already-stripped"
@@ -23,5 +13,12 @@ base: 39019629a4ad
       3984 | # No need to put firmware into the sysroot
       3985 | SYSROOT_DIRS_IGNORE += "${firmwaredir}"
 
-patchtest: 10 pass, 0 fail, 5 skip
-2 findings: 0 errors, 2 warnings, 0 info
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+1 findings: 0 errors, 1 warnings, 0 info

@@ -1,5 +1,9 @@
 bodnuti: [PATCH] m4: patch CVE-2026-107189
 base: 39019629a4ad
 
-patchtest: 13 pass, 0 fail, 2 skip
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
 0 findings: 0 errors, 0 warnings, 0 info

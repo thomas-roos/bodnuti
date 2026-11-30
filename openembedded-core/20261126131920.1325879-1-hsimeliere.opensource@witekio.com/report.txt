@@ -1,5 +1,17 @@
 bodnuti: [PATCH] efibootmgr: backport get_entry() fix to return entry once found
-base: 762c4cfa7c48
+base: 39019629a4ad
 
-patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info
+[PATCH] efibootmgr: backport get_entry() fix to return entry once found
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-bsp/efibootmgr/efibootmgr/0001-Update-efibootmgr.c.patch:8
+      upstream commit 3eac27c5fccf93d2d6e634d6fe2a76d06708ec6e is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
+
+not checked
+
+  patchtest
+      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
+
+1 findings: 0 errors, 1 warnings, 0 info

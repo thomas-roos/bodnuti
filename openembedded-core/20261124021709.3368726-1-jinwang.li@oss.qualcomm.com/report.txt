@@ -1,12 +1,17 @@
 bodnuti: [wrynose][PATCH] bluez5: Fix use-after-free in connection_lost
 base: 16a03ed6c2db
 
+[wrynose][PATCH] bluez5: Fix use-after-free in connection_lost
+
+  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fix-use-after-free-in-connection_lost.patch:17
+      upstream commit 43de1efcb453ec401c2f2ae09682486b4f3e1ff3 is in no release yet (the branches that do: 1215766, 1216093, 1216977, 1217178, 1217447, 1217926, 1218588, 1219836, 1219840, 1219871, 1219879, 1220153, 1220514, 1220593, 1220797, 1220884, 1220909, 1221038, 1221566, 1221956, 1222182, master, 1222362, 1222363, 1222366, 1222367, 1222368, 1222369, 1222577, 1222688, 1222817, 1222988, 1223119, 1223189, 1223785, 1224183, 1224446, 1225529, 1225941, 1226420, 1226528): its Upstream-Status is Accepted, not Backport
+
 not checked
 
   patchtest
       git checkout --quiet --detach 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f failed: fatal: unable to read tree (16a03ed6c2db2fa1d7edac4f288a74958a00eb9f)
 
   bodnuti
-      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmpRKpr7t/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
+      BitBake values for patch 1: git worktree add --detach --quiet /tmp/.tmphQ5Ryf/bitbake 6e260eb6ab1631607ea414d9ff8ede1155faa5d9 failed: fatal: could not create leading directories of '.git/worktrees/bitbake': Read-only file system
 
-0 findings: 0 errors, 0 warnings, 0 info
+1 findings: 0 errors, 1 warnings, 0 info
