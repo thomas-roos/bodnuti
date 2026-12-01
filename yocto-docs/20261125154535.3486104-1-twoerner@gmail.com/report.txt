@@ -1,0 +1,19 @@
+bodnuti: [PATCH 0/7] sphinx: carry lexers for the languages the manuals show
+base: 1ced0db0c39b
+
+[PATCH 1/7] sphinx: carry a BitBake lexer as a local extension
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 1ced0db0c39b: sha1 information is lacking or useless (documentation/conf.py).
+
+  ERROR   bodnuti bodnuti.metadata.line-length  documentation/sphinx/bitbake-lexer.py:71
+      line is 261 characters long; patchtest fails a patch that adds a line over 200
+
+  ERROR   bodnuti bodnuti.metadata.line-length  documentation/sphinx/bitbake-lexer.py:83
+      line is 248 characters long; patchtest fails a patch that adds a line over 200
+
+  ERROR   bodnuti bodnuti.metadata.line-length  documentation/sphinx/bitbake-lexer.py:103
+      line is 415 characters long; patchtest fails a patch that adds a line over 200
+
+patchtest: 63 pass, 0 fail, 42 skip
+4 findings: 4 errors, 0 warnings, 0 info

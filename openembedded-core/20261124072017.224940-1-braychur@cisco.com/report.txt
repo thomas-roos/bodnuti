@@ -4,16 +4,6 @@ base: 16a03ed6c2db
 [OE-core][wrynose][PATCH] dpkg: fix CVE-2026-91094
 
   WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
-      CVE-2026-91094_p1.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
-      1 | require dpkg.inc
-      2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
-      3 | 
-    > 4 | SRC_URI = "git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=${PV} \
-      5 |            file://noman.patch \
-      6 |            file://remove-tar-no-timestamp.patch \
-      7 |            file://arch_pm.patch \
-
-  WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
       CVE-2026-91094_p2.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
       1 | require dpkg.inc
       2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
@@ -25,6 +15,16 @@ base: 16a03ed6c2db
 
   WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
       CVE-2026-91094_p3.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
+      1 | require dpkg.inc
+      2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
+      3 | 
+    > 4 | SRC_URI = "git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=${PV} \
+      5 |            file://noman.patch \
+      6 |            file://remove-tar-no-timestamp.patch \
+      7 |            file://arch_pm.patch \
+
+  WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
+      CVE-2026-91094_p1.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
       1 | require dpkg.inc
       2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
       3 | 

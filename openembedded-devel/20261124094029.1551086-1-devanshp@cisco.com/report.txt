@@ -4,7 +4,7 @@ base: 96c2c78e13ff
 [meta-oe][scarthgap][PATCH] jq: backport CVE-2026-40164 entropy follow-up
 
   WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-devtools/jq/jq/CVE-2026-40164-follow-up.patch:15
-      upstream commit 32580f5d83f4321588a1ebf8e3893f7fbecefe4e is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+      upstream commit 32580f5d83f4321588a1ebf8e3893f7fbecefe4e is in no release yet (the branches that do: master and 3 more): its Upstream-Status is Accepted, not Backport
 
 style
 

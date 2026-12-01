@@ -1,0 +1,10 @@
+bodnuti: [PATCH v2 0/2] sphinx: add lexers for wic kickstart files and pydevshell sessions
+base: 1ced0db0c39b
+
+not checked
+
+  docs
+      documentation not built: the series changes documentation/sphinx/wks-lexer.py, which the build would execute; check it in a confined environment
+
+patchtest: 18 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info
