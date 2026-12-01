@@ -13,19 +13,5 @@ base: 007067ebd8de
       17 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.3/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
       18 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.6/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
 
-[meta-networking][PATCH 13/15] tftp-hpa: Upgrade 5.3 -> 7.2
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0001-autoconf-add-AC_CONFIG_MACRO_DIRS-for-autoreconf-ben.patch:13
-      upstream commit 563db263a5fe38c7eaf26207e8f0f501e44989c0 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0002-Fix-autoconf-test-for-off_t.patch:15
-      upstream commit 0659f23cbbf8a853a82cd4117795a519900fba41 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0003-tftp-fix-type-of-r_timeout.patch:13
-      upstream commit f2d2b5d88ca3f329abe32f6366eae78a2ccb0ae7 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-daemons/tftp-hpa/files/0004-tftp-fix-type-of-r_timeout-in-tftp_recvfile.patch:10
-      upstream commit 088dfef0979e7e5364c586b60ea49c8fbd3a679d is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
 patchtest: 144 pass, 0 fail, 81 skip
-5 findings: 1 errors, 4 warnings, 0 info
+1 findings: 1 errors, 0 warnings, 0 info

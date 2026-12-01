@@ -1,0 +1,15 @@
+bodnuti: [PATCH 1/8] ltp: remove obsolete zip-native DEPENDS
+base: 39019629a4ad
+
+[PATCH 7/8] busybox: remove dependency on zip
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 39019629a4ad: Failed to merge in the changes.
+
+[PATCH 8/8] zip: remove zip from oe-core
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta/recipes-extended/zip/zip_3.0.bb:0
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+
+patchtest: 83 pass, 0 fail, 37 skip
+2 findings: 2 errors, 0 warnings, 0 info
