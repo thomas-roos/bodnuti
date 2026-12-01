@@ -133,17 +133,17 @@
 <details class="style"><summary>Show 3 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-oe/recipes-dbs/mysql/mariadb.inc:63</span></div>
-<div class="message">Variable &#39;EXTRA_OEMAKE&#39; is set by &#39;mariadb-native_10.11.19.bb,mariadb.inc&#39;</div>
+<div class="message">Variable &#39;EXTRA_OEMAKE&#39; is set by &#39;mariadb.inc,mariadb-native_10.11.19.bb&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">60</span>                       &quot;</span><span class="line"><span class="ln">61</span></span><span class="line"><span class="ln">62</span>PACKAGECONFIG ??= &quot;$&#123;@bb.utils.filter(&#39;DISTRO_FEATURES&#39;, &#39;pam&#39;, d)&#125; lz4 openssl&quot;</span><span class="line here"><span class="ln">63</span>EXTRA_OEMAKE = &quot;&#39;GEN_LEX_HASH=$&#123;STAGING_BINDIR_NATIVE&#125;/gen_lex_hash&#39;&quot;</span><span class="line"><span class="ln">64</span></span><span class="line"><span class="ln">65</span>PACKAGECONFIG:class-native = &quot;&quot;</span><span class="line"><span class="ln">66</span>PACKAGECONFIG[pam] = &quot;-DPLUGIN_AUTH_PAM=YES,-DPLUGIN_AUTH_PAM=NO,libpam&quot;</span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-oe/recipes-dbs/mysql/mariadb.inc:197</span></div>
-<div class="message">Variable &#39;PACKAGES&#39; is set by &#39;mariadb-native_10.11.19.bb,mariadb.inc&#39;</div>
+<div class="message">Variable &#39;PACKAGES&#39; is set by &#39;mariadb.inc,mariadb-native_10.11.19.bb&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">194</span>    fi</span><span class="line"><span class="ln">195</span>&#125;</span><span class="line"><span class="ln">196</span></span><span class="line here"><span class="ln">197</span>PACKAGES = &quot;$&#123;PN&#125;-dbg $&#123;PN&#125;-setupdb $&#123;PN&#125; \</span><span class="line"><span class="ln">198</span>    libmysqlclient-r libmysqlclient-r-dev libmysqlclient-r-staticdev \</span><span class="line"><span class="ln">199</span>    libmysqlclient libmysqlclient-dev libmysqlclient-staticdev \</span><span class="line"><span class="ln">200</span>    libmysqld libmysqld-dev $&#123;PN&#125;-client $&#123;PN&#125;-server $&#123;PN&#125;-leftovers&quot;</span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-oe/recipes-dbs/mysql/mariadb.inc:208</span></div>
-<div class="message">Variable &#39;RDEPENDS&#39; is set by &#39;mariadb-native_10.11.19.bb,mariadb.inc&#39;</div>
+<div class="message">Variable &#39;RDEPENDS&#39; is set by &#39;mariadb.inc,mariadb-native_10.11.19.bb&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">205</span>RPROVIDES:$&#123;PN&#125;-dbg += &quot;libmysqlclient-r-dbg libmysqlclient-dbg&quot;</span><span class="line"><span class="ln">206</span></span><span class="line"><span class="ln">207</span>FILES:$&#123;PN&#125; = &quot; &quot;</span><span class="line here"><span class="ln">208</span>RDEPENDS:$&#123;PN&#125; = &quot;$&#123;PN&#125;-client $&#123;PN&#125;-server&quot;</span><span class="line"><span class="ln">209</span>ALLOW_EMPTY:$&#123;PN&#125; = &quot;1&quot;</span><span class="line"><span class="ln">210</span></span><span class="line"><span class="ln">211</span>RDEPENDS:$&#123;PN&#125;-client = &quot;perl perl-module-getopt-long perl-module-file-temp \</span></pre>
 </div>
 </details>
@@ -153,15 +153,7 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_cve_tag_format</code></div>
 <div class="message">Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: &quot;CVE: CVE-YYYY-XXXX&quot;</div>
 </div>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-protocols/frr/frr/0001-lib-Don-t-use-paths-in-bison-output-defines-directiv.patch:20</span></div>
-<div class="message">upstream commit b7ad39d799d98c982713b29c1d0ba6d49691308b is in no release yet (the branches that do: master and 2 more): its Upstream-Status is Accepted, not Backport</div>
-</div>
 <h3>[PATCH 29/33] tmate: patch CVE-2026-4751</h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-oe/recipes-extended/tmate/files/CVE-2026-4751.patch:9</span></div>
-<div class="message">upstream commit 3e12f558c7b71b7135403cdd2df77d38538a695c is in no release yet (the branches that do: master and 1 more): its Upstream-Status is Accepted, not Backport</div>
-</div>
 <h3>[PATCH 30/33] ncp: ignore CVE-2025-14577 and CVE-2026-35087</h3>
 <h3>[PATCH 31/33] python3-ldap: correct python-ldap CVE_PRODUCT mapping</h3>
 <h3>[PATCH 32/33] pcp: Add readline-native and ncurses-native to pcp-native DEPENDS</h3>
@@ -285,7 +277,7 @@
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: wrynose blacksail (layer is compatible with scarthgap)</div>
+<div class="message">BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail wrynose (layer is compatible with scarthgap)</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
@@ -297,7 +289,7 @@
 </div>
 <p class="muted">patchtest: 371 pass, 1 fail, 123 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 14:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 14:43 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -6,14 +6,6 @@ base: 2db6aece32c7
   ERROR   patchtest test_patch.test_cve_tag_format
       Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
 
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-networking/recipes-protocols/frr/frr/0001-lib-Don-t-use-paths-in-bison-output-defines-directiv.patch:20
-      upstream commit b7ad39d799d98c982713b29c1d0ba6d49691308b is in no release yet (the branches that do: master and 2 more): its Upstream-Status is Accepted, not Backport
-
-[PATCH 29/33] tmate: patch CVE-2026-4751
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-extended/tmate/files/CVE-2026-4751.patch:9
-      upstream commit 3e12f558c7b71b7135403cdd2df77d38538a695c is in no release yet (the branches that do: master and 1 more): its Upstream-Status is Accepted, not Backport
-
 style
 
   INFO    oelint oelint.vars.multilineident  meta-webserver/recipes-httpd/nginx/nginx_1.24.0.bb:28
@@ -37,7 +29,7 @@ style
       18 | UPSTREAM_CHECK_URI = "https://github.com/warmcat/${BPN}/releases"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:63
-      Variable 'EXTRA_OEMAKE' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'EXTRA_OEMAKE' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       60 |                        "
       61 | 
       62 | PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)} lz4 openssl"
@@ -47,7 +39,7 @@ style
       66 | PACKAGECONFIG[pam] = "-DPLUGIN_AUTH_PAM=YES,-DPLUGIN_AUTH_PAM=NO,libpam"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:197
-      Variable 'PACKAGES' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'PACKAGES' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       194 |     fi
       195 | }
       196 | 
@@ -57,7 +49,7 @@ style
       200 |     libmysqld libmysqld-dev ${PN}-client ${PN}-server ${PN}-leftovers"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:208
-      Variable 'RDEPENDS' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'RDEPENDS' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       205 | RPROVIDES:${PN}-dbg += "libmysqlclient-r-dbg libmysqlclient-dbg"
       206 | 
       207 | FILES:${PN} = " "
@@ -156,7 +148,7 @@ not checked
       BitBake values for patch 30: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
 
   bodnuti
-      BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: wrynose blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail wrynose (layer is compatible with scarthgap)
 
   bodnuti
       BitBake values for patch 32: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: wrynose blacksail (layer is compatible with scarthgap)
@@ -165,4 +157,4 @@ not checked
       BitBake values for patch 33: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
 
 patchtest: 371 pass, 1 fail, 123 skip
-3 findings: 1 errors, 2 warnings, 0 info (5 style, not counted)
+1 findings: 1 errors, 0 warnings, 0 info (5 style, not counted)
