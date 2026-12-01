@@ -1,10 +1,5 @@
 bodnuti: [blacksail][PATCH] efibootmgr: backport get_entry() fix to return entry once found
 base: 5b458838c126
 
-[blacksail][PATCH] efibootmgr: backport get_entry() fix to return entry once found
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-bsp/efibootmgr/efibootmgr/0001-Update-efibootmgr.c.patch:8
-      upstream commit 3eac27c5fccf93d2d6e634d6fe2a76d06708ec6e is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
 patchtest: 13 pass, 0 fail, 2 skip
-1 findings: 0 errors, 1 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info

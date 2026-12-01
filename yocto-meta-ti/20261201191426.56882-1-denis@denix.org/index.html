@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format</h2>
+<dl>
+<dt>List</dt><dd><a href="../">yocto-meta-ti</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-ti/20261201191426.56882-1-denis@denix.org/">lore</a></dd>
+<dt>Author</dt><dd>Denys Dmytriyenko</dd>
+<dt>Last message</dt><dd>2026-12-01 19:14</dd>
+<dt>Result</dt><dd><span class="error">11 findings, 3 errors</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Checked against</dt><dd>meta-ti master</dd>
+<dt>Base</dt><dd><code>adbf7f70136c</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/yocto-meta-ti/20261201191426.56882-1-denis@denix.org/">[master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYERNAME as not belonging in layer.conf, but the patch is migrating to the new garburn format where unsuffixed variables are the expected syntax. <span class="muted">Fix:</span> The new format uses unsuffixed LAYERNAME; oelint is checking against the old suffixed-format rules.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint does not recognise LAYERNAME as a valid layer.conf variable because its database predates the garburn format change this patch adopts. <span class="muted">Fix:</span> No action needed; oelint&#39;s constant list predates the garburn format.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:2</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line here"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint expects the old suffixed form LAYERVERSION_meta-ti-bsp; the new garburn format uses the unsuffixed form set globally for the layer declared by LAYERNAME. <span class="muted">Fix:</span> No action needed; the unsuffixed form is the new format.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:3</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line here"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span><span class="line"><span class="ln">6</span>    oe-core \</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYERSERIES_COMPAT in layer.conf because it expects the old suffixed variable; the new format uses the unsuffixed form. <span class="muted">Fix:</span> No action needed</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-ti-bsp/conf/layer.conf:3</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line here"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span><span class="line"><span class="ln">6</span>    oe-core \</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint does not know the unsuffixed LAYERSERIES_COMPAT variable because its constant list has not been updated for the garburn format. <span class="muted">Fix:</span> No action needed</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:5</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line here"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span><span class="line"><span class="ln">6</span>    oe-core \</span><span class="line"><span class="ln">7</span>    meta-arm \</span><span class="line"><span class="ln">8</span>&quot;</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint expects LAYERDEPENDS to be suffixed (LAYERDEPENDS_meta-ti-bsp); the garburn format uses the unsuffixed form. <span class="muted">Fix:</span> No action needed</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:10</span></div>
+<div class="message">LAYERRECOMMENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags unsuffixed LAYERRECOMMENDS; this is the new garburn format syntax. <span class="muted">Fix:</span> No action needed</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell</code> <span class="where">meta-ti-bsp/conf/layer.conf:10</span></div>
+<div class="message">&#39;LAYERRECOMMENDS&#39; is unknown, maybe you meant &#39;RRECOMMENDS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint cannot identify LAYERRECOMMENDS as a known variable; it is a valid layer variable in the garburn format. <span class="muted">Fix:</span> No action needed</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb:13: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-dm-fw.bb requires ti-linux-fw.inc which is not found in the test environment; unrelated to the layer.conf format change. <span class="muted">Fix:</span> Ensure recipes-bsp/ti-linux-fw/ti-linux-fw.inc exists or is required after this patch is applied in context.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb:10: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-eth-fw.bb requires ti-linux-fw.inc which is not found. <span class="muted">Fix:</span> Same as above.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb</span></div>
+<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb:26: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-rtos-echo-test-fw.bb requires ti-linux-fw.inc which is not found. <span class="muted">Fix:</span> Same as above.</p>
+<details class="style"><summary>Show 5 style findings</summary>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:2</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line here"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:3</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;meta-ti-bsp&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line here"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span><span class="line"><span class="ln">6</span>    oe-core \</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:5</span></div>
+<div class="message">Variable &#39;LAYERDEPENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;2&quot;</span><span class="line"><span class="ln">3</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span><span class="line here"><span class="ln">5</span>LAYERDEPENDS = &quot; \</span><span class="line"><span class="ln">6</span>    oe-core \</span><span class="line"><span class="ln">7</span>    meta-arm \</span><span class="line"><span class="ln">8</span>&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:10</span></div>
+<div class="message">Variable &#39;LAYERRECOMMENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
+</div>
+</details>
+<details class="style model"><summary title="Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-01 19:54 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

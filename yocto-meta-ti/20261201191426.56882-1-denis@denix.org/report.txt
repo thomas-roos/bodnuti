@@ -1,0 +1,132 @@
+bodnuti: [master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format
+base: adbf7f70136c
+
+[master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format
+
+  WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:1
+      LAYERNAME should not be set as part of a layer configuration
+    > 1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-ti-bsp/conf/layer.conf:1
+      'LAYERNAME' is unknown. Consider adding it via --constantmods
+    > 1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+
+  WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:2
+      LAYERVERSION should not be set as part of a layer configuration
+      1 | LAYERNAME = "meta-ti-bsp"
+    > 2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+      5 | LAYERDEPENDS = " \
+
+  WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:3
+      LAYERSERIES_COMPAT should not be set as part of a layer configuration
+      1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+    > 3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+      5 | LAYERDEPENDS = " \
+      6 |     oe-core \
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-ti-bsp/conf/layer.conf:3
+      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
+      1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+    > 3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+      5 | LAYERDEPENDS = " \
+      6 |     oe-core \
+
+  WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:5
+      LAYERDEPENDS should not be set as part of a layer configuration
+      2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+    > 5 | LAYERDEPENDS = " \
+      6 |     oe-core \
+      7 |     meta-arm \
+      8 | "
+
+  WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:10
+      LAYERRECOMMENDS should not be set as part of a layer configuration
+       7 |     meta-arm \
+       8 | "
+       9 | 
+    > 10 | LAYERRECOMMENDS = " \
+      11 |     meta-oe \
+      12 |     meta-oe-multimedia \
+      13 |     meta-security \
+
+  WARNING oelint oelint.vars.mispell  meta-ti-bsp/conf/layer.conf:10
+      'LAYERRECOMMENDS' is unknown, maybe you meant 'RRECOMMENDS'
+       7 |     meta-arm \
+       8 | "
+       9 | 
+    > 10 | LAYERRECOMMENDS = " \
+      11 |     meta-oe \
+      12 |     meta-oe-multimedia \
+      13 |     meta-security \
+
+  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb
+      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb:13: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+
+  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb
+      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb:10: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+
+  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb
+      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmplzE0e2/after/meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb:26: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
+
+style
+
+  ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:1
+      Variable 'LAYERNAME' is set by 'layer.conf'
+    > 1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+
+  ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:2
+      Variable 'LAYERVERSION' is set by 'layer.conf'
+      1 | LAYERNAME = "meta-ti-bsp"
+    > 2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+      5 | LAYERDEPENDS = " \
+
+  ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:3
+      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
+      1 | LAYERNAME = "meta-ti-bsp"
+      2 | LAYERVERSION = "2"
+    > 3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+      5 | LAYERDEPENDS = " \
+      6 |     oe-core \
+
+  ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:5
+      Variable 'LAYERDEPENDS' is set by 'layer.conf'
+      2 | LAYERVERSION = "2"
+      3 | LAYERSERIES_COMPAT = "garburn"
+      4 | 
+    > 5 | LAYERDEPENDS = " \
+      6 |     oe-core \
+      7 |     meta-arm \
+      8 | "
+
+  ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:10
+      Variable 'LAYERRECOMMENDS' is set by 'layer.conf'
+       7 |     meta-arm \
+       8 | "
+       9 | 
+    > 10 | LAYERRECOMMENDS = " \
+      11 |     meta-oe \
+      12 |     meta-oe-multimedia \
+      13 |     meta-security \
+
+patchtest: 10 pass, 0 fail, 5 skip
+11 findings: 3 errors, 8 warnings, 0 info (5 style, not counted)
