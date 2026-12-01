@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][PATCH] pcp: Fix parallel build race in vendored libvalkey
+base: 007067ebd8de
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info

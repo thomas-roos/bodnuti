@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks</h2>
+<dl>
+<dt>List</dt><dd><a href="../">bitbake-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-1-richard.purdie@linuxfoundation.org/">lore</a></dd>
+<dt>Author</dt><dd>Richard Purdie</dd>
+<dt>Last message</dt><dd>2026-11-30 15:29</dd>
+<dt>Result</dt><dd><span class="error">47 findings, 9 errors</span> <span class="muted">· 19 style findings</span></dd>
+<dt>Checked against</dt><dd>bitbake master</dd>
+<dt>Base</dt><dd><code>cd5d52ede6cb</code></dd>
+<dt>Note</dt><dd>checked against master at cd5d52ede6cb, before the first of its patches that had landed</dd>
+<dt>Upstream</dt><dd>3/17 applied</dd>
+</dl>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-1-richard.purdie@linuxfoundation.org/">[PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=501435a635d881b48b8a63e249d5de77a2b1f64d"><code>501435a635d8</code></a></p>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-2-richard.purdie@linuxfoundation.org/">[PATCH 02/17] cache: Add support for BB_CACHE_EXTRAVARS</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=d9769a54994d9f1465ed2e5758f8b56532bf1bcb"><code>d9769a54994d</code></a></p>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-3-richard.purdie@linuxfoundation.org/">[PATCH 03/17] runqueue: Add a RecipeCheckEvent</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=cb9e4d26cbb11fcf0c063366e3e3cba4fd642588"><code>cb9e4d26cbb1</code></a></p>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-4-richard.purdie@linuxfoundation.org/">[PATCH 04/17] providers: Drop support for changing preference level based upon layer priority</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-5-richard.purdie@linuxfoundation.org/">[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:342</span></div>
+<div class="message">Undefined name `attrvalue`</div>
+<pre class="excerpt"><span class="line"><span class="ln">339</span>        else:</span><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line here"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:343</span></div>
+<div class="message">Undefined name `attrvalue`</div>
+<pre class="excerpt"><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line here"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span><span class="line"><span class="ln">346</span>        return self.tinfoil.find_best_provider(pn)</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-6-richard.purdie@linuxfoundation.org/">[PATCH 06/17] cooker: Change layer.conf handling to new approach</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:506</span></div>
+<div class="message">line is 232 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">503</span>                if not layer_filterfunc:</span><span class="line"><span class="ln">504</span>                    layer_filterfunc = ld.getVar(&quot;BB_LAYER_FILTER_FUNC&quot;)</span><span class="line"><span class="ln">505</span>                datastores[layer] = ld</span><span class="line here"><span class="ln">506</span></span><span class="line"><span class="ln">507</span>            for layername in layerdata:</span><span class="line"><span class="ln">508</span>                data.setVar(&quot;LAYERDIR_%s&quot; % layername, layerdata[layername].path)</span><span class="line"><span class="ln">509</span>                data.setVarFlag(&quot;LAYERDIR_%s&quot; % layername, &quot;vardepvalue&quot;, &quot;&quot;)</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:566</span></div>
+<div class="message">line is 266 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">563</span>            data.setVar(&quot;LAYER_PASSTHROUGH_VARS_PREFIXES&quot;, &quot; &quot;.join(layer_safevars))</span><span class="line"><span class="ln">564</span></span><span class="line"><span class="ln">565</span>            layers = set(layerdata)</span><span class="line here"><span class="ln">566</span>            for layer in layerdata:</span><span class="line"><span class="ln">567</span>                if not (layerdata[layer].compat &amp; layerseries):</span><span class="line"><span class="ln">568</span>                    errors.append(&quot;Layer %s is not compatible with the core layer which only supports these series: %s (layer is compatible with %s)&quot;</span><span class="line"><span class="ln">569</span>                              % (layer, &quot; &quot;.join(layerseries), &quot; &quot;.join(layerdata[layer].compat)))</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:573</span></div>
+<div class="message">line is 268 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">570</span></span><span class="line"><span class="ln">571</span>                # Check dependencies</span><span class="line"><span class="ln">572</span>                if not set(layerdata[layer].depends).issubset(layers):</span><span class="line here"><span class="ln">573</span>                    errors.append(&quot;Layer %s depends on %s but that layer isn&#39;t configured&quot; % (layer, &quot; &quot;.join(set(layerdata[layer].depends) - layers)))</span><span class="line"><span class="ln">574</span>                    continue</span><span class="line"><span class="ln">575</span></span><span class="line"><span class="ln">576</span>                # Check dependency versions</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:583</span></div>
+<div class="message">line is 266 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">580</span>                        layerver = layerdata[dep].version</span><span class="line"><span class="ln">581</span>                        if not layerver:</span><span class="line"><span class="ln">582</span>                            errors.append(&quot;Layer &#39;%s&#39; depends on version %s of layer &#39;%s&#39;, which exists in your configuration but does not specify a version. Check that you are using the correct match</span><span class="line here"><span class="ln">583</span>                            continue</span><span class="line"><span class="ln">584</span>                        try:</span><span class="line"><span class="ln">585</span>                            res = bb.utils.vercmp_string_op(layerver, depver, op)</span><span class="line"><span class="ln">586</span>                        except bb.utils.VersionStringException as vse:</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:590</span></div>
+<div class="message">line is 268 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">587</span>                            bb.fatal(&#39;Error parsing LAYERDEPENDS for layer %s: %s&#39; % (layer, str(vse)))</span><span class="line"><span class="ln">588</span>                        if not res:</span><span class="line"><span class="ln">589</span>                            errors.append(&quot;Layer &#39;%s&#39; depends on version %s of layer &#39;%s&#39;, but version %s is currently enabled in your configuration. Check that you are using the correct matching vers</span><span class="line here"><span class="ln">590</span></span><span class="line"><span class="ln">591</span>                # Check recommends versions</span><span class="line"><span class="ln">592</span>                for dep in layerdata[layer].recommends:</span><span class="line"><span class="ln">593</span>                    for verop in layerdata[layer].recommends[dep]:</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1072</span></div>
+<div class="message">term not in glossary: &#39;BBFILE_PATTERN&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1069</span>            /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal.bb</span><span class="line"><span class="ln">1070</span>            /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal_%.bbappend</span><span class="line"><span class="ln">1071</span>            /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal-foo/foo.bb</span><span class="line here"><span class="ln">1072</span>            /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal-foo/foo/bz.bbappend</span><span class="line"><span class="ln">1073</span>            /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal/bar.bb</span><span class="line"><span class="ln">1074</span></span><span class="line"><span class="ln">1075</span>      .. note::</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1108</span></div>
+<div class="message">term not in glossary: &#39;BBFILE_PATTERN&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1105</span></span><span class="line"><span class="ln">1106</span>         Leading with a slash::</span><span class="line"><span class="ln">1107</span></span><span class="line here"><span class="ln">1108</span>            BBMASK = &quot;/recipes-graphics/libgal/&quot;</span><span class="line"><span class="ln">1109</span></span><span class="line"><span class="ln">1110</span>         makes sure that doesn&#39;t happen. However, this doesn&#39;t prevent matching</span><span class="line"><span class="ln">1111</span>         a directory ``recipes-graphics/libgal/`` from another layer.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1185</span></div>
+<div class="message">term not in glossary: &#39;BBFILE_PRIORITY&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1182</span>      The most common usage of this is variable is to set it to &quot;-1&quot; within</span><span class="line"><span class="ln">1183</span>      a recipe for a development version of a piece of software. Using the</span><span class="line"><span class="ln">1184</span>      variable in this way causes the stable version of the recipe to build</span><span class="line here"><span class="ln">1185</span>      by default in the absence of :term:`PREFERRED_VERSION` being used to</span><span class="line"><span class="ln">1186</span>      build the development version.</span><span class="line"><span class="ln">1187</span></span><span class="line"><span class="ln">1188</span>      .. note::</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-7-richard.purdie@linuxfoundation.org/">[PATCH 07/17] tests/cooker: Drop obsolete collections test</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-8-richard.purdie@linuxfoundation.org/">[PATCH 08/17] default-registry: Update for new layer names</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-9-richard.purdie@linuxfoundation.org/">[PATCH 09/17] utils: Switch to use layerdata in get_file_layer()</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-10-richard.purdie@linuxfoundation.org/">[PATCH 10/17] utils: Add bb.utils.have_layer() to simplify metadata layer checks</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-11-richard.purdie@linuxfoundation.org/">[PATCH 11/17] layerindexlib/cooker: Switch to Use layerdata data struture</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;sumo&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;sumo&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:7</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span></span><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln"> 7</span>LAYERVERSION = &quot;11&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>BBLAYERS_LAYERINDEX_NAME_core = &quot;openembedded-core&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;11&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>BBLAYERS_LAYERINDEX_NAME_core = &quot;openembedded-core&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;11&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>BBLAYERS_LAYERINDEX_NAME_core = &quot;openembedded-core&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;networking-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;networking-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:5</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln">8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:7</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:8</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:9</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line here"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
+<div class="message">BBLAYERS_LAYERINDEX_NAME_networking-layer should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-layer&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-python&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-python&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:5</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:7</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11</span></div>
+<div class="message">BBLAYERS_LAYERINDEX_NAME_meta-python should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_meta-python&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1</span></div>
+<div class="message">LAYERNAME should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;openembedded-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1</span></div>
+<div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;openembedded-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:5</span></div>
+<div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:7</span></div>
+<div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9</span></div>
+<div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9</span></div>
+<div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
+<div class="message">BBLAYERS_LAYERINDEX_NAME_openembedded-layer should not be set as part of a layer configuration</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-layer&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<details class="style"><summary>Show 18 style findings</summary>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;sumo&quot;</span><span class="line"><span class="ln">4</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:7</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span></span><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln"> 7</span>LAYERVERSION = &quot;11&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>BBLAYERS_LAYERINDEX_NAME_core = &quot;openembedded-core&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;11&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>BBLAYERS_LAYERINDEX_NAME_core = &quot;openembedded-core&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;networking-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:5</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln">8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:7</span></div>
+<div class="message">Variable &#39;LAYERDEPENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span>LAYERDEPENDS += &quot;openembedded-layer&quot;</span><span class="line"><span class="ln"> 9</span>LAYERDEPENDS += &quot;meta-python&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
+<div class="message">Variable &#39;BBLAYERS_LAYERINDEX_NAME_networking-layer&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;meta-python&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:5</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:7</span></div>
+<div class="message">Variable &#39;LAYERDEPENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core openembedded-layer&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11</span></div>
+<div class="message">Variable &#39;BBLAYERS_LAYERINDEX_NAME_meta-python&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_meta-python = &quot;meta-python&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1</span></div>
+<div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;openembedded-layer&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:5</span></div>
+<div class="message">Variable &#39;LAYERVERSION&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln">4</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln">5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:7</span></div>
+<div class="message">Variable &#39;LAYERDEPENDS&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 5</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9</span></div>
+<div class="message">Variable &#39;LAYERSERIES_COMPAT&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LAYERDEPENDS = &quot;core&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
+<div class="message">Variable &#39;BBLAYERS_LAYERINDEX_NAME_openembedded-layer&#39; is set by &#39;layer.conf&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-12-richard.purdie@linuxfoundation.org/">[PATCH 12/17] bblayers: Switch to use layerdata and new format layers</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bblayers/query.py:509</span></div>
+<div class="message">line is 210 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">506</span>        self.add_command(sp, &#39;show-layers&#39;, self.do_show_layers, parserecipes=False)</span><span class="line"><span class="ln">507</span></span><span class="line"><span class="ln">508</span>        parser_show_overlayed = self.add_command(sp, &#39;show-overlayed&#39;, self.do_show_overlayed)</span><span class="line here"><span class="ln">509</span>        parser_show_overlayed.add_argument(&#39;-f&#39;, &#39;--filenames&#39;, help=&#39;instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath&#39;, action=&#39;st</span><span class="line"><span class="ln">510</span>        parser_show_overlayed.add_argument(&#39;-s&#39;, &#39;--same-version&#39;, help=&#39;only list overlayed recipes where the version is the same&#39;, action=&#39;store_true&#39;)</span><span class="line"><span class="ln">511</span>        parser_show_overlayed.add_argument(&#39;--mc&#39;, help=&#39;use specified multiconfig&#39;, default=&#39;&#39;)</span><span class="line"><span class="ln">512</span></span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bblayers/query.py:514</span></div>
+<div class="message">line is 208 characters long; patchtest fails a patch that adds a line over 200</div>
+<pre class="excerpt"><span class="line"><span class="ln">511</span>        parser_show_overlayed.add_argument(&#39;--mc&#39;, help=&#39;use specified multiconfig&#39;, default=&#39;&#39;)</span><span class="line"><span class="ln">512</span></span><span class="line"><span class="ln">513</span>        parser_show_recipes = self.add_command(sp, &#39;show-recipes&#39;, self.do_show_recipes)</span><span class="line here"><span class="ln">514</span>        parser_show_recipes.add_argument(&#39;-f&#39;, &#39;--filenames&#39;, help=&#39;instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath&#39;, action=&#39;stor</span><span class="line"><span class="ln">515</span>        parser_show_recipes.add_argument(&#39;-r&#39;, &#39;--recipes-only&#39;, help=&#39;instead of the default formatting, list recipes only&#39;, action=&#39;store_true&#39;)</span><span class="line"><span class="ln">516</span>        parser_show_recipes.add_argument(&#39;-m&#39;, &#39;--multiple&#39;, help=&#39;only list where multiple recipes (in the same layer or different layers) exist for the same recipe name&#39;, action=&#39;store_true&#39;)</span><span class="line"><span class="ln">517</span>        parser_show_recipes.add_argument(&#39;-i&#39;, &#39;--inherits&#39;, help=&#39;only list recipes that inherit the named class(es) - separate multiple classes using , (without spaces)&#39;, metavar=&#39;CLASS&#39;, default=&#39;&#39;</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-13-richard.purdie@linuxfoundation.org/">[PATCH 13/17] tests/runqueue: Add a test for RecipeCheckEvent/BB_CACHE_EXTRAVARS</a></h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass:9</span></div>
+<div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>addhandler extravars_test_handler</span><span class="line"><span class="ln"> 8</span>extravars_test_handler[eventmask] = &quot;bb.runqueue.RecipeCheckEvent&quot;</span><span class="line here"><span class="ln"> 9</span>python extravars_test_handler() &#123;</span><span class="line"><span class="ln">10</span>    import json</span><span class="line"><span class="ln">11</span>    result = &#123;&#125;</span><span class="line"><span class="ln">12</span>    for fn, values in e.recipedata.items():</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-14-richard.purdie@linuxfoundation.org/">[PATCH 14/17] tests: Add tests for wildcard version comparisions</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-15-richard.purdie@linuxfoundation.org/">[PATCH 15/17] tests/layers: Add tests after layer changes</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-16-richard.purdie@linuxfoundation.org/">[PATCH 16/17] ast/cookerdata: Allow addfragments to be called more than once</a></h3>
+<h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-17-richard.purdie@linuxfoundation.org/">[PATCH 17/17] tests/layers: Add fragments tests</a></h3>
+<h3>Series</h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-hello.rst:316</span></div>
+<div class="message">term not in glossary: &#39;BBFILE_COLLECTIONS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">313</span>      LAYERSERIES_CORENAMES = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">314</span>      LAYERSERIES_COMPAT_mylayer = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">315</span></span><span class="line here"><span class="ln">316</span>    For information on these variables, click on :term:`BBFILES`,</span><span class="line"><span class="ln">317</span>    :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer &lt;BBFILE_PATTERN&gt;`</span><span class="line"><span class="ln">318</span>    or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.</span><span class="line"><span class="ln">319</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-hello.rst:316</span></div>
+<div class="message">term not in glossary: &#39;BBFILE_PATTERN&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">313</span>      LAYERSERIES_CORENAMES = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">314</span>      LAYERSERIES_COMPAT_mylayer = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">315</span></span><span class="line here"><span class="ln">316</span>    For information on these variables, click on :term:`BBFILES`,</span><span class="line"><span class="ln">317</span>    :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer &lt;BBFILE_PATTERN&gt;`</span><span class="line"><span class="ln">318</span>    or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.</span><span class="line"><span class="ln">319</span></span></pre>
+</div>
+<p class="muted">patchtest: 170 pass, 0 fail, 85 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-01 09:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

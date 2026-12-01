@@ -85,28 +85,24 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125225836.83743-1-tim.orling@konsulko.com/">lore</a></dd>
 <dt>Author</dt><dd>Tim Orling</dd>
 <dt>Last message</dt><dd>2026-11-25 22:58</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>meta-virtualization master</dd>
 <dt>Base</dt><dd><code>89b00d096a43</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125225836.83743-1-tim.orling@konsulko.com/">[meta-virtualization][PATCH v2 1/2] xen-rpi-u-boot-scr: fix UNPACKDIR</a></h3>
-<details class="style model"><summary title="4140 tokens read, 68 written; confidence high; prompt v2">Model review (zai-org/GLM-5.3): 0 findings</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">4140 tokens read, 68 written; confidence high; prompt v2</p>
-<p class="muted">No findings.</p>
-</details>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125225836.83743-2-tim.orling@konsulko.com/">[meta-virtualization][PATCH v2 2/2] xen-rpi-u-boot-scr: replace UBOOT_ARCH</a></h3>
-<details class="style model"><summary title="4216 tokens read, 1059 written; confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
-<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">4216 tokens read, 1059 written; confidence medium; prompt v2</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">dynamic-layers/raspberrypi/recipes-bsp/xen-rpi-u-boot-scr/xen-rpi-u-boot-scr.bb:24</span></div>
-<div class="message">The recipe now calls oe.kernel.map_uboot_arch(d) but no longer inherits kernel-arch, and nothing in this layer guarantees that an oe.kernel module providing map_uboot_arch exists in the oe-core version this layer builds against. map_uboot_arch historically lived in kernel-arch.bbclass; if the referenced oe-core commit did not add meta/lib/oe/kernel.py (or the layer supports older oe-core), this $&#123;@...&#125; expansion raises AttributeError and do_compile fails for raspberrypi4-64 builds.</div>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Layer &#39;virtualization-layer&#39; depends on layer &#39;openembedded-layer&#39;, but this layer is not enabled in your configuration</div>
 </div>
-</details>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: Layer &#39;virtualization-layer&#39; depends on layer &#39;openembedded-layer&#39;, but this layer is not enabled in your configuration</div>
+</div>
 <p class="muted">patchtest: 18 pass, 0 fail, 12 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 09:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 09:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -1,10 +1,5 @@
 bodnuti: [wrynose][PATCH] bluez5: Fix use-after-free in connection_lost
 base: 16a03ed6c2db
 
-[wrynose][PATCH] bluez5: Fix use-after-free in connection_lost
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-connectivity/bluez5/bluez5/0001-avdtp-Fix-use-after-free-in-connection_lost.patch:17
-      upstream commit 43de1efcb453ec401c2f2ae09682486b4f3e1ff3 is in no release yet (the branches that do: master and 43 more): its Upstream-Status is Accepted, not Backport
-
 patchtest: 13 pass, 0 fail, 2 skip
-1 findings: 0 errors, 1 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info

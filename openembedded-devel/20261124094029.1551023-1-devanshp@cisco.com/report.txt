@@ -1,10 +1,5 @@
 bodnuti: [meta-oe][blacksail][PATCH] jq: backport CVE-2026-40164 entropy follow-up
 base: a0413b03fe80
 
-[meta-oe][blacksail][PATCH] jq: backport CVE-2026-40164 entropy follow-up
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-devtools/jq/jq/CVE-2026-40164-follow-up.patch:15
-      upstream commit 32580f5d83f4321588a1ebf8e3893f7fbecefe4e is in no release yet (the branches that do: master and 3 more): its Upstream-Status is Accepted, not Backport
-
 patchtest: 12 pass, 0 fail, 3 skip
-1 findings: 0 errors, 1 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info

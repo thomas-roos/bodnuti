@@ -3,8 +3,18 @@ base: 5b458838c126
 
 style
 
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:83
+      Variable 'B' is set by 'autotools.bbclass,gcc-16.2.inc'
+      80 | 
+      81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+    > 83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      84 | 
+      85 | # Language Overrides
+      86 | FORTRAN ?= ""
+
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-HDQGY1/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-HDQGY1/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-HDQGY1/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/.tmpYu3CpZ/bodnuti-stub0_1.0.bb,/tmp/bodnuti-HDQGY1/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-HDQGY1/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-HDQGY1/tree/meta/recipes-devtools/gcc/gcc-common.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-BgiCg3/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-BgiCg3/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpi5afHH/bodnuti-stub0_1.0.bb,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/gettext.bbclass
        8 | 
        9 | BINV = "16.2.0"
       10 | 
@@ -24,4 +34,4 @@ style
       81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
 patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)

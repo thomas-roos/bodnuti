@@ -1,0 +1,596 @@
+bodnuti: [PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks
+base: cd5d52ede6cb
+
+[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority
+
+  ERROR   ruff F821  lib/bb/tinfoil.py:342
+      Undefined name `attrvalue`
+      339 |         else:
+      340 |             raise AttributeError("%s instance has no attribute '%s'" % (self.__class__.__name__, name))
+      341 | 
+    > 342 |         self._cache[name] = attrvalue
+      343 |         return attrvalue
+      344 | 
+      345 |     def findBestProvider(self, pn):
+
+  ERROR   ruff F821  lib/bb/tinfoil.py:343
+      Undefined name `attrvalue`
+      340 |             raise AttributeError("%s instance has no attribute '%s'" % (self.__class__.__name__, name))
+      341 | 
+      342 |         self._cache[name] = attrvalue
+    > 343 |         return attrvalue
+      344 | 
+      345 |     def findBestProvider(self, pn):
+      346 |         return self.tinfoil.find_best_provider(pn)
+
+[PATCH 06/17] cooker: Change layer.conf handling to new approach
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:506
+      line is 232 characters long; patchtest fails a patch that adds a line over 200
+      503 |                 if not layer_filterfunc:
+      504 |                     layer_filterfunc = ld.getVar("BB_LAYER_FILTER_FUNC")
+      505 |                 datastores[layer] = ld
+    > 506 | 
+      507 |             for layername in layerdata:
+      508 |                 data.setVar("LAYERDIR_%s" % layername, layerdata[layername].path)
+      509 |                 data.setVarFlag("LAYERDIR_%s" % layername, "vardepvalue", "")
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:566
+      line is 266 characters long; patchtest fails a patch that adds a line over 200
+      563 |             data.setVar("LAYER_PASSTHROUGH_VARS_PREFIXES", " ".join(layer_safevars))
+      564 | 
+      565 |             layers = set(layerdata)
+    > 566 |             for layer in layerdata:
+      567 |                 if not (layerdata[layer].compat & layerseries):
+      568 |                     errors.append("Layer %s is not compatible with the core layer which only supports these series: %s (layer is compatible with %s)"
+      569 |                               % (layer, " ".join(layerseries), " ".join(layerdata[layer].compat)))
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:573
+      line is 268 characters long; patchtest fails a patch that adds a line over 200
+      570 | 
+      571 |                 # Check dependencies
+      572 |                 if not set(layerdata[layer].depends).issubset(layers):
+    > 573 |                     errors.append("Layer %s depends on %s but that layer isn't configured" % (layer, " ".join(set(layerdata[layer].depends) - layers)))
+      574 |                     continue
+      575 | 
+      576 |                 # Check dependency versions
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:583
+      line is 266 characters long; patchtest fails a patch that adds a line over 200
+      580 |                         layerver = layerdata[dep].version
+      581 |                         if not layerver:
+      582 |                             errors.append("Layer '%s' depends on version %s of layer '%s', which exists in your configuration but does not specify a version. Check that you are using the correct match
+    > 583 |                             continue
+      584 |                         try:
+      585 |                             res = bb.utils.vercmp_string_op(layerver, depver, op)
+      586 |                         except bb.utils.VersionStringException as vse:
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:590
+      line is 268 characters long; patchtest fails a patch that adds a line over 200
+      587 |                             bb.fatal('Error parsing LAYERDEPENDS for layer %s: %s' % (layer, str(vse)))
+      588 |                         if not res:
+      589 |                             errors.append("Layer '%s' depends on version %s of layer '%s', but version %s is currently enabled in your configuration. Check that you are using the correct matching vers
+    > 590 | 
+      591 |                 # Check recommends versions
+      592 |                 for dep in layerdata[layer].recommends:
+      593 |                     for verop in layerdata[layer].recommends[dep]:
+
+  WARNING docs sphinx  doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1072
+      term not in glossary: 'BBFILE_PATTERN'
+      1069 |             /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal.bb
+      1070 |             /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal_%.bbappend
+      1071 |             /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal-foo/foo.bb
+    > 1072 |             /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal-foo/foo/bz.bbappend
+      1073 |             /bitbake-builds/poky-master/layers/meta-ti/meta-ti-bsp/recipes-graphics/libgal/bar.bb
+      1074 | 
+      1075 |       .. note::
+
+  WARNING docs sphinx  doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1108
+      term not in glossary: 'BBFILE_PATTERN'
+      1105 | 
+      1106 |          Leading with a slash::
+      1107 | 
+    > 1108 |             BBMASK = "/recipes-graphics/libgal/"
+      1109 | 
+      1110 |          makes sure that doesn't happen. However, this doesn't prevent matching
+      1111 |          a directory ``recipes-graphics/libgal/`` from another layer.
+
+  WARNING docs sphinx  doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst:1185
+      term not in glossary: 'BBFILE_PRIORITY'
+      1182 |       The most common usage of this is variable is to set it to "-1" within
+      1183 |       a recipe for a development version of a piece of software. Using the
+      1184 |       variable in this way causes the stable version of the recipe to build
+    > 1185 |       by default in the absence of :term:`PREFERRED_VERSION` being used to
+      1186 |       build the development version.
+      1187 | 
+      1188 |       .. note::
+
+[PATCH 11/17] layerindexlib/cooker: Switch to Use layerdata data struture
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1
+      LAYERNAME should not be set as part of a layer configuration
+    > 1 | LAYERNAME = "core"
+      2 | 
+      3 | LAYERSERIES_CORENAMES = "sumo"
+      4 | 
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1
+      'LAYERNAME' is unknown. Consider adding it via --constantmods
+    > 1 | LAYERNAME = "core"
+      2 | 
+      3 | LAYERSERIES_CORENAMES = "sumo"
+      4 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:7
+      LAYERVERSION should not be set as part of a layer configuration
+       4 | 
+       5 | # This should only be incremented on significant changes that will
+       6 | # cause compatibility issues with other layers
+    >  7 | LAYERVERSION = "11"
+       8 | LAYERSERIES_COMPAT = "sumo"
+       9 | 
+      10 | BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8
+      LAYERSERIES_COMPAT should not be set as part of a layer configuration
+       5 | # This should only be incremented on significant changes that will
+       6 | # cause compatibility issues with other layers
+       7 | LAYERVERSION = "11"
+    >  8 | LAYERSERIES_COMPAT = "sumo"
+       9 | 
+      10 | BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8
+      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
+       5 | # This should only be incremented on significant changes that will
+       6 | # cause compatibility issues with other layers
+       7 | LAYERVERSION = "11"
+    >  8 | LAYERSERIES_COMPAT = "sumo"
+       9 | 
+      10 | BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1
+      LAYERNAME should not be set as part of a layer configuration
+    > 1 | LAYERNAME = "networking-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1
+      'LAYERNAME' is unknown. Consider adding it via --constantmods
+    > 1 | LAYERNAME = "networking-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:5
+      LAYERVERSION should not be set as part of a layer configuration
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core"
+      8 | LAYERDEPENDS += "openembedded-layer"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:7
+      LAYERDEPENDS should not be set as part of a layer configuration
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core"
+       8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:8
+      LAYERDEPENDS should not be set as part of a layer configuration
+       5 | LAYERVERSION = "1"
+       6 | 
+       7 | LAYERDEPENDS = "core"
+    >  8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:9
+      LAYERDEPENDS should not be set as part of a layer configuration
+       6 | 
+       7 | LAYERDEPENDS = "core"
+       8 | LAYERDEPENDS += "openembedded-layer"
+    >  9 | LAYERDEPENDS += "meta-python"
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11
+      LAYERSERIES_COMPAT should not be set as part of a layer configuration
+       8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+    > 11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+      13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11
+      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
+       8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+    > 11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+      13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
+      BBLAYERS_LAYERINDEX_NAME_networking-layer should not be set as part of a layer configuration
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+    > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
+      'BBLAYERS_LAYERINDEX_NAME_networking-layer' is unknown. Consider adding it via --constantmods
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+    > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
+      'BBLAYERS_LAYERINDEX_NAME_networking-' is unknown. Consider adding it via --constantmods
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+    > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1
+      LAYERNAME should not be set as part of a layer configuration
+    > 1 | LAYERNAME = "meta-python"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1
+      'LAYERNAME' is unknown. Consider adding it via --constantmods
+    > 1 | LAYERNAME = "meta-python"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:5
+      LAYERVERSION should not be set as part of a layer configuration
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core openembedded-layer"
+      8 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:7
+      LAYERDEPENDS should not be set as part of a layer configuration
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core openembedded-layer"
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9
+      LAYERSERIES_COMPAT should not be set as part of a layer configuration
+       6 | 
+       7 | LAYERDEPENDS = "core openembedded-layer"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9
+      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
+       6 | 
+       7 | LAYERDEPENDS = "core openembedded-layer"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11
+      BBLAYERS_LAYERINDEX_NAME_meta-python should not be set as part of a layer configuration
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11
+      'BBLAYERS_LAYERINDEX_NAME_meta-python' is unknown. Consider adding it via --constantmods
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1
+      LAYERNAME should not be set as part of a layer configuration
+    > 1 | LAYERNAME = "openembedded-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1
+      'LAYERNAME' is unknown. Consider adding it via --constantmods
+    > 1 | LAYERNAME = "openembedded-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:5
+      LAYERVERSION should not be set as part of a layer configuration
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core"
+      8 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:7
+      LAYERDEPENDS should not be set as part of a layer configuration
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core"
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9
+      LAYERSERIES_COMPAT should not be set as part of a layer configuration
+       6 | 
+       7 | LAYERDEPENDS = "core"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9
+      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
+       6 | 
+       7 | LAYERDEPENDS = "core"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  WARNING oelint oelint.vars.layerconf  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11
+      BBLAYERS_LAYERINDEX_NAME_openembedded-layer should not be set as part of a layer configuration
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11
+      'BBLAYERS_LAYERINDEX_NAME_openembedded-layer' is unknown. Consider adding it via --constantmods
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11
+      'BBLAYERS_LAYERINDEX_NAME_openembedded-' is unknown. Consider adding it via --constantmods
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+[PATCH 12/17] bblayers: Switch to use layerdata and new format layers
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bblayers/query.py:509
+      line is 210 characters long; patchtest fails a patch that adds a line over 200
+      506 |         self.add_command(sp, 'show-layers', self.do_show_layers, parserecipes=False)
+      507 | 
+      508 |         parser_show_overlayed = self.add_command(sp, 'show-overlayed', self.do_show_overlayed)
+    > 509 |         parser_show_overlayed.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='st
+      510 |         parser_show_overlayed.add_argument('-s', '--same-version', help='only list overlayed recipes where the version is the same', action='store_true')
+      511 |         parser_show_overlayed.add_argument('--mc', help='use specified multiconfig', default='')
+      512 | 
+
+  ERROR   bodnuti bodnuti.metadata.line-length  lib/bblayers/query.py:514
+      line is 208 characters long; patchtest fails a patch that adds a line over 200
+      511 |         parser_show_overlayed.add_argument('--mc', help='use specified multiconfig', default='')
+      512 | 
+      513 |         parser_show_recipes = self.add_command(sp, 'show-recipes', self.do_show_recipes)
+    > 514 |         parser_show_recipes.add_argument('-f', '--filenames', help='instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath', action='stor
+      515 |         parser_show_recipes.add_argument('-r', '--recipes-only', help='instead of the default formatting, list recipes only', action='store_true')
+      516 |         parser_show_recipes.add_argument('-m', '--multiple', help='only list where multiple recipes (in the same layer or different layers) exist for the same recipe name', action='store_true')
+      517 |         parser_show_recipes.add_argument('-i', '--inherits', help='only list recipes that inherit the named class(es) - separate multiple classes using , (without spaces)', metavar='CLASS', default=''
+
+series
+
+  WARNING docs sphinx  doc/bitbake-user-manual/bitbake-user-manual-hello.rst:316
+      term not in glossary: 'BBFILE_COLLECTIONS'
+      313 |       LAYERSERIES_CORENAMES = "hello_world_example"
+      314 |       LAYERSERIES_COMPAT_mylayer = "hello_world_example"
+      315 | 
+    > 316 |     For information on these variables, click on :term:`BBFILES`,
+      317 |     :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer <BBFILE_PATTERN>`
+      318 |     or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
+      319 | 
+
+  WARNING docs sphinx  doc/bitbake-user-manual/bitbake-user-manual-hello.rst:316
+      term not in glossary: 'BBFILE_PATTERN'
+      313 |       LAYERSERIES_CORENAMES = "hello_world_example"
+      314 |       LAYERSERIES_COMPAT_mylayer = "hello_world_example"
+      315 | 
+    > 316 |     For information on these variables, click on :term:`BBFILES`,
+      317 |     :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer <BBFILE_PATTERN>`
+      318 |     or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.
+      319 | 
+
+style
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1
+      Variable 'LAYERNAME' is set by 'layer.conf'
+    > 1 | LAYERNAME = "core"
+      2 | 
+      3 | LAYERSERIES_CORENAMES = "sumo"
+      4 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:7
+      Variable 'LAYERVERSION' is set by 'layer.conf'
+       4 | 
+       5 | # This should only be incremented on significant changes that will
+       6 | # cause compatibility issues with other layers
+    >  7 | LAYERVERSION = "11"
+       8 | LAYERSERIES_COMPAT = "sumo"
+       9 | 
+      10 | BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:8
+      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
+       5 | # This should only be incremented on significant changes that will
+       6 | # cause compatibility issues with other layers
+       7 | LAYERVERSION = "11"
+    >  8 | LAYERSERIES_COMPAT = "sumo"
+       9 | 
+      10 | BBLAYERS_LAYERINDEX_NAME_core = "openembedded-core"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:1
+      Variable 'LAYERNAME' is set by 'layer.conf'
+    > 1 | LAYERNAME = "networking-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:5
+      Variable 'LAYERVERSION' is set by 'layer.conf'
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core"
+      8 | LAYERDEPENDS += "openembedded-layer"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:7
+      Variable 'LAYERDEPENDS' is set by 'layer.conf'
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core"
+       8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:11
+      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
+       8 | LAYERDEPENDS += "openembedded-layer"
+       9 | LAYERDEPENDS += "meta-python"
+      10 | 
+    > 11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+      13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
+      Variable 'BBLAYERS_LAYERINDEX_NAME_networking-layer' is set by 'layer.conf'
+      10 | 
+      11 | LAYERSERIES_COMPAT = "sumo"
+      12 | 
+    > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:1
+      Variable 'LAYERNAME' is set by 'layer.conf'
+    > 1 | LAYERNAME = "meta-python"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:5
+      Variable 'LAYERVERSION' is set by 'layer.conf'
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core openembedded-layer"
+      8 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:7
+      Variable 'LAYERDEPENDS' is set by 'layer.conf'
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core openembedded-layer"
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:9
+      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
+       6 | 
+       7 | LAYERDEPENDS = "core openembedded-layer"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer3/conf/layer.conf:11
+      Variable 'BBLAYERS_LAYERINDEX_NAME_meta-python' is set by 'layer.conf'
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_meta-python = "meta-python"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:1
+      Variable 'LAYERNAME' is set by 'layer.conf'
+    > 1 | LAYERNAME = "openembedded-layer"
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:5
+      Variable 'LAYERVERSION' is set by 'layer.conf'
+      2 | 
+      3 | # This should only be incremented on significant changes that will
+      4 | # cause compatibility issues with other layers
+    > 5 | LAYERVERSION = "1"
+      6 | 
+      7 | LAYERDEPENDS = "core"
+      8 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:7
+      Variable 'LAYERDEPENDS' is set by 'layer.conf'
+       4 | # cause compatibility issues with other layers
+       5 | LAYERVERSION = "1"
+       6 | 
+    >  7 | LAYERDEPENDS = "core"
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:9
+      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
+       6 | 
+       7 | LAYERDEPENDS = "core"
+       8 | 
+    >  9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+      11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  ERROR   oelint oelint.var.override  lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11
+      Variable 'BBLAYERS_LAYERINDEX_NAME_openembedded-layer' is set by 'layer.conf'
+       8 | 
+       9 | LAYERSERIES_COMPAT = "sumo"
+      10 | 
+    > 11 | BBLAYERS_LAYERINDEX_NAME_openembedded-layer = "openembedded-layer"
+
+  INFO    oelint oelint.task.docstrings  lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass:9
+      Every custom task should have a doc string set by task[doc] = '...'
+       6 | 
+       7 | addhandler extravars_test_handler
+       8 | extravars_test_handler[eventmask] = "bb.runqueue.RecipeCheckEvent"
+    >  9 | python extravars_test_handler() {
+      10 |     import json
+      11 |     result = {}
+      12 |     for fn, values in e.recipedata.items():
+
+patchtest: 170 pass, 0 fail, 85 skip
+47 findings: 9 errors, 38 warnings, 0 info (19 style, not counted)

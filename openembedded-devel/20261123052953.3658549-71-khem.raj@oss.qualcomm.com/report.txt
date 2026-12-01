@@ -4,12 +4,12 @@ base: 2b551b71ca61
 [meta-filesystems][PATCH 2/2] logfsprogs: Remove recipe
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpSmMRu0/after/meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp6vHivg/after/meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb not found
 
 [meta-perl][PATCH 2/2] libnet-dns-perl: upgrade 1.57 -> 1.58
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpSmMRu0/after/meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp6vHivg/after/meta-filesystems/recipes-filesystems/logfsprogs/logfsprogs_git.bb not found
 
 patchtest: 36 pass, 0 fail, 24 skip
 1 findings: 1 errors, 0 warnings, 0 info

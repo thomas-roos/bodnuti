@@ -85,22 +85,24 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-ti/20261125225407.916981-1-rs@ti.com/">lore</a></dd>
 <dt>Author</dt><dd>&lt;rs@ti.com&gt;</dd>
 <dt>Last message</dt><dd>2026-11-25 22:54</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>meta-ti master</dd>
 <dt>Base</dt><dd><code>adbf7f70136c</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-ti/20261125225407.916981-1-rs@ti.com/">[meta-ti][master/wrynose][PATCH] ti-sgx-ddk-um: upgrade display fd from render to card</a></h3>
-<details class="style model"><summary title="8069 tokens read, 304 written; confidence medium; prompt v2">Model review (zai-org/GLM-5.3): 1 finding</summary>
+<details class="style model"><summary title="Took 12 min 47 s; 105632 tokens read, 7632 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">8069 tokens read, 304 written; confidence medium; prompt v2</p>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence</span> <span class="tool">model</span> <code class="check">upgrade</code> <span class="where">meta-ti-bsp/recipes-graphics/powervr-umlibs/ti-sgx-ddk-um_1.17.4948957.bb:16</span></div>
-<div class="message">The SRCREV is bumped to a new upstream commit but PR stays at &quot;r38&quot; (and PV is unchanged), so the produced packages keep the same version as the previous source revision. Feeds and rootfs upgrades from an image built with the old SRCREV will not pick up the new userspace libraries, since the package version string is identical.</div>
-</div>
+<p class="muted">Took 12 min 47 s; 105632 tokens read, 7632 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
+<p class="muted">No findings.</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Layer &#39;meta-ti-bsp&#39; depends on layer &#39;meta-arm&#39;, but this layer is not enabled in your configuration</div>
+</div>
 <p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 09:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 09:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

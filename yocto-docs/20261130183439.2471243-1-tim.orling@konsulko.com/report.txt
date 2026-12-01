@@ -1,0 +1,5 @@
+bodnuti: [PATCH] ref-manual/qa-checks.rst: document perl-rdeps
+base: 1ced0db0c39b
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

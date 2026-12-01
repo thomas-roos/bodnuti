@@ -1,5 +1,10 @@
 bodnuti: [meta-ti][master/wrynose][PATCH] ti-sgx-ddk-um: upgrade display fd from render to card
 base: adbf7f70136c
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Layer 'meta-ti-bsp' depends on layer 'meta-arm', but this layer is not enabled in your configuration
+
 patchtest: 9 pass, 0 fail, 6 skip
 0 findings: 0 errors, 0 warnings, 0 info

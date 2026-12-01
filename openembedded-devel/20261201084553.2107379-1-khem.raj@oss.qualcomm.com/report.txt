@@ -1,0 +1,5 @@
+bodnuti: [meta-networking][PATCH] open-vm-tools: Add rpcsvc-proto-native to DEPENDS
+base: 007067ebd8de
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

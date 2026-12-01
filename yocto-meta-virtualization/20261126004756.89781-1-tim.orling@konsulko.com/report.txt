@@ -13,5 +13,16 @@ style
       54 | }
       55 | 
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Layer 'virtualization-layer' depends on layer 'openembedded-layer', but this layer is not enabled in your configuration
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Layer 'virtualization-layer' depends on layer 'openembedded-layer', but this layer is not enabled in your configuration
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: Layer 'virtualization-layer' depends on layer 'openembedded-layer', but this layer is not enabled in your configuration
+
 patchtest: 28 pass, 0 fail, 17 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
