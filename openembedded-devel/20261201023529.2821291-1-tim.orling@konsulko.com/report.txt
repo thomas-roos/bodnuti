@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][meta-perl][meta-webserver][PATCH 00/31] perl recipes: add missing perl-module RDEPENDS
+base: 007067ebd8de
+
+patchtest: 279 pass, 0 fail, 186 skip
+0 findings: 0 errors, 0 warnings, 0 info
