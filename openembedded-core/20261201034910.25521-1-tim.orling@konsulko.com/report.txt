@@ -1,0 +1,56 @@
+bodnuti: [PATCH 0/7] go-mod-update-modules: identify licenses with licensecheck
+base: 39019629a4ad
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/licensecheck/licensecheck_0.3.1.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Identify the licenses in license files"
+      2 | DESCRIPTION = "A command line front end for the Go licensecheck library, which \
+    > 3 | pkg.go.dev uses to detect the licenses of Go modules. For each file, it lists \
+      4 | every license that it finds, where in the file, and how much of the file the \
+      5 | licenses cover. go-mod-update-modules.bbclass uses it to identify the licenses \
+      6 | of Go module dependencies."
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/licensecheck/licensecheck_0.3.1.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Identify the licenses in license files"
+      2 | DESCRIPTION = "A command line front end for the Go licensecheck library, which \
+      3 | pkg.go.dev uses to detect the licenses of Go modules. For each file, it lists \
+    > 4 | every license that it finds, where in the file, and how much of the file the \
+      5 | licenses cover. go-mod-update-modules.bbclass uses it to identify the licenses \
+      6 | of Go module dependencies."
+      7 | HOMEPAGE = "https://github.com/google/licensecheck"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/licensecheck/licensecheck_0.3.1.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      2 | DESCRIPTION = "A command line front end for the Go licensecheck library, which \
+      3 | pkg.go.dev uses to detect the licenses of Go modules. For each file, it lists \
+      4 | every license that it finds, where in the file, and how much of the file the \
+    > 5 | licenses cover. go-mod-update-modules.bbclass uses it to identify the licenses \
+      6 | of Go module dependencies."
+      7 | HOMEPAGE = "https://github.com/google/licensecheck"
+      8 | BUGTRACKER = "https://github.com/google/licensecheck/issues"
+
+  INFO    oelint oelint.vars.multilineident  meta/recipes-devtools/licensecheck/licensecheck_0.3.1.bb:6
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      3 | pkg.go.dev uses to detect the licenses of Go modules. For each file, it lists \
+      4 | every license that it finds, where in the file, and how much of the file the \
+      5 | licenses cover. go-mod-update-modules.bbclass uses it to identify the licenses \
+    > 6 | of Go module dependencies."
+      7 | HOMEPAGE = "https://github.com/google/licensecheck"
+      8 | BUGTRACKER = "https://github.com/google/licensecheck/issues"
+      9 | SECTION = "devel"
+
+  INFO    oelint bodnuti.git-tag  meta/recipes-devtools/licensecheck/licensecheck_0.3.1.bb:19
+      the git URI has no tag=: name the release tag, such as tag=v${PV}, so the fetcher checks SRCREV against it
+      16 | LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=a413d6b3884e141783f23d00d5838777 \
+      17 |                     file://src/${GO_IMPORT}/cmd/licensecheck/main.go;beginline=1;endline=1;md5=6ec41034e04432ee375d0e14fba596f4"
+      18 | 
+    > 19 | SRC_URI = "git://github.com/google/licensecheck;protocol=https;nobranch=1;destsuffix=${GO_SRCURI_DESTSUFFIX} \
+      20 |            file://main.go;subdir=${GO_SRCURI_DESTSUFFIX}/cmd/licensecheck"
+      21 | SRCREV = "16aaea36649f556bae5a5ee972c247f58a0de1c4"
+      22 | 
+
+patchtest: 70 pass, 0 fail, 35 skip
+0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

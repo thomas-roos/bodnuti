@@ -154,9 +154,32 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-4-tgamblin@baylibre.com/">[OE-core][PATCH 3/6] ptest-cargo.bbclass: improve test binary matching</a></h3>
+<details class="style model"><summary title="Took 1 min 53 s; 8837 tokens read, 27 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 53 s; 8837 tokens read, 27 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-5-tgamblin@baylibre.com/">[OE-core][PATCH 4/6] ptest-cargo.bbclass: run do_install_ptest_cargo as a postfunc</a></h3>
+<details class="style model"><summary title="Took 7 min 45 s; 18400 tokens read, 15 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 7 min 45 s; 18400 tokens read, 15 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-6-tgamblin@baylibre.com/">[OE-core][PATCH 5/6] librsvg: make ptest symlink creation idempotent</a></h3>
+<details class="style model"><summary title="Took 12 min 29 s; 30079 tokens read, 17 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 12 min 29 s; 30079 tokens read, 17 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-7-tgamblin@baylibre.com/">[OE-core][PATCH 6/6] ptest-cargo.bbclass: don&#39;t follow symlinks when chowning</a></h3>
+<details class="style model"><summary title="Took 6 min 44 s; 33136 tokens read, 777 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 44 s; 33136 tokens read, 777 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">message</code> <span class="where">meta/classes-recipe/ptest-cargo.bbclass</span></div>
+<div class="message">ptest-cargo.bbclass: The commit message says &quot;as the former follows symlinks,&quot; but &quot;the former&quot; refers to os.lchown(), which does NOT follow symlinks — that is precisely the point of the change. The author almost certainly meant &quot;the latter&quot; (shutil.chown), which does follow symlinks before Python 3.13. As written, the sentence contradicts the very next line (&quot;os.lchown changes the owner of the link itself&quot;) and misstates the technical reason for the switch.</div>
+</div>
+</details>
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">shellcheck</span></div>
@@ -164,7 +187,7 @@
 </div>
 <p class="muted">patchtest: 62 pass, 1 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 04:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 04:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
