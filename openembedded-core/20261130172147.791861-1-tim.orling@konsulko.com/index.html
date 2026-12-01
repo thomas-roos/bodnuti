@@ -149,6 +149,11 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-3-tim.orling@konsulko.com/">[PATCH v2 2/8] classes/package_rpm: disable rpmbuild&#39;s perllib provides generator</a></h3>
+<details class="style model"><summary title="Took 2 min 26 s; 9114 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/classes-global/package_rpm.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 26 s; 9114 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/classes-global/package_rpm.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-4-tim.orling@konsulko.com/">[PATCH v2 3/8] classes/package: add perl-generators-native to PACKAGE_DEPENDS</a></h3>
 <details class="style model"><summary title="Took 2 min 21 s; 9020 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/classes-global/package.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
@@ -168,16 +173,31 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-7-tim.orling@konsulko.com/">[PATCH v2 6/8] libxml-sax-base-perl: add perl-module-base to ptest RDEPENDS</a></h3>
+<details class="style model"><summary title="Took 1 min 53 s; 10663 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 53 s; 10663 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-8-tim.orling@konsulko.com/">[PATCH v2 7/8] libtimedate-perl: add perl-module-base to RDEPENDS</a></h3>
+<details class="style model"><summary title="Took 1 min 16 s; 9504 tokens read, 17 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 16 s; 9504 tokens read, 17 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-9-tim.orling@konsulko.com/">[PATCH v2 8/8] perl: generate perl-rdepends.txt with perl.req</a></h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.task.nopythonprefix</code> <span class="where">meta/recipes-devtools/perl/perl_5.44.0.bb:392</span></div>
 <div class="message">Tasks that don&#39;t contain valid python code (e.g. shell code), should not be prefixed with python in function header</div>
 <pre class="excerpt"><span class="line"><span class="ln">389</span></span><span class="line"><span class="ln">390</span># Regenerate files/perl-rdepends.txt from the split module packages. Written</span><span class="line"><span class="ln">391</span># with the help of an AI tool (Claude Code).</span><span class="line here"><span class="ln">392</span>python do_create_rdepends_inc() &#123;</span><span class="line"><span class="ln">393</span>    import oe.package</span><span class="line"><span class="ln">394</span></span><span class="line"><span class="ln">395</span>    preamble = &quot;&quot;&quot;</span></pre>
 </div>
+<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Prompt v5</p>
+<p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
+</details>
 <p class="muted">patchtest: 86 pass, 0 fail, 34 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 19:54 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 20:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

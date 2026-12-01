@@ -149,106 +149,127 @@
 <div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">5</span></span><span class="line"><span class="ln">6</span>LAYERSERIES_COMPAT_selftest = &quot;garburn&quot;</span><span class="line"><span class="ln">7</span></span><span class="line here"><span class="ln">8</span>OE_FRAGMENTS_BUILTIN += &quot; selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The leading space before &#39;selftest-fragment&#39; in the += assignment is a style issue flagged by oelint. <span class="muted">Fix:</span> The known issue flags a leading space in the += value. This is a cosmetic style issue caught by oelint.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/bitbake.conf:520</span></div>
 <div class="message">line is 297 characters long; patchtest fails a patch that adds a line over 200</div>
 <pre class="excerpt"><span class="line"><span class="ln">517</span># Toolchain info.</span><span class="line"><span class="ln">518</span>##################################################################</span><span class="line"><span class="ln">519</span></span><span class="line here"><span class="ln">520</span>export PATH = &quot;$&#123;COREBASE&#125;/scripts:$&#123;STAGING_BINDIR_TOOLCHAIN&#125;:$&#123;STAGING_BINDIR_CROSS&#125;:$&#123;STAGING_DIR_NATIVE&#125;$&#123;sbindir_native&#125;:$&#123;STAGING_BINDIR_NATIVE&#125;:$&#123;STAGING_DIR_NATIVE&#125;$&#123;base_sbindir_native&#125;:$&#123;STA</span><span class="line"><span class="ln">521</span></span><span class="line"><span class="ln">522</span>##################################################################</span><span class="line"><span class="ln">523</span># Build utility info.</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The combined PATH export line exceeds 200 characters because it merges the old PATH:prepend and the old layer.conf PATH := into one assignment. <span class="muted">Fix:</span> The line is long because it&#39;s a single export PATH assignment combining what was previously two separate statements. It could be broken into a variable + export to stay under the limit, but this is a known issue already tracked.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
 <div class="message">LAYERNAME should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span></span><span class="line here"><span class="ln">2</span>LAYERNAME = &quot;selftest&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint does not recognize LAYERNAME as valid in layer.conf since it was just introduced by this bitbake change. <span class="muted">Fix:</span> oelint&#39;s layerconf check doesn&#39;t yet know about the new LAYERNAME variable. No action needed on the patch.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
 <div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span></span><span class="line here"><span class="ln">2</span>LAYERNAME = &quot;selftest&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t know about LAYERNAME yet. <span class="muted">Fix:</span> Same as 2; oelint needs its variable list updated for the new layer format.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-selftest/conf/layer.conf:6</span></div>
 <div class="message">&#39;LAYERSERIES_COMPAT_selftest&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>addpylib $&#123;LAYERDIR&#125;/lib oeqa</span><span class="line"><span class="ln">5</span></span><span class="line here"><span class="ln">6</span>LAYERSERIES_COMPAT_selftest = &quot;garburn&quot;</span><span class="line"><span class="ln">7</span></span><span class="line"><span class="ln">8</span>OE_FRAGMENTS_BUILTIN += &quot; selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize the suffixed LAYERSERIES_COMPAT_selftest variable. <span class="muted">Fix:</span> oelint doesn&#39;t recognize the suffixed form. No patch change needed.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:1</span></div>
 <div class="message">LAYERNAME should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYERNAME in meta-skeleton&#39;s layer.conf, same as finding 2. <span class="muted">Fix:</span> oelint false positive for new format.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-skeleton/conf/layer.conf:1</span></div>
 <div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize LAYERNAME. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:2</span></div>
 <div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line here"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags unsuffixed LAYERVERSION in layer.conf. <span class="muted">Fix:</span> oelint false positive for the new unsuffixed form.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:3</span></div>
 <div class="message">LAYERDEPENDS should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line here"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYERDEPENDS in layer.conf. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-skeleton/conf/layer.conf:4</span></div>
 <div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line here"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags unsuffixed LAYERSERIES_COMPAT. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-skeleton/conf/layer.conf:4</span></div>
 <div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>LAYERNAME = &quot;skeleton&quot;</span><span class="line"><span class="ln">2</span>LAYERVERSION = &quot;1&quot;</span><span class="line"><span class="ln">3</span>LAYERDEPENDS = &quot;oe-core&quot;</span><span class="line here"><span class="ln">4</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize unsuffixed LAYERSERIES_COMPAT. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/bitbake.conf:526</span></div>
 <div class="message">&#39;BB_CACHE_EXTRAVARS&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">523</span># Build utility info.</span><span class="line"><span class="ln">524</span>##################################################################</span><span class="line"><span class="ln">525</span></span><span class="line here"><span class="ln">526</span>BB_CACHE_EXTRAVARS += &quot;RECIPE_HOSTTOOLS&quot;</span><span class="line"><span class="ln">527</span># Directory with symlinks to host tools used by build</span><span class="line"><span class="ln">528</span>HOSTTOOLS_DIR = &quot;$&#123;TMPDIR&#125;/hosttools&quot;</span><span class="line"><span class="ln">529</span>RECIPE_HOSTTOOLS_DIR = &quot;$&#123;WORKDIR&#125;/recipe-hosttools&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> BB_CACHE_EXTRAVARS is an unknown variable to oelint; pre-existing. <span class="muted">Fix:</span> Pre-existing oelint issue, not introduced by this patch.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:1</span></div>
 <div class="message">LAYERNAME should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;oe-core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYERNAME in meta&#39;s layer.conf. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:1</span></div>
 <div class="message">&#39;LAYERNAME&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>LAYERNAME = &quot;oe-core&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>LAYERSERIES_CORENAMES = &quot;garburn&quot;</span><span class="line"><span class="ln">4</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize LAYERNAME. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:7</span></div>
 <div class="message">LAYERVERSION should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 4</span></span><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line here"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags unsuffixed LAYERVERSION. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:8</span></div>
 <div class="message">LAYERSERIES_COMPAT should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags unsuffixed LAYERSERIES_COMPAT. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:8</span></div>
 <div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 5</span># This should only be incremented on significant changes that will</span><span class="line"><span class="ln"> 6</span># cause compatibility issues with other layers</span><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line here"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize unsuffixed LAYERSERIES_COMPAT. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:10</span></div>
 <div class="message">LAYER_PASSTHROUGH_VARS_PREFIXES should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span><span class="line"><span class="ln">12</span>    PREFERRED_RPROVIDER \</span><span class="line"><span class="ln">13</span>    PREFERRED_PROVIDER \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags LAYER_PASSTHROUGH_VARS_PREFIXES, which is new in this format. <span class="muted">Fix:</span> oelint false positive for the new variable.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:10</span></div>
 <div class="message">&#39;LAYER_PASSTHROUGH_VARS_PREFIXES&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>LAYERVERSION = &quot;15&quot;</span><span class="line"><span class="ln"> 8</span>LAYERSERIES_COMPAT = &quot;garburn&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYER_PASSTHROUGH_VARS_PREFIXES = &quot; \</span><span class="line"><span class="ln">11</span>    BBMASK \</span><span class="line"><span class="ln">12</span>    PREFERRED_RPROVIDER \</span><span class="line"><span class="ln">13</span>    PREFERRED_PROVIDER \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize LAYER_PASSTHROUGH_VARS_PREFIXES. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta/conf/layer.conf:26</span></div>
 <div class="message">BBLAYERS_LAYERINDEX_NAME_oe-core should not be set as part of a layer configuration</div>
 <pre class="excerpt"><span class="line"><span class="ln">23</span>    DISTRO_FEATURES_FILTER_NATIVESDK \</span><span class="line"><span class="ln">24</span>&quot;</span><span class="line"><span class="ln">25</span></span><span class="line here"><span class="ln">26</span>BBLAYERS_LAYERINDEX_NAME_oe-core = &quot;openembedded-core&quot;</span><span class="line"><span class="ln">27</span></span><span class="line"><span class="ln">28</span># opkg-utils is for update-alternatives :(</span><span class="line"><span class="ln">29</span>SIGGEN_EXCLUDERECIPES_ABISAFE += &quot; \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags BBLAYERS_LAYERINDEX_NAME_oe-core. <span class="muted">Fix:</span> oelint false positive.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/layer.conf:26</span></div>
 <div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_oe-core&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">23</span>    DISTRO_FEATURES_FILTER_NATIVESDK \</span><span class="line"><span class="ln">24</span>&quot;</span><span class="line"><span class="ln">25</span></span><span class="line here"><span class="ln">26</span>BBLAYERS_LAYERINDEX_NAME_oe-core = &quot;openembedded-core&quot;</span><span class="line"><span class="ln">27</span></span><span class="line"><span class="ln">28</span># opkg-utils is for update-alternatives :(</span><span class="line"><span class="ln">29</span>SIGGEN_EXCLUDERECIPES_ABISAFE += &quot; \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint doesn&#39;t recognize BBLAYERS_LAYERINDEX_NAME_oe-core. <span class="muted">Fix:</span> oelint false positive.</p>
 <details class="style"><summary>Show 19 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-selftest/conf/layer.conf:2</span></div>
@@ -346,6 +367,11 @@
 <pre class="excerpt"><span class="line"><span class="ln">54</span>  os-release \</span><span class="line"><span class="ln">55</span>&quot;</span><span class="line"><span class="ln">56</span></span><span class="line here"><span class="ln">57</span>SIGGEN_EXCLUDE_SAFE_RECIPE_DEPS += &quot; \</span><span class="line"><span class="ln">58</span>  *-&gt;patch-native \</span><span class="line"><span class="ln">59</span>  *-&gt;quilt-native \</span><span class="line"><span class="ln">60</span>  *-&gt;subversion-native \</span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Took 19 min 20 s; 30866 tokens read, 1171 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/testexport.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 19 min 20 s; 30866 tokens read, 1171 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/testexport.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-7-richard.purdie@linuxfoundation.org/">[PATCH 07/16] documentation.conf: Update layer variables for new layer handling</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta/conf/documentation.conf:83</span></div>
@@ -408,7 +434,7 @@
 </div>
 <p class="muted">patchtest: 160 pass, 0 fail, 80 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 19:54 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 20:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
