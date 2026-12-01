@@ -4,7 +4,7 @@ base: 39019629a4ad
 [PATCH] nss-myhostname: Remove the recipe
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-support/nss-myhostname/nss-myhostname_0.3.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpVdxefM/after/meta/recipes-support/nss-myhostname/nss-myhostname_0.3.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpyFQqnP/after/meta/recipes-support/nss-myhostname/nss-myhostname_0.3.bb not found
 
 patchtest: 10 pass, 0 fail, 5 skip
 1 findings: 1 errors, 0 warnings, 0 info
