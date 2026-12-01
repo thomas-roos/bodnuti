@@ -4,7 +4,7 @@ base: 1ced0db0c39b
 not checked
 
   docs
-      documentation not built: the series changes documentation/conf.py, which the build would execute; check it in a confined environment
+      documentation not built: the series changes documentation/sphinx/pydevshell-lexer.py, which the build would execute; check it in a confined environment
 
 patchtest: 36 pass, 0 fail, 24 skip
 0 findings: 0 errors, 0 warnings, 0 info

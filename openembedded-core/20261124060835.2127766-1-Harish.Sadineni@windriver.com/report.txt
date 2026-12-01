@@ -14,7 +14,7 @@ style
       86 | FORTRAN ?= ""
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-BgiCg3/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-BgiCg3/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpi5afHH/bodnuti-stub0_1.0.bb,/tmp/bodnuti-BgiCg3/tree/meta/classes-recipe/gettext.bbclass
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-gKhW3j/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpoSiadc/bodnuti-stub0_1.0.bb,/tmp/bodnuti-gKhW3j/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-gKhW3j/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-gKhW3j/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-gKhW3j/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-gKhW3j/tree/meta/recipes-devtools/gcc/gcc-common.inc
        8 | 
        9 | BINV = "16.2.0"
       10 | 

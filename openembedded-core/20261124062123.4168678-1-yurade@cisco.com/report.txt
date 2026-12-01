@@ -4,7 +4,7 @@ base: 16a03ed6c2db
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-core/glibc/glibc_2.43.bb:65
-      Variable 'B' is set by 'glibc_2.43.bb,autotools.bbclass'
+      Variable 'B' is set by 'autotools.bbclass,glibc_2.43.bb'
       62 |            file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \
       63 |            file://CVE-2026-121758.patch \
       64 | "
