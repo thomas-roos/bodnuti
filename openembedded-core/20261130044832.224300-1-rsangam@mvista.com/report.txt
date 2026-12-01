@@ -1,13 +1,5 @@
 bodnuti: [OE-core][scarthgap][PATCH] sudo: Security fix for CVE-2026-96512
 base: d521a7d8364f
 
-[OE-core][scarthgap][PATCH] sudo: Security fix for CVE-2026-96512
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-96512-pre1.patch:17
-      upstream commit db669167ca599f2a94cd8a4c5fae9e473c81a2fd is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-96512.patch:15
-      upstream commit 1820a349687522f51023d1ae5925125f59679a8c is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
 patchtest: 13 pass, 0 fail, 2 skip
-2 findings: 0 errors, 2 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info

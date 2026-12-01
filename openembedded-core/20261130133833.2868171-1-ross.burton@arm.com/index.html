@@ -94,11 +94,23 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_signed_off_by_presence</code></div>
 <div class="message">Mbox is missing Signed-off-by. Add it manually or with &quot;git commit --amend -s&quot;</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The patch lacks a Signed-off-by line, which is required for upstream OE-Core contributions. <span class="muted">Fix:</span> The patch is an RFC and the missing Signed-off-by is a submission requirement; the author can amend with `git commit --amend -s` before final submission.</p>
+<details class="style model"><summary title="Took 8 min 23 s; 15904 tokens read, 348 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/pypi.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 8 min 23 s; 15904 tokens read, 348 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/pypi.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130133833.2868171-3-ross.burton@arm.com/">[RFC PATCH 2/3] classes: add pydeps class</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_signed_off_by_presence</code></div>
 <div class="message">Mbox is missing Signed-off-by. Add it manually or with &quot;git commit --amend -s&quot;</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Both cargo-update-recipe-crates.bbclass and npm-update-dependencies.bbclass set a [doc] task flag; this class is missing it. <span class="muted">Fix:</span> Add a [doc] line, e.g.: do_update_python_requires[doc] = &quot;Update the recipe by reading PEP 517 metadata and write in $&#123;THISDIR&#125;/$&#123;BPN&#125;-python-deps.inc&quot;</p>
+<details class="style model"><summary title="Took 16 min 46 s; 80672 tokens read, 2230 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/pydeps.bbclass): no [review.escalate]; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 16 min 46 s; 80672 tokens read, 2230 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/pydeps.bbclass): no [review.escalate]; 1 refuted by the check pass; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130133833.2868171-4-ross.burton@arm.com/">[RFC PATCH 3/3] license-expression: use class</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
@@ -110,7 +122,7 @@
 </div>
 <p class="muted">patchtest: 26 pass, 4 fail, 15 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 17:56 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 18:36 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
