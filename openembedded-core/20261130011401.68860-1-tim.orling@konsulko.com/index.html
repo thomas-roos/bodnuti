@@ -94,21 +94,27 @@
 <div class="message">It is better to use inherit_defer for native, to enable proper devtool integration</div>
 <pre class="excerpt"><span class="line"><span class="ln">16</span></span><span class="line"><span class="ln">17</span>S = &quot;$&#123;UNPACKDIR&#125;/generators-$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">18</span></span><span class="line here"><span class="ln">19</span>inherit native</span><span class="line"><span class="ln">20</span></span><span class="line"><span class="ln">21</span># Scripts only, run with the host perl (HOSTTOOLS)</span><span class="line"><span class="ln">22</span>do_configure[noexec] = &quot;1&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The recipe uses `inherit native` which oelint flags in favor of `inherit_defer native`. <span class="muted">Fix:</span> Replace `inherit native` with `inherit_defer native` to improve devtool integration, per current OE style.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.inheritlast.native</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:19</span></div>
 <div class="message">native needs to be inherited last</div>
 <pre class="excerpt"><span class="line"><span class="ln">16</span></span><span class="line"><span class="ln">17</span>S = &quot;$&#123;UNPACKDIR&#125;/generators-$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">18</span></span><span class="line here"><span class="ln">19</span>inherit native</span><span class="line"><span class="ln">20</span></span><span class="line"><span class="ln">21</span># Scripts only, run with the host perl (HOSTTOOLS)</span><span class="line"><span class="ln">22</span>do_configure[noexec] = &quot;1&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint warns that native must be inherited last, though in this recipe it is the only inherit and thus trivially last. <span class="muted">Fix:</span> Ensure `inherit native` (or `inherit_defer native`) is the last inherit statement in the recipe; here it already is (line 19 is the only inherit), so this is a false positive from the lint tool.</p>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11</span></div>
 <div class="message">Patch &#39;0002-perl.req-optionally-report-indented-require.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-1.0-or-later&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>SRC_URI = &quot;https://jplesnik.fedorapeople.org/generators/generators-$&#123;PV&#125;.tar.gz \</span><span class="line"><span class="ln">12</span>           file://0001-perl.req-make-Fedora-VSP-optional.patch \</span><span class="line"><span class="ln">13</span>           file://0002-perl.req-optionally-report-indented-require.patch \</span><span class="line"><span class="ln">14</span>           &quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0002 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> The patch header uses `Inappropriate [OE-specific: used to generate perl-rdepends.txt]` which oelint&#39;s regex does not match; reword to `Inappropriate [oe-specific: used to generate perl-rdepends.txt]` to satisfy the linter.</p>
+<p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0001 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> Reword to `Inappropriate [oe-specific: avoids Fedora::VSP dependency]` to match oelint&#39;s accepted token list.</p>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11</span></div>
 <div class="message">Patch &#39;0001-perl.req-make-Fedora-VSP-optional.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-1.0-or-later&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>SRC_URI = &quot;https://jplesnik.fedorapeople.org/generators/generators-$&#123;PV&#125;.tar.gz \</span><span class="line"><span class="ln">12</span>           file://0001-perl.req-make-Fedora-VSP-optional.patch \</span><span class="line"><span class="ln">13</span>           file://0002-perl.req-optionally-report-indented-require.patch \</span><span class="line"><span class="ln">14</span>           &quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0002 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> The patch header uses `Inappropriate [OE-specific: used to generate perl-rdepends.txt]` which oelint&#39;s regex does not match; reword to `Inappropriate [oe-specific: used to generate perl-rdepends.txt]` to satisfy the linter.</p>
+<p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0001 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> Reword to `Inappropriate [oe-specific: avoids Fedora::VSP dependency]` to match oelint&#39;s accepted token list.</p>
 <details class="style"><summary>Show 6 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.tabs.notabs</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:25</span></div>
@@ -141,8 +147,23 @@
 <pre class="excerpt"><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;perl.prov and perl.req scripts, and rpm fileattrs, which \</span><span class="line"><span class="ln">3</span>generate perl(Module::Name) Provides and Requires for Perl modules and \</span><span class="line"><span class="ln">4</span>scripts. These were part of rpm until 4.20 and are now maintained \</span><span class="line here"><span class="ln">5</span>separately by Fedora.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://github.com/jplesnik/generators&quot;</span><span class="line"><span class="ln">7</span>SECTION = &quot;devel&quot;</span><span class="line"><span class="ln">8</span>LICENSE = &quot;GPL-1.0-or-later&quot;</span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Took 5 min 29 s; 20838 tokens read, 357 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 29 s; 20838 tokens read, 357 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130011401.68860-3-tim.orling@konsulko.com/">[PATCH 2/5] classes/package: add perl-generators-native to PACKAGE_DEPENDS</a></h3>
+<details class="style model"><summary title="Took 2 min 21 s; 9020 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/classes-global/package.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 21 s; 9020 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/classes-global/package.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130011401.68860-4-tim.orling@konsulko.com/">[PATCH 3/5] classes/insane: add perl-rdeps QA check</a></h3>
+<details class="style model"><summary title="Took 21 min 53 s; 19747 tokens read, 318 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 21 min 53 s; 19747 tokens read, 318 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130011401.68860-5-tim.orling@konsulko.com/">[PATCH 4/5] perl: do not install unicore/TestNorm.pl</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130011401.68860-6-tim.orling@konsulko.com/">[PATCH 5/5] perl: generate perl-rdepends.txt with perl.req</a></h3>
 <div class="finding sev-warn">
@@ -152,7 +173,7 @@
 </div>
 <p class="muted">patchtest: 56 pass, 0 fail, 19 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 02:21 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 02:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

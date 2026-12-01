@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][meta-perl][meta-networking][PATCH v2 00/26] perl recipes: add missing base, DynaLoader and other perl-module RDEPENDS
+base: 007067ebd8de
+
+patchtest: 237 pass, 0 fail, 153 skip
+0 findings: 0 errors, 0 warnings, 0 info

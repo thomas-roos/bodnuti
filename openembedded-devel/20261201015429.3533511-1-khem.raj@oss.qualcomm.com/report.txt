@@ -1,0 +1,10 @@
+bodnuti: [meta-oe][PATCH] syzkaller: Fix check-syzos with llvm-objdump on x86-64
+base: 007067ebd8de
+
+[meta-oe][PATCH] syzkaller: Fix check-syzos with llvm-objdump on x86-64
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: Failed to merge in the changes.
+
+patchtest: 12 pass, 0 fail, 3 skip
+1 findings: 1 errors, 0 warnings, 0 info
