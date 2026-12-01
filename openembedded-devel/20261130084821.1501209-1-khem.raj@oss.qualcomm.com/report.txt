@@ -16,7 +16,7 @@ base: 007067ebd8de
 [meta-python][PATCH 13/22] python3-eth-keyfile: Upgrade 0.8.0 -> 0.10.0
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp2XDVcY/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpIH6GZ0/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found
 
 [meta-python][PATCH 15/22] python3-pyruvate: Upgrade 1.2.1 -> 1.6.1
 
@@ -34,17 +34,12 @@ base: 007067ebd8de
       11 | SRCREV = "e478a71b785f8f2e8e71caebb5b6fe604203820e"
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpSb8Yo3/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpHe2WJZ/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found
 
 [meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion
 
   ERROR   bodnuti bodnuti.metadata.license-update  meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb:0
       LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-
-[meta-python][PATCH 17/22] python3-kivy: Fix build with Cython 3.3
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/python/python3-kivy/0002-graphics-instructions-Drop-the-Python-2-branch-in-Re.patch:14
-      upstream commit dcd8fb2a6ae3f96789d51e00e1ff2f3c2fc339ef is in no release yet (the branches that do: master and 20 more): its Upstream-Status is Accepted, not Backport
 
 [meta-python][PATCH 18/22] python3-feedgen: Add recipe
 
@@ -64,10 +59,7 @@ base: 007067ebd8de
       A patch file has been added without a Signed-off-by tag: '0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch'
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpdIkj9w/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-python/recipes-devtools/hotdoc/hotdoc/0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch:35
-      upstream commit 551472db5280128c1666d5b862d31f6f76c92d00 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp5iAHRH/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found
 
 [meta-python][PATCH 20/22] python3-cramjam: Add recipe
 
@@ -82,4 +74,4 @@ base: 007067ebd8de
       10 | 
 
 patchtest: 203 pass, 1 fail, 126 skip
-12 findings: 10 errors, 2 warnings, 0 info
+10 findings: 10 errors, 0 warnings, 0 info

@@ -1,5 +1,5 @@
 bodnuti: [meta-xfce][PATCH 0/2] libxfce4util and xfce4-dev-tools upgrades
-base: e90cdc7fcbe3
+base: 3b0c4043d8f2
 
 style
 

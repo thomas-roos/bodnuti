@@ -1,0 +1,5 @@
+bodnuti: [meta-webserver][scarthgap][PATCH] nginx: fix CVE-2026-92705
+base: 96c2c78e13ff
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,5 +1,5 @@
 bodnuti: [PATCH] linux-firmware: upgrade 20261019 -> 20261124
-base: 762c4cfa7c48
+base: a0f8044362f3
 
 [PATCH] linux-firmware: upgrade 20261019 -> 20261124
 
@@ -54,7 +54,7 @@ base: 762c4cfa7c48
       3106 | "
 
   WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277
-      '' is unknown. Consider adding it via --constantmods
+      '${PN}' is unknown. Consider adding it via --constantmods
       3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
       3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
       3276 | 

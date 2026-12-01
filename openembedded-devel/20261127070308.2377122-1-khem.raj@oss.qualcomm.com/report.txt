@@ -1,5 +1,5 @@
 bodnuti: [meta-perl][PATCH 0/4] Upstream version check fixes
-base: e90cdc7fcbe3
+base: 4c1d465c652d
 
 patchtest: 36 pass, 0 fail, 24 skip
 0 findings: 0 errors, 0 warnings, 0 info
