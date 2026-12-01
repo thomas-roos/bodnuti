@@ -1,10 +1,5 @@
 bodnuti: [PATCH] libxml-parser-perl: upgrade 2.59 -> 2.61
 base: 39019629a4ad
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: The following required tools (as specified by HOSTTOOLS) appear to be unavailable in PATH, please install them in order to proceed:
-
 patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info

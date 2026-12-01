@@ -9,10 +9,5 @@ base: d521a7d8364f
   WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-96512.patch:15
       upstream commit 1820a349687522f51023d1ae5925125f59679a8c is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: The following required tools (as specified by HOSTTOOLS) appear to be unavailable in PATH, please install them in order to proceed:
-
 patchtest: 13 pass, 0 fail, 2 skip
 2 findings: 0 errors, 2 warnings, 0 info

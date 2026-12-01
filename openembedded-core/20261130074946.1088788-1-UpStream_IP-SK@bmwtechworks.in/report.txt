@@ -1,10 +1,5 @@
 bodnuti: [poky][scarthgap][PATCH] python3-urllib3: fix CVE-2025-50182
 base: d521a7d8364f
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: The following required tools (as specified by HOSTTOOLS) appear to be unavailable in PATH, please install them in order to proceed:
-
 patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info

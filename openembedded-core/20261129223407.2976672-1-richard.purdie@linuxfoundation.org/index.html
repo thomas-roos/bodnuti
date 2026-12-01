@@ -94,11 +94,18 @@
 <div class="message">&#39;RECIPE_HOSTTOOLS&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 95</span></span><span class="line"><span class="ln"> 96</span>TEST_SUITES ?= &quot;$&#123;DEFAULT_TEST_SUITES&#125;&quot;</span><span class="line"><span class="ln"> 97</span></span><span class="line here"><span class="ln"> 98</span>RECIPE_HOSTTOOLS += &quot;ip ping ps scp ssh stty&quot;</span><span class="line"><span class="ln"> 99</span></span><span class="line"><span class="ln">100</span>QEMU_USE_KVM ?= &quot;1&quot;</span><span class="line"><span class="ln">101</span>TEST_QEMUBOOT_TIMEOUT ?= &quot;1000&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The new variable RECIPE_HOSTTOOLS is not yet known to oelint-adv&#39;s constant database. <span class="muted">Fix:</span> Add RECIPE_HOSTTOOLS to oelint&#39;s constant list (e.g. via --constantmods) or update oelint-adv&#39;s variable database; alternatively this is resolved once the variable is recognized by the linter&#39;s upstream database.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/classes-recipe/testsdk.bbclass:24</span></div>
 <div class="message">&#39;RECIPE_HOSTTOOLS&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">21</span>TESTSDKEXT_CLASS_NAME ?= &quot;oeqa.sdkext.testsdk.TestSDKExt&quot;</span><span class="line"><span class="ln">22</span>TESTSDK_CASE_DIRS ?= &quot;sdk&quot;</span><span class="line"><span class="ln">23</span></span><span class="line here"><span class="ln">24</span>RECIPE_HOSTTOOLS += &quot;ip ping ps scp ssh stty&quot;</span><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span>def import_and_run(name, d):</span><span class="line"><span class="ln">27</span>    import importlib</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Same oelint unknown-variable warning for the testsdk class. <span class="muted">Fix:</span> Same as above – update oelint configuration or database to recognize RECIPE_HOSTTOOLS.</p>
+<details class="style model"><summary title="Took 54 min 5 s; 208123 tokens read, 18768 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 54 min 5 s; 208123 tokens read, 18768 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; 1 refuted by the check pass; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261129223407.2976672-2-richard.purdie@linuxfoundation.org/">[PATCH 2/5] bitbake.conf/base: Add recipe hosttools warning to the start of builds</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
@@ -177,7 +184,7 @@
 </details>
 <p class="muted">patchtest: 49 pass, 1 fail, 25 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 00:15 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 01:24 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
