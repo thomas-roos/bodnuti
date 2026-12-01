@@ -1,0 +1,10 @@
+bodnuti: [PATCH 1/2] blueprint-compiler: don't split the packaging
+base: 39019629a4ad
+
+[PATCH 2/2] blueprint-compiler: build using mesonpy
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 39019629a4ad: sha1 information is lacking or useless (meta/recipes-gnome/blueprint-compiler/blueprint-compiler_0.22.2.bb).
+
+patchtest: 20 pass, 0 fail, 10 skip
+1 findings: 1 errors, 0 warnings, 0 info

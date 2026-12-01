@@ -1,0 +1,37 @@
+bodnuti: [meta-oe][PATCH] pgaudit: add recipe
+base: 007067ebd8de
+
+style
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Audit logging for PostgreSQL"
+      2 | DESCRIPTION = "pgAudit provides detailed session and object audit logging \
+      3 | through the standard PostgreSQL logging facility."
+      4 | HOMEPAGE = "https://www.pgaudit.org/"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Audit logging for PostgreSQL"
+      2 | DESCRIPTION = "pgAudit provides detailed session and object audit logging \
+      3 | through the standard PostgreSQL logging facility."
+      4 | HOMEPAGE = "https://www.pgaudit.org/"
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Audit logging for PostgreSQL"
+      2 | DESCRIPTION = "pgAudit provides detailed session and object audit logging \
+      3 | through the standard PostgreSQL logging facility."
+      4 | HOMEPAGE = "https://www.pgaudit.org/"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Audit logging for PostgreSQL"
+      2 | DESCRIPTION = "pgAudit provides detailed session and object audit logging \
+    > 3 | through the standard PostgreSQL logging facility."
+      4 | HOMEPAGE = "https://www.pgaudit.org/"
+      5 | BUGTRACKER = "https://github.com/pgaudit/pgaudit/issues"
+      6 | LICENSE = "PostgreSQL"
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info (4 style, not counted)

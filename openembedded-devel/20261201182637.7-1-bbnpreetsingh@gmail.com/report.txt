@@ -1,0 +1,44 @@
+bodnuti: [meta-oe][PATCH] orafce: add recipe
+base: 007067ebd8de
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-oe/recipes-dbs/orafce/orafce_4.17.3.bb:16
+      'DEPENDS' should be placed before 'SRCREV'
+      13 | 
+      14 | inherit pgxs
+      15 | 
+    > 16 | DEPENDS += "bison-native flex-native"
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-dbs/orafce/orafce_4.17.3.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Oracle compatibility functions and packages for PostgreSQL"
+      2 | DESCRIPTION = "Orafce emulates a subset of the functions and packages of \
+      3 | the Oracle RDBMS, to help port Oracle applications to PostgreSQL."
+      4 | HOMEPAGE = "https://github.com/orafce/orafce"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-dbs/orafce/orafce_4.17.3.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Oracle compatibility functions and packages for PostgreSQL"
+      2 | DESCRIPTION = "Orafce emulates a subset of the functions and packages of \
+      3 | the Oracle RDBMS, to help port Oracle applications to PostgreSQL."
+      4 | HOMEPAGE = "https://github.com/orafce/orafce"
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-oe/recipes-dbs/orafce/orafce_4.17.3.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Oracle compatibility functions and packages for PostgreSQL"
+      2 | DESCRIPTION = "Orafce emulates a subset of the functions and packages of \
+      3 | the Oracle RDBMS, to help port Oracle applications to PostgreSQL."
+      4 | HOMEPAGE = "https://github.com/orafce/orafce"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/orafce/orafce_4.17.3.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Oracle compatibility functions and packages for PostgreSQL"
+      2 | DESCRIPTION = "Orafce emulates a subset of the functions and packages of \
+    > 3 | the Oracle RDBMS, to help port Oracle applications to PostgreSQL."
+      4 | HOMEPAGE = "https://github.com/orafce/orafce"
+      5 | BUGTRACKER = "https://github.com/orafce/orafce/issues"
+      6 | LICENSE = "0BSD"
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

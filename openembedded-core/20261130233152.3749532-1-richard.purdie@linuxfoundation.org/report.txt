@@ -4,7 +4,7 @@ base: 39019629a4ad
 [PATCH] base: Add HOSTTOOLS to do_configure vardeps
 
   ERROR   bodnuti bodnuti.apply
-      does not apply to 39019629a4ad: sha1 information is lacking or useless (meta/classes-global/base.bbclass).
+      does not apply to 39019629a4ad: Failed to merge in the changes.
 
 patchtest: 10 pass, 0 fail, 5 skip
 1 findings: 1 errors, 0 warnings, 0 info
