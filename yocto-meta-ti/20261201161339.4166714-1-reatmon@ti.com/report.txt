@@ -1,0 +1,91 @@
+bodnuti: [meta-ti][wrynose][PATCH v2 1/3] linux-ti-staging: Add initial 7.3 support
+base: 06c8a2a00684
+
+[meta-ti][wrynose][PATCH v2 2/3] u-boot-ti-staging: Add initial 2027.01 support
+
+  ERROR   oelint oelint.var.mandatoryvar.DESCRIPTION  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      Variable 'DESCRIPTION' should be set
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+  ERROR   oelint oelint.var.mandatoryvar.HOMEPAGE  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      Variable 'HOMEPAGE' should be set
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+[meta-ti][wrynose][PATCH v2 3/3] ti-bsp: Add initial ti-7_3 support
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-ti-bsp/conf/machine/include/ti-bsp.inc:109
+      'BSP_SGX_DRIVER_PROVIDER' is unknown. Consider adding it via --constantmods
+      106 | BSP_BOOTLOADER_PROVIDER ?= "u-boot-ti-staging"
+      107 | BSP_BOOTLOADER_VERSION ?= "%"
+      108 | 
+    > 109 | BSP_SGX_DRIVER_PROVIDER ?= ""
+      110 | BSP_SGX_DRIVER_VERSION ?= ""
+      111 | BSP_ROGUE_DRIVER_PROVIDER ?= ""
+      112 | BSP_ROGUE_DRIVER_VERSION ?= ""
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-ti-bsp/conf/machine/include/ti-bsp.inc:111
+      'BSP_ROGUE_DRIVER_PROVIDER' is unknown. Consider adding it via --constantmods
+      108 | 
+      109 | BSP_SGX_DRIVER_PROVIDER ?= ""
+      110 | BSP_SGX_DRIVER_VERSION ?= ""
+    > 111 | BSP_ROGUE_DRIVER_PROVIDER ?= ""
+      112 | BSP_ROGUE_DRIVER_VERSION ?= ""
+      113 | BSP_MESA_PVR_VERSION ?= ""
+      114 | 
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:16
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-WjKVu7/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-WjKVu7/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-WjKVu7/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb
+      13 | DEPENDS += "gmp-native libmpc-native"
+      14 | 
+      15 | # Look in the generic major.minor directory for files
+    > 16 | FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}-7.3:"
+      17 | 
+      18 | KERNEL_EXTRA_ARGS += "LOADADDR=${UBOOT_ENTRYPOINT} \
+      19 | 		      ${EXTRA_DTC_ARGS}"
+
+  INFO    oelint oelint.var.bbclassextend  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-ti-bsp/recipes-bsp/u-boot/u-boot-ti-staging_2027.01.bb:1
+      Variable 'SECTION' should be set
+    > 1 | require u-boot-ti.inc
+      2 | 
+      3 | DEFAULT_PREFERENCE = "-1"
+      4 | 
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Layer 'meta-ti-bsp' depends on layer 'meta-arm', but this layer is not enabled in your configuration
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Layer 'meta-ti-bsp' depends on layer 'meta-arm', but this layer is not enabled in your configuration
+
+patchtest: 27 pass, 0 fail, 18 skip
+4 findings: 2 errors, 2 warnings, 0 info (5 style, not counted)

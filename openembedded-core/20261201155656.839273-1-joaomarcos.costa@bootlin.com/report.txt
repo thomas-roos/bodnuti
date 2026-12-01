@@ -1,0 +1,5 @@
+bodnuti: [scarthgap][PATCH 0/3] busybox: fix multiple High scored CVEs
+base: d521a7d8364f
+
+patchtest: 39 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

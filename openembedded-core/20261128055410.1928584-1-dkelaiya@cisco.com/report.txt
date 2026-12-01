@@ -1,5 +1,14 @@
 bodnuti: [OE-core][scarthgap][PATCH 1/3] vim: correct CVE_PRODUCT mapping
 base: d521a7d8364f
 
+style
+
+  ERROR   oelint oelint.var.override  meta/recipes-support/vim/vim-tiny_9.1.bb:14
+      Variable 'ALTERNATIVE_TARGET' is set by 'vim-tiny_9.1.bb,vim.inc'
+      11 | }
+      12 | 
+      13 | ALTERNATIVE_PRIORITY = "90"
+    > 14 | ALTERNATIVE_TARGET = "${bindir}/vim.tiny"
+
 patchtest: 30 pass, 0 fail, 15 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

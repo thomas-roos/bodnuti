@@ -1,0 +1,5 @@
+bodnuti: [scarthgap][PATCH] openssl: upgrade 3.5.9 -> 3.5.10
+base: d521a7d8364f
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info
