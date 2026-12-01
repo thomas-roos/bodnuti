@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="300">
-<title>bodnuti</title>
+<title>bodnuti: yocto-meta-arm</title>
 <link rel="icon" href="../logo.svg" type="image/svg+xml">
 <style>
   table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
@@ -82,8 +82,30 @@
 <hr class="stitch">
 <h2>yocto-meta-arm</h2>
 <p class="muted">Series on <a href="https://lore.kernel.org/yocto-meta-arm/">yocto-meta-arm</a>, newest first. <a href="../">All lists</a>.</p>
-<p>No series yet.</p>
-<footer>Generated 2026-12-01 10:59 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<table class="index">
+<tr><th class="when">Last message</th><th class="subject">Series</th><th class="wide author">Author</th><th class="result">Result</th><th class="model">Model review</th><th class="wide applied">Upstream</th></tr>
+<tr><td class="when">2026-12-01 10:01</td><td class="subject"><a href="../yocto-meta-arm/20261201100057.136741-1-Oscar.Belshaw@arm.com/">[PATCH 0/2] arm-bsp/corstone1000: support larger secure boot variables</a></td><td class="wide author" title="Oscar Belshaw">Oscar Belshaw</td><td class="result clean">clean</td><td class="model" data-sort="0">no findings</td><td class="wide applied"></td></tr>
+</table>
+<script>
+document.querySelectorAll("table.index th").forEach((th, i, all) => {
+  th.style.cursor = "pointer";
+  th.title = "Sort";
+  th.dataset.mark = "\u21C5";
+  th.onclick = () => {
+    const body = th.closest("table").tBodies[0];
+    const key = r => r.cells[i].dataset.sort ?? r.cells[i].textContent.trim();
+    const up = th.dataset.up = th.dataset.up === "1" ? "0" : "1";
+    [...body.rows].slice(1).sort((a, b) => {
+      const x = key(a), y = key(b);
+      const n = x !== "" && y !== "" && !isNaN(x) && !isNaN(y) ? x - y : x.localeCompare(y);
+      return up === "1" ? n : -n;
+    }).forEach(r => body.appendChild(r));
+    all.forEach(h => { h.dataset.mark = "\u21C5"; });
+    th.dataset.mark = up === "1" ? "\u25B2" : "\u25BC";
+  };
+});
+</script>
+<footer>Generated 2026-12-01 11:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

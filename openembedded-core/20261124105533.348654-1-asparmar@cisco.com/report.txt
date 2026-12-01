@@ -13,10 +13,5 @@ base: 5b458838c126
       54 | CVE_STATUS[CVE-2026-55654] = "not-applicable-platform: Only applies to RHEL patches."
       55 | CVE_STATUS[CVE-2026-55655] = "not-applicable-platform: Only applies to RHEL patches."
 
-[OE-core][blacksail][PATCH 10/10] openssh: Fix CVE-2026-106553 and CVE-2026-106555
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CVE-2026-106555_p3.patch:20
-      upstream commit d549f99da344c178c5f632a62a6aa60544d7236e is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
 patchtest: 124 pass, 0 fail, 26 skip
-2 findings: 1 errors, 1 warnings, 0 info
+1 findings: 1 errors, 0 warnings, 0 info

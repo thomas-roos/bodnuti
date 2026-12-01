@@ -1,0 +1,14 @@
+bodnuti: [scarthgap][PATCH v2 0/8] Scope global CVE exclusions by product
+base: d521a7d8364f
+
+[scarthgap][PATCH v2 5/8] cve-check: Fix errors in log lines
+
+  ERROR   ruff F821  meta/lib/oe/cve_check.py:326
+      Undefined name `bb`
+      323 |             for cve in cve_group.split():
+      324 |                 d.setVarFlag("CVE_STATUS", cve, d.getVarFlag(cve_status_group, "status"))
+      325 |         else:
+    > 326 |             bb.warn("CVE_STATUS_GROUPS contains undefined variable %s" % cve_status_group)
+
+patchtest: 80 pass, 0 fail, 40 skip
+1 findings: 1 errors, 0 warnings, 0 info

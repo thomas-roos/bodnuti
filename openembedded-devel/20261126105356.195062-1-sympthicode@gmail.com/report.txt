@@ -1,5 +1,5 @@
 bodnuti: [meta-oe][PATCH] gpsd: upgrade 3.27.5 -> 3.28
-base: e90cdc7fcbe3
+base: 110814e9d8e4
 
 patchtest: 9 pass, 0 fail, 6 skip
 0 findings: 0 errors, 0 warnings, 0 info

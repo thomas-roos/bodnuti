@@ -1,0 +1,5 @@
+bodnuti: [PATCH 0/2] arm-bsp/corstone1000: support larger secure boot variables
+base: 3aa2fc50b757
+
+patchtest: 23 pass, 0 fail, 7 skip
+0 findings: 0 errors, 0 warnings, 0 info
