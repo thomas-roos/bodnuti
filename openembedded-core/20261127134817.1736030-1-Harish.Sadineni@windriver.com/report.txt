@@ -9,7 +9,7 @@ base: 39019629a4ad
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-dicAQr/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-dicAQr/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-dicAQr/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-dicAQr/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpgLyFDg/bodnuti-stub0_1.0.bb
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-9mQR6c/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-9mQR6c/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/.tmp1AxRCC/bodnuti-stub0_1.0.bb,/tmp/bodnuti-9mQR6c/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-9mQR6c/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-9mQR6c/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-9mQR6c/tree/meta/classes-recipe/texinfo.bbclass
        8 | 
        9 | BINV = "16.2.0"
       10 | 

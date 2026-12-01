@@ -330,16 +330,13 @@ base: 39019629a4ad
       71 | 
       72 |     install -m 644 ${S}/tests/wp/component-loader.conf ${D}${PTEST_PATH}/data/
 
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/pipewire/pipewire/0002-spa-plugins-alsa-acp-compat.h-p-is-already-const-do-.patch:7
-      upstream commit 1a37f445a20e67976c83360ab5830887fffe37e2 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
 [PATCH 6/6] pulseaudio: remove the recipe
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpnebULM/after/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmplXpE6X/after/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb not found
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpnebULM/after/meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmplXpE6X/after/meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb not found
 
 style
 
@@ -701,7 +698,7 @@ style
       133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
-      PACKAGECONFIG[ncurses] has no enable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[ncurses] has no disable option, so the build system may detect the feature by itself
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
       130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
@@ -711,7 +708,7 @@ style
       134 | PACKAGECONFIG[pipewire-jack] = "-Dpipewire-jack=enabled -Dlibjack-path=${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=disabled,jack,,${MLPREFIX}pipewire-jack,jack"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
-      PACKAGECONFIG[ncurses] has no disable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[ncurses] has no enable option, so the build system may detect the feature by itself
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
       130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
@@ -1083,7 +1080,7 @@ style
       183 | "
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
-      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/.tmpx9iu0k/conf/distro/bodnuti-stub8.conf,/tmp/bodnuti-mTcAuM/tree/meta/conf/distro/include/default-distrovars.inc
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-RnZXKL/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpRYKRNW/conf/distro/bodnuti-stub8.conf
       38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
       39 | # Set of common licenses used for license.bbclass
       40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"
@@ -1093,4 +1090,4 @@ style
       44 | 
 
 patchtest: 63 pass, 0 fail, 27 skip
-37 findings: 14 errors, 23 warnings, 0 info (77 style, not counted)
+36 findings: 14 errors, 22 warnings, 0 info (77 style, not counted)
