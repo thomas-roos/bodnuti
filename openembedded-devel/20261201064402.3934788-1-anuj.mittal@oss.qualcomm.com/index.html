@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [wrynose][meta-networking][PATCH 01/45] proftpd: upgrade 1.3.9d -&gt; 1.3.9e</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[wrynose][meta-networking][PATCH 01/45] proftpd: upgrade 1.3.9d -&gt; 1.3.9e</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Anuj Mittal</dd>
+<dt>Last message</dt><dd>2026-12-01 06:45</dd>
+<dt>Result</dt><dd><span class="warn">2 findings</span> <span class="muted">· 2 style findings</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
+<dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 01/45] proftpd: upgrade 1.3.9d -&gt; 1.3.9e</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-2-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 02/45] power-profiles-daemon: Fix configure without systemd</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-3-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 03/45] python3-execnet: Fix test_remote_exec_module_is_removed ptest</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-4-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 04/45] bpftool-native: Fix build on arm64 hosts with linux-libc-dev 7.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-5-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 05/45] brotli: set CVE_PRODUCT to &quot;google:brotli&quot;</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-6-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 06/45] tinyproxy: patch CVE-2026-125371</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta-networking/recipes-support/tinyproxy/tinyproxy/CVE-2026-125371.patch:20</span></div>
+<div class="message">upstream commit 3991ac8f98c6a9f05b3265018b812dbf2ca92c28 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-7-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 07/45] wvstreams, wvdial: Build with gcc</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-8-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-multimedia][PATCH 08/45] caps: Build with gcc</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-9-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 09/45] python3-zstandard: Fix RDEPENDS override syntax</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-10-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 10/45] khronos-cts: Add leading space to SRC_URI appends</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-11-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 11/45] ttf-sazanami: Set RPROVIDES on the font packages</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-12-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-filesystems][PATCH 12/45] owfs: Register systemd services on the server packages</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-13-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 13/45] python3-freezegun: Add missing zoneinfo ptest dependency</a></h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-freezegun_1.5.5.bb:18</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 8 set, 4 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">15</span>RDEPENDS:$&#123;PN&#125; = &quot;\</span><span class="line"><span class="ln">16</span>        python3-asyncio \</span><span class="line"><span class="ln">17</span>        python3-dateutil \</span><span class="line here"><span class="ln">18</span>        python3-unittest \</span><span class="line"><span class="ln">19</span>&quot;</span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-14-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 14/45] libcdio-paranoia: Enable linker version script explicitly</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-15-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 15/45] musl-nscd: Fix parallel build race on generated sources</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.submission-merged</code> <span class="where">meta-oe/recipes-devtools/musl/musl-nscd/0001-Makefile-Create-object-directories-before-generating.patch:15</span></div>
+<div class="message">upstream merged https://github.com/pikhq/musl-nscd/pull/43 as commit 4ea2187f1b7dccf705895f1ddaaa3fb31edfb508: its Upstream-Status is Backport of that commit, not Submitted</div>
+</div>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-16-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 16/45] libsmi: Fix a parallel build race between bison and flex</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-17-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 17/45] conserver: only inherit useradd with systemd</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-18-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 18/45] cjson: Install CMake package files with relative paths</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-19-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 19/45] fbida: opengl is not required in DISTRO_FEATURES</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-20-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 20/45] python3-httplib2: Upgrade 0.32.0 -&gt; 0.32.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-21-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 21/45] imapfilter: upgrade 2.8.5 -&gt; 2.8.6</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-22-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 22/45] thin-provisioning-tools: upgrade 1.3.3 -&gt; 1.3.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-23-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-webserver][PATCH 23/45] apache2: upgrade 2.4.69 -&gt; 2.4.70</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-24-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-webserver][PATCH 24/45] apache2: upgrade 2.4.70 -&gt; 2.4.71</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-25-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 25/45] libsdl3-image: upgrade 3.4.4 -&gt; 3.4.8</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-26-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 26/45] usb-modeswitch: Upgrade 2.6.2 -&gt; 2.6.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-27-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 27/45] python3-cloudpickle: Upgrade 3.1.2 -&gt; 3.1.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-28-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-gnome][PATCH 28/45] libgtop: upgrade 2.41.3 -&gt; 2.41.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-29-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 29/45] proftpd: upgrade 1.3.9e -&gt; 1.3.9f</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-30-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 30/45] imapfilter: upgrade 2.8.6 -&gt; 2.8.7</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-31-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 31/45] opengl-es-cts: upgrade 3.2.14.0 -&gt; 3.2.14.1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-32-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 32/45] arno-iptables-firewall: upgrade 2.1.2a -&gt; 2.1.3</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-33-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 33/45] mosquitto: upgrade 2.1.2 -&gt; 2.1.4</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-34-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 34/45] libstatgrab: upgrade 0.92.1 -&gt; 0.92.2</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-35-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-python][PATCH 35/45] python3-reedsolo: Upgrade 2.1.0b1 -&gt; 2.1.1b1</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-36-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-perl][PATCH 36/45] libmozilla-ca-perl: upgrade 20250602 -&gt; 20260813</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-37-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-perl][PATCH 37/45] libmozilla-ca-perl: upgrade 20260813 -&gt; 20261020</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-38-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-perl][PATCH 38/45] libmozilla-ca-perl: upgrade 20261020 -&gt; 20261105</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-39-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-gnome][PATCH 39/45] libuser: Fetch from codeberg.org/libuser/libuser</a></h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.DEPENDS</code> <span class="where">meta-gnome/recipes-support/libuser/libuser_0.64.bb:25</span></div>
+<div class="message">&#39;DEPENDS&#39; should be placed before &#39;SRCREV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">22</span></span><span class="line"><span class="ln">23</span>UPSTREAM_CHECK_GITTAGREGEX = &quot;^libuser-(?P&lt;pver&gt;\d+(\.\d+)+)$&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>DEPENDS = &quot;bison-native popt libpam glib-2.0 python3&quot;</span><span class="line"><span class="ln">26</span></span><span class="line"><span class="ln">27</span>inherit autotools features_check gettext python3native python3-dir pkgconfig gtk-doc</span><span class="line"><span class="ln">28</span></span></pre>
+</div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-40-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 40/45] mailcap: Fetch from github.com/InfrastructureServices/mailcap</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-41-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 41/45] phoronix-test-suite: Fetch from GitHub releases</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-42-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-networking][PATCH 42/45] relayd: Fetch over https</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-43-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 43/45] libubox: Fetch over https</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-44-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-gnome][PATCH 44/45] libchamplain: Fetch from gitlab.gnome.org</a></h3>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201064402.3934788-45-anuj.mittal@oss.qualcomm.com/">[wrynose][meta-oe][PATCH 45/45] vboxguestdrivers: fix vboxvideo build on kernels with restore force parameter</a></h3>
+<p class="muted">patchtest: 423 pass, 0 fail, 252 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-01 07:36 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>
