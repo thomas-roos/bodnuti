@@ -1,9 +1,5 @@
 bodnuti: [PATCH 1/2] selftest: uboot: Test UBOOT_ELF
 base: 39019629a4ad
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
-
+patchtest: 20 pass, 0 fail, 10 skip
 0 findings: 0 errors, 0 warnings, 0 info

@@ -84,7 +84,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261129192114.12997-1-tim.orling@konsulko.com/">lore</a></dd>
 <dt>Author</dt><dd>Tim Orling</dd>
 <dt>Last message</dt><dd>2026-11-29 19:21</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span></dd>
+<dt>Result</dt><dd><span class="warn">1 finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>39019629a4ad</code></dd>
 </dl>
@@ -127,7 +127,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261129192114.12997-8-tim.orling@konsulko.com/">[PATCH 07/11] python3-typing-extensions: allow building with flit_core 4</a></h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-unreleased</code> <span class="where">meta/recipes-devtools/python/python3-typing-extensions/0001-Allow-building-this-package-with-flit-core-4-787.patch:5</span></div>
-<div class="message">upstream commit 996d4d71b18eee56c53dde6a609dea188bb26a96 is in no release yet (the branches that do: pre-commit-ci-update-config, main): its Upstream-Status is Accepted, not Backport</div>
+<div class="message">upstream commit 996d4d71b18eee56c53dde6a609dea188bb26a96 is in no release yet (the branches that do: main and 1 more): its Upstream-Status is Accepted, not Backport</div>
 </div>
 <details class="style model"><summary title="Took 2 min 8 s; 10713 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
@@ -158,57 +158,9 @@
 <p class="muted">Took 4 min 0 s; 12372 tokens read, 13 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">patchtest</span></div>
-<div class="message">git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 4: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 6: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 7: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 8: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 9: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 10: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 11: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).</div>
-</div>
+<p class="muted">patchtest: 137 pass, 0 fail, 28 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-11-30 23:45 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 00:15 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

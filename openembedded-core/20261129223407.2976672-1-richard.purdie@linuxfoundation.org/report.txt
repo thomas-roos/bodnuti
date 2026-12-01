@@ -23,6 +23,11 @@ base: 39019629a4ad
       26 | def import_and_run(name, d):
       27 |     import importlib
 
+[PATCH 2/5] bitbake.conf/base: Add recipe hosttools warning to the start of builds
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
 [PATCH 5/5] bitbake.conf/base: Further HOSTTOOLS cleanup
 
   WARNING oelint oelint.vars.mispell.unknown  meta/conf/bitbake.conf:525
@@ -48,7 +53,7 @@ base: 39019629a4ad
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:391
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       388 | # FILESPATH is set in base.bbclass
       389 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
       390 | # This default was only used for checking
@@ -58,7 +63,7 @@ style
       394 | # the builtin definitions will be used.  Builtin definitions included:
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:544
-      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       541 | "
       542 | 
       543 | # Link to these if present
@@ -68,7 +73,7 @@ style
       547 | 
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:790
-      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       787 | LIBCOVERRIDE ?= ""
       788 | CLASSOVERRIDE ?= "class-target"
       789 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
@@ -78,7 +83,7 @@ style
       793 | 
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:881
-      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       878 | # Machine properties and packagegroup-base stuff
       879 | ##################################################################
       880 | 
@@ -88,7 +93,7 @@ style
       884 | 
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:890
-      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       887 | DISTRO_EXTRA_RDEPENDS ?= ""
       888 | DISTRO_EXTRA_RRECOMMENDS ?= ""
       889 | MACHINE_EXTRA_RDEPENDS ?= ""
@@ -98,7 +103,7 @@ style
       893 | 
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:891
-      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       888 | DISTRO_EXTRA_RRECOMMENDS ?= ""
       889 | MACHINE_EXTRA_RDEPENDS ?= ""
       890 | MACHINE_EXTRA_RRECOMMENDS ?= ""
@@ -108,7 +113,7 @@ style
       894 | EXTRA_IMAGE_FEATURES ??= ""
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:892
-      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Qbvu0J/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/licenses.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/sanity.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Qbvu0J/tree/meta/conf/documentation.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Qbvu0J/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpAdbHru/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Qbvu0J/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Qbvu0J/tree/meta/conf/distro/include/yocto-uninative.inc
+      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-Y2tEdW/tree/meta/classes-global/sanity.bbclass,/tmp/bodnuti-Y2tEdW/tree/meta/conf/abi_version.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/sanity.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/.tmpa7GKIO/bodnuti-stub5_1.0.bb,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-Y2tEdW/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/bitbake.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/licenses.conf,/tmp/bodnuti-Y2tEdW/tree/meta/conf/documentation.conf
       889 | MACHINE_EXTRA_RDEPENDS ?= ""
       890 | MACHINE_EXTRA_RRECOMMENDS ?= ""
       891 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
@@ -137,21 +142,5 @@ style
       305 |     needed = set()
       306 |     for recipe in recipedata:
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: Unable to connect to bitbake server, or start one (server startup failures would be in bitbake-cookerdaemon.log).
-
-4 findings: 0 errors, 4 warnings, 0 info (9 style, not counted)
+patchtest: 49 pass, 1 fail, 25 skip
+5 findings: 1 errors, 4 warnings, 0 info (9 style, not counted)

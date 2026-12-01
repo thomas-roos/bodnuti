@@ -1,9 +1,5 @@
 bodnuti: [PATCH] uki.bbclass: allow overriding the embedded os-release
 base: 39019629a4ad
 
-not checked
-
-  patchtest
-      git checkout --quiet --detach 39019629a4ad25557f120ec98305a4a2ad6a8558 failed: fatal: unable to read tree (39019629a4ad25557f120ec98305a4a2ad6a8558)
-
+patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info
