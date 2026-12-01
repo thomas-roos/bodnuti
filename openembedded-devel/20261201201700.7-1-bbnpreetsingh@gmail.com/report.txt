@@ -1,0 +1,37 @@
+bodnuti: [meta-oe][PATCH 0/3] ptest for PGXS extensions
+base: 007067ebd8de
+
+style
+
+  WARNING oelint oelint.var.order.FILES  meta-oe/recipes-dbs/postgresql/postgresql.inc:450
+      'FILES' should be placed before 'RDEPENDS'
+      447 | SECTION:libpq-staticdev = "devel"
+      448 | RDEPENDS:libpq-staticdev = "libpq-dev (= ${EXTENDPKGV})"
+      449 | 
+    > 450 | FILES:libecpg-compat = "${libdir}/libecpg_compat*${SOLIBS}"
+      451 | FILES:libecpg-compat-dev = "${libdir}/libecpg_compat*${SOLIBS}"
+      452 | FILES:libpgtypes = "${libdir}/libpgtypes*${SOLIBS}"
+      453 | FILES:libpgtypes-staticdev = "${libdir}/libpgtypes*.a"
+
+  WARNING oelint oelint.var.filesoverride  meta-oe/recipes-dbs/postgresql/postgresql.inc:503
+      'FILES' should not be overridden
+      500 | 
+      501 | # In version 8, it will be plpython.so
+      502 | # In version 9, it might be plpython{2,3}.so depending on python2 or 3
+    > 503 | FILES:${PN}-plpython = "${libdir}/${BPN}/plpython*.so"
+      504 | SUMMARY:${PN}-plpython = "The Python procedural language for PostgreSQL"
+      505 | DESCRIPTION:${PN}-plpython = "PostgreSQL is an advanced Object-Relational \
+      506 |     database management system.  The postgresql-plpython package contains \
+
+  WARNING oelint oelint.tabs.notabs  meta-oe/classes/ptest-pgxs.bbclass:15
+      Don't use tabs use spaces
+      12 | PTEST_PGXS_CONF ?= ""
+      13 | PTEST_PGXS_CONF[doc] = "Extra postgresql.conf lines for the test server, separated by \\n."
+      14 | 
+    > 15 | do_install_ptest() {
+      16 | 	cat > ${WORKDIR}/ptest-pgxs.mk << 'EOF'
+      17 | ptest-pgxs-vars:
+      18 | 	@echo "REGRESS=$(REGRESS)"
+
+patchtest: 27 pass, 0 fail, 18 skip
+0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)

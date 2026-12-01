@@ -1,0 +1,5 @@
+bodnuti: [PATCH] utils/better_compile: Fix error handler when exception lacks valid lineno
+base: cb9e4d26cbb1
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info

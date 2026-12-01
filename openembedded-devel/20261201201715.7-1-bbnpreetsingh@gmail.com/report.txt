@@ -1,0 +1,47 @@
+bodnuti: [meta-networking][PATCH] pgbouncer: add recipe
+base: 007067ebd8de
+
+[meta-networking][PATCH] pgbouncer: add recipe
+
+  ERROR   oelint oelint.var.mandatoryvar.DESCRIPTION  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'DESCRIPTION' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "ISC"
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:15
+      'DEPENDS' should be placed before 'SRC_URI'
+      12 | UPSTREAM_CHECK_URI = "https://www.pgbouncer.org/downloads/"
+      13 | UPSTREAM_CHECK_REGEX = "pgbouncer-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
+      14 | 
+    > 15 | DEPENDS = "libevent"
+      16 | 
+      17 | inherit autotools-brokensep pkgconfig systemd useradd
+      18 | 
+
+  INFO    oelint oelint.var.bbclassextend  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "ISC"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "ISC"
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "ISC"
+
+patchtest: 9 pass, 0 fail, 6 skip
+1 findings: 1 errors, 0 warnings, 0 info (4 style, not counted)

@@ -1,0 +1,47 @@
+bodnuti: [meta-oe][PATCH] pgtap: add recipe
+base: 007067ebd8de
+
+style
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-dbs/pgtap/pgtap_1.3.4.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Unit testing framework for PostgreSQL"
+      2 | DESCRIPTION = "pgTAP is a unit testing framework for PostgreSQL written in \
+      3 | PL/pgSQL. It provides TAP emitting assertion functions for testing database \
+      4 | schemas and the data in them."
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-dbs/pgtap/pgtap_1.3.4.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Unit testing framework for PostgreSQL"
+      2 | DESCRIPTION = "pgTAP is a unit testing framework for PostgreSQL written in \
+      3 | PL/pgSQL. It provides TAP emitting assertion functions for testing database \
+      4 | schemas and the data in them."
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-oe/recipes-dbs/pgtap/pgtap_1.3.4.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Unit testing framework for PostgreSQL"
+      2 | DESCRIPTION = "pgTAP is a unit testing framework for PostgreSQL written in \
+      3 | PL/pgSQL. It provides TAP emitting assertion functions for testing database \
+      4 | schemas and the data in them."
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/pgtap/pgtap_1.3.4.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Unit testing framework for PostgreSQL"
+      2 | DESCRIPTION = "pgTAP is a unit testing framework for PostgreSQL written in \
+    > 3 | PL/pgSQL. It provides TAP emitting assertion functions for testing database \
+      4 | schemas and the data in them."
+      5 | HOMEPAGE = "https://pgtap.org/"
+      6 | BUGTRACKER = "https://github.com/theory/pgtap/issues"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/pgtap/pgtap_1.3.4.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Unit testing framework for PostgreSQL"
+      2 | DESCRIPTION = "pgTAP is a unit testing framework for PostgreSQL written in \
+      3 | PL/pgSQL. It provides TAP emitting assertion functions for testing database \
+    > 4 | schemas and the data in them."
+      5 | HOMEPAGE = "https://pgtap.org/"
+      6 | BUGTRACKER = "https://github.com/theory/pgtap/issues"
+      7 | LICENSE = "PostgreSQL"
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)
