@@ -1,30 +1,5 @@
 bodnuti: [scarthgap][PATCH 0/7] ffmpeg: backport seven security fixes
 base: d521a7d8364f
 
-[scarthgap][PATCH 1/7] ffmpeg: fix CVE-2026-135736
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135736.patch:16
-      upstream commit 24ad423d908cd595c983b6c503ddb0ee94901ba2 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-[scarthgap][PATCH 2/7] ffmpeg: fix CVE-2026-135743
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135743.patch:20
-      upstream commit 3dd257f99b5cdc1bf38e1cadff1e34ec559c7b7c is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-[scarthgap][PATCH 5/7] ffmpeg: fix CVE-2026-135734
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135734.patch:17
-      upstream commit fa10042f748f20fad0cc0ee8fdcebe96b76603af is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-[scarthgap][PATCH 6/7] ffmpeg: fix CVE-2026-135738
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135738.patch:18
-      upstream commit 04955e8b148fa3e7ab022cbb9f5e35c49165ae21 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
-[scarthgap][PATCH 7/7] ffmpeg: fix CVE-2026-135740
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-multimedia/ffmpeg/ffmpeg/CVE-2026-135740.patch:16
-      upstream commit df1ddf75db9a1ff36a35019511e17f795cf20c55 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
 patchtest: 91 pass, 0 fail, 14 skip
-5 findings: 0 errors, 5 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info

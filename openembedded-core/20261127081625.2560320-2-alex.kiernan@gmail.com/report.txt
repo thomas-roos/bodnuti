@@ -16,7 +16,7 @@ base: 39019629a4ad
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/classes-recipe/image.bbclass:41
-      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-Gtb6VR/tree/meta/classes-recipe/image-artifact-names.bbclass
+      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-R1kHKz/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-R1kHKz/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-R1kHKz/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-R1kHKz/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-R1kHKz/tree/meta/classes-recipe/populate_sdk_base.bbclass
       38 | INHIBIT_DEFAULT_DEPS = "1"
       39 | 
       40 | # IMAGE_FEATURES may contain any available package group

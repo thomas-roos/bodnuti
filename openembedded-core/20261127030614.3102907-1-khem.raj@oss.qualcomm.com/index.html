@@ -95,9 +95,15 @@
 <div class="message">&#39;RDEPENDS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">32</span>    gcc-symlinks \</span><span class="line"><span class="ln">33</span>    g++-symlinks \</span><span class="line"><span class="ln">34</span>&quot;</span><span class="line here"><span class="ln">35</span>RDEPENDS:$&#123;PN&#125;-ptest:append:toolchain-clang = &quot; clang&quot;</span><span class="line"><span class="ln">36</span></span><span class="line"><span class="ln">37</span>INSANE_SKIP:$&#123;PN&#125;-ptest = &quot;dev-deps&quot;</span><span class="line"><span class="ln">38</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The `toolchain-clang` override is valid in OE-Core; it is added to OVERRIDES when TOOLCHAIN = &quot;clang&quot;, so the RDEPENDS append will activate correctly in that configuration. <span class="muted">Fix:</span> No fix needed for the patch itself; `toolchain-clang` is a valid OE-Core override set via `OVERRIDES .= &quot;:toolchain-$&#123;TOOLCHAIN&#125;&quot;` in bitbake.conf. The oelint warning is a false positive because the tool doesn&#39;t recognize non-MACHINE/DISTRO/package overrides that are dynamically composed.</p>
+<details class="style model"><summary title="Took 4 min 45 s; 13178 tokens read, 136 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 45 s; 13178 tokens read, 136 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 14:43 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 15:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
