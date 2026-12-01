@@ -1,0 +1,15 @@
+bodnuti: [meta-python][PATCH 01/18] python3-astroid: Upgrade 4.3.4 -> 4.4.0
+base: 007067ebd8de
+
+[meta-python][PATCH 01/18] python3-astroid: Upgrade 4.3.4 -> 4.4.0
+
+  ERROR   patchtest test_mbox.test_commit_message_user_tags
+      Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
+
+[meta-python][PATCH 04/18] python3-discovery: Upgrade 1.9.8 -> 1.9.9
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: Failed to merge in the changes.
+
+patchtest: 161 pass, 1 fail, 108 skip
+2 findings: 2 errors, 0 warnings, 0 info
