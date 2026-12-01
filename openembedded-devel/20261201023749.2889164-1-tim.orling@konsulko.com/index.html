@@ -83,12 +83,161 @@
 <dl>
 <dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261201023749.2889164-1-tim.orling@konsulko.com/">lore</a></dd>
+<dt>Author</dt><dd>Tim Orling</dd>
 <dt>Last message</dt><dd>2026-12-01 02:37</dd>
-<dt>Result</dt><dd><span class="error">failed</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 26 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
-<dt>Note</dt><dd>check produced no report: ValueError: substring not found: expected value at line 1 column 1</dd>
+<dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
-<footer>Generated 2026-12-01 13:30 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201023749.2889164-1-tim.orling@konsulko.com/">[meta-perl][PATCH 1/2] libsub-quote-perl: add recipe</a></h3>
+<details class="style"><summary>Show 5 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.BUGTRACKER</code> <span class="where">meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:1</span></div>
+<div class="message">Variable &#39;BUGTRACKER&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Sub::Quote - Efficient generation of subroutines via string eval&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Sub::Quote provides an efficient way to generate subroutines \</span><span class="line"><span class="ln">3</span>from strings of code, and Sub::Defer allows deferring the generation of a \</span><span class="line"><span class="ln">4</span>subroutine until it is first called. Moo uses both to generate accessors \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.CVE_PRODUCT</code> <span class="where">meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:1</span></div>
+<div class="message">Variable &#39;CVE_PRODUCT&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Sub::Quote - Efficient generation of subroutines via string eval&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Sub::Quote provides an efficient way to generate subroutines \</span><span class="line"><span class="ln">3</span>from strings of code, and Sub::Defer allows deferring the generation of a \</span><span class="line"><span class="ln">4</span>subroutine until it is first called. Moo uses both to generate accessors \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:3</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Sub::Quote - Efficient generation of subroutines via string eval&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Sub::Quote provides an efficient way to generate subroutines \</span><span class="line here"><span class="ln">3</span>from strings of code, and Sub::Defer allows deferring the generation of a \</span><span class="line"><span class="ln">4</span>subroutine until it is first called. Moo uses both to generate accessors \</span><span class="line"><span class="ln">5</span>and constructors.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://metacpan.org/dist/Sub-Quote&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:4</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Sub::Quote - Efficient generation of subroutines via string eval&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Sub::Quote provides an efficient way to generate subroutines \</span><span class="line"><span class="ln">3</span>from strings of code, and Sub::Defer allows deferring the generation of a \</span><span class="line here"><span class="ln">4</span>subroutine until it is first called. Moo uses both to generate accessors \</span><span class="line"><span class="ln">5</span>and constructors.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://metacpan.org/dist/Sub-Quote&quot;</span><span class="line"><span class="ln">7</span>SECTION = &quot;libs&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:5</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;Sub::Quote provides an efficient way to generate subroutines \</span><span class="line"><span class="ln">3</span>from strings of code, and Sub::Defer allows deferring the generation of a \</span><span class="line"><span class="ln">4</span>subroutine until it is first called. Moo uses both to generate accessors \</span><span class="line here"><span class="ln">5</span>and constructors.&quot;</span><span class="line"><span class="ln">6</span>HOMEPAGE = &quot;https://metacpan.org/dist/Sub-Quote&quot;</span><span class="line"><span class="ln">7</span>SECTION = &quot;libs&quot;</span><span class="line"><span class="ln">8</span></span></pre>
+</div>
+</details>
+<details class="style model"><summary title="Took 2 min 36 s; 11410 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 36 s; 11410 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201023749.2889164-2-tim.orling@konsulko.com/">[meta-perl][PATCH 2/2] libmoo-perl: fix missing Sub::Quote and Carp::Heavy</a></h3>
+<details class="style"><summary>Show 21 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:3</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 0 set, 15 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>SUMMARY = &quot;Moo - Minimalist Object Orientation (with Moose compatibility)&quot;</span><span class="line"><span class="ln">2</span>DESCRIPTION = &quot;This module us an extremely light-weight subset of &#39;Moose&#39; \</span><span class="line here"><span class="ln">3</span>optimised for rapid startup and &#39;pay only for what you use&#39;.&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>SECTION = &quot;libs&quot;</span><span class="line"><span class="ln">6</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:19</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 1 set, 0 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">16</span></span><span class="line"><span class="ln">17</span>inherit cpan</span><span class="line"><span class="ln">18</span></span><span class="line here"><span class="ln">19</span>RDEPENDS:$&#123;PN&#125; = &quot; libclass-method-modifiers-perl \</span><span class="line"><span class="ln">20</span>                   libdevel-globaldestruction-perl \</span><span class="line"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:20</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">17</span>inherit cpan</span><span class="line"><span class="ln">18</span></span><span class="line"><span class="ln">19</span>RDEPENDS:$&#123;PN&#125; = &quot; libclass-method-modifiers-perl \</span><span class="line here"><span class="ln">20</span>                   libdevel-globaldestruction-perl \</span><span class="line"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:21</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">18</span></span><span class="line"><span class="ln">19</span>RDEPENDS:$&#123;PN&#125; = &quot; libclass-method-modifiers-perl \</span><span class="line"><span class="ln">20</span>                   libdevel-globaldestruction-perl \</span><span class="line here"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:22</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">19</span>RDEPENDS:$&#123;PN&#125; = &quot; libclass-method-modifiers-perl \</span><span class="line"><span class="ln">20</span>                   libdevel-globaldestruction-perl \</span><span class="line"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line here"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line"><span class="ln">25</span>                   perl-module-constant \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:23</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">20</span>                   libdevel-globaldestruction-perl \</span><span class="line"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line here"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line"><span class="ln">25</span>                   perl-module-constant \</span><span class="line"><span class="ln">26</span>                   perl-module-exporter \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:24</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">21</span>                   libmodule-runtime-perl \</span><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line here"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line"><span class="ln">25</span>                   perl-module-constant \</span><span class="line"><span class="ln">26</span>                   perl-module-exporter \</span><span class="line"><span class="ln">27</span>                   perl-module-mro \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:25</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">22</span>                   librole-tiny-perl \</span><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line here"><span class="ln">25</span>                   perl-module-constant \</span><span class="line"><span class="ln">26</span>                   perl-module-exporter \</span><span class="line"><span class="ln">27</span>                   perl-module-mro \</span><span class="line"><span class="ln">28</span>                   perl-module-scalar-util \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:26</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">23</span>                   libsub-quote-perl \</span><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line"><span class="ln">25</span>                   perl-module-constant \</span><span class="line here"><span class="ln">26</span>                   perl-module-exporter \</span><span class="line"><span class="ln">27</span>                   perl-module-mro \</span><span class="line"><span class="ln">28</span>                   perl-module-scalar-util \</span><span class="line"><span class="ln">29</span>&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:27</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">24</span>                   perl-module-carp-heavy \</span><span class="line"><span class="ln">25</span>                   perl-module-constant \</span><span class="line"><span class="ln">26</span>                   perl-module-exporter \</span><span class="line here"><span class="ln">27</span>                   perl-module-mro \</span><span class="line"><span class="ln">28</span>                   perl-module-scalar-util \</span><span class="line"><span class="ln">29</span>&quot;</span><span class="line"><span class="ln">30</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:28</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 19 set, 18 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">25</span>                   perl-module-constant \</span><span class="line"><span class="ln">26</span>                   perl-module-exporter \</span><span class="line"><span class="ln">27</span>                   perl-module-mro \</span><span class="line here"><span class="ln">28</span>                   perl-module-scalar-util \</span><span class="line"><span class="ln">29</span>&quot;</span><span class="line"><span class="ln">30</span></span><span class="line"><span class="ln">31</span>RPROVIDES:$&#123;PN&#125; = &quot; libmethod-inliner-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:31</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 1 set, 0 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">28</span>                   perl-module-scalar-util \</span><span class="line"><span class="ln">29</span>&quot;</span><span class="line"><span class="ln">30</span></span><span class="line here"><span class="ln">31</span>RPROVIDES:$&#123;PN&#125; = &quot; libmethod-inliner-perl \</span><span class="line"><span class="ln">32</span>                    libmethod-generate-accessor-perl \</span><span class="line"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:32</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">29</span>&quot;</span><span class="line"><span class="ln">30</span></span><span class="line"><span class="ln">31</span>RPROVIDES:$&#123;PN&#125; = &quot; libmethod-inliner-perl \</span><span class="line here"><span class="ln">32</span>                    libmethod-generate-accessor-perl \</span><span class="line"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:33</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">30</span></span><span class="line"><span class="ln">31</span>RPROVIDES:$&#123;PN&#125; = &quot; libmethod-inliner-perl \</span><span class="line"><span class="ln">32</span>                    libmethod-generate-accessor-perl \</span><span class="line here"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line"><span class="ln">36</span>                    libmoo-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:34</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">31</span>RPROVIDES:$&#123;PN&#125; = &quot; libmethod-inliner-perl \</span><span class="line"><span class="ln">32</span>                    libmethod-generate-accessor-perl \</span><span class="line"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line here"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line"><span class="ln">36</span>                    libmoo-perl \</span><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:35</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">32</span>                    libmethod-generate-accessor-perl \</span><span class="line"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line here"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line"><span class="ln">36</span>                    libmoo-perl \</span><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:36</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">33</span>                    libmethod-generate-buildall-perl \</span><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line here"><span class="ln">36</span>                    libmoo-perl \</span><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span><span class="line"><span class="ln">39</span>                    libmoo-object-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:37</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">34</span>                    libmethod-generate-constructor-perl \</span><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line"><span class="ln">36</span>                    libmoo-perl \</span><span class="line here"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span><span class="line"><span class="ln">39</span>                    libmoo-object-perl \</span><span class="line"><span class="ln">40</span>                    libmoo-role-perl \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:38</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">35</span>                    libmethod-generate-demolishall-perl \</span><span class="line"><span class="ln">36</span>                    libmoo-perl \</span><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line here"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span><span class="line"><span class="ln">39</span>                    libmoo-object-perl \</span><span class="line"><span class="ln">40</span>                    libmoo-role-perl \</span><span class="line"><span class="ln">41</span>&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:39</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">36</span>                    libmoo-perl \</span><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span><span class="line here"><span class="ln">39</span>                    libmoo-object-perl \</span><span class="line"><span class="ln">40</span>                    libmoo-role-perl \</span><span class="line"><span class="ln">41</span>&quot;</span><span class="line"><span class="ln">42</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:40</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 20 set, 19 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">37</span>                    libmoo-handlemoose-perl \</span><span class="line"><span class="ln">38</span>                    libmoo-handlemoose-fakemetaclass-perl \</span><span class="line"><span class="ln">39</span>                    libmoo-object-perl \</span><span class="line here"><span class="ln">40</span>                    libmoo-role-perl \</span><span class="line"><span class="ln">41</span>&quot;</span><span class="line"><span class="ln">42</span></span><span class="line"><span class="ln">43</span>BBCLASSEXTEND = &quot;native&quot;</span></pre>
+</div>
+</details>
+<details class="style model"><summary title="Took 3 min 16 s; 9109 tokens read, 15 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 16 s; 9109 tokens read, 15 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<p class="muted">patchtest: 18 pass, 0 fail, 12 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-01 14:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

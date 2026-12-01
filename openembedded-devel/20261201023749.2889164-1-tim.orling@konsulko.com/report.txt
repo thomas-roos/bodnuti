@@ -1,0 +1,259 @@
+bodnuti: [meta-perl][PATCH 1/2] libsub-quote-perl: add recipe
+base: 007067ebd8de
+
+style
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "Sub::Quote - Efficient generation of subroutines via string eval"
+      2 | DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
+      3 | from strings of code, and Sub::Defer allows deferring the generation of a \
+      4 | subroutine until it is first called. Moo uses both to generate accessors \
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Sub::Quote - Efficient generation of subroutines via string eval"
+      2 | DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
+      3 | from strings of code, and Sub::Defer allows deferring the generation of a \
+      4 | subroutine until it is first called. Moo uses both to generate accessors \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Sub::Quote - Efficient generation of subroutines via string eval"
+      2 | DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
+    > 3 | from strings of code, and Sub::Defer allows deferring the generation of a \
+      4 | subroutine until it is first called. Moo uses both to generate accessors \
+      5 | and constructors."
+      6 | HOMEPAGE = "https://metacpan.org/dist/Sub-Quote"
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Sub::Quote - Efficient generation of subroutines via string eval"
+      2 | DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
+      3 | from strings of code, and Sub::Defer allows deferring the generation of a \
+    > 4 | subroutine until it is first called. Moo uses both to generate accessors \
+      5 | and constructors."
+      6 | HOMEPAGE = "https://metacpan.org/dist/Sub-Quote"
+      7 | SECTION = "libs"
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      2 | DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
+      3 | from strings of code, and Sub::Defer allows deferring the generation of a \
+      4 | subroutine until it is first called. Moo uses both to generate accessors \
+    > 5 | and constructors."
+      6 | HOMEPAGE = "https://metacpan.org/dist/Sub-Quote"
+      7 | SECTION = "libs"
+      8 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Moo - Minimalist Object Orientation (with Moose compatibility)"
+      2 | DESCRIPTION = "This module us an extremely light-weight subset of 'Moose' \
+    > 3 | optimised for rapid startup and 'pay only for what you use'."
+      4 | 
+      5 | SECTION = "libs"
+      6 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:19
+      On a multiline assignment, line indent is desirable. 1 set, 0 desirable
+      16 | 
+      17 | inherit cpan
+      18 | 
+    > 19 | RDEPENDS:${PN} = " libclass-method-modifiers-perl \
+      20 |                    libdevel-globaldestruction-perl \
+      21 |                    libmodule-runtime-perl \
+      22 |                    librole-tiny-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:20
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      17 | inherit cpan
+      18 | 
+      19 | RDEPENDS:${PN} = " libclass-method-modifiers-perl \
+    > 20 |                    libdevel-globaldestruction-perl \
+      21 |                    libmodule-runtime-perl \
+      22 |                    librole-tiny-perl \
+      23 |                    libsub-quote-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:21
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      18 | 
+      19 | RDEPENDS:${PN} = " libclass-method-modifiers-perl \
+      20 |                    libdevel-globaldestruction-perl \
+    > 21 |                    libmodule-runtime-perl \
+      22 |                    librole-tiny-perl \
+      23 |                    libsub-quote-perl \
+      24 |                    perl-module-carp-heavy \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:22
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      19 | RDEPENDS:${PN} = " libclass-method-modifiers-perl \
+      20 |                    libdevel-globaldestruction-perl \
+      21 |                    libmodule-runtime-perl \
+    > 22 |                    librole-tiny-perl \
+      23 |                    libsub-quote-perl \
+      24 |                    perl-module-carp-heavy \
+      25 |                    perl-module-constant \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:23
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      20 |                    libdevel-globaldestruction-perl \
+      21 |                    libmodule-runtime-perl \
+      22 |                    librole-tiny-perl \
+    > 23 |                    libsub-quote-perl \
+      24 |                    perl-module-carp-heavy \
+      25 |                    perl-module-constant \
+      26 |                    perl-module-exporter \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:24
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      21 |                    libmodule-runtime-perl \
+      22 |                    librole-tiny-perl \
+      23 |                    libsub-quote-perl \
+    > 24 |                    perl-module-carp-heavy \
+      25 |                    perl-module-constant \
+      26 |                    perl-module-exporter \
+      27 |                    perl-module-mro \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:25
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      22 |                    librole-tiny-perl \
+      23 |                    libsub-quote-perl \
+      24 |                    perl-module-carp-heavy \
+    > 25 |                    perl-module-constant \
+      26 |                    perl-module-exporter \
+      27 |                    perl-module-mro \
+      28 |                    perl-module-scalar-util \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:26
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      23 |                    libsub-quote-perl \
+      24 |                    perl-module-carp-heavy \
+      25 |                    perl-module-constant \
+    > 26 |                    perl-module-exporter \
+      27 |                    perl-module-mro \
+      28 |                    perl-module-scalar-util \
+      29 | "
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:27
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      24 |                    perl-module-carp-heavy \
+      25 |                    perl-module-constant \
+      26 |                    perl-module-exporter \
+    > 27 |                    perl-module-mro \
+      28 |                    perl-module-scalar-util \
+      29 | "
+      30 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:28
+      On a multiline assignment, line indent is desirable. 19 set, 18 desirable
+      25 |                    perl-module-constant \
+      26 |                    perl-module-exporter \
+      27 |                    perl-module-mro \
+    > 28 |                    perl-module-scalar-util \
+      29 | "
+      30 | 
+      31 | RPROVIDES:${PN} = " libmethod-inliner-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:31
+      On a multiline assignment, line indent is desirable. 1 set, 0 desirable
+      28 |                    perl-module-scalar-util \
+      29 | "
+      30 | 
+    > 31 | RPROVIDES:${PN} = " libmethod-inliner-perl \
+      32 |                     libmethod-generate-accessor-perl \
+      33 |                     libmethod-generate-buildall-perl \
+      34 |                     libmethod-generate-constructor-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:32
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      29 | "
+      30 | 
+      31 | RPROVIDES:${PN} = " libmethod-inliner-perl \
+    > 32 |                     libmethod-generate-accessor-perl \
+      33 |                     libmethod-generate-buildall-perl \
+      34 |                     libmethod-generate-constructor-perl \
+      35 |                     libmethod-generate-demolishall-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:33
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      30 | 
+      31 | RPROVIDES:${PN} = " libmethod-inliner-perl \
+      32 |                     libmethod-generate-accessor-perl \
+    > 33 |                     libmethod-generate-buildall-perl \
+      34 |                     libmethod-generate-constructor-perl \
+      35 |                     libmethod-generate-demolishall-perl \
+      36 |                     libmoo-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:34
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      31 | RPROVIDES:${PN} = " libmethod-inliner-perl \
+      32 |                     libmethod-generate-accessor-perl \
+      33 |                     libmethod-generate-buildall-perl \
+    > 34 |                     libmethod-generate-constructor-perl \
+      35 |                     libmethod-generate-demolishall-perl \
+      36 |                     libmoo-perl \
+      37 |                     libmoo-handlemoose-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:35
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      32 |                     libmethod-generate-accessor-perl \
+      33 |                     libmethod-generate-buildall-perl \
+      34 |                     libmethod-generate-constructor-perl \
+    > 35 |                     libmethod-generate-demolishall-perl \
+      36 |                     libmoo-perl \
+      37 |                     libmoo-handlemoose-perl \
+      38 |                     libmoo-handlemoose-fakemetaclass-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:36
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      33 |                     libmethod-generate-buildall-perl \
+      34 |                     libmethod-generate-constructor-perl \
+      35 |                     libmethod-generate-demolishall-perl \
+    > 36 |                     libmoo-perl \
+      37 |                     libmoo-handlemoose-perl \
+      38 |                     libmoo-handlemoose-fakemetaclass-perl \
+      39 |                     libmoo-object-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:37
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      34 |                     libmethod-generate-constructor-perl \
+      35 |                     libmethod-generate-demolishall-perl \
+      36 |                     libmoo-perl \
+    > 37 |                     libmoo-handlemoose-perl \
+      38 |                     libmoo-handlemoose-fakemetaclass-perl \
+      39 |                     libmoo-object-perl \
+      40 |                     libmoo-role-perl \
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:38
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      35 |                     libmethod-generate-demolishall-perl \
+      36 |                     libmoo-perl \
+      37 |                     libmoo-handlemoose-perl \
+    > 38 |                     libmoo-handlemoose-fakemetaclass-perl \
+      39 |                     libmoo-object-perl \
+      40 |                     libmoo-role-perl \
+      41 | "
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:39
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      36 |                     libmoo-perl \
+      37 |                     libmoo-handlemoose-perl \
+      38 |                     libmoo-handlemoose-fakemetaclass-perl \
+    > 39 |                     libmoo-object-perl \
+      40 |                     libmoo-role-perl \
+      41 | "
+      42 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb:40
+      On a multiline assignment, line indent is desirable. 20 set, 19 desirable
+      37 |                     libmoo-handlemoose-perl \
+      38 |                     libmoo-handlemoose-fakemetaclass-perl \
+      39 |                     libmoo-object-perl \
+    > 40 |                     libmoo-role-perl \
+      41 | "
+      42 | 
+      43 | BBCLASSEXTEND = "native"
+
+patchtest: 18 pass, 0 fail, 12 skip
+0 findings: 0 errors, 0 warnings, 0 info (26 style, not counted)
