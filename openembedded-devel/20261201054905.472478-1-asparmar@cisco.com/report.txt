@@ -1,0 +1,29 @@
+bodnuti: [meta-python][wrynose][PATCH] python3-paramiko: fix CVE-2026-44405
+base: c0fcd7cca376
+
+[meta-python][wrynose][PATCH] python3-paramiko: fix CVE-2026-44405
+
+  ERROR   oelint oelint.vars.inconspaces  meta-python/recipes-devtools/python/python3-paramiko_4.0.0.bb:23
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      20 | 
+      21 | CLEANBROKEN = "1"
+      22 | 
+    > 23 | RDEPENDS:${PN} += " \
+      24 |     python3-bcrypt \
+      25 |     python3-cryptography \
+      26 |     python3-logging \
+
+style
+
+  INFO    oelint oelint.vars.notneededspace  meta-python/recipes-devtools/python/python3-paramiko_4.0.0.bb:23
+      Space at the beginning of the var is not needed
+      20 | 
+      21 | CLEANBROKEN = "1"
+      22 | 
+    > 23 | RDEPENDS:${PN} += " \
+      24 |     python3-bcrypt \
+      25 |     python3-cryptography \
+      26 |     python3-logging \
+
+patchtest: 12 pass, 0 fail, 3 skip
+1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)
