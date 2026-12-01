@@ -4,7 +4,7 @@ base: 16a03ed6c2db
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-mako_1.3.12.bb:3
-      Variable 'SECTION' is set by 'pypi.bbclass,python3-mako_1.3.12.bb'
+      Variable 'SECTION' is set by 'python3-mako_1.3.12.bb,pypi.bbclass'
       1 | SUMMARY = "Templating library for Python"
       2 | HOMEPAGE = "http://www.makotemplates.org/"
     > 3 | SECTION = "devel/python"
