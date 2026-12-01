@@ -85,15 +85,22 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261128054810.1655089-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-28 05:48</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128054810.1655089-1-dkelaiya@cisco.com/">[OE-core][wrynose][PATCH 1/2] vim: correct CVE_PRODUCT mapping</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128054810.1655089-2-dkelaiya@cisco.com/">[OE-core][wrynose][PATCH 2/2] vim-tiny: add CVE_PRODUCT mapping</a></h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-support/vim/vim-tiny_9.2.bb:14</span></div>
+<div class="message">Variable &#39;ALTERNATIVE_TARGET&#39; is set by &#39;vim-tiny_9.2.bb,vim.inc&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">11</span>&#125;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>ALTERNATIVE_PRIORITY = &quot;90&quot;</span><span class="line here"><span class="ln">14</span>ALTERNATIVE_TARGET = &quot;$&#123;bindir&#125;/vim.tiny&quot;</span></pre>
+</div>
+</details>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 15:57 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 16:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -4,10 +4,7 @@ base: 39019629a4ad
 [PATCH] python3-babel: upgrade 2.18.0 -> 2.19.0
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-devtools/python/python3-babel_2.18.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpegoxbs/after/meta/recipes-devtools/python/python3-babel_2.18.0.bb not found
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-devtools/python/python3-babel/0001-Fix-required-hatchling-version-1490.patch:8
-      upstream commit b778b94e19ddda2d63717855e368ccf3127c6b5d is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpvOTT5s/after/meta/recipes-devtools/python/python3-babel_2.18.0.bb not found
 
 style
 
@@ -51,4 +48,4 @@ style
       9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=a2b86daab39fdb8ce59d97e9fecc90ee"
 
 patchtest: 13 pass, 0 fail, 2 skip
-2 findings: 1 errors, 1 warnings, 0 info (4 style, not counted)
+1 findings: 1 errors, 0 warnings, 0 info (4 style, not counted)
