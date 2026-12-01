@@ -1,5 +1,5 @@
 bodnuti: [meta-gnome][PATCH 00/21] Upstream checks, source fixes and upgrades
-base: e90cdc7fcbe3
+base: c42cd25b9289
 
 [meta-gnome][PATCH 17/21] gweather-locations: Add recipe
 
@@ -34,7 +34,7 @@ base: e90cdc7fcbe3
       24 | }
 
   WARNING oelint oelint.vars.filessetting.double  meta-gnome/recipes-gnome/libgweather/gweather-locations_2026.2.bb:26
-      ${libdir}/gweather-locations is already set by default or in this recipe
+      ${datadir}/gweather-locations is already set by default or in this recipe
       23 |         raise bb.parse.SkipRecipe("needs the GLib introspection typelib (GI_DATA_ENABLED)")
       24 | }
       25 | 
@@ -44,7 +44,7 @@ base: e90cdc7fcbe3
       29 | "
 
   WARNING oelint oelint.vars.filessetting.double  meta-gnome/recipes-gnome/libgweather/gweather-locations_2026.2.bb:26
-      ${datadir}/gweather-locations is already set by default or in this recipe
+      ${libdir}/gweather-locations is already set by default or in this recipe
       23 |         raise bb.parse.SkipRecipe("needs the GLib introspection typelib (GI_DATA_ENABLED)")
       24 | }
       25 | 

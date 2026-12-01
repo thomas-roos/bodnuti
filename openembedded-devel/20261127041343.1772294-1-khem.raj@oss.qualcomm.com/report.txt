@@ -28,9 +28,6 @@ base: 68309e6561bb
       38 |     install -d ${D}${libdir}
       39 |     install -m 0644 libminini.so.0.0 ${D}${libdir}/
 
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta-oe/recipes-support/minini/minini/0001-BUG-fix-wrong-type-used-in-prototype-for-ini_putbool.patch:7
-      upstream commit 797be9d2b883222d387732df73945d52c99ec994 is in no release yet (the branches that do: master): its Upstream-Status is Accepted, not Backport
-
 style
 
   INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-support/libunibreak/libunibreak_8.0.1.bb:1
@@ -64,4 +61,4 @@ style
       6 | LICENSE = "Zlib"
 
 patchtest: 104 pass, 1 fail, 60 skip
-4 findings: 1 errors, 3 warnings, 0 info (4 style, not counted)
+3 findings: 1 errors, 2 warnings, 0 info (4 style, not counted)

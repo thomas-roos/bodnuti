@@ -1,10 +1,22 @@
 bodnuti: [meta-networking][PATCH 00/15] Source fixes and upgrades
-base: e90cdc7fcbe3
+base: ceb3fd7abf20
 
 [meta-networking][PATCH 05/15] cannelloni: upgrade 2.0.0 -> 2.1.3
 
-  ERROR   bodnuti bodnuti.apply
-      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+  ERROR   bodnuti bodnuti.bitbake.parse  meta-networking/recipes-connectivity/cannelloni/cannelloni_2.0.0.bb
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpDcWKll/after/meta-networking/recipes-connectivity/cannelloni/cannelloni_2.0.0.bb not found
+
+style
+
+  WARNING oelint oelint.var.order.LICENSE  meta-networking/recipes-extended/dlm/dlm_4.3.0.bb:18
+      'LICENSE' should be placed before 'SRCREV'
+      15 | 
+      16 | UPSTREAM_CHECK_GITTAGREGEX = "^dlm-(?P<pver>\d+(\.\d+)+)$"
+      17 | 
+    > 18 | LICENSE = "GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.0-or-later"
+      19 | LIC_FILES_CHKSUM = "file://README.license;md5=531f5086ad0f36f6e22cb6085e1c41d5"
+      20 | 
+      21 | DEPENDS += "corosync"
 
 patchtest: 90 pass, 0 fail, 60 skip
-1 findings: 1 errors, 0 warnings, 0 info
+1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)

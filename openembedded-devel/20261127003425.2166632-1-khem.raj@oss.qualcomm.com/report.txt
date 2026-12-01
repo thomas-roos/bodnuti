@@ -4,7 +4,7 @@ base: 123feeaa1da5
 style
 
   WARNING oelint oelint.vars.outofcontext  meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb:16
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-wM2W40/tree/meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb,/tmp/bodnuti-wM2W40/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-PVEDFs/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc,/tmp/bodnuti-PVEDFs/tree/meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb
       13 | # The 2.x series is packaged in libgpiod_2.x.bb
       14 | UPSTREAM_CHECK_REGEX = "libgpiod-(?P<pver>1(\.\d+)+)\.tar"
       15 | 

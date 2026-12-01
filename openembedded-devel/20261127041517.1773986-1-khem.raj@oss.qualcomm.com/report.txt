@@ -1,5 +1,5 @@
 bodnuti: [meta-oe][PATCH 0/8] Major upgrades: opencv 5, mongodb 7, influxdb3 and more
-base: e90cdc7fcbe3
+base: dd22c06b84a3
 
 [meta-oe][PATCH 1/8] opencv: upgrade 4.14.0 -> 5.1.0
 
@@ -13,15 +13,766 @@ base: e90cdc7fcbe3
       7 | LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
       8 |                     file://3rdparty/harfbuzz/COPYING;md5=b98429b8e8e3c2a67cfef01e99e4893d"
 
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv_5.1.0.bb:26
+      Patch '0003-To-fix-errors-as-following.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      23 | SRCREV_kleidicv = "cacea38588eb35de69075a0a1a876b82bfcd88dd"
+      24 | 
+      25 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
+    > 26 | SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=5.x;protocol=https;tag=${PV} \
+      27 |            git://github.com/opencv/opencv_contrib.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/contrib;name=contrib;branch=5.x;protocol=https;tag=${PV} \
+      28 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/boostdesc;name=boostdesc;protocol=https \
+      29 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vgg;name=vgg;protocol=https \
+
 [meta-oe][PATCH 2/8] opencv4: Add recipe
 
   ERROR   patchtest test_patch.test_upstream_status_presence_format
       Upstream-Status must be placed in the patch header before the scissors line, but was found afterwards.
 
-[meta-oe][PATCH 8/8] sysdig: upgrade 0.39.0 -> 0.41.4
+  ERROR   oelint oelint.vars.inconspaces  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:206
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      203 | FILES:${PN} = ""
+      204 | FILES:${PN}-data = "${datadir}/opencv4 ${datadir}/licenses/opencv4"
+      205 | FILES:${PN}-staticdev += "${libdir}/opencv4/3rdparty/*.a"
+    > 206 | FILES:${PN}-dev += " \
+      207 |     ${libdir}/opencv4 \
+      208 |     ${libdir}/cmake/opencv4 \
+      209 | "
 
-  ERROR   bodnuti bodnuti.apply
-      does not apply to e90cdc7fcbe3: Failed to merge in the changes.
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:14
+      'ARM_INSTRUCTION_SET' is unknown. Consider adding it via --constantmods
+      11 | 
+      12 | CVE_PRODUCT = "opencv:opencv"
+      13 | 
+    > 14 | ARM_INSTRUCTION_SET:armv4 = "arm"
+      15 | ARM_INSTRUCTION_SET:armv5 = "arm"
+      16 | 
+      17 | DEPENDS = "bzip2 zlib glib-2.0 libwebp"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:15
+      'ARM_INSTRUCTION_SET' is unknown. Consider adding it via --constantmods
+      12 | CVE_PRODUCT = "opencv:opencv"
+      13 | 
+      14 | ARM_INSTRUCTION_SET:armv4 = "arm"
+    > 15 | ARM_INSTRUCTION_SET:armv5 = "arm"
+      16 | 
+      17 | DEPENDS = "bzip2 zlib glib-2.0 libwebp"
+      18 | 
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30
+      SRC_URI names git://github.com/opencv/opencv_3rdparty.git twice
+      27 | SRCREV_kleidicv = "b1dbf474b8685b97a64d03e828b359fbdc050d1f"
+      28 | 
+      29 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
+    > 30 | SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=https;tag=${PV} \
+      31 |            git://github.com/opencv/opencv_contrib.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/contrib;name=contrib;branch=4.x;protocol=https;tag=${PV} \
+      32 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/boostdesc;name=boostdesc;protocol=https \
+      33 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vgg;name=vgg;protocol=https \
+
+  WARNING shellcheck SC2046  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:57
+      Quote this to prevent word splitting.
+      54 | 
+      55 |     md5() {
+      56 |         # Return the MD5 of $1
+    > 57 |         echo $(md5sum $1 | cut -d' ' -f1)
+      58 |     }
+      59 |     cache() {
+      60 |         TAG=$1
+
+  WARNING shellcheck SC2048  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:63
+      Use "$@" (with quotes) to prevent whitespace problems.
+      60 |         TAG=$1
+      61 |         shift
+      62 |         mkdir --parents ${OPENCV_DLDIR}/$TAG
+    > 63 |         for F in $*; do
+      64 |             DEST=${OPENCV_DLDIR}/$TAG/$(md5 $F)-$(basename $F)
+      65 |             test -e $DEST || ln -s $F $DEST
+      66 |         done
+
+  WARNING shellcheck SC2046  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:157
+      Quote this to prevent word splitting.
+      154 |         mv $lib ${D}${libdir}/
+      155 |         for so in ${D}${libdir}/opencv4/$base.so.*; do
+      156 |             mv $so ${D}${libdir}/
+    > 157 |             ln -sf ../$(basename $so) $so
+      158 |         done
+      159 |         ln -sf ../$name $lib
+      160 |     done
+
+  WARNING shellcheck SC2038  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:170
+      Use 'find .. -print0 | xargs -0 ..' or 'find .. -exec .. +' to allow non-alphanumeric filenames.
+      167 |     [ ! -d ${D}${bindir} ] || rmdir --ignore-fail-on-non-empty ${D}${bindir}
+      168 | 
+      169 |     # Generated dispatch sources include the originals by absolute path
+    > 170 |     find ${B}/modules -name "*.cpp" | xargs -r grep -l "${S}" | while read -r fn; do
+      171 |         sed -i -e 's,${S},/usr/src/debug/${PN}/${PV},g' "$fn"
+      172 |     done
+      173 | }
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30
+      Patch '0003-To-fix-errors-as-following.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      27 | SRCREV_kleidicv = "b1dbf474b8685b97a64d03e828b359fbdc050d1f"
+      28 | 
+      29 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
+    > 30 | SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=https;tag=${PV} \
+      31 |            git://github.com/opencv/opencv_contrib.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/contrib;name=contrib;branch=4.x;protocol=https;tag=${PV} \
+      32 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/boostdesc;name=boostdesc;protocol=https \
+      33 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vgg;name=vgg;protocol=https \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30
+      Patch '0008-Do-not-embed-build-directory-in-binaries.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      27 | SRCREV_kleidicv = "b1dbf474b8685b97a64d03e828b359fbdc050d1f"
+      28 | 
+      29 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
+    > 30 | SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=https;tag=${PV} \
+      31 |            git://github.com/opencv/opencv_contrib.git;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/contrib;name=contrib;branch=4.x;protocol=https;tag=${PV} \
+      32 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/boostdesc;name=boostdesc;protocol=https \
+      33 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vgg;name=vgg;protocol=https \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:44
+      Patch '0001-Use-Os-to-compile-tinyxml2.cpp.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      41 |            file://0008-Do-not-embed-build-directory-in-binaries.patch \
+      42 |            file://29533.patch \
+      43 |            "
+    > 44 | SRC_URI:append:riscv64 = " file://0001-Use-Os-to-compile-tinyxml2.cpp.patch;patchdir=contrib"
+      45 | SRC_URI:append:aarch64 = " git://gitlab.arm.com/kleidi/kleidicv;branch=main;tag=26.03;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/3rdparty/kleidicv;name=kleidicv;protocol=https"
+      46 | 
+      47 | UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>4(\.\d+)+)$"
+
+[meta-oe][PATCH 3/8] suitesparse: upgrade 5.10.1 -> 7.14.1
+
+  ERROR   oelint oelint.vars.specific  meta-oe/recipes-devtools/suitesparse/suitesparse_7.14.1.bb:30
+      'SUITESPARSE_OPENMP_DEPS' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      27 | "
+      28 | 
+      29 | SUITESPARSE_OPENMP_DEPS = ""
+    > 30 | SUITESPARSE_OPENMP_DEPS:toolchain-clang = "openmp"
+      31 | 
+      32 | PACKAGECONFIG ??= "openmp"
+      33 | PACKAGECONFIG[openmp] = "-DSUITESPARSE_USE_OPENMP=ON,-DSUITESPARSE_USE_OPENMP=OFF,${SUITESPARSE_OPENMP_DEPS}"
+
+  ERROR   bodnuti bodnuti.bitbake.parse  meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp77MZzw/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found
+
+[meta-oe][PATCH 4/8] mongodb: upgrade 4.4.30 -> 7.0.48
+
+  ERROR   oelint oelint.vars.specific  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_7.0.48.bb:63
+      'MONGO_LINKER' is set specific to ['toolchain-clang'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      60 | MONGO_ARCH:powerpc64le = "ppc64le"
+      61 | 
+      62 | MONGO_LINKER ?= "bfd"
+    > 63 | MONGO_LINKER:toolchain-clang = "${@bb.utils.contains('DISTRO_FEATURES', 'ld-is-lld', 'lld', 'bfd', d)}"
+      64 | 
+      65 | MONGO_SCONS = "${PYTHON} ${S}/src/third_party/scons-4.9.1/scons.py"
+      66 | 
+
+[meta-oe][PATCH 5/8] poco: Sync MongoDB architecture exclusions with mongodb
+
+  ERROR   oelint oelint.vars.specific  meta-oe/recipes-support/poco/poco_1.15.4.bb:31
+      'PACKAGECONFIG' is set specific to ['arm'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      28 | PACKAGECONFIG ??= "XML JSON PDF Util Net NetSSL Crypto JWT Data DataPostgreSQL DataSQLite DNSSDAvahi Zip Encodings Prometheus FastLogger"
+      29 | # MongoDB does not build for all architectures yet keep in sync with COMPATIBLE_HOST list in mongodb recipe
+      30 | # and mongodb needs meta-python enabled as well
+    > 31 | PACKAGECONFIG:remove:arm = "MongoDB"
+      32 | PACKAGECONFIG:remove:i586 = "MongoDB"
+      33 | PACKAGECONFIG:remove:i686 = "MongoDB"
+      34 | PACKAGECONFIG:remove:loongarch64 = "MongoDB"
+
+[meta-oe][PATCH 6/8] influxdb3: Add recipe
+
+  ERROR   oelint oelint.vars.inconspaces  meta-oe/recipes-dbs/influxdb3/influxdb3-crates.inc:4
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      1 | # Autogenerated with 'bitbake -c update_crates influxdb'
+      2 | 
+      3 | # from Cargo.lock
+    > 4 | SRC_URI += " \
+      5 |     crate://crates.io/addr2line/0.26.1 \
+      6 |     crate://crates.io/adler2/2.0.1 \
+      7 |     crate://crates.io/ahash/0.8.12 \
+
+  ERROR   oelint oelint.vars.dependsappend  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:55
+      DEPENDS should only be appended, not overwritten after an include or inherit
+      52 | # The UDF component is only published for these architectures
+      53 | COMPATIBLE_HOST = "(x86_64|aarch64)-.*-linux"
+      54 | 
+    > 55 | DEPENDS = "protobuf-native python3 sqlite3 sqlite3-native xz zstd"
+      56 | 
+      57 | export PROTOC = "${STAGING_BINDIR_NATIVE}/protoc"
+      58 | export PROTOC_INCLUDE = "${STAGING_INCDIR_NATIVE}"
+
+  WARNING shellcheck SC1090  meta-oe/recipes-dbs/influxdb3/influxdb3/influxdb3.init:30
+      ShellCheck can't follow non-constant source. Use a directive to specify location.
+      27 | 
+      28 | # Exported so that 'influxdb3 serve' picks up the remaining settings too.
+      29 | set -a
+    > 30 | . "$CONFIG"
+      31 | set +a
+      32 | 
+      33 | start() {
+
+  WARNING shellcheck SC3045  meta-oe/recipes-dbs/influxdb3/influxdb3/influxdb3.init:43
+      In POSIX sh, ulimit -n is undefined.
+      40 |         mkdir -p "$dir"
+      41 |         chown "$USER:$GROUP" "$dir"
+      42 |     done
+    > 43 |     ulimit -n $OPEN_FILE_LIMIT
+      44 | 
+      45 |     echo "Starting $NAME..."
+      46 |     start-stop-daemon --start --quiet --background --make-pidfile \
+
+  WARNING oelint oelint.vars.downloadfilename  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:13
+      Fetcher does create a download artifact without 'PV' in the filename
+      10 |                     file://LICENSE-APACHE;md5=1836efb2eb779966696f473ee8540542 \
+      11 |                     file://${COMMON_LICENSE_DIR}/PSF-2.0;md5=76c1502273262a5ebefb50dfb20d7c4f"
+      12 | 
+    > 13 | SRC_URI = "\
+      14 |     git://github.com/influxdata/influxdb.git;protocol=https;branch=3.12;tag=v${PV};name=influxdb \
+      15 |     git://github.com/influxdata/arrow-datafusion.git;protocol=https;nobranch=1;name=datafusion;subdir=${GIT_DEPS_DIR}/arrow-datafusion;type=git-dependency \
+      16 |     git://github.com/influxdata/arrow-rs-object-store.git;protocol=https;nobranch=1;name=objectstore;subdir=${GIT_DEPS_DIR}/arrow-rs-object-store;type=git-dependency \
+
+  WARNING oelint oelint.vars.srcurioptions  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:14
+      Option 'type' is not known with this fetcher type
+      11 |                     file://${COMMON_LICENSE_DIR}/PSF-2.0;md5=76c1502273262a5ebefb50dfb20d7c4f"
+      12 | 
+      13 | SRC_URI = "\
+    > 14 |     git://github.com/influxdata/influxdb.git;protocol=https;branch=3.12;tag=v${PV};name=influxdb \
+      15 |     git://github.com/influxdata/arrow-datafusion.git;protocol=https;nobranch=1;name=datafusion;subdir=${GIT_DEPS_DIR}/arrow-datafusion;type=git-dependency \
+      16 |     git://github.com/influxdata/arrow-rs-object-store.git;protocol=https;nobranch=1;name=objectstore;subdir=${GIT_DEPS_DIR}/arrow-rs-object-store;type=git-dependency \
+      17 |     git://github.com/influxdata/datafusion-udf-wasm.git;protocol=https;nobranch=1;name=udfwasm;subdir=${GIT_DEPS_DIR}/datafusion-udf-wasm;type=git-dependency \
+
+  WARNING oelint oelint.vars.srcurioptions  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:15
+      Option 'type' is not known with this fetcher type
+      12 | 
+      13 | SRC_URI = "\
+      14 |     git://github.com/influxdata/influxdb.git;protocol=https;branch=3.12;tag=v${PV};name=influxdb \
+    > 15 |     git://github.com/influxdata/arrow-datafusion.git;protocol=https;nobranch=1;name=datafusion;subdir=${GIT_DEPS_DIR}/arrow-datafusion;type=git-dependency \
+      16 |     git://github.com/influxdata/arrow-rs-object-store.git;protocol=https;nobranch=1;name=objectstore;subdir=${GIT_DEPS_DIR}/arrow-rs-object-store;type=git-dependency \
+      17 |     git://github.com/influxdata/datafusion-udf-wasm.git;protocol=https;nobranch=1;name=udfwasm;subdir=${GIT_DEPS_DIR}/datafusion-udf-wasm;type=git-dependency \
+      18 |     ${UDF_WASM_URL}/sha256sum.txt;downloadfilename=datafusion-udf-wasm-${UDF_WASM_COMMIT}-sha256sum.txt;name=udf-sums;subdir=udf-wasm \
+
+  WARNING oelint oelint.vars.srcurioptions  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:16
+      Option 'type' is not known with this fetcher type
+      13 | SRC_URI = "\
+      14 |     git://github.com/influxdata/influxdb.git;protocol=https;branch=3.12;tag=v${PV};name=influxdb \
+      15 |     git://github.com/influxdata/arrow-datafusion.git;protocol=https;nobranch=1;name=datafusion;subdir=${GIT_DEPS_DIR}/arrow-datafusion;type=git-dependency \
+    > 16 |     git://github.com/influxdata/arrow-rs-object-store.git;protocol=https;nobranch=1;name=objectstore;subdir=${GIT_DEPS_DIR}/arrow-rs-object-store;type=git-dependency \
+      17 |     git://github.com/influxdata/datafusion-udf-wasm.git;protocol=https;nobranch=1;name=udfwasm;subdir=${GIT_DEPS_DIR}/datafusion-udf-wasm;type=git-dependency \
+      18 |     ${UDF_WASM_URL}/sha256sum.txt;downloadfilename=datafusion-udf-wasm-${UDF_WASM_COMMIT}-sha256sum.txt;name=udf-sums;subdir=udf-wasm \
+      19 |     ${UDF_WASM_URL}/${UDF_WASM_ELF};downloadfilename=datafusion-udf-wasm-${UDF_WASM_COMMIT}-${UDF_WASM_ELF};name=udf-${TARGET_ARCH};subdir=udf-wasm \
+
+  WARNING oelint oelint.task.heredocs  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:68
+      Usage of heredocs should be avoided. Use files instead
+      65 | RUSTFLAGS:append = " --cfg tokio_unstable"
+      66 | 
+      67 | do_configure:append() {
+    > 68 |     cat > ${WORKDIR}/pyo3.config <<EOF
+      69 | implementation=CPython
+      70 | version=${PYTHON_BASEVERSION}
+      71 | shared=true
+
+  WARNING oelint oelint.vars.pathhardcode.localstatedir  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:109
+      '${localstatedir}' should be used instead of '/var'
+      106 | SYSTEMD_SERVICE:${PN} = "influxdb3.service"
+      107 | 
+      108 | USERADD_PACKAGES = "${PN}"
+    > 109 | USERADD_PARAM:${PN} = "--system -d /var/lib/influxdb3 -m -s /bin/nologin influxdb3"
+      110 | 
+      111 | # The Python processing engine creates a venv and runs pip for plugins
+      112 | RRECOMMENDS:${PN} = "python3-modules python3-pip python3-venv"
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:13
+      Patch '0001-Use-pre-fetched-git-dependencies.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      10 |                     file://LICENSE-APACHE;md5=1836efb2eb779966696f473ee8540542 \
+      11 |                     file://${COMMON_LICENSE_DIR}/PSF-2.0;md5=76c1502273262a5ebefb50dfb20d7c4f"
+      12 | 
+    > 13 | SRC_URI = "\
+      14 |     git://github.com/influxdata/influxdb.git;protocol=https;branch=3.12;tag=v${PV};name=influxdb \
+      15 |     git://github.com/influxdata/arrow-datafusion.git;protocol=https;nobranch=1;name=datafusion;subdir=${GIT_DEPS_DIR}/arrow-datafusion;type=git-dependency \
+      16 |     git://github.com/influxdata/arrow-rs-object-store.git;protocol=https;nobranch=1;name=objectstore;subdir=${GIT_DEPS_DIR}/arrow-rs-object-store;type=git-dependency \
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv_5.1.0.bb:86
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      83 |     -DBUILD_HARFBUZZ=ON \
+      84 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+      85 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+    > 86 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.2", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41,SSE42", "", d)} \
+      87 | "
+      88 | 
+      89 | LDFLAGS:append:mips = " -Wl,--no-as-needed -latomic -Wl,--as-needed"
+
+  WARNING oelint oelint.vars.dependsordered  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:17
+      'DEPENDS' entries should be ordered alphabetically
+      14 | ARM_INSTRUCTION_SET:armv4 = "arm"
+      15 | ARM_INSTRUCTION_SET:armv5 = "arm"
+      16 | 
+    > 17 | DEPENDS = "bzip2 zlib glib-2.0 libwebp"
+      18 | 
+      19 | SRCREV_opencv = "0654a42e19215ef25b1d367d822f3c630447e7c7"
+      20 | SRCREV_contrib = "a8e9acd62cabd30419dba83007f2ac0d07de5e2c"
+
+  WARNING oelint oelint.var.filesoverride  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:203
+      'FILES' should not be overridden
+      200 | PACKAGES =+ "${PN}-data"
+      201 | PACKAGES_DYNAMIC += "^libopencv4-.*"
+      202 | 
+    > 203 | FILES:${PN} = ""
+      204 | FILES:${PN}-data = "${datadir}/opencv4 ${datadir}/licenses/opencv4"
+      205 | FILES:${PN}-staticdev += "${libdir}/opencv4/3rdparty/*.a"
+      206 | FILES:${PN}-dev += " \
+
+  WARNING oelint oelint.var.filesoverride  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:204
+      'FILES' should not be overridden
+      201 | PACKAGES_DYNAMIC += "^libopencv4-.*"
+      202 | 
+      203 | FILES:${PN} = ""
+    > 204 | FILES:${PN}-data = "${datadir}/opencv4 ${datadir}/licenses/opencv4"
+      205 | FILES:${PN}-staticdev += "${libdir}/opencv4/3rdparty/*.a"
+      206 | FILES:${PN}-dev += " \
+      207 |     ${libdir}/opencv4 \
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "OpenCV 4 compatibility library"
+      2 | DESCRIPTION = "OpenCV 4.x libraries for applications that do not support OpenCV 5 yet. \
+      3 | They install side by side with opencv: headers in ${includedir}/opencv4, link \
+      4 | libraries in ${libdir}/opencv4, CMake files in ${libdir}/cmake/opencv4 and \
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "OpenCV 4 compatibility library"
+      2 | DESCRIPTION = "OpenCV 4.x libraries for applications that do not support OpenCV 5 yet. \
+      3 | They install side by side with opencv: headers in ${includedir}/opencv4, link \
+      4 | libraries in ${libdir}/opencv4, CMake files in ${libdir}/cmake/opencv4 and \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "OpenCV 4 compatibility library"
+      2 | DESCRIPTION = "OpenCV 4.x libraries for applications that do not support OpenCV 5 yet. \
+    > 3 | They install side by side with opencv: headers in ${includedir}/opencv4, link \
+      4 | libraries in ${libdir}/opencv4, CMake files in ${libdir}/cmake/opencv4 and \
+      5 | opencv4.pc. No bindings, apps or samples are built."
+      6 | HOMEPAGE = "https://opencv.org/"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "OpenCV 4 compatibility library"
+      2 | DESCRIPTION = "OpenCV 4.x libraries for applications that do not support OpenCV 5 yet. \
+      3 | They install side by side with opencv: headers in ${includedir}/opencv4, link \
+    > 4 | libraries in ${libdir}/opencv4, CMake files in ${libdir}/cmake/opencv4 and \
+      5 | opencv4.pc. No bindings, apps or samples are built."
+      6 | HOMEPAGE = "https://opencv.org/"
+      7 | SECTION = "libs"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:5
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      2 | DESCRIPTION = "OpenCV 4.x libraries for applications that do not support OpenCV 5 yet. \
+      3 | They install side by side with opencv: headers in ${includedir}/opencv4, link \
+      4 | libraries in ${libdir}/opencv4, CMake files in ${libdir}/cmake/opencv4 and \
+    > 5 | opencv4.pc. No bindings, apps or samples are built."
+      6 | HOMEPAGE = "https://opencv.org/"
+      7 | SECTION = "libs"
+      8 | 
+
+  INFO    oelint bodnuti.conditional-patch  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:44
+      a patch is applied only under :riscv64: the source then differs between configurations; apply it always unless the commit says why not
+      41 |            file://0008-Do-not-embed-build-directory-in-binaries.patch \
+      42 |            file://29533.patch \
+      43 |            "
+    > 44 | SRC_URI:append:riscv64 = " file://0001-Use-Os-to-compile-tinyxml2.cpp.patch;patchdir=contrib"
+      45 | SRC_URI:append:aarch64 = " git://gitlab.arm.com/kleidi/kleidicv;branch=main;tag=26.03;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/3rdparty/kleidicv;name=kleidicv;protocol=https"
+      46 | 
+      47 | UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>4(\.\d+)+)$"
+
+  INFO    oelint oelint.task.docstrings  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:53
+      Every custom task should have a doc string set by task[doc] = '...'
+      50 | # do_fetch and construct a source cache in the format it expects
+      51 | OPENCV_DLDIR = "${WORKDIR}/downloads"
+      52 | 
+    > 53 | do_unpack_extra() {
+      54 | 
+      55 |     md5() {
+      56 |         # Return the MD5 of $1
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:81
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      78 | 
+      79 | # Link libraries go to ${libdir}/opencv4, CMake files keep their versioned directory
+      80 | EXTRA_OECMAKE = "-DOPENCV_EXTRA_MODULES_PATH=${S}/contrib/modules \
+    > 81 |     -DOPENCV_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4 \
+      82 |     -DOPENCV_3P_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4/3rdparty \
+      83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+      84 |     -DWITH_1394=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:82
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      79 | # Link libraries go to ${libdir}/opencv4, CMake files keep their versioned directory
+      80 | EXTRA_OECMAKE = "-DOPENCV_EXTRA_MODULES_PATH=${S}/contrib/modules \
+      81 |     -DOPENCV_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4 \
+    > 82 |     -DOPENCV_3P_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4/3rdparty \
+      83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+      84 |     -DWITH_1394=OFF \
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:83
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      80 | EXTRA_OECMAKE = "-DOPENCV_EXTRA_MODULES_PATH=${S}/contrib/modules \
+      81 |     -DOPENCV_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4 \
+      82 |     -DOPENCV_3P_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4/3rdparty \
+    > 83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+      84 |     -DWITH_1394=OFF \
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:84
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      81 |     -DOPENCV_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4 \
+      82 |     -DOPENCV_3P_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4/3rdparty \
+      83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+    > 84 |     -DWITH_1394=OFF \
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+      87 |     -DWITH_IPP=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:85
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      82 |     -DOPENCV_3P_LIB_INSTALL_PATH=${OPENCV4_RELLIBDIR}/opencv4/3rdparty \
+      83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+      84 |     -DWITH_1394=OFF \
+    > 85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+      87 |     -DWITH_IPP=OFF \
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:86
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      83 |     -DOPENCV_CONFIG_INSTALL_PATH=${OPENCV4_RELLIBDIR}/cmake/opencv4 \
+      84 |     -DWITH_1394=OFF \
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+    > 86 |     -DCMAKE_SKIP_RPATH=ON \
+      87 |     -DWITH_IPP=OFF \
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:87
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      84 |     -DWITH_1394=OFF \
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+    > 87 |     -DWITH_IPP=OFF \
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:88
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      85 |     -DENABLE_PRECOMPILED_HEADERS=OFF \
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+      87 |     -DWITH_IPP=OFF \
+    > 88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+      91 |     -DBUILD_opencv_apps=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:89
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      86 |     -DCMAKE_SKIP_RPATH=ON \
+      87 |     -DWITH_IPP=OFF \
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+    > 89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+      91 |     -DBUILD_opencv_apps=OFF \
+      92 |     -DBUILD_EXAMPLES=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:90
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      87 |     -DWITH_IPP=OFF \
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+    > 90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+      91 |     -DBUILD_opencv_apps=OFF \
+      92 |     -DBUILD_EXAMPLES=OFF \
+      93 |     -DBUILD_TESTS=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:91
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      88 |     -DOPENCV_GENERATE_PKGCONFIG=ON \
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+    > 91 |     -DBUILD_opencv_apps=OFF \
+      92 |     -DBUILD_EXAMPLES=OFF \
+      93 |     -DBUILD_TESTS=OFF \
+      94 |     -DBUILD_PERF_TESTS=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:92
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      89 |     -DOPENCV_DOWNLOAD_PATH=${OPENCV_DLDIR} \
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+      91 |     -DBUILD_opencv_apps=OFF \
+    > 92 |     -DBUILD_EXAMPLES=OFF \
+      93 |     -DBUILD_TESTS=OFF \
+      94 |     -DBUILD_PERF_TESTS=OFF \
+      95 |     -DBUILD_JAVA=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:93
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      90 |     -DOPENCV_ALLOW_DOWNLOADS=OFF \
+      91 |     -DBUILD_opencv_apps=OFF \
+      92 |     -DBUILD_EXAMPLES=OFF \
+    > 93 |     -DBUILD_TESTS=OFF \
+      94 |     -DBUILD_PERF_TESTS=OFF \
+      95 |     -DBUILD_JAVA=OFF \
+      96 |     -DBUILD_opencv_python2=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:94
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      91 |     -DBUILD_opencv_apps=OFF \
+      92 |     -DBUILD_EXAMPLES=OFF \
+      93 |     -DBUILD_TESTS=OFF \
+    > 94 |     -DBUILD_PERF_TESTS=OFF \
+      95 |     -DBUILD_JAVA=OFF \
+      96 |     -DBUILD_opencv_python2=OFF \
+      97 |     -DBUILD_opencv_python3=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:95
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      92 |     -DBUILD_EXAMPLES=OFF \
+      93 |     -DBUILD_TESTS=OFF \
+      94 |     -DBUILD_PERF_TESTS=OFF \
+    > 95 |     -DBUILD_JAVA=OFF \
+      96 |     -DBUILD_opencv_python2=OFF \
+      97 |     -DBUILD_opencv_python3=OFF \
+      98 |     -DBUILD_opencv_freetype=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:96
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      93 |     -DBUILD_TESTS=OFF \
+      94 |     -DBUILD_PERF_TESTS=OFF \
+      95 |     -DBUILD_JAVA=OFF \
+    > 96 |     -DBUILD_opencv_python2=OFF \
+      97 |     -DBUILD_opencv_python3=OFF \
+      98 |     -DBUILD_opencv_freetype=OFF \
+      99 |     -DBUILD_opencv_text=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:97
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       94 |     -DBUILD_PERF_TESTS=OFF \
+       95 |     -DBUILD_JAVA=OFF \
+       96 |     -DBUILD_opencv_python2=OFF \
+    >  97 |     -DBUILD_opencv_python3=OFF \
+       98 |     -DBUILD_opencv_freetype=OFF \
+       99 |     -DBUILD_opencv_text=OFF \
+      100 |     -DWITH_ADE=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:98
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       95 |     -DBUILD_JAVA=OFF \
+       96 |     -DBUILD_opencv_python2=OFF \
+       97 |     -DBUILD_opencv_python3=OFF \
+    >  98 |     -DBUILD_opencv_freetype=OFF \
+       99 |     -DBUILD_opencv_text=OFF \
+      100 |     -DWITH_ADE=OFF \
+      101 |     -DWITH_GTK=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:99
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       96 |     -DBUILD_opencv_python2=OFF \
+       97 |     -DBUILD_opencv_python3=OFF \
+       98 |     -DBUILD_opencv_freetype=OFF \
+    >  99 |     -DBUILD_opencv_text=OFF \
+      100 |     -DWITH_ADE=OFF \
+      101 |     -DWITH_GTK=OFF \
+      102 |     -DWITH_GPHOTO2=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:100
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       97 |     -DBUILD_opencv_python3=OFF \
+       98 |     -DBUILD_opencv_freetype=OFF \
+       99 |     -DBUILD_opencv_text=OFF \
+    > 100 |     -DWITH_ADE=OFF \
+      101 |     -DWITH_GTK=OFF \
+      102 |     -DWITH_GPHOTO2=OFF \
+      103 |     -DWITH_JASPER=OFF \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:101
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       98 |     -DBUILD_opencv_freetype=OFF \
+       99 |     -DBUILD_opencv_text=OFF \
+      100 |     -DWITH_ADE=OFF \
+    > 101 |     -DWITH_GTK=OFF \
+      102 |     -DWITH_GPHOTO2=OFF \
+      103 |     -DWITH_JASPER=OFF \
+      104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:102
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+       99 |     -DBUILD_opencv_text=OFF \
+      100 |     -DWITH_ADE=OFF \
+      101 |     -DWITH_GTK=OFF \
+    > 102 |     -DWITH_GPHOTO2=OFF \
+      103 |     -DWITH_JASPER=OFF \
+      104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+      105 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:103
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      100 |     -DWITH_ADE=OFF \
+      101 |     -DWITH_GTK=OFF \
+      102 |     -DWITH_GPHOTO2=OFF \
+    > 103 |     -DWITH_JASPER=OFF \
+      104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+      105 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+      106 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.2", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41,SSE42", "", d)} \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:104
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      101 |     -DWITH_GTK=OFF \
+      102 |     -DWITH_GPHOTO2=OFF \
+      103 |     -DWITH_JASPER=OFF \
+    > 104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+      105 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+      106 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.2", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41,SSE42", "", d)} \
+      107 | "
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:105
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      102 |     -DWITH_GPHOTO2=OFF \
+      103 |     -DWITH_JASPER=OFF \
+      104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+    > 105 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+      106 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.2", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41,SSE42", "", d)} \
+      107 | "
+      108 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:106
+      On a multiline assignment, line indent is desirable. 4 set, 17 desirable
+      103 |     -DWITH_JASPER=OFF \
+      104 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse3", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3", "", d)} \
+      105 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.1", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41", "", d)} \
+    > 106 |     ${@bb.utils.contains("TARGET_CC_ARCH", "-msse4.2", "-DCPU_DISPATCH=SSE,SSE2,SSE3,SSSE3,SSE41,SSE42", "", d)} \
+      107 | "
+      108 | 
+      109 | LDFLAGS:append:mips = " -Wl,--no-as-needed -latomic -Wl,--as-needed"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:116
+      On a multiline assignment, line indent is desirable. 1 set, 0 desirable
+      113 | EXTRA_OECMAKE:append:aarch64 = " -DKLEIDICV_SOURCE_PATH=${S}/3rdparty/kleidicv"
+      114 | 
+      115 | PACKAGECONFIG ??= "eigen jpeg png tiff v4l libv4l tbb"
+    > 116 | PACKAGECONFIG:append:class-target = " gstreamer \
+      117 |     ${@bb.utils.contains_any("LICENSE_FLAGS_ACCEPTED", "commercial_ffmpeg commercial", "libav", "", d)}"
+      118 | 
+      119 | # TBB does not build for powerpc so disable that package config
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:117
+      On a multiline assignment, line indent is desirable. 4 set, 37 desirable
+      114 | 
+      115 | PACKAGECONFIG ??= "eigen jpeg png tiff v4l libv4l tbb"
+      116 | PACKAGECONFIG:append:class-target = " gstreamer \
+    > 117 |     ${@bb.utils.contains_any("LICENSE_FLAGS_ACCEPTED", "commercial_ffmpeg commercial", "libav", "", d)}"
+      118 | 
+      119 | # TBB does not build for powerpc so disable that package config
+      120 | PACKAGECONFIG:remove:powerpc = "tbb"
+
+  INFO    oelint oelint.vars.notneededspace  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:206
+      Space at the beginning of the var is not needed
+      203 | FILES:${PN} = ""
+      204 | FILES:${PN}-data = "${datadir}/opencv4 ${datadir}/licenses/opencv4"
+      205 | FILES:${PN}-staticdev += "${libdir}/opencv4/3rdparty/*.a"
+    > 206 | FILES:${PN}-dev += " \
+      207 |     ${libdir}/opencv4 \
+      208 |     ${libdir}/cmake/opencv4 \
+      209 | "
+
+  WARNING oelint oelint.var.order.PACKAGECONFIG  meta-oe/recipes-devtools/suitesparse/suitesparse_7.14.1.bb:32
+      'PACKAGECONFIG' should be placed before 'RPROVIDES'
+      29 | SUITESPARSE_OPENMP_DEPS = ""
+      30 | SUITESPARSE_OPENMP_DEPS:toolchain-clang = "openmp"
+      31 | 
+    > 32 | PACKAGECONFIG ??= "openmp"
+      33 | PACKAGECONFIG[openmp] = "-DSUITESPARSE_USE_OPENMP=ON,-DSUITESPARSE_USE_OPENMP=OFF,${SUITESPARSE_OPENMP_DEPS}"
+      34 | 
+      35 | do_configure:append() {
+
+  INFO    oelint bodnuti.packageconfig-auto  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_7.0.48.bb:57
+      PACKAGECONFIG[system-pcre2] has no disable option, so the build system may detect the feature by itself
+      54 | 
+      55 | PACKAGECONFIG[tcmalloc] = "--use-system-tcmalloc,--allocator=system,gperftools,"
+      56 | PACKAGECONFIG[js] = "--server-js=on,--server-js=off --js-engine=none,,"
+    > 57 | PACKAGECONFIG[system-pcre2] = "--use-system-pcre2,,libpcre2,"
+      58 | 
+      59 | MONGO_ARCH ?= "${HOST_ARCH}"
+      60 | MONGO_ARCH:powerpc64le = "ppc64le"
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:55
+      'DEPENDS' should be placed before 'SRC_URI'
+      52 | # The UDF component is only published for these architectures
+      53 | COMPATIBLE_HOST = "(x86_64|aarch64)-.*-linux"
+      54 | 
+    > 55 | DEPENDS = "protobuf-native python3 sqlite3 sqlite3-native xz zstd"
+      56 | 
+      57 | export PROTOC = "${STAGING_BINDIR_NATIVE}/protoc"
+      58 | export PROTOC_INCLUDE = "${STAGING_INCDIR_NATIVE}"
+
+  INFO    oelint oelint.vars.notneededspace  meta-oe/recipes-dbs/influxdb3/influxdb3-crates.inc:4
+      Space at the beginning of the var is not needed
+      1 | # Autogenerated with 'bitbake -c update_crates influxdb'
+      2 | 
+      3 | # from Cargo.lock
+    > 4 | SRC_URI += " \
+      5 |     crate://crates.io/addr2line/0.26.1 \
+      6 |     crate://crates.io/adler2/2.0.1 \
+      7 |     crate://crates.io/ahash/0.8.12 \
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "InfluxDB 3 Core time series database"
+      2 | DESCRIPTION = "InfluxDB 3 Core is a time series database built on Apache Arrow, \
+      3 | DataFusion and Parquet, with SQL and InfluxQL queries and an embedded Python \
+      4 | processing engine."
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "InfluxDB 3 Core time series database"
+      2 | DESCRIPTION = "InfluxDB 3 Core is a time series database built on Apache Arrow, \
+      3 | DataFusion and Parquet, with SQL and InfluxQL queries and an embedded Python \
+      4 | processing engine."
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "InfluxDB 3 Core time series database"
+      2 | DESCRIPTION = "InfluxDB 3 Core is a time series database built on Apache Arrow, \
+      3 | DataFusion and Parquet, with SQL and InfluxQL queries and an embedded Python \
+      4 | processing engine."
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "InfluxDB 3 Core time series database"
+      2 | DESCRIPTION = "InfluxDB 3 Core is a time series database built on Apache Arrow, \
+    > 3 | DataFusion and Parquet, with SQL and InfluxQL queries and an embedded Python \
+      4 | processing engine."
+      5 | HOMEPAGE = "https://www.influxdata.com/products/influxdb/"
+      6 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/influxdb3/influxdb3_3.12.3.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "InfluxDB 3 Core time series database"
+      2 | DESCRIPTION = "InfluxDB 3 Core is a time series database built on Apache Arrow, \
+      3 | DataFusion and Parquet, with SQL and InfluxQL queries and an embedded Python \
+    > 4 | processing engine."
+      5 | HOMEPAGE = "https://www.influxdata.com/products/influxdb/"
+      6 | 
+      7 | # The prebuilt Python UDF component embeds CPython and its standard library
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-extended/sysdig/sysdig_0.41.4.bb:57
+      On a multiline assignment, line indent is desirable. 16 set, 4 desirable
+      54 |                 -DBUILD_SYSDIG_MODERN_BPF=OFF \
+      55 |                 -DCREATE_TEST_TARGETS=OFF \
+      56 |                 -DCURSES_INCLUDE_DIR=${STAGING_INCDIR} \
+    > 57 |                 -DCURSES_LIBRARIES=${STAGING_LIBDIR}/libncurses.so\;${STAGING_LIBDIR}/libform.so \
+      58 | "
+      59 | 
+      60 | # sysdig's chisel code does #include "lua.h", but the only lua.h it must ever
 
 patchtest: 83 pass, 1 fail, 36 skip
-3 findings: 3 errors, 0 warnings, 0 info
+29 findings: 9 errors, 15 warnings, 5 info (50 style, not counted)

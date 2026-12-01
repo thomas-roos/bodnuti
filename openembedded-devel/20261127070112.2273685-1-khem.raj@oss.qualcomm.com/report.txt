@@ -1,5 +1,5 @@
 bodnuti: [meta-multimedia][PATCH 00/14] Upstream version check fixes
-base: e90cdc7fcbe3
+base: 0eb245e9d5d5
 
 style
 

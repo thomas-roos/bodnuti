@@ -1,5 +1,5 @@
 bodnuti: [meta-networking][PATCH 00/35] Upstream version check fixes
-base: e90cdc7fcbe3
+base: 707488a64077
 
 patchtest: 315 pass, 0 fail, 210 skip
 0 findings: 0 errors, 0 warnings, 0 info
