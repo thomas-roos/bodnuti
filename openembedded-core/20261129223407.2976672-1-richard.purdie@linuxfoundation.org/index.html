@@ -111,30 +111,36 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
 <div class="message">Please include a commit message on your patch explaining the change</div>
 </div>
-<p class="explain"><span class="muted">Model, unverified:</span> The commit message uses the word &#39;warning&#39; implying a non-fatal advisory, but the code calls bb.fatal() which immediately stops the build. <span class="muted">Fix:</span> Rename the commit subject to say &quot;fatal error&quot; or &quot;check&quot; instead of &quot;warning&quot;, e.g. &quot;Add recipe hosttools check to the start of builds&quot;, to accurately describe that the build is aborted when tools are missing.</p>
-<details class="style model"><summary title="12888 tokens read, 273 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no escalation_model; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<details class="style model"><summary title="Took 7 min 34 s; 14693 tokens read, 428 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">12888 tokens read, 273 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no escalation_model; prompt v5</p>
+<p class="muted">Took 7 min 34 s; 14693 tokens read, 428 written; confidence medium; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261129223407.2976672-3-richard.purdie@linuxfoundation.org/">[PATCH 3/5] nfs-utils/bitbake.conf: Drop rpcgen from HOSTTOOLS</a></h3>
-<details class="style model"><summary title="Took 3 min 31 s; 20285 tokens read, 15 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<details class="style model"><summary title="Took 3 min 57 s; 20672 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 3 min 31 s; 20285 tokens read, 15 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5</p>
+<p class="muted">Took 3 min 57 s; 20672 tokens read, 13 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261129223407.2976672-4-richard.purdie@linuxfoundation.org/">[PATCH 4/5] bitbake.conf: Merge basic HOSTTOOLS from coreutils/gzip</a></h3>
+<details class="style model"><summary title="Took 3 min 18 s; 9888 tokens read, 19 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 18 s; 9888 tokens read, 19 written; confidence high; layer 4: not escalated (touches meta/conf/bitbake.conf): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261129223407.2976672-5-richard.purdie@linuxfoundation.org/">[PATCH 5/5] bitbake.conf/base: Further HOSTTOOLS cleanup</a></h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/bitbake.conf:525</span></div>
 <div class="message">&#39;BB_CACHE_EXTRAVARS&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">522</span># Build utility info.</span><span class="line"><span class="ln">523</span>##################################################################</span><span class="line"><span class="ln">524</span></span><span class="line here"><span class="ln">525</span>BB_CACHE_EXTRAVARS += &quot;RECIPE_HOSTTOOLS&quot;</span><span class="line"><span class="ln">526</span># Directory with symlinks to host tools used by build</span><span class="line"><span class="ln">527</span>HOSTTOOLS_DIR = &quot;$&#123;TMPDIR&#125;/hosttools&quot;</span><span class="line"><span class="ln">528</span>RECIPE_HOSTTOOLS_DIR = &quot;$&#123;WORKDIR&#125;/recipe-hosttools&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> BB_CACHE_EXTRAVARS is a well-known BitBake variable used to list variables that affect task signatures; oelint just lacks it in its constant list. <span class="muted">Fix:</span> None needed – oelint simply does not know the variable; it is set in bitbake.conf itself.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/conf/bitbake.conf:528</span></div>
 <div class="message">&#39;RECIPE_HOSTTOOLS_DIR&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">525</span>BB_CACHE_EXTRAVARS += &quot;RECIPE_HOSTTOOLS&quot;</span><span class="line"><span class="ln">526</span># Directory with symlinks to host tools used by build</span><span class="line"><span class="ln">527</span>HOSTTOOLS_DIR = &quot;$&#123;TMPDIR&#125;/hosttools&quot;</span><span class="line here"><span class="ln">528</span>RECIPE_HOSTTOOLS_DIR = &quot;$&#123;WORKDIR&#125;/recipe-hosttools&quot;</span><span class="line"><span class="ln">529</span></span><span class="line"><span class="ln">530</span># Tools needed to run builds with OE-Core</span><span class="line"><span class="ln">531</span>HOSTTOOLS += &quot; \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> RECIPE_HOSTTOOLS_DIR is defined in bitbake.conf (line 528 of the provided file) as the directory for recipe-specific host tool symlinks; oelint&#39;s unknown-variable warning is a false positive. <span class="muted">Fix:</span> None needed – it is defined right below in the same file.</p>
 <details class="style"><summary>Show 9 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/bitbake.conf:391</span></div>
@@ -182,9 +188,14 @@
 <pre class="excerpt"><span class="line"><span class="ln">300</span></span><span class="line"><span class="ln">301</span>addhandler base_recipetools_eventhandler</span><span class="line"><span class="ln">302</span>base_recipetools_eventhandler[eventmask] = &quot;bb.runqueue.RecipeCheckEvent&quot;</span><span class="line here"><span class="ln">303</span>python base_recipetools_eventhandler() &#123;</span><span class="line"><span class="ln">304</span>    recipedata = e.recipedata</span><span class="line"><span class="ln">305</span>    needed = set()</span><span class="line"><span class="ln">306</span>    for recipe in recipedata:</span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Took 5 min 33 s; 13266 tokens read, 152 written; confidence high; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 33 s; 13266 tokens read, 152 written; confidence high; layer 4: not escalated (touches meta/classes-global/base.bbclass): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 49 pass, 1 fail, 25 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 01:24 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 01:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
