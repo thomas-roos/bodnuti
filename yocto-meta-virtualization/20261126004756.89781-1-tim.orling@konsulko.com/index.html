@@ -90,7 +90,17 @@
 <dt>Base</dt><dd><code>89b00d096a43</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261126004756.89781-2-tim.orling@konsulko.com/">[meta-virtualization][PATCH v2 1/3] image-oci: track multi-layer rootfs directories with pseudo</a></h3>
+<details class="style model"><summary title="Took 1 min 48 s; 8825 tokens read, 15 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 48 s; 8825 tokens read, 15 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261126004756.89781-3-tim.orling@konsulko.com/">[meta-virtualization][PATCH v2 2/3] container-volatile-fixup: run after empty_var_volatile</a></h3>
+<details class="style model"><summary title="Took 2 min 52 s; 10257 tokens read, 15 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 52 s; 10257 tokens read, 15 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261126004756.89781-4-tim.orling@konsulko.com/">[meta-virtualization][PATCH v2 3/3] app-container-nginx: create /run/nginx and /var/log/nginx in rootfs</a></h3>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
@@ -98,6 +108,11 @@
 <div class="message">Every custom task should have a doc string set by task[doc] = &#39;...&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">49</span></span><span class="line"><span class="ln">50</span># nginx creates these at boot via tmpfiles.d, which never runs in a container</span><span class="line"><span class="ln">51</span>ROOTFS_POSTPROCESS_COMMAND:append = &quot; nginx_container_dirs&quot;</span><span class="line here"><span class="ln">52</span>nginx_container_dirs () &#123;</span><span class="line"><span class="ln">53</span>    install -d -m 0755 $&#123;IMAGE_ROOTFS&#125;/run/nginx $&#123;IMAGE_ROOTFS&#125;$&#123;localstatedir&#125;/log/nginx</span><span class="line"><span class="ln">54</span>&#125;</span><span class="line"><span class="ln">55</span></span></pre>
 </div>
+</details>
+<details class="style model"><summary title="Took 5 min 16 s; 12616 tokens read, 15 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 16 s; 12616 tokens read, 15 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
 </details>
 <h3>Not checked</h3>
 <div class="finding toolerror">
@@ -114,7 +129,7 @@
 </div>
 <p class="muted">patchtest: 28 pass, 0 fail, 17 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 09:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 10:59 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

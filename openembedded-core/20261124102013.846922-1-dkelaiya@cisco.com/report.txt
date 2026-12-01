@@ -1,28 +1,5 @@
 bodnuti: [OE-core][blacksail][PATCH] sudo: fix CVE-2026-82474
 base: 5b458838c126
 
-[OE-core][blacksail][PATCH] sudo: fix CVE-2026-82474
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-dependent_p1.patch:12
-      upstream commit 1a312af6348594df371e6088aeed99685977f575 is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-dependent_p2.patch:7
-      upstream commit e822b729da31baf9154946329a9d6ef569f0d182 is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p1.patch:12
-      upstream commit d1121181a87b2b47b4dfbb2af42399fcc5f1e3cd is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p2.patch:13
-      upstream commit 02b14c043825b52be6cd537b7f11bd5e7e10512e is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p3.patch:13
-      upstream commit 3b1617ff2f17b962bdd1d1074bdccca030a9dbf6 is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474-regression_p4.patch:11
-      upstream commit 1815241c464259564541cc6306e12f2763691d92 is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
-  WARNING bodnuti bodnuti.upstream.backport-unreleased  meta/recipes-extended/sudo/files/CVE-2026-82474.patch:21
-      upstream commit 71fbe42dcd5a1c8f799540583a2dfb2ae6221edf is in no release yet (the branches that do: main): its Upstream-Status is Accepted, not Backport
-
 patchtest: 13 pass, 0 fail, 2 skip
-7 findings: 0 errors, 7 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info
