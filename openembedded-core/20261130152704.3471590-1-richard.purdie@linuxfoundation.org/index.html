@@ -413,14 +413,35 @@
 <div class="message">&#39;LAYERSERIES_COMPAT&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">251</span>LAYERDIR[doc] = &quot;When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_&lt;lay</span><span class="line"><span class="ln">252</span>LAYERNAME[doc] = &quot;The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE</span><span class="line"><span class="ln">253</span>LAYERRECOMMENDS[doc] = &quot;Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file.&quot;</span><span class="line here"><span class="ln">254</span>LAYERSERIES_COMPAT[doc] = &quot;Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">255</span>LAYERVERSION[doc] = &quot;Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file.&quot;</span><span class="line"><span class="ln">256</span>LEAD_SONAME[doc] = &quot;Specifies the lead (or primary) compiled library file (.so) that the debian class applies its naming policy to given a recipe that packages multiple libraries.&quot;</span><span class="line"><span class="ln">257</span>LIC_FILES_CHKSUM[doc] = &quot;Checksums of the license text in the recipe source code.&quot;</span></pre>
 </div>
+<details class="style model"><summary title="Took 3 min 22 s; 13466 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 22 s; 13466 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-8-richard.purdie@linuxfoundation.org/">[PATCH 08/16] configfragments: Switch to use layerdata</a></h3>
+<details class="style model"><summary title="Took 39 s; 6838 tokens read, 179 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 39 s; 6838 tokens read, 179 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-9-richard.purdie@linuxfoundation.org/">[PATCH 09/16] devtool: Update to match layer.conf changes from bitbake</a></h3>
+<details class="style model"><summary title="Took 14 min 51 s; 29090 tokens read, 16 written; confidence high; layer 4: not escalated (touches meta/lib/oe/copy_buildsystem.py): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 14 min 51 s; 29090 tokens read, 16 written; confidence high; layer 4: not escalated (touches meta/lib/oe/copy_buildsystem.py): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-10-richard.purdie@linuxfoundation.org/">[PATCH 10/16] devtool: Prefer workspace recipes now layer priorities are gone</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">scripts/lib/devtool/upgrade.py:29</span></div>
 <div class="message">line is 207 characters long; patchtest fails a patch that adds a line over 200</div>
 <pre class="excerpt"><span class="line"><span class="ln">26</span></span><span class="line"><span class="ln">27</span>import oe.recipeutils</span><span class="line"><span class="ln">28</span>from devtool import standard</span><span class="line here"><span class="ln">29</span>from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version, get_workspace_appends_dir, WORKSPACE_PREFERENC</span><span class="line"><span class="ln">30</span></span><span class="line"><span class="ln">31</span>logger = logging.getLogger(&#39;devtool&#39;)</span><span class="line"><span class="ln">32</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The import line in upgrade.py exceeds the 200-character limit enforced by patchtest; this is a mechanical style issue covered by the automated checks and does not affect runtime behaviour. <span class="muted">Fix:</span> Shorten the import by splitting it across multiple lines using parentheses, e.g. `from devtool import (exec_build_env_command, setup_tinfoil, ...)` spread over several lines.</p>
+<details class="style model"><summary title="Took 7 min 42 s; 16428 tokens read, 103 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 7 min 42 s; 16428 tokens read, 103 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-11-richard.purdie@linuxfoundation.org/">[PATCH 11/16] bitbake-layers: Update to match new layer format</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-12-richard.purdie@linuxfoundation.org/">[PATCH 12/16] oeqa: Update test layers for the new layer.conf format</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130152704.3471590-13-richard.purdie@linuxfoundation.org/">[PATCH 13/16] oeqa/selftest/devtool: Don&#39;t nest the temp layer around the OE-Core copy</a></h3>
@@ -434,7 +455,7 @@
 </div>
 <p class="muted">patchtest: 160 pass, 0 fail, 80 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 21:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-01 22:24 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
