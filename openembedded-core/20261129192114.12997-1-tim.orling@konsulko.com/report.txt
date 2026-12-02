@@ -4,7 +4,7 @@ base: 39019629a4ad
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-docutils_0.23.bb:3
-      Variable 'SECTION' is set by 'pypi.bbclass,python3-docutils_0.23.bb'
+      Variable 'SECTION' is set by 'python3-docutils_0.23.bb,pypi.bbclass'
       1 | SUMMARY = "Docutils is a modular system for processing documentation into useful formats"
       2 | HOMEPAGE = "http://docutils.sourceforge.net"
     > 3 | SECTION = "devel/python"
