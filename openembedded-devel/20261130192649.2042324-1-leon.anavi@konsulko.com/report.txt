@@ -6,5 +6,16 @@ base: 007067ebd8de
   ERROR   patchtest test_mbox.test_commit_message_user_tags
       Mbox includes one or more GitHub-style username tags. Ensure that any "@" symbols are stripped out of usernames
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 26 pass, 1 fail, 18 skip
 1 findings: 1 errors, 0 warnings, 0 info

@@ -1,5 +1,5 @@
 bodnuti: [PATCH v4 0/4] spdx30: identity and purls of dependency downloads
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH v4 2/4] spdx30: Record the lifecycle scope of dependencies
 
@@ -66,6 +66,11 @@ style
       37 | 	rm -f "${CARGO_METADATA_FILE}"
       38 | 	# Some recipes inherit cargo without being a cargo project
       39 | 	if [ ! -f "${CARGO_MANIFEST_PATH}" ]; then
+
+not checked
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 40 pass, 0 fail, 20 skip
 4 findings: 3 errors, 1 warnings, 0 info (2 style, not counted)

@@ -1,5 +1,10 @@
 bodnuti: [oe][meta-multimedia][blacksail][PATCH] vlc: Fix for CVE-2017-8312
 base: a0413b03fe80
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-multimedia/recipes-multimedia/vlc/vlc/CVE-2017-8312.patch:11
+      1 changed line is not in upstream commit 611398fc8d32f3fe4331f60b220c52ba3557beaa: `-break;`
+
 patchtest: 12 pass, 0 fail, 3 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

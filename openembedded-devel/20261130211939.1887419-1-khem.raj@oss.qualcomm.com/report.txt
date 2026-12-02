@@ -1,5 +1,10 @@
 bodnuti: [meta-networking][PATCH] memcached: upgrade 1.6.45 -> 1.6.46
 base: 007067ebd8de
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 9 pass, 0 fail, 6 skip
 0 findings: 0 errors, 0 warnings, 0 info
