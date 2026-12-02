@@ -87,14 +87,20 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261201074220.264375-1-rsangam@mvista.com/">lore</a></dd>
 <dt>Author</dt><dd>Rohini Sangam</dd>
 <dt>Last message</dt><dd>2026-12-01 07:42</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded scarthgap</dd>
 <dt>Base</dt><dd><code>96c2c78e13ff</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261201074220.264375-1-rsangam@mvista.com/">[meta-python][scarthgap][PATCH] python3-pillow: Security fix for CVE-2026-59197.patch</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1: `+int margin = xmargin &gt; ymargin ? xmargin : ymargin;`</div>
+</div>
+</details>
 <p class="muted">patchtest: 12 pass, 0 fail, 3 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 21:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

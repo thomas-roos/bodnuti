@@ -98,31 +98,99 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 02/72] ttf-lklug: Use the upstream tarball date as the version</a></h3>
+<details class="style model"><summary title="Took 3 min 19 s; 10265 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 19 s; 10265 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 03/72] ttf-noto-emoji: upgrade 2.051 -&gt; 2.057</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb:6</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln">3</span>SUMMARY = &quot;Google noto emoji font pack&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/googlefonts/noto-emoji&quot;</span><span class="line"><span class="ln">5</span>LICENSE = &quot;OFL-1.1&quot;</span><span class="line here"><span class="ln">6</span>LIC_FILES_CHKSUM = &quot;file://2D/fonts/LICENSE;md5=55719faa0112708e946b820b24b14097&quot;</span><span class="line"><span class="ln">7</span></span><span class="line"><span class="ln">8</span>SRC_URI = &quot;git://github.com/googlefonts/noto-emoji;branch=main;protocol=https;lfs=0;tag=v2026-09-24-unicode18_0&quot;</span><span class="line"><span class="ln">9</span>SRCREV = &quot;e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The LIC_FILES_CHKSUM path changed from fonts/LICENSE to 2D/fonts/LICENSE because the upstream release reorganised the tree, but the MD5 is identical so the license text itself is unchanged and the commit message explains the move. <span class="muted">Fix:</span> No action needed; the commit message already documents the path move. If maintainers still want a tag, a &#39;License-Update:&#39; line noting &#39;path moved in upstream tree, content unchanged&#39; would satisfy the tool, but it is arguably unnecessary when the checksum is identical.</p>
+<details class="style model"><summary title="Took 6 min 59 s; 16685 tokens read, 158 written; confidence medium; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 59 s; 16685 tokens read, 158 written; confidence medium; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 04/72] ttf-droid: Remove the recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-graphics/ttf-fonts/ttf-droid_git.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> This is a full recipe deletion, so LIC_FILES_CHKSUM is removed along with the rest of the recipe rather than changed to a new value, and a removal does not require a License-Update: line. <span class="muted">Fix:</span> No change needed; treat this as a false positive of the license-update check firing on a deleted file rather than a modified recipe.</p>
+<details class="style model"><summary title="Took 6 min 38 s; 20388 tokens read, 95 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 38 s; 20388 tokens read, 95 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 05/72] ctapi-common: Remove the recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The recipe file is deleted entirely, so its LIC_FILES_CHKSUM is gone with it — there is no surviving recipe whose license tracking needs updating, and a License-Update tag is only required when a license file changes within a still-existing recipe. <span class="muted">Fix:</span> No action needed; the tool check does not apply to file deletions.</p>
+<details class="style model"><summary title="Took 2 min 22 s; 11852 tokens read, 88 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 22 s; 11852 tokens read, 88 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 06/72] proj: Fetch from GitHub releases</a></h3>
+<details class="style model"><summary title="Took 11 min 20 s; 19906 tokens read, 401 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 11 min 20 s; 19906 tokens read, 401 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 07/72] geos: Fetch from GitHub releases</a></h3>
+<details class="style model"><summary title="Took 11 min 25 s; 20464 tokens read, 17 written; confidence medium; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 11 min 25 s; 20464 tokens read, 17 written; confidence medium; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 08/72] bpftool-native: upgrade 7.3.5 -&gt; 7.3.6</a></h3>
+<details class="style model"><summary title="Took 1 min 5 s; 9107 tokens read, 19 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 5 s; 9107 tokens read, 19 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-10-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 09/72] libmikmod: upgrade 3.3.16 -&gt; 3.3.17</a></h3>
+<details class="style model"><summary title="Took 6 min 56 s; 13849 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 56 s; 13849 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-11-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 10/72] pdfio: upgrade 1.6.6 -&gt; 1.6.7</a></h3>
+<details class="style model"><summary title="Took 3 min 25 s; 10752 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 25 s; 10752 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-12-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 11/72] gphoto2: Fix upstream version check</a></h3>
+<details class="style model"><summary title="Took 3 min 44 s; 10207 tokens read, 27 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 44 s; 10207 tokens read, 27 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-13-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 12/72] libmxml: upgrade 4.0.6 -&gt; 4.0.7</a></h3>
+<details class="style model"><summary title="Took 4 min 49 s; 13406 tokens read, 18 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 49 s; 13406 tokens read, 18 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-14-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 13/72] libtorrent: upgrade 0.16.28 -&gt; 0.16.29</a></h3>
+<details class="style model"><summary title="Took 2 min 4 s; 9922 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 4 s; 9922 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-15-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 14/72] rtorrent: upgrade 0.16.28 -&gt; 0.16.29</a></h3>
+<details class="style model"><summary title="Took 4 min 10 s; 10869 tokens read, 342 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 10 s; 10869 tokens read, 342 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-16-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 15/72] libtsm: upgrade 4.8.0 -&gt; 4.8.1</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-17-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 16/72] pstack: upgrade 2.19.1 -&gt; 2.19.2</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-18-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 17/72] rasdaemon: upgrade 1.0.0 -&gt; 1.0.1</a></h3>
@@ -556,7 +624,7 @@
 </div>
 <p class="muted">patchtest: 657 pass, 0 fail, 423 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 21:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

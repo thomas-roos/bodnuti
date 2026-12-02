@@ -1,5 +1,10 @@
 bodnuti: [PATCH] sqlite3: Enable unlock-notify for native builds
-base: 39019629a4ad
+base: 4b4fc6d149e0
+
+[PATCH] sqlite3: Enable unlock-notify for native builds
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 4b4fc6d149e0: Failed to merge in the changes.
 
 patchtest: 10 pass, 0 fail, 5 skip
-0 findings: 0 errors, 0 warnings, 0 info
+1 findings: 1 errors, 0 warnings, 0 info

@@ -1,5 +1,10 @@
 bodnuti: [PATCH 0/2] libpcap ptest log fix and upgrade
-base: 39019629a4ad
+base: 8f3202d7ddb6
+
+not checked
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 20 pass, 0 fail, 10 skip
 0 findings: 0 errors, 0 warnings, 0 info

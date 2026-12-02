@@ -1,5 +1,10 @@
 bodnuti: [PATCH] musl: Fix local time before the first transition of a zone
-base: 39019629a4ad
+base: e29b5005ba85
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info

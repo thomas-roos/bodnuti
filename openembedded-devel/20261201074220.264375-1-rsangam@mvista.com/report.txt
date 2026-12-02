@@ -1,5 +1,10 @@
 bodnuti: [meta-python][scarthgap][PATCH] python3-pillow: Security fix for CVE-2026-59197.patch
 base: 96c2c78e13ff
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch:7
+      1 changed line is not in upstream commit cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1: `+int margin = xmargin > ymargin ? xmargin : ymargin;`
+
 patchtest: 12 pass, 0 fail, 3 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

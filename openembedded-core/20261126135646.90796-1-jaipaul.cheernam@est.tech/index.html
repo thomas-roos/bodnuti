@@ -87,21 +87,38 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261126135646.90796-1-jaipaul.cheernam@est.tech/">lore</a></dd>
 <dt>Author</dt><dd>Jaipaul Cheernam</dd>
 <dt>Last message</dt><dd>2026-11-26 13:56</dd>
-<dt>Result</dt><dd><span class="muted">already applied</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>275c83364421</code></dd>
+<dt>Note</dt><dd>checked against master at 275c83364421, before the first of its patches that had landed</dd>
 <dt>Upstream</dt><dd>applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261126135646.90796-2-jaipaul.cheernam@est.tech/">[PATCH 1/3] meson: keep can_use_env when merging EnvironmentVariables</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=356a432797b97c9536186634522776db99c9244e"><code>356a432797b9</code></a></p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.submission-merged</code> <span class="where">meta/recipes-devtools/meson/meson/0003-utils-keep-can_use_env-when-merging-EnvironmentVaria.patch:16</span></div>
+<div class="message">upstream merged https://github.com/mesonbuild/meson/pull/16383 as commit 05fd822351bd6178893f5200866c12467cb10d5f: its Upstream-Status is Backport of that commit, not Submitted</div>
+</div>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261126135646.90796-3-jaipaul.cheernam@est.tech/">[PATCH 2/3] glib-2.0-initial,glib-2.0: upgrade 2.90.0 -&gt; 2.90.1</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=d3d0a82224afad263897b851a63d7caf3a369d51"><code>d3d0a82224af</code></a></p>
-<p class="muted">Did not apply to the base, which already has it.</p>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261126135646.90796-4-jaipaul.cheernam@est.tech/">[PATCH 3/3] glib-2.0, glib-2.0-initial: Upgrade 2.90.1 -&gt; 2.90.2</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=a702deffe603989b118146ceb7f7510ff83a9f95"><code>a702deffe603</code></a></p>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 36 pass, 0 fail, 9 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 21:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
