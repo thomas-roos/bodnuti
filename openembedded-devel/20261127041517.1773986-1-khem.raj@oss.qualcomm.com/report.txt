@@ -109,7 +109,7 @@ base: dd22c06b84a3
       173 | }
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30
-      Patch '0003-To-fix-errors-as-following.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0008-Do-not-embed-build-directory-in-binaries.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       27 | SRCREV_kleidicv = "b1dbf474b8685b97a64d03e828b359fbdc050d1f"
       28 | 
       29 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
@@ -119,7 +119,7 @@ base: dd22c06b84a3
       33 |            git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/vgg;name=vgg;protocol=https \
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30
-      Patch '0008-Do-not-embed-build-directory-in-binaries.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0003-To-fix-errors-as-following.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       27 | SRCREV_kleidicv = "b1dbf474b8685b97a64d03e828b359fbdc050d1f"
       28 | 
       29 | SRCREV_FORMAT = "opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv"
@@ -151,7 +151,7 @@ base: dd22c06b84a3
       33 | PACKAGECONFIG[openmp] = "-DSUITESPARSE_USE_OPENMP=ON,-DSUITESPARSE_USE_OPENMP=OFF,${SUITESPARSE_OPENMP_DEPS}"
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp77MZzw/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpwuBpLM/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found
 
 [meta-oe][PATCH 4/8] mongodb: upgrade 4.4.30 -> 7.0.48
 

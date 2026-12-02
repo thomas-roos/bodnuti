@@ -89,8 +89,10 @@
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>dd22c06b84a3</code></dd>
 <dt>Note</dt><dd>checked against master at dd22c06b84a3, before the first of its patches that had landed</dd>
+<dt>Upstream</dt><dd>applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-2-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 1/8] opencv: upgrade 4.14.0 -&gt; 5.1.0</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=9bfe72b9ad707db7f733eac5774c2e55ac2bd405"><code>9bfe72b9ad70</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/opencv/opencv_5.1.0.bb:5</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
@@ -109,6 +111,7 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 2/8] opencv4: Add recipe</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=28df10492e0acdf20b21a2d891cc597479ca6f42"><code>28df10492e0a</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_upstream_status_presence_format</code></div>
 <div class="message">Upstream-Status must be placed in the patch header before the scissors line, but was found afterwards.</div>
@@ -155,12 +158,12 @@
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30</span></div>
-<div class="message">Patch &#39;0003-To-fix-errors-as-following.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<div class="message">Patch &#39;0008-Do-not-embed-build-directory-in-binaries.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln">27</span>SRCREV_kleidicv = &quot;b1dbf474b8685b97a64d03e828b359fbdc050d1f&quot;</span><span class="line"><span class="ln">28</span></span><span class="line"><span class="ln">29</span>SRCREV_FORMAT = &quot;opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv&quot;</span><span class="line here"><span class="ln">30</span>SRC_URI = &quot;git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=https;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">31</span>           git://github.com/opencv/opencv_contrib.git;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/contrib;name=contrib;branch=4.x;protocol=https;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">32</span>           git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/boostdesc;name=boostdesc;protocol=https \</span><span class="line"><span class="ln">33</span>           git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/vgg;name=vgg;protocol=https \</span></pre>
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/recipes-support/opencv/opencv4_4.14.0.bb:30</span></div>
-<div class="message">Patch &#39;0008-Do-not-embed-build-directory-in-binaries.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<div class="message">Patch &#39;0003-To-fix-errors-as-following.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln">27</span>SRCREV_kleidicv = &quot;b1dbf474b8685b97a64d03e828b359fbdc050d1f&quot;</span><span class="line"><span class="ln">28</span></span><span class="line"><span class="ln">29</span>SRCREV_FORMAT = &quot;opencv_contrib_boostdesc_vgg_face_wechat-qrcode_fastcv_kleidicv&quot;</span><span class="line here"><span class="ln">30</span>SRC_URI = &quot;git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=https;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">31</span>           git://github.com/opencv/opencv_contrib.git;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/contrib;name=contrib;branch=4.x;protocol=https;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">32</span>           git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_boostdesc_20161012;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/boostdesc;name=boostdesc;protocol=https \</span><span class="line"><span class="ln">33</span>           git://github.com/opencv/opencv_3rdparty.git;branch=contrib_xfeatures2d_vgg_20160317;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/vgg;name=vgg;protocol=https \</span></pre>
 </div>
 <div class="finding sev-info">
@@ -366,6 +369,7 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 3/8] suitesparse: upgrade 5.10.1 -&gt; 7.14.1</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=246f583a545402e403502045710669cd8fa4845c"><code>246f583a5454</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta-oe/recipes-devtools/suitesparse/suitesparse_7.14.1.bb:30</span></div>
 <div class="message">&#39;SUITESPARSE_OPENMP_DEPS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
@@ -373,7 +377,7 @@
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp77MZzw/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found</div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpwuBpLM/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found</div>
 </div>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-warn">
@@ -383,6 +387,7 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 4/8] mongodb: upgrade 4.4.30 -&gt; 7.0.48</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=8b231b20a46b013b8aea90ec799dad9e8143871a"><code>8b231b20a46b</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_7.0.48.bb:63</span></div>
 <div class="message">&#39;MONGO_LINKER&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
@@ -396,12 +401,14 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 5/8] poco: Sync MongoDB architecture exclusions with mongodb</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=b0f7999481bc6573cd9a13797cddba33ea448d6a"><code>b0f7999481bc</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta-oe/recipes-support/poco/poco_1.15.4.bb:31</span></div>
 <div class="message">&#39;PACKAGECONFIG&#39; is set specific to [&#39;arm&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">28</span>PACKAGECONFIG ??= &quot;XML JSON PDF Util Net NetSSL Crypto JWT Data DataPostgreSQL DataSQLite DNSSDAvahi Zip Encodings Prometheus FastLogger&quot;</span><span class="line"><span class="ln">29</span># MongoDB does not build for all architectures yet keep in sync with COMPATIBLE_HOST list in mongodb recipe</span><span class="line"><span class="ln">30</span># and mongodb needs meta-python enabled as well</span><span class="line here"><span class="ln">31</span>PACKAGECONFIG:remove:arm = &quot;MongoDB&quot;</span><span class="line"><span class="ln">32</span>PACKAGECONFIG:remove:i586 = &quot;MongoDB&quot;</span><span class="line"><span class="ln">33</span>PACKAGECONFIG:remove:i686 = &quot;MongoDB&quot;</span><span class="line"><span class="ln">34</span>PACKAGECONFIG:remove:loongarch64 = &quot;MongoDB&quot;</span></pre>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 6/8] influxdb3: Add recipe</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=fcf28fd35e3e4ee775bdb71dfff7bf14459fb666"><code>fcf28fd35e3e</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.inconspaces</code> <span class="where">meta-oe/recipes-dbs/influxdb3/influxdb3-crates.inc:4</span></div>
 <div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
@@ -495,7 +502,9 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 7/8] minifi-cpp: upgrade 0.99.2 -&gt; 1.1.0</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=bf8ec7f07427604927af61e209e49f188f2ae956"><code>bf8ec7f07427</code></a></p>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 8/8] sysdig: upgrade 0.39.0 -&gt; 0.41.4</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=0c1b88ec2dac426681b8287eb49b6e9576424881"><code>0c1b88ec2dac</code></a></p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-oe/recipes-extended/sysdig/sysdig_0.41.4.bb:57</span></div>
@@ -505,7 +514,7 @@
 </details>
 <p class="muted">patchtest: 83 pass, 1 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 23:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 00:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

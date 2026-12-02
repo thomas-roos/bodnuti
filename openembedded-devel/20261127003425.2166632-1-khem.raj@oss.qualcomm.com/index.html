@@ -85,7 +85,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 00:35</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>123feeaa1da5</code></dd>
 <dt>Note</dt><dd>checked against master at 123feeaa1da5, before the first of its patches that had landed</dd>
@@ -142,13 +142,6 @@
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-51-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 50/69] exiv2: Fix upstream version check</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-52-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 51/69] hdf5: Fix upstream version check</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-53-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 52/69] libgpiod: Restrict upstream check to the 1.x series</a></h3>
-<details class="style"><summary>Show 1 style finding</summary>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb:16</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-PVEDFs/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc,/tmp/bodnuti-PVEDFs/tree/meta-oe/recipes-support/libgpiod/libgpiod_1.6.5.bb</div>
-<pre class="excerpt"><span class="line"><span class="ln">13</span># The 2.x series is packaged in libgpiod_2.x.bb</span><span class="line"><span class="ln">14</span>UPSTREAM_CHECK_REGEX = &quot;libgpiod-(?P&lt;pver&gt;1(\.\d+)+)\.tar&quot;</span><span class="line"><span class="ln">15</span></span><span class="line here"><span class="ln">16</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;BPN&#125;-1.x:&quot;</span><span class="line"><span class="ln">17</span></span><span class="line"><span class="ln">18</span>inherit autotools python3native</span><span class="line"><span class="ln">19</span>inherit_defer $&#123;@bb.utils.contains(&#39;PACKAGECONFIG&#39;, &#39;python3&#39;, &#39;python3targetconfig&#39;, &#39;&#39;, d)&#125;</span></pre>
-</div>
-</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-54-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 53/69] libutempter: Fix upstream version check</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-55-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 54/69] portaudio-v19: Fix upstream version check</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-56-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 55/69] pty-forward-native: Fix upstream version check</a></h3>
@@ -168,7 +161,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261127003425.2166632-70-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 69/69] sdbus-c++: Add upstream version check</a></h3>
 <p class="muted">patchtest: 621 pass, 0 fail, 414 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-01 23:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 00:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

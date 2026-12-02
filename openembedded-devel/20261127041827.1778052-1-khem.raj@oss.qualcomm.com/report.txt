@@ -4,7 +4,7 @@ base: ceb3fd7abf20
 [meta-networking][PATCH 05/15] cannelloni: upgrade 2.0.0 -> 2.1.3
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta-networking/recipes-connectivity/cannelloni/cannelloni_2.0.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpDcWKll/after/meta-networking/recipes-connectivity/cannelloni/cannelloni_2.0.0.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpmGJpMf/after/meta-networking/recipes-connectivity/cannelloni/cannelloni_2.0.0.bb not found
 
 style
 
