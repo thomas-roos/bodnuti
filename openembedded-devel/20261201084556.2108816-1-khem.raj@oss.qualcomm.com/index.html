@@ -85,14 +85,35 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261201084556.2108816-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-12-01 20:19</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="warn">1 finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261201084556.2108816-1-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH] pcp: Fix parallel build race in vendored libvalkey</a></h3>
-<p class="muted">patchtest: 12 pass, 0 fail, 3 skip</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.submission-merged</code> <span class="where">meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch:21</span></div>
+<div class="message">upstream merged https://github.com/performancecopilot/pcp/pull/2816 as commit 72606e316ad8cf2545139616336c399c40637966: its Upstream-Status is Backport of that commit, not Submitted</div>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> The patch sets Upstream-Status to &#39;Submitted&#39; with the PR URL, but the pull request was already merged upstream as commit 72606e316ad8cf2545139616336c399c40637966, so the correct status is &#39;Backport of &lt;commit&gt;.&#39;. <span class="muted">Fix:</span> Change Upstream-Status to &#39;Backport of 72606e316ad8cf2545139616336c399c40637966&#39; instead of &#39;Submitted [https://github.com/performancecopilot/pcp/pull/2816]&#39;.</p>
+<details class="style model"><summary title="Took 1 min 55 s; 5502 tokens read, 212 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 55 s; 5502 tokens read, 212 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261201201918.148752-1-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH] pcp: Mark the libvalkey parallel build patch as submitted</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.submission-merged</code> <span class="where">meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch:21</span></div>
+<div class="message">upstream merged https://github.com/performancecopilot/pcp/pull/2816 as commit 72606e316ad8cf2545139616336c399c40637966: its Upstream-Status is Backport of that commit, not Submitted</div>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> The patch sets Upstream-Status to &#39;Submitted&#39; with the PR URL, but the pull request was already merged upstream as commit 72606e316ad8cf2545139616336c399c40637966, so the correct status is &#39;Backport of &lt;commit&gt;.&#39;. <span class="muted">Fix:</span> Change Upstream-Status to &#39;Backport of 72606e316ad8cf2545139616336c399c40637966&#39; instead of &#39;Submitted [https://github.com/performancecopilot/pcp/pull/2816]&#39;.</p>
+<details class="style model"><summary title="Took 1 min 55 s; 5502 tokens read, 212 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 55 s; 5502 tokens read, 212 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
+<p class="muted">patchtest: 18 pass, 0 fail, 12 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 02:55 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 03:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

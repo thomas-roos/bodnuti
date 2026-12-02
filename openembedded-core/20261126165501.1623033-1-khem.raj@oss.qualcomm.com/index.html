@@ -95,9 +95,15 @@
 <div class="message">&#39;RDEPENDS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">29</span>    pkgconfig \</span><span class="line"><span class="ln">30</span>    &quot;</span><span class="line"><span class="ln">31</span></span><span class="line here"><span class="ln">32</span>RDEPENDS:packagegroup-core-buildessential:append:toolchain-clang = &quot; clang&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> This is a false positive: `toolchain-clang` is a valid OE-Core override generated from the `TOOLCHAIN` variable (OVERRIDES .= &quot;:toolchain-$&#123;TOOLCHAIN&#125;&quot;), so the `:append:toolchain-clang` suffix is correct and will activate when TOOLCHAIN=&quot;clang&quot;. <span class="muted">Fix:</span> No code change needed; if oelint still flags it, a `# oelint allow:vars.specific` comment can suppress the warning, or the oelint configuration can add `toolchain-clang` to its known-override list.</p>
+<details class="style model"><summary title="Took 3 min 16 s; 9436 tokens read, 142 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 16 s; 9436 tokens read, 142 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 02:55 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 03:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
