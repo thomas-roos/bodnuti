@@ -333,10 +333,10 @@ base: 39019629a4ad
 [PATCH 6/6] pulseaudio: remove the recipe
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmplXpE6X/after/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpKitCpT/after/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb not found
 
   ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmplXpE6X/after/meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb not found
+      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpKitCpT/after/meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb not found
 
 style
 
@@ -698,7 +698,7 @@ style
       133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
-      PACKAGECONFIG[ncurses] has no disable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[ncurses] has no enable option, so the build system may detect the feature by itself
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
       130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
@@ -708,7 +708,7 @@ style
       134 | PACKAGECONFIG[pipewire-jack] = "-Dpipewire-jack=enabled -Dlibjack-path=${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=disabled,jack,,${MLPREFIX}pipewire-jack,jack"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:131
-      PACKAGECONFIG[ncurses] has no enable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[ncurses] has no disable option, so the build system may detect the feature by itself
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
       130 | PACKAGECONFIG[media-session] = ",,,pipewire-media-session,,wireplumber"
@@ -1080,7 +1080,7 @@ style
       183 | "
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
-      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-RnZXKL/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpRYKRNW/conf/distro/bodnuti-stub8.conf
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-ZFFX7R/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp323bB2/conf/distro/bodnuti-stub8.conf
       38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
       39 | # Set of common licenses used for license.bbclass
       40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"
