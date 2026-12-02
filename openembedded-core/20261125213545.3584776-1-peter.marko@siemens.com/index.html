@@ -87,19 +87,14 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125213545.3584776-1-peter.marko@siemens.com/">lore</a></dd>
 <dt>Author</dt><dd>Peter Marko</dd>
 <dt>Last message</dt><dd>2026-11-25 21:36</dd>
-<dt>Result</dt><dd><span class="warn">1 finding</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125213545.3584776-1-peter.marko@siemens.com/">[wrynose][PATCH] inetutils: patch CVE-2026-95510</a></h3>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell</code> <span class="where">meta/recipes-connectivity/inetutils/inetutils_2.7.bb:133</span></div>
-<div class="message">&#39;ALTERNATIVE_PRIORITY_&#39; is unknown, maybe you meant &#39;ALTERNATIVE_PRIORITY&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">130</span>ALTERNATIVE_LINK_NAME[uucpd]  = &quot;$&#123;sbindir&#125;/in.uucpd&quot;</span><span class="line"><span class="ln">131</span>ALTERNATIVE_LINK_NAME[dnsdomainname]  = &quot;$&#123;base_bindir&#125;/dnsdomainname&quot;</span><span class="line"><span class="ln">132</span></span><span class="line here"><span class="ln">133</span>ALTERNATIVE_PRIORITY_$&#123;PN&#125;-logger = &quot;60&quot;</span><span class="line"><span class="ln">134</span>ALTERNATIVE:$&#123;PN&#125;-logger = &quot;logger&quot;</span><span class="line"><span class="ln">135</span>ALTERNATIVE:$&#123;PN&#125;-syslogd = &quot;syslogd&quot;</span><span class="line"><span class="ln">136</span>ALTERNATIVE_LINK_NAME[syslogd]  = &quot;$&#123;base_sbindir&#125;/syslogd&quot;</span></pre>
-</div>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 19:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 21:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

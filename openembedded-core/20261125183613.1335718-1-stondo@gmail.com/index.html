@@ -103,6 +103,7 @@
 <div class="message">&#39;SPDX_DEPENDENCY_SCOPE_FUNCS&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">51</span>	fi</span><span class="line"><span class="ln">52</span>&#125;</span><span class="line"><span class="ln">53</span>addtask cargo_metadata after do_configure before do_compile do_create_spdx</span><span class="line here"><span class="ln">54</span>SPDX_DEPENDENCY_SCOPE_FUNCS += &quot;oe.rust.cargo_dependency_scopes&quot;</span><span class="line"><span class="ln">55</span></span><span class="line"><span class="ln">56</span>cargo_do_install () &#123;</span><span class="line"><span class="ln">57</span>	local have_installed=false</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> oelint flags SPDX_DEPENDENCY_SCOPE_FUNCS as unknown in cargo.bbclass because the variable is defined in create-spdx-3.0.bbclass (another class); cross-class variable references are normal in OE and oelint simply lacks the inter-file dataflow. <span class="muted">Fix:</span> No code change needed; suppress or whitelist the variable in oelint config, or add a comment.</p>
 <details class="style"><summary>Show 2 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.tabs.notabs</code> <span class="where">meta/classes-recipe/cargo.bbclass:56</span></div>
@@ -115,23 +116,45 @@
 <pre class="excerpt"><span class="line"><span class="ln">33</span># feature uses it on the target.</span><span class="line"><span class="ln">34</span>CARGO_METADATA_FILE = &quot;$&#123;WORKDIR&#125;/cargo-metadata.json&quot;</span><span class="line"><span class="ln">35</span></span><span class="line here"><span class="ln">36</span>do_cargo_metadata () &#123;</span><span class="line"><span class="ln">37</span>	rm -f &quot;$&#123;CARGO_METADATA_FILE&#125;&quot;</span><span class="line"><span class="ln">38</span>	# Some recipes inherit cargo without being a cargo project</span><span class="line"><span class="ln">39</span>	if [ ! -f &quot;$&#123;CARGO_MANIFEST_PATH&#125;&quot; ]; then</span></pre>
 </div>
 </details>
+<details class="style model" open><summary title="Took 29 min 23 s; 176099 tokens read, 7876 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/cargo.bbclass): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 29 min 23 s; 176099 tokens read, 7876 written; confidence medium; layer 4: not escalated (touches meta/classes-recipe/cargo.bbclass): no [review.escalate]; prompt v6</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oe/spdx30_tasks.py:501</span></div>
+<div class="message">spdx30_tasks.py: add_dependency_scopes calls bb.utils.better_eval with the expression &quot;oe.rust.cargo_dependency_scopes(d, identities)&quot; but only passes &#123;&quot;d&quot;: d, &quot;identities&quot;: identities&#125; as localdata. The globaldata defaults to &#123;&#125;, so Python&#39;s eval cannot resolve the name &quot;oe&quot; (it is not in locals, not in the empty globals dict, not in builtins). This will raise NameError at runtime for any recipe with a non-empty SPDX_DEPENDENCY_SCOPE_FUNCS, i.e. every cargo recipe at do_create_spdx. The fix is to pass the module&#39;s globals (or at least &#123;&quot;oe&quot;: oe&#125;) as the third argument to better_eval, e.g.: bb.utils.better_eval(func + &quot;(d, identities)&quot;, &#123;&quot;d&quot;: d, &quot;identities&quot;: identities&#125;, globals()).</div>
+<pre class="excerpt"><span class="line">            bb.utils.better_eval(func + &quot;(d, identities)&quot;, &#123;&quot;d&quot;: d, &quot;identities&quot;: identities&#125;)</span></pre>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-4-stondo@gmail.com/">[PATCH v4 3/4] spdx30: Add the PURLs of the source downloads to the output packages</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1844</span></div>
 <div class="message">Undefined name `bb`</div>
 <pre class="excerpt"><span class="line"><span class="ln">1841</span>        )</span><span class="line"><span class="ln">1842</span>        root = objset.find_root(oe.spdx30.software_Package)</span><span class="line"><span class="ln">1843</span>        if root is None:</span><span class="line here"><span class="ln">1844</span>            bb.fatal(&quot;Unable to find %s rootfs artifact&quot; % sdk_type)</span><span class="line"><span class="ln">1845</span>        rootfs_objsets.append(objset)</span><span class="line"><span class="ln">1846</span>        rootfs.append(root)</span><span class="line"><span class="ln">1847</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing: `bb` is referenced but the import may be missing at the top of the module (lines 1-421 not shown). <span class="muted">Fix:</span> Ensure `import bb` is present at the top of the module or that `bb` is injected by the caller.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1902</span></div>
 <div class="message">Undefined name `bb`</div>
 <pre class="excerpt"><span class="line"><span class="ln">1899</span>            files,</span><span class="line"><span class="ln">1900</span>        )</span><span class="line"><span class="ln">1901</span>    else:</span><span class="line here"><span class="ln">1902</span>        bb.warn(f&quot;No SDK output files found in &#123;sdk_deploydir&#125;&quot;)</span><span class="line"><span class="ln">1903</span></span><span class="line"><span class="ln">1904</span>    objset, sbom = oe.sbom30.create_sbom(</span><span class="line"><span class="ln">1905</span>        d, toolchain_outputname, sorted(list(files)), rootfs_objsets</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing: same undefined `bb` name in another function further down the file. <span class="muted">Fix:</span> Same as finding 0 – add the missing `import bb` or confirm it is provided by the import mechanism.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">meta/lib/oe/spdx30_tasks.py:1970</span></div>
 <div class="message">Undefined name `bb`</div>
 <pre class="excerpt"><span class="line"><span class="ln">1967</span>        if (</span><span class="line"><span class="ln">1968</span>            d.getVar(&quot;SPDX_DEPLOY_ALLOW_EMPTY:task-&quot; + d.getVar(&quot;BB_CURRENTTASK&quot;)) or &quot;&quot;</span><span class="line"><span class="ln">1969</span>        ) != &quot;1&quot;:</span><span class="line here"><span class="ln">1970</span>            bb.fatal(f&quot;No deployed artifacts found in &#123;artifactsdir&#125;&quot;)</span><span class="line"><span class="ln">1971</span>            return</span><span class="line"><span class="ln">1972</span></span><span class="line"><span class="ln">1973</span>    create_deploy_package(</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing: same undefined `bb` name in yet another function. <span class="muted">Fix:</span> Same as finding 0.</p>
+<details class="style model"><summary title="Took 4 min 8 s; 13933 tokens read, 160 written; confidence high; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 8 s; 13933 tokens read, 160 written; confidence high; layer 4: not escalated (touches meta/lib/oe/spdx30_tasks.py): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125183613.1335718-5-stondo@gmail.com/">[PATCH v4 4/4] oeqa/selftest: spdx: Test crate identity, scope and output PURLs</a></h3>
+<details class="style model"><summary title="Took 21 min 47 s; 173946 tokens read, 3781 written; confidence medium; 1 refuted by the check pass; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 21 min 47 s; 173946 tokens read, 3781 written; confidence medium; 1 refuted by the check pass; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
@@ -139,7 +162,7 @@
 </div>
 <p class="muted">patchtest: 40 pass, 0 fail, 20 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 19:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 21:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

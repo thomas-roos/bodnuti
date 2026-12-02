@@ -1,5 +1,13 @@
 bodnuti: [PATCH 1/2] zip: patch CVE-2018-13410
-base: 39019629a4ad
+base: be8a31ed37bc
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 26 pass, 0 fail, 4 skip
 0 findings: 0 errors, 0 warnings, 0 info

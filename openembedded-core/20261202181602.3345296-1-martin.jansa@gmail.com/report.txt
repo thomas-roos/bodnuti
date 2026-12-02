@@ -1,0 +1,10 @@
+bodnuti: [scarthgap][PATCH 1/2] yocto-uninative: Update to 5.2 for glibc 2.44
+base: d521a7d8364f
+
+[scarthgap][PATCH 2/2] oeqa/selftest/sstatetests: Work around the removal of i686 uninative
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to d521a7d8364f: Failed to merge in the changes.
+
+patchtest: 20 pass, 0 fail, 10 skip
+1 findings: 1 errors, 0 warnings, 0 info
