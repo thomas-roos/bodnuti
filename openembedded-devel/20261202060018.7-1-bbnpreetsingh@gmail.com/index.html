@@ -144,19 +144,22 @@
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:36</span></div>
 <div class="message">pgbouncer: install -g pgbouncer fails during do_install because the pgbouncer group does not exist on the build system. The useradd class creates users in the target image via postinst scripts, not in the build environment, so the group lookup fails and the task aborts.</div>
+<pre class="excerpt"><span class="line">    install -m 0640 -g pgbouncer $&#123;S&#125;/etc/pgbouncer.ini $&#123;D&#125;$&#123;sysconfdir&#125;/pgbouncer/</span><span class="line">    install -m 0640 -g pgbouncer /dev/null $&#123;D&#125;$&#123;sysconfdir&#125;/pgbouncer/userlist.txt</span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:30</span></div>
 <div class="message">pgbouncer: bb.utils.filter(var, word, d) REMOVES &#39;word&#39; from var&#39;s value and returns the remainder. The author intends to conditionally add &#39;pam&#39; and &#39;systemd&#39; to PACKAGECONFIG when they appear in DISTRO_FEATURES, but this call instead returns DISTRO_FEATURES minus those words (e.g. &#39;x11 wayland opengl&#39;), so pam/systemd are never enabled and unrelated DISTRO_FEATURES words leak into PACKAGECONFIG. Use bb.utils.contains() per feature or the :distro-feature-X override.</div>
+<pre class="excerpt"><span class="line">PACKAGECONFIG ??= &quot;openssl cares $&#123;@bb.utils.filter(&#39;DISTRO_FEATURES&#39;, &#39;pam systemd&#39;, d)&#125;&quot;</span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb</span></div>
 <div class="message">pgbouncer: The recipe fails to parse (BBHandledException). The root cause is not identifiable from the metadata alone, but this renders the recipe unusable for any user of the layer until fixed.</div>
+<pre class="excerpt"><span class="line">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb</span><span class="line">  does not parse after the patch: BBHandledException</span></pre>
 </div>
 </details>
 <p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

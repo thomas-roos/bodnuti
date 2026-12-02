@@ -60,5 +60,40 @@ style
       5 | SECTION = "libs"
       6 | LICENSE = "Zlib"
 
+not checked
+
+  bodnuti
+      BitBake values for patch 29: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 30: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 31: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 32: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 33: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 34: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 35: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 36: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 37: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 38: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 39: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 104 pass, 1 fail, 60 skip
 3 findings: 1 errors, 2 warnings, 0 info (4 style, not counted)

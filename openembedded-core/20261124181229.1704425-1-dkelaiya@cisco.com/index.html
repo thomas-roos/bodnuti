@@ -87,16 +87,50 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124181229.1704425-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 18:12</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 7 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core blacksail</dd>
 <dt>Base</dt><dd><code>5b458838c126</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124181229.1704425-1-dkelaiya@cisco.com/">[OE-core][blacksail][PATCH 1/3] expat: fix CVE-2026-113351</a></h3>
+<details class="style notes" open><summary>3 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-113351_p1.patch:7</span></div>
+<div class="message">3 changed lines are not in upstream commit 16b6b2d583f8de3fe204f5ce3c2a6b9f1e2b4cd7: `+const XmlBigCount bytesAllocated = rootParser-&gt;m_alloc_tracker.bytesAllocated;`, `-if ((XmlBigCount)-1 - rootParser-&gt;m_alloc_tracker.bytesAllocated &lt; increase) &#123;`, `+if ((XmlBigCount)-1 - bytesAllocated &lt; increase) &#123;`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-113351_p2.patch:9</span></div>
+<div class="message">3 changed lines are not in upstream commit a6cf8a6944b6c6d81e74c4cd95faa29132e67aa3: `+XmlBigCount bytesAllocatedWhenLastReset;`, `-const XmlBigCount bytesAllocated = rootParser-&gt;m_alloc_tracker.bytesAllocated;`, `+const XmlBigCount bytesAllocated`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-113351_p5.patch:8</span></div>
+<div class="message">4 changed lines are not in upstream commit f74501d61e09341a8a2899c65a03a5bbb1fa4535: `+assert_true(`, `+XML_SetBillionLaughsAttackProtectionMaximumAmplification(parser, 1.0f)`, `+== XML_TRUE);`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124181229.1704425-2-dkelaiya@cisco.com/">[OE-core][blacksail][PATCH 2/3] expat: fix CVE-2026-115506</a></h3>
+<details class="style notes" open><summary>3 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-115506-dependent_p1.patch:10</span></div>
+<div class="message">55 changed lines are not in upstream commit ed8c49ea053085637517347b8675f92bda229b6f: `+Copyright (c) 2022-2026 Sebastian Pipping &lt;sebastian@pipping.org&gt;`, `+#endif`, `+xcslen(const XML_Char *s) &#123;`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-115506_p1.patch:12</span></div>
+<div class="message">8 changed lines are not in upstream commit c30145b28632b31f805d57f9838ba36b8db99367: `+*expandedSize (in/out, expanded-character accumulator):`, `+if (entity-&gt;expandedSize &gt; (XmlBigCount)(-1) / sizeof(XML_Char)) &#123;`, `+accountingOnAbort(rootParser, (XmlBigCount)(-1), __LINE__);`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-115506_p3.patch:10</span></div>
+<div class="message">116 changed lines are not in upstream commit 512af15da9dfdf7675a11af595f773c139daa7cc: `+int textLen; /* length in XML_Chars */`, `+int processed; /* # of processed bytes - when suspended */`, `+/* Projected indirect-accounting cost in XML_Chars: 1 per text character,`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124181229.1704425-3-dkelaiya@cisco.com/">[OE-core][blacksail][PATCH 3/3] expat: fix CVE-2026-124317</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/expat/expat/CVE-2026-124317_p2.patch:7</span></div>
+<div class="message">2 changed lines are not in upstream commit 05075975dc246f5f6c0757d532f22f518850e7af: `+assert_true(xcstrcmp(name, expectedEncodingName) == 0);`, `+char *const buffer = XML_GetBuffer(parser, (int)docLen);`</div>
+</div>
+</details>
 <p class="muted">patchtest: 39 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

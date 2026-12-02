@@ -99,11 +99,12 @@
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/recipes-devtools/elfutils/elfutils_0.197.bb:68</span></div>
 <div class="message">Two separate `PTEST_XFAILS:append:libc-musl` assignments are made. In BitBake, `:append` with a given override set is a single variable slot; a second `=` assignment to it overwrites (or, in current BitBake, raises a BBHandledException for). The bitbake parse check confirms the file does not parse after the patch. The two musl-specific appends must be combined into a single assignment.</div>
+<pre class="excerpt"><span class="line">PTEST_XFAILS:append:libc-musl = &quot; run-large-elf-file.sh run-backtrace-native.sh run-backtrace-native-core.sh run-stack-d-test.sh run-stack-i-test.sh run-stack-demangled-test.sh run-compress-test.sh&quot;</span><span class="line">PTEST_XFAILS:append:libc-musl = &quot;$&#123;@bb.utils.contains(&#39;DISTRO_FEATURES&#39;, &#39;ld-is-lld&#39;, &#39; run-deleted.sh&#39;, &#39;&#39;, d)&#125;&quot;</span></pre>
 </div>
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

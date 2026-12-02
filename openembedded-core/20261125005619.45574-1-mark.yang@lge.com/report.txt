@@ -1,5 +1,5 @@
 bodnuti: [PATCH] kernel-module-split: fix re-signing of modules built in a subdirectory
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info

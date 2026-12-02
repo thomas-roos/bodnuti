@@ -1,5 +1,13 @@
 bodnuti: [OE-core][wrynose][PATCH 1/6] git: fix CVE-2026-105437
 base: 16a03ed6c2db
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-devtools/git/git/CVE-2026-105437_p2.patch:32
+      4 changed lines are not in upstream commit b1313872cefef5704a0acff14b7c0869a9d5dc7c: `+#define st_add5(a,b,c,d,e) st_add(st_add4((a),(b),(c),(d)),(e))`, `-for (i = 0; i < count; size += (int)recs[i++].size)`, `+for (i = 0; i < count; size = st_add(size, recs[i++].size))`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-devtools/git/git/CVE-2026-114469_p1.patch:27
+      59 changed lines are not in upstream commit 55c54fd375849d303ab71307fc8f79254877cc89: `+TEST_BUILTINS_OBJS += test-base85.o`, `+/*`, `+* Split the provided data into chunks of at most 52 bytes. Each chunk`
+
 patchtest: 78 pass, 0 fail, 12 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

@@ -1,0 +1,5 @@
+bodnuti: [OE-core][PATCH 1/2] gnutls: improve disallowed test matching
+base: 4b4fc6d149e0
+
+patchtest: 21 pass, 0 fail, 9 skip
+0 findings: 0 errors, 0 warnings, 0 info

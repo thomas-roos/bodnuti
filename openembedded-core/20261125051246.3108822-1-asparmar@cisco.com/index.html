@@ -87,19 +87,31 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-1-asparmar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-25 05:12</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-1-asparmar@cisco.com/">[OE-core][wrynose][PATCH 1/6] git: fix CVE-2026-105437</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-devtools/git/git/CVE-2026-105437_p2.patch:32</span></div>
+<div class="message">4 changed lines are not in upstream commit b1313872cefef5704a0acff14b7c0869a9d5dc7c: `+#define st_add5(a,b,c,d,e) st_add(st_add4((a),(b),(c),(d)),(e))`, `-for (i = 0; i &lt; count; size += (int)recs[i++].size)`, `+for (i = 0; i &lt; count; size = st_add(size, recs[i++].size))`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-2-asparmar@cisco.com/">[OE-core][wrynose][PATCH 2/6] git: fix CVE-2026-113408</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-3-asparmar@cisco.com/">[OE-core][wrynose][PATCH 3/6] git: fix CVE-2026-114466</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-4-asparmar@cisco.com/">[OE-core][wrynose][PATCH 4/6] git: fix CVE-2026-111760</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-5-asparmar@cisco.com/">[OE-core][wrynose][PATCH 5/6] git: fix CVE-2026-114467</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125051246.3108822-6-asparmar@cisco.com/">[OE-core][wrynose][PATCH 6/6] git: fix CVE-2026-114469</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-devtools/git/git/CVE-2026-114469_p1.patch:27</span></div>
+<div class="message">59 changed lines are not in upstream commit 55c54fd375849d303ab71307fc8f79254877cc89: `+TEST_BUILTINS_OBJS += test-base85.o`, `+/*`, `+* Split the provided data into chunks of at most 52 bytes. Each chunk`</div>
+</div>
+</details>
 <p class="muted">patchtest: 78 pass, 0 fail, 12 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -111,6 +111,7 @@
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/recipes-devtools/python/python3/get_module_deps3.py:57</span></div>
 <div class="message">Setting `sys.stdout = None` will cause an unhandled `AttributeError` (not `ImportError`) when any imported module calls `print()` or `sys.stdout.write()`. The `except ImportError` handler will not catch it, so the script crashes instead of silently discarding the output. The commit message identifies modules like `this.py` that print to stdout as the very case this patch is meant to handle, yet the fix turns that case into a build failure. Redirect to a discard stream (e.g. `io.StringIO()` or `open(os.devnull, &#39;w&#39;)`) instead of `None`.</div>
+<pre class="excerpt"><span class="line">    real_stdout = sys.stdout</span><span class="line">    sys.stdout = None</span></pre>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-4-ross.burton@arm.com/">[PATCH 04/18] python3: merge -stringold to -core</a></h3>
@@ -130,7 +131,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261125163927.1835785-18-ross.burton@arm.com/">[PATCH 18/18] python3-pygobject: ptests need pydoc</a></h3>
 <p class="muted">patchtest: 180 pass, 0 fail, 90 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

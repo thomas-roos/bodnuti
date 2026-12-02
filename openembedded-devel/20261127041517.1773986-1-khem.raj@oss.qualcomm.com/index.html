@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 04:15</dd>
-<dt>Result</dt><dd><span class="error">29 findings, 9 errors</span> <span class="muted">· 50 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 51 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>dd22c06b84a3</code></dd>
 <dt>Note</dt><dd>checked against master at dd22c06b84a3, before the first of its patches that had landed</dd>
@@ -377,10 +377,6 @@
 <div class="message">&#39;SUITESPARSE_OPENMP_DEPS&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">27</span>&quot;</span><span class="line"><span class="ln">28</span></span><span class="line"><span class="ln">29</span>SUITESPARSE_OPENMP_DEPS = &quot;&quot;</span><span class="line here"><span class="ln">30</span>SUITESPARSE_OPENMP_DEPS:toolchain-clang = &quot;openmp&quot;</span><span class="line"><span class="ln">31</span></span><span class="line"><span class="ln">32</span>PACKAGECONFIG ??= &quot;openmp&quot;</span><span class="line"><span class="ln">33</span>PACKAGECONFIG[openmp] = &quot;-DSUITESPARSE_USE_OPENMP=ON,-DSUITESPARSE_USE_OPENMP=OFF,$&#123;SUITESPARSE_OPENMP_DEPS&#125;&quot;</span></pre>
 </div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpwuBpLM/after/meta-oe/recipes-devtools/suitesparse/suitesparse_5.10.1.bb not found</div>
-</div>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.PACKAGECONFIG</code> <span class="where">meta-oe/recipes-devtools/suitesparse/suitesparse_7.14.1.bb:32</span></div>
@@ -395,6 +391,12 @@
 <div class="message">&#39;MONGO_LINKER&#39; is set specific to [&#39;toolchain-clang&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
 <pre class="excerpt"><span class="line"><span class="ln">60</span>MONGO_ARCH:powerpc64le = &quot;ppc64le&quot;</span><span class="line"><span class="ln">61</span></span><span class="line"><span class="ln">62</span>MONGO_LINKER ?= &quot;bfd&quot;</span><span class="line here"><span class="ln">63</span>MONGO_LINKER:toolchain-clang = &quot;$&#123;@bb.utils.contains(&#39;DISTRO_FEATURES&#39;, &#39;ld-is-lld&#39;, &#39;lld&#39;, &#39;bfd&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">64</span></span><span class="line"><span class="ln">65</span>MONGO_SCONS = &quot;$&#123;PYTHON&#125; $&#123;S&#125;/src/third_party/scons-4.9.1/scons.py&quot;</span><span class="line"><span class="ln">66</span></span></pre>
 </div>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb/0003-boost-Fix-build-with-clang-23.patch:21</span></div>
+<div class="message">19 changed lines are not in upstream commit 50a1eae942effb0a9b90724323ef8f2a67e7984a: `+#include &lt;boost/type_traits/integral_constant.hpp&gt;`, `-struct thread_access_mode_of&lt; no_lock&lt; MutexT &gt; &gt; : mpl::integral_c&lt; lock_access_mode, unlocked_access &gt;`, `+struct thread_access_mode_of&lt; no_lock&lt; MutexT &gt; &gt; : boost::integral_constant&lt; lock_access_mode, unlocked_access &gt;`</div>
+</div>
+</details>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.packageconfig-auto</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_7.0.48.bb:57</span></div>
@@ -514,9 +516,42 @@
 <pre class="excerpt"><span class="line"><span class="ln">54</span>                -DBUILD_SYSDIG_MODERN_BPF=OFF \</span><span class="line"><span class="ln">55</span>                -DCREATE_TEST_TARGETS=OFF \</span><span class="line"><span class="ln">56</span>                -DCURSES_INCLUDE_DIR=$&#123;STAGING_INCDIR&#125; \</span><span class="line here"><span class="ln">57</span>                -DCURSES_LIBRARIES=$&#123;STAGING_LIBDIR&#125;/libncurses.so\;$&#123;STAGING_LIBDIR&#125;/libform.so \</span><span class="line"><span class="ln">58</span>&quot;</span><span class="line"><span class="ln">59</span></span><span class="line"><span class="ln">60</span># sysdig&#39;s chisel code does #include &quot;lua.h&quot;, but the only lua.h it must ever</span></pre>
 </div>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 4: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 83 pass, 1 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 16:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
