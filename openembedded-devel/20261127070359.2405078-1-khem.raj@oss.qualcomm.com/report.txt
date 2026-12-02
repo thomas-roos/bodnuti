@@ -4,7 +4,7 @@ base: 3b0c4043d8f2
 style
 
   ERROR   oelint oelint.var.override  meta-xfce/recipes-xfce/libxfce4util/libxfce4util_4.21.1.bb:2
-      Variable 'HOMEPAGE' is set by 'libxfce4util_4.21.1.bb,xfce.bbclass'
+      Variable 'HOMEPAGE' is set by 'xfce.bbclass,libxfce4util_4.21.1.bb'
       1 | SUMMARY = "Basic utility library for Xfce4"
     > 2 | HOMEPAGE = "https://docs.xfce.org/xfce/libxfce4util/start"
       3 | SECTION = "x11/libs"

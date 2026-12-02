@@ -169,9 +169,19 @@
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-14-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 13/22] python3-eth-keyfile: Upgrade 0.8.0 -&gt; 0.10.0</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpIH6GZ0/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found</div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpn1w3ey/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found</div>
 </div>
+<details class="style model"><summary title="Took 6 min 26 s; 16019 tokens read, 27 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 26 s; 16019 tokens read, 27 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-15-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 14/22] python3-behave: Update to latest tip on main</a></h3>
+<details class="style model"><summary title="Took 11 min 58 s; 8799 tokens read, 217 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 11 min 58 s; 8799 tokens read, 217 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-16-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 15/22] python3-pyruvate: Upgrade 1.2.1 -&gt; 1.6.1</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb:0</span></div>
@@ -184,14 +194,30 @@
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpHe2WJZ/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found</div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp2CK996/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found</div>
 </div>
+<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Prompt v5</p>
+<p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-17-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The LIC_FILES_CHKSUM is not &#39;changed&#39; here; the entire recipe file is being deleted because the project was renamed upstream to python3-portion, so the checksum disappears with the file rather than being modified. <span class="muted">Fix:</span> No fix needed; this is a false positive triggered by the file deletion, not a license content change.</p>
+<details class="style model"><summary title="Took 5 min 48 s; 21127 tokens read, 120 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 48 s; 21127 tokens read, 120 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-18-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 17/22] python3-kivy: Fix build with Cython 3.3</a></h3>
+<details class="style model"><summary title="Took 10 min 32 s; 13654 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 10 min 32 s; 13654 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-19-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 18/22] python3-feedgen: Add recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-feedgen_1.0.0.bb:6</span></div>
@@ -205,7 +231,7 @@
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp5iAHRH/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found</div>
+<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpV2Doc9/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found</div>
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-21-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 20/22] python3-cramjam: Add recipe</a></h3>
 <div class="finding sev-error">
@@ -217,7 +243,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-23-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 22/22] packagegroup-meta-python: Add python3-cramjam and python3-feedgen</a></h3>
 <p class="muted">patchtest: 203 pass, 1 fail, 126 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 00:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 01:33 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

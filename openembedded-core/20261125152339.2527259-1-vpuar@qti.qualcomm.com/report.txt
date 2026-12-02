@@ -54,7 +54,7 @@ base: a0f8044362f3
       3106 | "
 
   WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277
-      '${PN}' is unknown. Consider adding it via --constantmods
+      '' is unknown. Consider adding it via --constantmods
       3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
       3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
       3276 | 
