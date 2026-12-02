@@ -87,15 +87,21 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261125052345.3120371-1-asparmar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-25 05:23</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052345.3120371-1-asparmar@cisco.com/">[meta-networking][wrynose][PATCH 1/2] python3-scapy: fix CVE-2026-128237 and CVE-2026-128238</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052345.3120371-2-asparmar@cisco.com/">[meta-networking][wrynose][PATCH 2/2] python3-scapy: fix CVE-2025-71463</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-networking/recipes-devtools/python/python3-scapy/CVE-2025-71463.patch:7</span></div>
+<div class="message">15 changed lines are not in upstream commit 13621d1145b3435e9d03caf20997107a84435c0b: `-Session saving is limited by Python ability to marshal objects. As a`, `-consequence, lambda functions and generators can&#39;t be saved, which seriously`, `-reduce the usefulness of this feature.`</div>
+</div>
+</details>
 <p class="muted">patchtest: 24 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

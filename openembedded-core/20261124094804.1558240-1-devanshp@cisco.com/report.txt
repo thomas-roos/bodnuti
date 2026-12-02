@@ -1,16 +1,5 @@
 bodnuti: [OE-core][wrynose][PATCH] python3-mako: Ignore CVE-2026-102991
 base: 16a03ed6c2db
 
-style
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-mako_1.3.12.bb:3
-      Variable 'SECTION' is set by 'python3-mako_1.3.12.bb,pypi.bbclass'
-      1 | SUMMARY = "Templating library for Python"
-      2 | HOMEPAGE = "http://www.makotemplates.org/"
-    > 3 | SECTION = "devel/python"
-      4 | LICENSE = "MIT"
-      5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=73026b50800163bd3c75cfdc121d9eb5"
-      6 | 
-
 patchtest: 10 pass, 0 fail, 5 skip
-0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info

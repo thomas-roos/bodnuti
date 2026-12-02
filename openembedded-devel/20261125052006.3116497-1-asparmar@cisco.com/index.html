@@ -87,23 +87,75 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-1-asparmar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-25 05:20</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 9 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-2-asparmar@cisco.com/">[meta-python][wrynose][PATCH 01/10] python3-aiohttp: fix CVE-2026-123817</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p1.patch:9</span></div>
+<div class="message">1 changed line is not in upstream commit 09bcaa73ff084a0c539bbf16a0a78743acb7141f: `+parser = WebSocketReader(out, max_msg_size, compress=False)`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p2.patch:8</span></div>
+<div class="message">6 changed lines are not in upstream commit 6a4f6682817839313b04b8e5cea2b39c1a88ab4f: `-parser = WebSocketReader(out, max_msg_size, compress=False)`, `+parser = PyWebSocketReader(out, max_msg_size, compress=False)`, `+mock.Mock(), max_msg_size, compress=False`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-3-asparmar@cisco.com/">[meta-python][wrynose][PATCH 02/10] python3-aiohttp: fix CVE-2026-128124</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128124.patch:9</span></div>
+<div class="message">9 changed lines are not in upstream commit c6ac0e44c3c573ff9616f4a6a532992538b31e43: `-mask = self._domain.replace(&quot;.&quot;, r&quot;\.&quot;).replace(&quot;*&quot;, &quot;.*&quot;)`, `-self._mask = re.compile(mask)`, `+self._pattern = self._domain.replace(&quot;.&quot;, r&quot;\.&quot;).replace(&quot;*&quot;, &quot;.*&quot;)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-4-asparmar@cisco.com/">[meta-python][wrynose][PATCH 03/10] python3-aiohttp: fix CVE-2026-128125</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128125.patch:11</span></div>
+<div class="message">106 changed lines are not in upstream commit 6963ee0befec1502b6bb7b4db6c72d044c08f4fa: `-from http.cookies import Morsel`, `-from typing import List, Optional, Sequence, Tuple, cast`, `+from http.cookies import CookieError, Morsel`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-5-asparmar@cisco.com/">[meta-python][wrynose][PATCH 04/10] python3-aiohttp: fix CVE-2026-128126</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128126.patch:11</span></div>
+<div class="message">17 changed lines are not in upstream commit 615fec3d4f088f30d2ee72cad760152e92aa1c53: `+Added the ``client_max_fields`` argument to`, `+:class:`~aiohttp.web.Application` (default ``1000``) to cap the number`, `+of URL-encoded and multipart form fields accepted by`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-6-asparmar@cisco.com/">[meta-python][wrynose][PATCH 05/10] python3-aiohttp: fix CVE-2026-128127</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-7-asparmar@cisco.com/">[meta-python][wrynose][PATCH 06/10] python3-aiohttp: fix CVE-2026-128128</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128128.patch:13</span></div>
+<div class="message">50 changed lines are not in upstream commit 8cfbe9abe5e11b84006a10f9bdf82bf607671dab: `+cdef unsigned long long MAX_PAYLOAD_LEN`, `+frame_len=&quot;unsigned long long&quot;,`, `+import sys`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-8-asparmar@cisco.com/">[meta-python][wrynose][PATCH 07/10] python3-aiohttp: fix CVE-2026-128129</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128129.patch:9</span></div>
+<div class="message">92 changed lines are not in upstream commit 3d850ee9b92573c7e913821cbcb96005beb3f4df: `-if self._request_parser is not None:`, `+# Handle feeding the message tail following an upgrade request that`, `+# was declined.`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-9-asparmar@cisco.com/">[meta-python][wrynose][PATCH 08/10] python3-aiohttp: ignore CVE-2026-128131</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-10-asparmar@cisco.com/">[meta-python][wrynose][PATCH 09/10] python3-aiohttp: fix CVE-2026-128132</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128132.patch:12</span></div>
+<div class="message">19 changed lines are not in upstream commit 0ae507423f681161efa77d20052b4054397c7fb6: `-conn_proto.set_parser(`, `-WebSocketReader(reader, max_msg_size, compress=bool(compress)), reader`, `-)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125052006.3116497-11-asparmar@cisco.com/">[meta-python][wrynose][PATCH 10/10] python3-aiohttp: mark CVE-2026-128130 patched</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-54273_p2.patch:13</span></div>
+<div class="message">13 changed lines are not in upstream commit 47babd8c23ca79e2bae6cc8dcb5752b61e369fc7: `-self._request_parser.feed_data(self._message_tail)`, `-self._message_tail = b&quot;&quot;`, `+messages, _upgraded, tail = self._request_parser.feed_data(`</div>
+</div>
+</details>
 <p class="muted">patchtest: 114 pass, 0 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

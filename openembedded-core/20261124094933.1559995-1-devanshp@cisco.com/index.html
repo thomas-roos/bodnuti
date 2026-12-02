@@ -87,15 +87,21 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124094933.1559995-1-devanshp@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Devansh Patel -X (devanshp - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 09:49</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core scarthgap</dd>
 <dt>Base</dt><dd><code>d521a7d8364f</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124094933.1559995-1-devanshp@cisco.com/">[OE-core][scarthgap][PATCH 1/2] zlib: fix CVE-2026-85091</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-core/zlib/zlib/CVE-2026-85091.patch:9</span></div>
+<div class="message">2 changed lines are not in upstream commit df84af25dc1942490e1d1c899a07619152a46148: `-if (gz_comp(state, Z_NO_FLUSH) == -1)`, `+if (gz_comp(state, Z_NO_FLUSH) == -1) &#123;`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124094933.1559995-2-devanshp@cisco.com/">[OE-core][scarthgap][PATCH 2/2] zlib: Ignore CVE-2026-76844</a></h3>
 <p class="muted">patchtest: 23 pass, 0 fail, 7 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

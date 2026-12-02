@@ -87,14 +87,20 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124101355.419134-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 10:14</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124101355.419134-1-dkelaiya@cisco.com/">[OE-core][wrynose][PATCH v2 10/12] curl: fix CVE-2026-87865</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-87865.patch:16</span></div>
+<div class="message">5 changed lines are not in upstream commit 323c184b6bdf5b1988a10c0a61560666e1588149: `+sshc-&gt;kh, conn-&gt;host.name,`, `+(conn-&gt;remote_port != PORT_SSH) ? conn-&gt;remote_port : -1,`, `+%PERL %SRCDIR/libtest/test3500.pl %LOGDIR/server/curl_host_rsa_key.pub %LOGDIR/known%TESTNUMBER &quot;[%HOSTIP]:%SSHPORT&quot;`</div>
+</div>
+</details>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

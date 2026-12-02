@@ -143,5 +143,44 @@ style
       54 | 
       55 | CVE_STATUS[CVE-2026-34515] = "not-applicable-platform: Vulnerability only affects applications running on Windows"
 
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111750.patch:7
+      3 changed lines are not in upstream commit 9b27347e61454d9f8ca2055f4c67a37dee336e83: `+# Empty-body methods should only apply to responses.`, `-method and method_must_be_empty_body(method)`, `+self.method and method_must_be_empty_body(self.method)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111749.patch:7
+      17 changed lines are not in upstream commit 6a07c171ef9f3be583e2907dcd1931372efca8d6: `-self._host_only_cookies: Set[Tuple[str, str]] = set()`, `+self._host_only_cookies: Set[Tuple[str, str, str]] = set()`, `+if (domain, cookie["path"], name) in self._host_only_cookies:`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111748_p1.patch:8
+      29 changed lines are not in upstream commit 6d4e7b01f9b951aa084a75d7356e907d4ee80411: `+_ = self._url.port`, `+_ = url.port`, `+transport = self._protocol.transport`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111748_p2.patch:132
+      2 changed lines are not in upstream commit 186065caf37d5999e91fd3d4ddfd03b43eb08801: `-_ = self._url.port`, `+_ = self._url.port`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111066_p1.patch:8
+      14 changed lines are not in upstream commit 2d94633b7f1b4c1ba07d647b629a8440652b2d09: `+IO,`, `+raise HTTPRequestEntityTooLarge(`, `+max_size=max_size, actual_size=payload.total_bytes`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111065.patch:15
+      8 changed lines are not in upstream commit 9dd8eaf4e31f1237ef2c1574a8c82a739fca5805: `+resp: Optional[ClientResponse] = None`, `+def update_cookies(`, `+self, cookies: Any, response_url: URL = URL()`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111064.patch:7
+      139 changed lines are not in upstream commit be846822b4b3a5a54b6163e794b42dc06fba54a3: `-KEEPALIVE_RESCHEDULE_DELAY = 1`, `-self._task_handler = self._loop.create_task(self.start())`, `+loop = self._loop`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111063_p1.patch:13
+      1 changed line is not in upstream commit 999c356d61e966faffa97b06ab0d0455226d36c5: `+if is_not_secure and cookie["secure"]:`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111063_p2.patch:10
+      7 changed lines are not in upstream commit 95081f8a353be2873643ab6dd74904ca413e45e0: `-tmp_cookie_jar = CookieJar()`, `+tmp_cookie_jar = CookieJar(`, `-List,`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_CVE-2026-128129.patch:7
+      290 changed lines are not in upstream commit 3d850ee9b92573c7e913821cbcb96005beb3f4df: `-# Queue full: pause the transport (the parser already stopped`, `-# emitting). start() resumes as it drains the queue.`, `-self._pause_msg_queue_reading()`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_p1.patch:11
+      42 changed lines are not in upstream commit 6ae358f0983c3f4d6f67692b2f8e65dc8e091c98: `-if (`, `-pyparser._cparser.upgrade or`, `-pyparser._cparser.method == cparser.HTTP_CONNECT`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_p2.patch:7
+      39 changed lines are not in upstream commit 716c83d2b697e56fd74f95a1aa3a451fd2fb02e8: `+self._upgrade`, `+and self._request_parser is not None`, `+self._request_parser.set_upgraded(False)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69244.patch:8
+      121 changed lines are not in upstream commit 49f65d54150397892f7bcc4aae887767d51c322d: `-before = before.rsplit(b"\r\n", 1)[-1]`, `-pointer = " " * (len(repr(before))-1) + "^"`, `+data, pointer = _format_error_context(data, error_off)`
+
 patchtest: 108 pass, 0 fail, 27 skip
-0 findings: 0 errors, 0 warnings, 0 info (14 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (27 style, not counted)

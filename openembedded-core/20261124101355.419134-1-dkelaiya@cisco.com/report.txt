@@ -1,5 +1,10 @@
 bodnuti: [OE-core][wrynose][PATCH v2 10/12] curl: fix CVE-2026-87865
 base: 16a03ed6c2db
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-support/curl/curl/CVE-2026-87865.patch:16
+      5 changed lines are not in upstream commit 323c184b6bdf5b1988a10c0a61560666e1588149: `+sshc->kh, conn->host.name,`, `+(conn->remote_port != PORT_SSH) ? conn->remote_port : -1,`, `+%PERL %SRCDIR/libtest/test3500.pl %LOGDIR/server/curl_host_rsa_key.pub %LOGDIR/known%TESTNUMBER "[%HOSTIP]:%SSHPORT"`
+
 patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

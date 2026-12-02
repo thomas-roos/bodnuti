@@ -87,19 +87,89 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-25 05:18</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 14 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 27 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded scarthgap</dd>
 <dt>Base</dt><dd><code>96c2c78e13ff</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-2-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 1/9] python3-aiohttp: fix CVE-2026-111750</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111750.patch:7</span></div>
+<div class="message">3 changed lines are not in upstream commit 9b27347e61454d9f8ca2055f4c67a37dee336e83: `+# Empty-body methods should only apply to responses.`, `-method and method_must_be_empty_body(method)`, `+self.method and method_must_be_empty_body(self.method)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-3-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 2/9] python3-aiohttp: fix CVE-2026-111749</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111749.patch:7</span></div>
+<div class="message">17 changed lines are not in upstream commit 6a07c171ef9f3be583e2907dcd1931372efca8d6: `-self._host_only_cookies: Set[Tuple[str, str]] = set()`, `+self._host_only_cookies: Set[Tuple[str, str, str]] = set()`, `+if (domain, cookie[&quot;path&quot;], name) in self._host_only_cookies:`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-4-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 3/9] python3-aiohttp: fix CVE-2026-111748</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111748_p1.patch:8</span></div>
+<div class="message">29 changed lines are not in upstream commit 6d4e7b01f9b951aa084a75d7356e907d4ee80411: `+_ = self._url.port`, `+_ = url.port`, `+transport = self._protocol.transport`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111748_p2.patch:132</span></div>
+<div class="message">2 changed lines are not in upstream commit 186065caf37d5999e91fd3d4ddfd03b43eb08801: `-_ = self._url.port`, `+_ = self._url.port`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-5-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 4/9] python3-aiohttp: fix CVE-2026-111066</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111066_p1.patch:8</span></div>
+<div class="message">14 changed lines are not in upstream commit 2d94633b7f1b4c1ba07d647b629a8440652b2d09: `+IO,`, `+raise HTTPRequestEntityTooLarge(`, `+max_size=max_size, actual_size=payload.total_bytes`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-6-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 5/9] python3-aiohttp: fix CVE-2026-111065</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111065.patch:15</span></div>
+<div class="message">8 changed lines are not in upstream commit 9dd8eaf4e31f1237ef2c1574a8c82a739fca5805: `+resp: Optional[ClientResponse] = None`, `+def update_cookies(`, `+self, cookies: Any, response_url: URL = URL()`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-7-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 6/9] python3-aiohttp: fix CVE-2026-111064</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111064.patch:7</span></div>
+<div class="message">139 changed lines are not in upstream commit be846822b4b3a5a54b6163e794b42dc06fba54a3: `-KEEPALIVE_RESCHEDULE_DELAY = 1`, `-self._task_handler = self._loop.create_task(self.start())`, `+loop = self._loop`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-8-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 7/9] python3-aiohttp: fix CVE-2026-111063</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111063_p1.patch:13</span></div>
+<div class="message">1 changed line is not in upstream commit 999c356d61e966faffa97b06ab0d0455226d36c5: `+if is_not_secure and cookie[&quot;secure&quot;]:`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-111063_p2.patch:10</span></div>
+<div class="message">7 changed lines are not in upstream commit 95081f8a353be2873643ab6dd74904ca413e45e0: `-tmp_cookie_jar = CookieJar()`, `+tmp_cookie_jar = CookieJar(`, `-List,`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-9-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 8/9] python3-aiohttp: fix CVE-2026-69243 and CVE-2026-128129</a></h3>
+<details class="style notes" open><summary>3 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_CVE-2026-128129.patch:7</span></div>
+<div class="message">290 changed lines are not in upstream commit 3d850ee9b92573c7e913821cbcb96005beb3f4df: `-# Queue full: pause the transport (the parser already stopped`, `-# emitting). start() resumes as it drains the queue.`, `-self._pause_msg_queue_reading()`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_p1.patch:11</span></div>
+<div class="message">42 changed lines are not in upstream commit 6ae358f0983c3f4d6f67692b2f8e65dc8e091c98: `-if (`, `-pyparser._cparser.upgrade or`, `-pyparser._cparser.method == cparser.HTTP_CONNECT`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69243_p2.patch:7</span></div>
+<div class="message">39 changed lines are not in upstream commit 716c83d2b697e56fd74f95a1aa3a451fd2fb02e8: `+self._upgrade`, `+and self._request_parser is not None`, `+self._request_parser.set_upgraded(False)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125051811.2524271-10-dkelaiya@cisco.com/">[oe][meta-python][scarthgap][PATCH 9/9] python3-aiohttp: fix CVE-2026-69244</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-69244.patch:8</span></div>
+<div class="message">121 changed lines are not in upstream commit 49f65d54150397892f7bcc4aae887767d51c322d: `-before = before.rsplit(b&quot;\r\n&quot;, 1)[-1]`, `-pointer = &quot; &quot; * (len(repr(before))-1) + &quot;^&quot;`, `+data, pointer = _format_error_context(data, error_off)`</div>
+</div>
+</details>
 <details class="style"><summary>Show 14 style findings</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp_3.9.5.bb:39</span></div>
@@ -174,7 +244,7 @@
 </details>
 <p class="muted">patchtest: 108 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
