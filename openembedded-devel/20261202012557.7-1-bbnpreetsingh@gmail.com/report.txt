@@ -1,0 +1,37 @@
+bodnuti: [meta-oe][PATCH v2 0/3] ptest for PGXS extensions
+base: 007067ebd8de
+
+style
+
+  WARNING oelint oelint.var.order.FILES  meta-oe/recipes-dbs/postgresql/postgresql.inc:427
+      'FILES' should be placed before 'RRECOMMENDS'
+      424 | FILES:${PN}-regress = "${libdir}/${BPN}/pgxs/src/test/regress/pg_regress"
+      425 | RDEPENDS:${PN}-regress += "${PN}-client"
+      426 | RRECOMMENDS:${PN}-server-dev += "${PN}-regress"
+    > 427 | FILES:${PN}-server-dev = "${includedir}/${BPN}/server \
+      428 |                           ${libdir}/${BPN}/pgxs \
+      429 | "
+      430 | 
+
+  WARNING oelint oelint.var.filesoverride  meta-oe/recipes-dbs/postgresql/postgresql.inc:504
+      'FILES' should not be overridden
+      501 | 
+      502 | # In version 8, it will be plpython.so
+      503 | # In version 9, it might be plpython{2,3}.so depending on python2 or 3
+    > 504 | FILES:${PN}-plpython = "${libdir}/${BPN}/plpython*.so"
+      505 | SUMMARY:${PN}-plpython = "The Python procedural language for PostgreSQL"
+      506 | DESCRIPTION:${PN}-plpython = "PostgreSQL is an advanced Object-Relational \
+      507 |     database management system.  The postgresql-plpython package contains \
+
+  WARNING oelint oelint.tabs.notabs  meta-oe/classes/ptest-pgxs.bbclass:21
+      Don't use tabs use spaces
+      18 | PTEST_PGXS_CONF ?= ""
+      19 | PTEST_PGXS_CONF[doc] = "Extra postgresql.conf lines for the test server, separated by \\n."
+      20 | 
+    > 21 | do_install_ptest() {
+      22 | 	cat > ${T}/ptest-pgxs.mk << 'EOF'
+      23 | ptest-pgxs-vars:
+      24 | 	@echo "REGRESS=$(REGRESS)"
+
+patchtest: 27 pass, 0 fail, 18 skip
+0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)
