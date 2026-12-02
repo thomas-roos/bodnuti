@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125152339.2527259-1-vpuar@qti.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Vivek Puar</dd>
 <dt>Last message</dt><dd>2026-11-25 15:23</dd>
-<dt>Result</dt><dd><span class="error">6 findings, 4 errors</span> <span class="muted">· 50 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 50 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>a0f8044362f3</code></dd>
 <dt>Note</dt><dd>checked against master at a0f8044362f3, before the first of its patches that had landed</dd>
@@ -122,7 +122,7 @@
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277</span></div>
-<div class="message">&#39;&#39; is unknown. Consider adding it via --constantmods</div>
+<div class="message">&#39;$&#123;PN&#125;&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">3274</span>LICENSE:$&#123;PN&#125;-awinic = &quot;LicenseRef-Firmware-awinic&quot;</span><span class="line"><span class="ln">3275</span>FILES:$&#123;PN&#125;-awinic = &quot;$&#123;firmwaredir&#125;/LICENCE.awinic&quot;</span><span class="line"><span class="ln">3276</span></span><span class="line here"><span class="ln">3277</span>$&#123;PN&#125;-awinic-aw88399 = &quot;LicenseRef-Firmware-awinic&quot;</span><span class="line"><span class="ln">3278</span>FILES:$&#123;PN&#125;-awinic-aw88399 = &quot;$&#123;firmwaredir&#125;/awinic/aw88399_acf_*bin*&quot;</span><span class="line"><span class="ln">3279</span>RDEPENDS:$&#123;PN&#125;-awinic-aw88399 = &quot;$&#123;PN&#125;-awinic-license&quot;</span><span class="line"><span class="ln">3280</span></span></pre>
 </div>
 <details class="style"><summary>Show 50 style findings</summary>
@@ -377,9 +377,14 @@
 <pre class="excerpt"><span class="line"><span class="ln">3767</span>FILES:$&#123;PN&#125;-ueagle-atm4-firmware-license = &quot;$&#123;firmwaredir&#125;/LICENCE.ueagle-atm4-firmware&quot;</span><span class="line"><span class="ln">3768</span></span><span class="line"><span class="ln">3769</span>LICENSE:$&#123;PN&#125;-ueagle-atm = &quot;LicenseRef-Firmware-ueagle-atm4-firmware&quot;</span><span class="line here"><span class="ln">3770</span>FILES:$&#123;PN&#125;-ueagle-atm = &quot; \</span><span class="line"><span class="ln">3771</span>    $&#123;firmwaredir&#125;/ueagle-atm/CMV4p.bin.v2* \</span><span class="line"><span class="ln">3772</span>    $&#123;firmwaredir&#125;/ueagle-atm/DSP4p.bin* \</span><span class="line"><span class="ln">3773</span>    $&#123;firmwaredir&#125;/ueagle-atm/eagleIV.fw* \</span></pre>
 </div>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

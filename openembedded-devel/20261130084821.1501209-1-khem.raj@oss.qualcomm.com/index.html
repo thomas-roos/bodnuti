@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-30 08:48</dd>
-<dt>Result</dt><dd><span class="error">10 findings, 10 errors</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
@@ -169,10 +169,6 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-14-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 13/22] python3-eth-keyfile: Upgrade 0.8.0 -&gt; 0.10.0</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpn1w3ey/after/meta-python/recipes-devtools/python/python3-eth-keyfile_0.8.0.bb not found</div>
-</div>
 <details class="style model"><summary title="Took 6 min 26 s; 16019 tokens read, 27 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 6 min 26 s; 16019 tokens read, 27 written; confidence medium; prompt v5</p>
@@ -194,13 +190,9 @@
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 5</span>BUGTRACKER = &quot;https://gitlab.com/tschorr/pyruvate/-/issues&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE = &quot;GPL-2.0-only&quot;</span><span class="line here"><span class="ln"> 8</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=b234ee4d69f5fce4486a80fdaf4a4263&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>SRC_URI += &quot;git://gitlab.com/tschorr/pyruvate.git;protocol=https;branch=main;tag=$&#123;PV&#125;&quot;</span><span class="line"><span class="ln">11</span>SRCREV = &quot;e478a71b785f8f2e8e71caebb5b6fe604203820e&quot;</span></pre>
 </div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmp2CK996/after/meta-python/recipes-devtools/python/python3-pyruvate_1.2.1.bb not found</div>
-</div>
-<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<details class="style model"><summary title="Prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Prompt v5</p>
+<p class="muted">Prompt v6</p>
 <p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-17-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion</a></h3>
@@ -226,15 +218,22 @@
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln">3</span>an extension API, including the podcast extension.&quot;</span><span class="line"><span class="ln">4</span>HOMEPAGE = &quot;https://github.com/lkiesow/python-feedgen&quot;</span><span class="line"><span class="ln">5</span>LICENSE = &quot;BSD-2-Clause OR LGPL-3.0-or-later&quot;</span><span class="line here"><span class="ln">6</span>LIC_FILES_CHKSUM = &quot;file://license.bsd;md5=3628f96d4fc9f9324229327fc88c5ebc \</span><span class="line"><span class="ln">7</span>                    file://license.lgpl;md5=e6a600fd5e1d9cbde2d983680233ad02 \</span><span class="line"><span class="ln">8</span>                    &quot;</span><span class="line"><span class="ln">9</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The commit message lacks a &#39;License-Update:&#39; tag explaining the dual BSD-2-Clause / LGPL-3.0-or-later licensing, which bodnuti flags when LIC_FILES_CHKSUM is introduced or changed without one. <span class="muted">Fix:</span> Add a &#39;License-Update:&#39; line in the commit message explaining the source of the dual-license (BSD-2-Clause OR LGPL-3.0-or-later) and why both LIC_FILES_CHKSUM entries are present.</p>
+<details class="style model"><summary title="Took 4 min 14 s; 12285 tokens read, 147 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 14 s; 12285 tokens read, 147 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-20-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 19/22] hotdoc: upgrade 0.17.4 -&gt; 0.18.3</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_signed_off_by_presence</code></div>
 <div class="message">A patch file has been added without a Signed-off-by tag: &#39;0002-css-track-lessc-dependencies-via-depfile-instead-of-depend_files.patch&#39;</div>
 </div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpV2Doc9/after/meta-python/recipes-devtools/hotdoc/hotdoc_0.17.4.bb not found</div>
-</div>
+<details class="style model"><summary title="Took 30 min 42 s; 240427 tokens read, 5497 written; confidence medium; 3 refuted by the check pass; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 30 min 42 s; 240427 tokens read, 5497 written; confidence medium; 3 refuted by the check pass; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-21-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 20/22] python3-cramjam: Add recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-python/recipes-devtools/python/python3-cramjam_2.14.0.bb:7</span></div>
@@ -243,9 +242,98 @@
 </div>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-22-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 21/22] python3-snappy: upgrade 0.6.1 -&gt; 0.7.3</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084821.1501209-23-khem.raj@oss.qualcomm.com/">[meta-python][PATCH 22/22] packagegroup-meta-python: Add python3-cramjam and python3-feedgen</a></h3>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 4: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 9: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 10: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 11: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 12: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 13: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 14: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 15: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 16: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 17: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 18: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 19: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 20: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 21: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 22: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 203 pass, 1 fail, 126 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 17:10 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 17:52 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

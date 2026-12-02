@@ -54,7 +54,7 @@ base: a0f8044362f3
       3106 | "
 
   WARNING oelint oelint.vars.mispell.unknown  meta/recipes-kernel/linux-firmware/linux-firmware_20261124.bb:3277
-      '' is unknown. Consider adding it via --constantmods
+      '${PN}' is unknown. Consider adding it via --constantmods
       3274 | LICENSE:${PN}-awinic = "LicenseRef-Firmware-awinic"
       3275 | FILES:${PN}-awinic = "${firmwaredir}/LICENCE.awinic"
       3276 | 
@@ -564,6 +564,11 @@ style
       3771 |     ${firmwaredir}/ueagle-atm/CMV4p.bin.v2* \
       3772 |     ${firmwaredir}/ueagle-atm/DSP4p.bin* \
       3773 |     ${firmwaredir}/ueagle-atm/eagleIV.fw* \
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 10 pass, 0 fail, 5 skip
 6 findings: 4 errors, 2 warnings, 0 info (50 style, not counted)

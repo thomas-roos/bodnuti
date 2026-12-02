@@ -16,5 +16,19 @@ base: 007067ebd8de
   ERROR   patchtest test_mbox.test_commit_message_presence
       Please include a commit message on your patch explaining the change
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 33 pass, 3 fail, 24 skip
 3 findings: 3 errors, 0 warnings, 0 info

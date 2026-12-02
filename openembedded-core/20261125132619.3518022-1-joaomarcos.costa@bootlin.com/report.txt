@@ -1,5 +1,10 @@
 bodnuti: [blacksail][PATCH v2 0/4] curl: fix High scored CVEs
 base: 5b458838c126
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-support/curl/curl/CVE-2026-94266.patch:17
+      1 changed line is not in upstream commit 7a6bd027d0de2b6857472d35da090ef60cc29f19: `-\`
+
 patchtest: 52 pass, 0 fail, 8 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
