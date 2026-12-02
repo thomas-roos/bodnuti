@@ -1,5 +1,5 @@
 bodnuti: [OE-core][PATCH] curl: build and install unit tests for ptest
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [OE-core][PATCH] curl: build and install unit tests for ptest
 

@@ -1,5 +1,10 @@
 bodnuti: [meta-oe][wrynose][PATCH] cyrus-sasl: fix CVE-2026-129483
 base: c0fcd7cca376
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-networking/cyrus-sasl/cyrus-sasl/CVE-2026-129483.patch:18
+      73 changed lines are not in upstream commit fb3724f43dc50247ff2bf02135457d6d77031654: `-if test "$with_openssl" = no; then`, `-AC_MSG_WARN(OpenSSL not found -- SRP will be disabled)`, `-srp=no`
+
 patchtest: 12 pass, 0 fail, 3 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

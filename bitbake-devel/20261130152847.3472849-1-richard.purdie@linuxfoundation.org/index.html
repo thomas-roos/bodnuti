@@ -99,19 +99,41 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-2-richard.purdie@linuxfoundation.org/">[PATCH 02/17] cache: Add support for BB_CACHE_EXTRAVARS</a></h3>
+<details class="style model"><summary title="Took 5 min 8 s; 13767 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 8 s; 13767 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-3-richard.purdie@linuxfoundation.org/">[PATCH 03/17] runqueue: Add a RecipeCheckEvent</a></h3>
+<details class="style model"><summary title="Took 3 min 56 s; 12678 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 56 s; 12678 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-4-richard.purdie@linuxfoundation.org/">[PATCH 04/17] providers: Drop support for changing preference level based upon layer priority</a></h3>
+<details class="style model"><summary title="Took 3 min 19 s; 9721 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 19 s; 9721 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-5-richard.purdie@linuxfoundation.org/">[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:342</span></div>
 <div class="message">Undefined name `attrvalue`</div>
 <pre class="excerpt"><span class="line"><span class="ln">339</span>        else:</span><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line here"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> After removing the `bbfile_config_priorities` elif branch, the trailing `self._cache[name] = attrvalue` and `return attrvalue` lines are unreachable and reference an undefined name. <span class="muted">Fix:</span> Remove the two dead lines (`self._cache[name] = attrvalue` and `return attrvalue`) after the if/else block in `TinfoilCookerAdapter.__getattr__`.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:343</span></div>
 <div class="message">Undefined name `attrvalue`</div>
 <pre class="excerpt"><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line here"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span><span class="line"><span class="ln">346</span>        return self.tinfoil.find_best_provider(pn)</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The `return attrvalue` line is the second of the two unreachable dead-code lines referencing the never-bound name `attrvalue`. <span class="muted">Fix:</span> Same as finding 0 — delete the two dead lines.</p>
+<details class="style model"><summary title="Took 9 min 3 s; 23373 tokens read, 201 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 9 min 3 s; 23373 tokens read, 201 written; confidence medium; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-6-richard.purdie@linuxfoundation.org/">[PATCH 06/17] cooker: Change layer.conf handling to new approach</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:506</span></div>
@@ -451,7 +473,7 @@
 </div>
 <p class="muted">patchtest: 170 pass, 0 fail, 85 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 09:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

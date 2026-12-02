@@ -1,0 +1,5 @@
+bodnuti: [meta-oe][wrynose][PATCH] iperf3: fix CVE-2026-101276
+base: c0fcd7cca376
+
+patchtest: 12 pass, 0 fail, 3 skip
+0 findings: 0 errors, 0 warnings, 0 info

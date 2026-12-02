@@ -87,14 +87,20 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261126063600.3975483-1-asparmar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-26 06:36</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261126063600.3975483-1-asparmar@cisco.com/">[meta-oe][wrynose][PATCH] cyrus-sasl: fix CVE-2026-129483</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-networking/cyrus-sasl/cyrus-sasl/CVE-2026-129483.patch:18</span></div>
+<div class="message">73 changed lines are not in upstream commit fb3724f43dc50247ff2bf02135457d6d77031654: `-if test &quot;$with_openssl&quot; = no; then`, `-AC_MSG_WARN(OpenSSL not found -- SRP will be disabled)`, `-srp=no`</div>
+</div>
+</details>
 <p class="muted">patchtest: 12 pass, 0 fail, 3 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 08:58 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 09:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
