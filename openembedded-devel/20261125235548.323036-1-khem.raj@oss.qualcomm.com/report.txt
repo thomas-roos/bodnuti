@@ -1,5 +1,10 @@
 bodnuti: [meta-oe][PATCH v2] libgpiod: Fix intermittent gpiocli monitor ptest failures
 base: 2e773b3338d9
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 12 pass, 0 fail, 3 skip
 0 findings: 0 errors, 0 warnings, 0 info
