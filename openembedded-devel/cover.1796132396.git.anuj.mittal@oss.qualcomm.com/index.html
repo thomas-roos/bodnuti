@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 000/108] Wrynose pull request</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 000/108] Wrynose pull request</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/cover.1796132396.git.anuj.mittal@oss.qualcomm.com/">lore</a></dd>
+<dt>Author</dt><dd>Marek Vasut</dd>
+<dt>Last message</dt><dd>2026-12-02 03:05</dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 21 style findings</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
+<dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
+<dt>Note</dt><dd>pull request: https://git.openembedded.org/meta-openembedded-contrib anujm/wrynose, c0fcd7cca376..e720cf76b343</dd>
+</dl>
+<h3>[PATCH 001/108] overlayfs-tools: Inhibit tests on configure</h3>
+<details class="style"><summary>Show 2 style findings</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.tabs.notabs</code> <span class="where">meta-filesystems/recipes-utils/overlayfs/overlayfs-tools_v2025.01.bb:16</span></div>
+<div class="message">Don&#39;t use tabs use spaces</div>
+<pre class="excerpt"><span class="line"><span class="ln">13</span></span><span class="line"><span class="ln">14</span>DEPENDS:append:libc-musl = &quot; fts&quot;</span><span class="line"><span class="ln">15</span></span><span class="line here"><span class="ln">16</span>do_configure:prepend() &#123;</span><span class="line"><span class="ln">17</span>	sed -i &#39;/Custom targets for testing overlay function/,/command : .*permanent...changes/ d&#39; $&#123;S&#125;/meson.build</span><span class="line"><span class="ln">18</span>&#125;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.sed-build-files</code> <span class="where">meta-filesystems/recipes-utils/overlayfs/overlayfs-tools_v2025.01.bb:16</span></div>
+<div class="message">sed -i changes meson.build in do_configure: a sed that stops matching after an upgrade fails silently; carry a patch instead</div>
+<pre class="excerpt"><span class="line"><span class="ln">13</span></span><span class="line"><span class="ln">14</span>DEPENDS:append:libc-musl = &quot; fts&quot;</span><span class="line"><span class="ln">15</span></span><span class="line here"><span class="ln">16</span>do_configure:prepend() &#123;</span><span class="line"><span class="ln">17</span>	sed -i &#39;/Custom targets for testing overlay function/,/command : .*permanent...changes/ d&#39; $&#123;S&#125;/meson.build</span><span class="line"><span class="ln">18</span>&#125;</span></pre>
+</div>
+</details>
+<h3>[PATCH 002/108] libdbi-perl: fix CVE-2026-78030</h3>
+<h3>[PATCH 003/108] libdbi-perl: fix CVE-2026-111879</h3>
+<h3>[PATCH 004/108] libdbi-perl: fix CVE-2026-88815</h3>
+<h3>[PATCH 005/108] libdbi-perl: fix CVE-2026-88816</h3>
+<h3>[PATCH 006/108] libdbi-perl: fix CVE-2026-108518</h3>
+<h3>[PATCH 007/108] nodejs: upgrade 22.23.4 -&gt; 22.23.5</h3>
+<h3>[PATCH 008/108] tiobench: update to latest upstream version</h3>
+<h3>[PATCH 009/108] tiobench: Allow large file support with musl</h3>
+<h3>[PATCH 010/108] mongodb: fix build with python 3.12</h3>
+<h3>[PATCH 011/108] mongodb: update to 4.4.29</h3>
+<h3>[PATCH 012/108] mongodb: upgrade 4.4.29 -&gt; 4.4.30</h3>
+<h3>[PATCH 013/108] mongodb: ignore CVE-2025-14911</h3>
+<h3>[PATCH 014/108] mongodb: Fix build with current python, SCons, clang and OpenSSL</h3>
+<h3>[PATCH 015/108] mongodb: Backport fix for SERVER-49099</h3>
+<h3>[PATCH 016/108] mongodb: Keep build paths out of buildInfo</h3>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
+<div class="message">Patch &#39;0004-ssl-Fix-build-with-OpenSSL-4.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
+<div class="message">Patch &#39;0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
+<div class="message">Patch &#39;0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
+</div>
+<h3>[PATCH 017/108] frr: Fix build with bison rejecting paths in output directives</h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_cve_tag_format</code></div>
+<div class="message">Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: &quot;CVE: CVE-YYYY-XXXX&quot;</div>
+</div>
+<h3>[PATCH 018/108] python3-oauthlib: fix CVE-2026-49265</h3>
+<h3>[PATCH 019/108] python3-oauthlib: fix CVE-2026-49264</h3>
+<h3>[PATCH 020/108] python3-oauthlib: fix CVE-2026-118669</h3>
+<h3>[PATCH 021/108] python3-oauthlib: fix CVE-2026-49272</h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.inconspaces</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7</span></div>
+<div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span>LICENSE = &quot;BSD-3-Clause&quot;</span><span class="line"><span class="ln"> 5</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=2699a9fb0d71d5eafd75d8d7c302f7df&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>SRC_URI += &quot; \</span><span class="line"><span class="ln"> 8</span>    file://CVE-2026-49265_p1.patch \</span><span class="line"><span class="ln"> 9</span>    file://CVE-2026-49265_p2.patch \</span><span class="line"><span class="ln">10</span>    file://CVE-2026-49264_p1.patch \</span></pre>
+</div>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7</span></div>
+<div class="message">Space at the beginning of the var is not needed</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span>LICENSE = &quot;BSD-3-Clause&quot;</span><span class="line"><span class="ln"> 5</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=2699a9fb0d71d5eafd75d8d7c302f7df&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>SRC_URI += &quot; \</span><span class="line"><span class="ln"> 8</span>    file://CVE-2026-49265_p1.patch \</span><span class="line"><span class="ln"> 9</span>    file://CVE-2026-49265_p2.patch \</span><span class="line"><span class="ln">10</span>    file://CVE-2026-49264_p1.patch \</span></pre>
+</div>
+</details>
+<h3>[PATCH 022/108] python3-msgpack: fix CVE-2026-57585</h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2164</code> <span class="where">meta-python/recipes-devtools/python/python3-msgpack_1.1.2.bb:14</span></div>
+<div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
+<pre class="excerpt"><span class="line"><span class="ln">11</span></span><span class="line"><span class="ln">12</span># Regenerate the sdist&#39;s C from the patched Cython source.</span><span class="line"><span class="ln">13</span>do_configure:prepend() &#123;</span><span class="line here"><span class="ln">14</span>    cd $&#123;S&#125;</span><span class="line"><span class="ln">15</span>    cython3 msgpack/_cmsgpack.pyx</span><span class="line"><span class="ln">16</span>&#125;</span><span class="line"><span class="ln">17</span></span></pre>
+</div>
+<h3>[PATCH 023/108] python3-h2: fix CVE-2026-71554</h3>
+<h3>[PATCH 024/108] cups-filters: Ignore CVE-2024-47850</h3>
+<h3>[PATCH 025/108] python3-socketio: Fix CVE-2026-48804</h3>
+<h3>[PATCH 026/108] 7zip: upgrade 26.00 -&gt; 26.01</h3>
+<h3>[PATCH 027/108] python3-twisted: Fix CVE-2026-83813</h3>
+<h3>[PATCH 028/108] python3-twisted: Fix CVE-2026-115877</h3>
+<h3>[PATCH 029/108] python3-twisted: Fix CVE-2026-115774</h3>
+<h3>[PATCH 030/108] python3-twisted: Fix CVE-2026-115776</h3>
+<h3>[PATCH 031/108] python3-twisted: Fix CVE-2026-115778</h3>
+<details class="style"><summary>Show 16 style findings</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:15</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">12</span>           file://CVE-2026-42304_p4.patch \</span><span class="line"><span class="ln">13</span>           file://CVE-2026-42304_p5.patch \</span><span class="line"><span class="ln">14</span>           file://CVE-2026-42304_p6.patch \</span><span class="line here"><span class="ln">15</span>           file://CVE-2026-83813_p1.patch \</span><span class="line"><span class="ln">16</span>           file://CVE-2026-83813_p2.patch \</span><span class="line"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:16</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">13</span>           file://CVE-2026-42304_p5.patch \</span><span class="line"><span class="ln">14</span>           file://CVE-2026-42304_p6.patch \</span><span class="line"><span class="ln">15</span>           file://CVE-2026-83813_p1.patch \</span><span class="line here"><span class="ln">16</span>           file://CVE-2026-83813_p2.patch \</span><span class="line"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:17</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">14</span>           file://CVE-2026-42304_p6.patch \</span><span class="line"><span class="ln">15</span>           file://CVE-2026-83813_p1.patch \</span><span class="line"><span class="ln">16</span>           file://CVE-2026-83813_p2.patch \</span><span class="line here"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:18</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">15</span>           file://CVE-2026-83813_p1.patch \</span><span class="line"><span class="ln">16</span>           file://CVE-2026-83813_p2.patch \</span><span class="line"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line here"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:19</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">16</span>           file://CVE-2026-83813_p2.patch \</span><span class="line"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line here"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:20</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">17</span>           file://CVE-2026-83813_p3.patch \</span><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line here"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:21</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">18</span>           file://CVE-2026-83813_p4.patch \</span><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line here"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:22</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">19</span>           file://CVE-2026-83813-regression.patch \</span><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line here"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:23</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">20</span>           file://CVE-2026-115877_p1.patch \</span><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line here"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:24</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">21</span>           file://CVE-2026-115877_p2.patch \</span><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line here"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:25</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">22</span>           file://CVE-2026-115877_p3.patch \</span><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line here"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:26</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">23</span>           file://CVE-2026-115774_p1.patch \</span><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line here"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span><span class="line"><span class="ln">29</span>           file://CVE-2026-115778_p3.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:27</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">24</span>           file://CVE-2026-115774_p2.patch \</span><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line here"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span><span class="line"><span class="ln">29</span>           file://CVE-2026-115778_p3.patch \</span><span class="line"><span class="ln">30</span>           file://CVE-2026-115778_p4.patch \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:28</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">25</span>           file://CVE-2026-115776_p1.patch \</span><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line here"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span><span class="line"><span class="ln">29</span>           file://CVE-2026-115778_p3.patch \</span><span class="line"><span class="ln">30</span>           file://CVE-2026-115778_p4.patch \</span><span class="line"><span class="ln">31</span>           &quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:29</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">26</span>           file://CVE-2026-115776_p2.patch \</span><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span><span class="line here"><span class="ln">29</span>           file://CVE-2026-115778_p3.patch \</span><span class="line"><span class="ln">30</span>           file://CVE-2026-115778_p4.patch \</span><span class="line"><span class="ln">31</span>           &quot;</span><span class="line"><span class="ln">32</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:30</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">27</span>           file://CVE-2026-115778_p1.patch \</span><span class="line"><span class="ln">28</span>           file://CVE-2026-115778_p2.patch \</span><span class="line"><span class="ln">29</span>           file://CVE-2026-115778_p3.patch \</span><span class="line here"><span class="ln">30</span>           file://CVE-2026-115778_p4.patch \</span><span class="line"><span class="ln">31</span>           &quot;</span><span class="line"><span class="ln">32</span></span><span class="line"><span class="ln">33</span>SRC_URI[sha256sum] = &quot;1deb272358cb6be1e3e8fc6f9c8b36f78eb0fa7c2233d2dbe11ec6fee04ea316&quot;</span></pre>
+</div>
+</details>
+<h3>[PATCH 032/108] python3-tornado: Fix CVE-2026-123535</h3>
+<h3>[PATCH 033/108] python3-tornado: Fix CVE-2026-123534</h3>
+<h3>[PATCH 034/108] python3-tornado: Fix CVE-2026-126347</h3>
+<h3>[PATCH 035/108] rsyslog: Fix CVE-2026-55556</h3>
+<h3>[PATCH 036/108] rsyslog: Fix CVE-2026-61548</h3>
+<h3>[PATCH 037/108] openldap: mark CVE-2020-15719 as disputed</h3>
+<h3>[PATCH 038/108] jq: fix CVE-2026-40164</h3>
+<h3>[PATCH 039/108] open-vm-tools: Ignore CVE-2026-123894</h3>
+<h3>[PATCH 040/108] tnftp: mark CVE-2004-1294 as fixed</h3>
+<h3>[PATCH 041/108] wireshark: upgrade 4.6.9 -&gt; 4.6.10</h3>
+<h3>[PATCH 042/108] python3-aiohttp: fix CVE-2026-123817</h3>
+<h3>[PATCH 043/108] python3-aiohttp: fix CVE-2026-128124</h3>
+<h3>[PATCH 044/108] python3-aiohttp: fix CVE-2026-128125</h3>
+<h3>[PATCH 045/108] python3-aiohttp: fix CVE-2026-128126</h3>
+<h3>[PATCH 046/108] python3-aiohttp: fix CVE-2026-128127</h3>
+<h3>[PATCH 047/108] python3-aiohttp: fix CVE-2026-128128</h3>
+<h3>[PATCH 048/108] python3-aiohttp: fix CVE-2026-128129</h3>
+<h3>[PATCH 049/108] python3-aiohttp: ignore CVE-2026-128131</h3>
+<h3>[PATCH 050/108] python3-aiohttp: fix CVE-2026-128132</h3>
+<h3>[PATCH 051/108] python3-aiohttp: mark CVE-2026-128130 patched</h3>
+<h3>[PATCH 052/108] python3-scapy: fix CVE-2026-128237 and CVE-2026-128238</h3>
+<h3>[PATCH 053/108] nginx: fix CVE-2026-97205</h3>
+<h3>[PATCH 054/108] nginx: fix CVE-2026-123633</h3>
+<h3>[PATCH 055/108] nginx: fix CVE-2026-123640</h3>
+<h3>[PATCH 056/108] nginx: fix CVE-2026-120967</h3>
+<h3>[PATCH 057/108] nginx: fix CVE-2026-118899</h3>
+<h3>[PATCH 058/108] nginx: fix CVE-2026-123634</h3>
+<h3>[PATCH 059/108] nginx: fix CVE-2026-123007</h3>
+<h3>[PATCH 060/108] nginx: fix CVE-2026-113425</h3>
+<h3>[PATCH 061/108] nginx: fix CVE-2026-121810</h3>
+<h3>[PATCH 062/108] nginx: fix CVE-2026-125283</h3>
+<h3>[PATCH 063/108] php: upgrade 8.5.12 -&gt; 8.5.13</h3>
+<h3>[PATCH 064/108] proftpd: upgrade 1.3.9d -&gt; 1.3.9e</h3>
+<h3>[PATCH 065/108] power-profiles-daemon: Fix configure without systemd</h3>
+<h3>[PATCH 066/108] python3-execnet: Fix test_remote_exec_module_is_removed ptest</h3>
+<h3>[PATCH 067/108] bpftool-native: Fix build on arm64 hosts with linux-libc-dev 7.3</h3>
+<h3>[PATCH 068/108] brotli: set CVE_PRODUCT to &quot;google:brotli&quot;</h3>
+<h3>[PATCH 069/108] tinyproxy: patch CVE-2026-125371</h3>
+<h3>[PATCH 070/108] wvstreams, wvdial: Build with gcc</h3>
+<h3>[PATCH 071/108] caps: Build with gcc</h3>
+<h3>[PATCH 072/108] python3-zstandard: Fix RDEPENDS override syntax</h3>
+<h3>[PATCH 073/108] khronos-cts: Add leading space to SRC_URI appends</h3>
+<h3>[PATCH 074/108] ttf-sazanami: Set RPROVIDES on the font packages</h3>
+<h3>[PATCH 075/108] owfs: Register systemd services on the server packages</h3>
+<h3>[PATCH 076/108] python3-freezegun: Add missing zoneinfo ptest dependency</h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-freezegun_1.5.5.bb:18</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 8 set, 4 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">15</span>RDEPENDS:$&#123;PN&#125; = &quot;\</span><span class="line"><span class="ln">16</span>        python3-asyncio \</span><span class="line"><span class="ln">17</span>        python3-dateutil \</span><span class="line here"><span class="ln">18</span>        python3-unittest \</span><span class="line"><span class="ln">19</span>&quot;</span></pre>
+</div>
+</details>
+<h3>[PATCH 077/108] libcdio-paranoia: Enable linker version script explicitly</h3>
+<h3>[PATCH 078/108] musl-nscd: Fix parallel build race on generated sources</h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.submission-merged</code> <span class="where">meta-oe/recipes-devtools/musl/musl-nscd/0001-Makefile-Create-object-directories-before-generating.patch:15</span></div>
+<div class="message">upstream merged https://github.com/pikhq/musl-nscd/pull/43 as commit 4ea2187f1b7dccf705895f1ddaaa3fb31edfb508: its Upstream-Status is Backport of that commit, not Submitted</div>
+</div>
+<h3>[PATCH 079/108] libsmi: Fix a parallel build race between bison and flex</h3>
+<h3>[PATCH 080/108] conserver: only inherit useradd with systemd</h3>
+<h3>[PATCH 081/108] cjson: Install CMake package files with relative paths</h3>
+<h3>[PATCH 082/108] fbida: opengl is not required in DISTRO_FEATURES</h3>
+<h3>[PATCH 083/108] python3-httplib2: Upgrade 0.32.0 -&gt; 0.32.1</h3>
+<h3>[PATCH 084/108] imapfilter: upgrade 2.8.5 -&gt; 2.8.6</h3>
+<h3>[PATCH 085/108] thin-provisioning-tools: upgrade 1.3.3 -&gt; 1.3.4</h3>
+<h3>[PATCH 086/108] apache2: upgrade 2.4.69 -&gt; 2.4.70</h3>
+<h3>[PATCH 087/108] apache2: upgrade 2.4.70 -&gt; 2.4.71</h3>
+<h3>[PATCH 088/108] libsdl3-image: upgrade 3.4.4 -&gt; 3.4.8</h3>
+<h3>[PATCH 089/108] usb-modeswitch: Upgrade 2.6.2 -&gt; 2.6.3</h3>
+<h3>[PATCH 090/108] python3-cloudpickle: Upgrade 3.1.2 -&gt; 3.1.3</h3>
+<h3>[PATCH 091/108] libgtop: upgrade 2.41.3 -&gt; 2.41.4</h3>
+<h3>[PATCH 092/108] proftpd: upgrade 1.3.9e -&gt; 1.3.9f</h3>
+<h3>[PATCH 093/108] imapfilter: upgrade 2.8.6 -&gt; 2.8.7</h3>
+<h3>[PATCH 094/108] opengl-es-cts: upgrade 3.2.14.0 -&gt; 3.2.14.1</h3>
+<h3>[PATCH 095/108] arno-iptables-firewall: upgrade 2.1.2a -&gt; 2.1.3</h3>
+<h3>[PATCH 096/108] mosquitto: upgrade 2.1.2 -&gt; 2.1.4</h3>
+<h3>[PATCH 097/108] libstatgrab: upgrade 0.92.1 -&gt; 0.92.2</h3>
+<h3>[PATCH 098/108] python3-reedsolo: Upgrade 2.1.0b1 -&gt; 2.1.1b1</h3>
+<h3>[PATCH 099/108] libmozilla-ca-perl: upgrade 20250602 -&gt; 20260813</h3>
+<h3>[PATCH 100/108] libmozilla-ca-perl: upgrade 20260813 -&gt; 20261020</h3>
+<h3>[PATCH 101/108] libmozilla-ca-perl: upgrade 20261020 -&gt; 20261105</h3>
+<h3>[PATCH 102/108] libuser: Fetch from codeberg.org/libuser/libuser</h3>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.DEPENDS</code> <span class="where">meta-gnome/recipes-support/libuser/libuser_0.64.bb:25</span></div>
+<div class="message">&#39;DEPENDS&#39; should be placed before &#39;SRCREV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">22</span></span><span class="line"><span class="ln">23</span>UPSTREAM_CHECK_GITTAGREGEX = &quot;^libuser-(?P&lt;pver&gt;\d+(\.\d+)+)$&quot;</span><span class="line"><span class="ln">24</span></span><span class="line here"><span class="ln">25</span>DEPENDS = &quot;bison-native popt libpam glib-2.0 python3&quot;</span><span class="line"><span class="ln">26</span></span><span class="line"><span class="ln">27</span>inherit autotools features_check gettext python3native python3-dir pkgconfig gtk-doc</span><span class="line"><span class="ln">28</span></span></pre>
+</div>
+</details>
+<h3>[PATCH 103/108] mailcap: Fetch from github.com/InfrastructureServices/mailcap</h3>
+<h3>[PATCH 104/108] phoronix-test-suite: Fetch from GitHub releases</h3>
+<h3>[PATCH 105/108] relayd: Fetch over https</h3>
+<h3>[PATCH 106/108] libubox: Fetch over https</h3>
+<h3>[PATCH 107/108] libchamplain: Fetch from gitlab.gnome.org</h3>
+<h3>[PATCH 108/108] vboxguestdrivers: fix vboxvideo build on kernels with restore force parameter</h3>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 4: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 9: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 10: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 11: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 12: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 13: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 14: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 15: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 16: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 17: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 18: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 19: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 20: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 21: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 22: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 23: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 24: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 25: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 26: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 27: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 28: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 29: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 30: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 32: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 33: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 34: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 35: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 36: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 37: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 38: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 39: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 40: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 41: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 42: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 43: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 44: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 45: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 46: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 47: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 48: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 49: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 50: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 52: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 53: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 54: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 55: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 56: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 57: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 58: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 59: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 60: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 61: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 62: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 63: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 64: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 65: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 66: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 67: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 68: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 69: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 70: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 71: the configuration did not parse: Layer multimedia-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 72: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 73: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 74: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 75: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 76: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 77: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 78: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 79: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 80: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 81: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 82: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 83: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 84: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 85: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 86: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 87: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 88: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 89: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 90: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 91: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 92: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 93: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 94: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 95: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 96: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 97: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 98: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 99: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 100: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 101: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 102: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 103: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 104: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 105: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 106: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 107: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 108: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+</div>
+<p class="muted">patchtest: 1130 pass, 1 fail, 489 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-02 04:02 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

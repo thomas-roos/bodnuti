@@ -1,0 +1,602 @@
+bodnuti: [PATCH 001/108] overlayfs-tools: Inhibit tests on configure
+base: c0fcd7cca376
+
+[PATCH 016/108] mongodb: Keep build paths out of buildInfo
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
+      Patch '0004-ssl-Fix-build-with-OpenSSL-4.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      14 | PV = "4.4.30"
+      15 | #v4.4.30
+      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
+    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
+      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
+      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
+      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
+      Patch '0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      14 | PV = "4.4.30"
+      15 | #v4.4.30
+      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
+    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
+      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
+      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
+      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
+      Patch '0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      14 | PV = "4.4.30"
+      15 | #v4.4.30
+      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
+    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
+      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
+      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
+      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
+
+[PATCH 017/108] frr: Fix build with bison rejecting paths in output directives
+
+  ERROR   patchtest test_patch.test_cve_tag_format
+      Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
+
+[PATCH 021/108] python3-oauthlib: fix CVE-2026-49272
+
+  ERROR   oelint oelint.vars.inconspaces  meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+       4 | LICENSE = "BSD-3-Clause"
+       5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=2699a9fb0d71d5eafd75d8d7c302f7df"
+       6 | 
+    >  7 | SRC_URI += " \
+       8 |     file://CVE-2026-49265_p1.patch \
+       9 |     file://CVE-2026-49265_p2.patch \
+      10 |     file://CVE-2026-49264_p1.patch \
+
+[PATCH 022/108] python3-msgpack: fix CVE-2026-57585
+
+  WARNING shellcheck SC2164  meta-python/recipes-devtools/python/python3-msgpack_1.1.2.bb:14
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      11 | 
+      12 | # Regenerate the sdist's C from the patched Cython source.
+      13 | do_configure:prepend() {
+    > 14 |     cd ${S}
+      15 |     cython3 msgpack/_cmsgpack.pyx
+      16 | }
+      17 | 
+
+[PATCH 078/108] musl-nscd: Fix parallel build race on generated sources
+
+  WARNING bodnuti bodnuti.upstream.submission-merged  meta-oe/recipes-devtools/musl/musl-nscd/0001-Makefile-Create-object-directories-before-generating.patch:15
+      upstream merged https://github.com/pikhq/musl-nscd/pull/43 as commit 4ea2187f1b7dccf705895f1ddaaa3fb31edfb508: its Upstream-Status is Backport of that commit, not Submitted
+
+style
+
+  WARNING oelint oelint.tabs.notabs  meta-filesystems/recipes-utils/overlayfs/overlayfs-tools_v2025.01.bb:16
+      Don't use tabs use spaces
+      13 | 
+      14 | DEPENDS:append:libc-musl = " fts"
+      15 | 
+    > 16 | do_configure:prepend() {
+      17 | 	sed -i '/Custom targets for testing overlay function/,/command : .*permanent...changes/ d' ${S}/meson.build
+      18 | }
+
+  INFO    oelint bodnuti.sed-build-files  meta-filesystems/recipes-utils/overlayfs/overlayfs-tools_v2025.01.bb:16
+      sed -i changes meson.build in do_configure: a sed that stops matching after an upgrade fails silently; carry a patch instead
+      13 | 
+      14 | DEPENDS:append:libc-musl = " fts"
+      15 | 
+    > 16 | do_configure:prepend() {
+      17 | 	sed -i '/Custom targets for testing overlay function/,/command : .*permanent...changes/ d' ${S}/meson.build
+      18 | }
+
+  INFO    oelint oelint.vars.notneededspace  meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7
+      Space at the beginning of the var is not needed
+       4 | LICENSE = "BSD-3-Clause"
+       5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=2699a9fb0d71d5eafd75d8d7c302f7df"
+       6 | 
+    >  7 | SRC_URI += " \
+       8 |     file://CVE-2026-49265_p1.patch \
+       9 |     file://CVE-2026-49265_p2.patch \
+      10 |     file://CVE-2026-49264_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:15
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      12 |            file://CVE-2026-42304_p4.patch \
+      13 |            file://CVE-2026-42304_p5.patch \
+      14 |            file://CVE-2026-42304_p6.patch \
+    > 15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:16
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      13 |            file://CVE-2026-42304_p5.patch \
+      14 |            file://CVE-2026-42304_p6.patch \
+      15 |            file://CVE-2026-83813_p1.patch \
+    > 16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:17
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      14 |            file://CVE-2026-42304_p6.patch \
+      15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+    > 17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:18
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      15 |            file://CVE-2026-83813_p1.patch \
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+    > 18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:19
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      16 |            file://CVE-2026-83813_p2.patch \
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+    > 19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:20
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      17 |            file://CVE-2026-83813_p3.patch \
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+    > 20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:21
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      18 |            file://CVE-2026-83813_p4.patch \
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+    > 21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:22
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      19 |            file://CVE-2026-83813-regression.patch \
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+    > 22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:23
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      20 |            file://CVE-2026-115877_p1.patch \
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+    > 23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:24
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      21 |            file://CVE-2026-115877_p2.patch \
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+    > 24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:25
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      22 |            file://CVE-2026-115877_p3.patch \
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+    > 25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:26
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      23 |            file://CVE-2026-115774_p1.patch \
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+    > 26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:27
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      24 |            file://CVE-2026-115774_p2.patch \
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+    > 27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:28
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      25 |            file://CVE-2026-115776_p1.patch \
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+    > 28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:29
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      26 |            file://CVE-2026-115776_p2.patch \
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+    > 29 |            file://CVE-2026-115778_p3.patch \
+      30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+      32 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:30
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      27 |            file://CVE-2026-115778_p1.patch \
+      28 |            file://CVE-2026-115778_p2.patch \
+      29 |            file://CVE-2026-115778_p3.patch \
+    > 30 |            file://CVE-2026-115778_p4.patch \
+      31 |            "
+      32 | 
+      33 | SRC_URI[sha256sum] = "1deb272358cb6be1e3e8fc6f9c8b36f78eb0fa7c2233d2dbe11ec6fee04ea316"
+
+  INFO    oelint oelint.vars.multilineident  meta-python/recipes-devtools/python/python3-freezegun_1.5.5.bb:18
+      On a multiline assignment, line indent is desirable. 8 set, 4 desirable
+      15 | RDEPENDS:${PN} = "\
+      16 |         python3-asyncio \
+      17 |         python3-dateutil \
+    > 18 |         python3-unittest \
+      19 | "
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-gnome/recipes-support/libuser/libuser_0.64.bb:25
+      'DEPENDS' should be placed before 'SRCREV'
+      22 | 
+      23 | UPSTREAM_CHECK_GITTAGREGEX = "^libuser-(?P<pver>\d+(\.\d+)+)$"
+      24 | 
+    > 25 | DEPENDS = "bison-native popt libpam glib-2.0 python3"
+      26 | 
+      27 | inherit autotools features_check gettext python3native python3-dir pkgconfig gtk-doc
+      28 | 
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 7: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 8: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 9: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 10: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 11: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 12: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 13: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 14: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 15: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 16: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 17: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 18: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 19: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 20: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 21: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 22: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 23: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 24: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 25: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 26: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 27: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 28: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 29: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 30: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 32: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 33: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 34: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 35: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 36: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 37: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 38: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 39: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 40: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 41: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 42: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 43: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 44: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 45: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 46: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 47: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 48: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 49: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 50: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 52: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 53: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 54: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 55: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 56: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 57: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 58: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 59: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 60: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 61: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 62: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 63: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 64: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 65: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 66: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 67: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 68: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 69: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 70: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 71: the configuration did not parse: Layer multimedia-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 72: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 73: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 74: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 75: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 76: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 77: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 78: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 79: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 80: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 81: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 82: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 83: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 84: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 85: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 86: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 87: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 88: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 89: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 90: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 91: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 92: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 93: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 94: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 95: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 96: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 97: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 98: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 99: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 100: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 101: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 102: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 103: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 104: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 105: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 106: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+
+  bodnuti
+      BitBake values for patch 107: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+  bodnuti
+      BitBake values for patch 108: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+
+patchtest: 1130 pass, 1 fail, 489 skip
+7 findings: 2 errors, 2 warnings, 3 info (21 style, not counted)
