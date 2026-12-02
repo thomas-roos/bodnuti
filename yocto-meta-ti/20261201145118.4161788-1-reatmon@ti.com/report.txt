@@ -42,7 +42,7 @@ base: adbf7f70136c
 style
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb:7
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
       4 | 
       5 | # Look in the generic major.minor directory for files
       6 | # This will have priority over generic non-rt path
@@ -51,7 +51,7 @@ style
       9 | include ${@ 'recipes-kernel/linux/ti-extras-rt.inc' if d.getVar('TI_EXTRAS') else ''}
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
       18 | DEPENDS += "gmp-native libmpc-native"
       19 | 
       20 | # Look in the generic major.minor directory for files
@@ -61,7 +61,7 @@ style
       24 | 		      ${EXTRA_DTC_ARGS}"
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-wPVYFp/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-Xr67o6/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
       18 | DEPENDS += "gmp-native libmpc-native"
       19 | 
       20 | # Look in the generic major.minor directory for files
@@ -101,10 +101,10 @@ style
 not checked
 
   bodnuti
-      BitBake values for patch 1: the configuration did not parse: Layer 'meta-ti-bsp' depends on layer 'meta-arm', but this layer is not enabled in your configuration
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 2: the configuration did not parse: Layer 'meta-ti-bsp' depends on layer 'meta-arm', but this layer is not enabled in your configuration
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 27 pass, 0 fail, 18 skip
 4 findings: 2 errors, 2 warnings, 0 info (7 style, not counted)

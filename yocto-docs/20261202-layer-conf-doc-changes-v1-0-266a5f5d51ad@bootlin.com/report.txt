@@ -1,0 +1,21 @@
+bodnuti: [PATCH 0/9] doc: refresh after layer configuration format changes
+base: 1ced0db0c39b
+
+[PATCH 1/9] doc/bitbake-user-manual-ref-variables: document LAYERSERIES_CORENAMES
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 1ced0db0c39b: sha1 information is lacking or useless (doc/bitbake-user-manual/bitbake-user-manual-ref-variables.rst).
+
+[PATCH 9/9] doc/bitbake-user-manual-execution: add a Parsing Order and Priorities section
+
+  ERROR   patchtest test_mbox.test_mbox_format
+      Series has malformed diff lines. Create the series again using git-format-patch and ensure it applies using git am
+
+  ERROR   bodnuti bodnuti.metadata.line-length  doc/bitbake-user-manual/svg/layer-dependencies-1.svg:1
+      line is 997 characters long; patchtest fails a patch that adds a line over 200
+
+  ERROR   bodnuti bodnuti.metadata.line-length  doc/bitbake-user-manual/svg/layer-dependencies-2.svg:1
+      line is 997 characters long; patchtest fails a patch that adds a line over 200
+
+patchtest: 89 pass, 1 fail, 42 skip
+4 findings: 4 errors, 0 warnings, 0 info

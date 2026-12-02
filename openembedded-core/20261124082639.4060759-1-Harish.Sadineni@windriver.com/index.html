@@ -87,30 +87,15 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124082639.4060759-1-Harish.Sadineni@windriver.com/">lore</a></dd>
 <dt>Author</dt><dd>Harish.Sadineni@windriver.com</dd>
 <dt>Last message</dt><dd>2026-11-24 08:27</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124082639.4060759-1-Harish.Sadineni@windriver.com/">[wrynose][PATCH] gcc: Fix for CVE-2026-115456</a></h3>
-<details class="style"><summary>Show 5 style findings</summary>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-15.3.inc:9</span></div>
-<div class="message">Variable &#39;BINV&#39; is set by &#39;gcc-common.inc,gcc-15.3.inc&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span># BINV should be incremented to a revision after a minor gcc release</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>BINV = &quot;15.3.0&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>FILESEXTRAPATHS =. &quot;$&#123;FILE_DIRNAME&#125;/gcc:$&#123;FILE_DIRNAME&#125;/gcc/backport:&quot;</span><span class="line"><span class="ln">12</span></span></pre>
-</div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-15.3.inc:82</span></div>
-<div class="message">Variable &#39;UNPACKDIR&#39; is set by &#39;gcc-common.inc,gcc-15.3.inc&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">79</span>	   file://0030-CVE-2026-115456.patch \</span><span class="line"><span class="ln">80</span>&quot;</span><span class="line"><span class="ln">81</span></span><span class="line here"><span class="ln">82</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span><span class="line"><span class="ln">83</span>S = &quot;$&#123;UNPACKDIR&#125;/$&#123;SOURCEDIR&#125;&quot;</span><span class="line"><span class="ln">84</span>B = &quot;$&#123;WORKDIR&#125;/gcc-$&#123;PV&#125;/build.$&#123;HOST_SYS&#125;.$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">85</span></span></pre>
-</div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-15.3.inc:83</span></div>
-<div class="message">Variable &#39;S&#39; is set by &#39;gcc-common.inc,gcc-15.3.inc&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">80</span>&quot;</span><span class="line"><span class="ln">81</span></span><span class="line"><span class="ln">82</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span><span class="line here"><span class="ln">83</span>S = &quot;$&#123;UNPACKDIR&#125;/$&#123;SOURCEDIR&#125;&quot;</span><span class="line"><span class="ln">84</span>B = &quot;$&#123;WORKDIR&#125;/gcc-$&#123;PV&#125;/build.$&#123;HOST_SYS&#125;.$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">85</span></span><span class="line"><span class="ln">86</span># Language Overrides</span></pre>
-</div>
+<details class="style"><summary>Show 2 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/recipes-devtools/gcc/gcc-15.3.inc:11</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/texinfo.bbclass,/tmp/.tmpwhHpBR/bodnuti-stub0_1.0.bb,/tmp/bodnuti-i5QOu4/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/recipes-devtools/gcc/gcc-common.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpg1Jfn3/bodnuti-stub0_1.0.bb,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-k40i5I/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-k40i5I/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/texinfo.bbclass</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>BINV = &quot;15.3.0&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>FILESEXTRAPATHS =. &quot;$&#123;FILE_DIRNAME&#125;/gcc:$&#123;FILE_DIRNAME&#125;/gcc/backport:&quot;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>TOOLCHAIN = &quot;gcc&quot;</span><span class="line"><span class="ln">14</span>TOOLCHAIN_NATIVE = &quot;gcc&quot;</span></pre>
 </div>
 <div class="finding sev-info">
@@ -121,7 +106,7 @@
 </details>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 09:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 15:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

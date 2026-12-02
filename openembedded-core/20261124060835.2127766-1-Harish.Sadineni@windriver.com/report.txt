@@ -3,18 +3,38 @@ base: 5b458838c126
 
 style
 
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:83
-      Variable 'B' is set by 'autotools.bbclass,gcc-16.2.inc'
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:9
+      Variable 'BINV' is set by 'gcc-common.inc,gcc-16.2.inc'
+       6 | 
+       7 | # BINV should be incremented to a revision after a minor gcc release
+       8 | 
+    >  9 | BINV = "16.2.0"
+      10 | 
+      11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
+      12 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:81
+      Variable 'UNPACKDIR' is set by 'gcc-common.inc,gcc-16.2.inc'
+      78 | 	   file://0027-CVE-2026-115456.patch \
+      79 | "
+      80 | 
+    > 81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
+      82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+      84 | 
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-16.2.inc:82
+      Variable 'S' is set by 'gcc-common.inc,gcc-16.2.inc'
+      79 | "
       80 | 
       81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-      82 | S = "${UNPACKDIR}/${SOURCEDIR}"
-    > 83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
+    > 82 | S = "${UNPACKDIR}/${SOURCEDIR}"
+      83 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
       84 | 
       85 | # Language Overrides
-      86 | FORTRAN ?= ""
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-16.2.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-KMhrjn/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-KMhrjn/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-KMhrjn/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/.tmpplptk3/bodnuti-stub0_1.0.bb,/tmp/bodnuti-KMhrjn/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-KMhrjn/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-KMhrjn/tree/meta/recipes-devtools/gcc/gcc-common.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpr9MUcT/bodnuti-stub0_1.0.bb,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/autotools.bbclass
        8 | 
        9 | BINV = "16.2.0"
       10 | 
@@ -34,4 +54,4 @@ style
       81 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
 patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

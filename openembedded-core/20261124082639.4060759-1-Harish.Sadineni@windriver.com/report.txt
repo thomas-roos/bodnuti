@@ -3,38 +3,8 @@ base: 16a03ed6c2db
 
 style
 
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:9
-      Variable 'BINV' is set by 'gcc-common.inc,gcc-15.3.inc'
-       6 | 
-       7 | # BINV should be incremented to a revision after a minor gcc release
-       8 | 
-    >  9 | BINV = "15.3.0"
-      10 | 
-      11 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/gcc:${FILE_DIRNAME}/gcc/backport:"
-      12 | 
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:82
-      Variable 'UNPACKDIR' is set by 'gcc-common.inc,gcc-15.3.inc'
-      79 | 	   file://0030-CVE-2026-115456.patch \
-      80 | "
-      81 | 
-    > 82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-      83 | S = "${UNPACKDIR}/${SOURCEDIR}"
-      84 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
-      85 | 
-
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/gcc/gcc-15.3.inc:83
-      Variable 'S' is set by 'gcc-common.inc,gcc-15.3.inc'
-      80 | "
-      81 | 
-      82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
-    > 83 | S = "${UNPACKDIR}/${SOURCEDIR}"
-      84 | B = "${WORKDIR}/gcc-${PV}/build.${HOST_SYS}.${TARGET_SYS}"
-      85 | 
-      86 | # Language Overrides
-
   WARNING oelint oelint.vars.outofcontext  meta/recipes-devtools/gcc/gcc-15.3.inc:11
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/texinfo.bbclass,/tmp/.tmpwhHpBR/bodnuti-stub0_1.0.bb,/tmp/bodnuti-i5QOu4/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-i5QOu4/tree/meta/recipes-devtools/gcc/gcc-common.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpg1Jfn3/bodnuti-stub0_1.0.bb,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/autotools.bbclass,/tmp/bodnuti-k40i5I/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-k40i5I/tree/meta/recipes-devtools/gcc/gcc-15.3.inc,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-k40i5I/tree/meta/classes-recipe/texinfo.bbclass
        8 | 
        9 | BINV = "15.3.0"
       10 | 
@@ -54,4 +24,4 @@ style
       82 | UNPACKDIR = "${TMPDIR}/work-shared/gcc-${PV}-${PR}/sources"
 
 patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

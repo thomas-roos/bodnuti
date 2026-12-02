@@ -95,27 +95,24 @@
 <details class="style"><summary>Show 3 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb:7</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb</div>
 <pre class="excerpt"><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span># Look in the generic major.minor directory for files</span><span class="line"><span class="ln">6</span># This will have priority over generic non-rt path</span><span class="line here"><span class="ln">7</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;PN&#125;-7.3:&quot;</span><span class="line"><span class="ln">8</span></span><span class="line"><span class="ln">9</span>include $&#123;@ &#39;recipes-kernel/linux/ti-extras-rt.inc&#39; if d.getVar(&#39;TI_EXTRAS&#39;) else &#39;&#39;&#125;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb</div>
 <pre class="excerpt"><span class="line"><span class="ln">18</span>DEPENDS += &quot;gmp-native libmpc-native&quot;</span><span class="line"><span class="ln">19</span></span><span class="line"><span class="ln">20</span># Look in the generic major.minor directory for files</span><span class="line here"><span class="ln">21</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;PN&#125;-7.3:&quot;</span><span class="line"><span class="ln">22</span></span><span class="line"><span class="ln">23</span>KERNEL_EXTRA_ARGS += &quot;LOADADDR=$&#123;UBOOT_ENTRYPOINT&#125; \</span><span class="line"><span class="ln">24</span>		      $&#123;EXTRA_DTC_ARGS&#125;&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-yQTIPI/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-XNDCUe/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb</div>
 <pre class="excerpt"><span class="line"><span class="ln">18</span>DEPENDS += &quot;gmp-native libmpc-native&quot;</span><span class="line"><span class="ln">19</span></span><span class="line"><span class="ln">20</span># Look in the generic major.minor directory for files</span><span class="line here"><span class="ln">21</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;PN&#125;-7.3:&quot;</span><span class="line"><span class="ln">22</span></span><span class="line"><span class="ln">23</span>KERNEL_EXTRA_ARGS += &quot;LOADADDR=$&#123;UBOOT_ENTRYPOINT&#125; \</span><span class="line"><span class="ln">24</span>		      $&#123;EXTRA_DTC_ARGS&#125;&quot;</span></pre>
 </div>
 </details>
-<details class="style model" open><summary title="Took 44 min 36 s; 183513 tokens read, 15128 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<details class="style model"><summary title="Took 19 min 44 s; 174461 tokens read, 2838 written; confidence medium; 1 refuted by the check pass; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 44 min 36 s; 183513 tokens read, 15128 written; confidence medium; prompt v5</p>
-<div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:20</span></div>
-<div class="message">linux-ti-staging-rt_7.3.bb: FILESEXTRAPATHS in the base recipe uses $&#123;PN&#125;, which expands to &quot;linux-ti-staging-rt&quot; when the file is required by the RT recipe. This means the non-RT data directory (linux-ti-staging-7.3) is never in the file:// search path for RT builds. The RT recipe&#39;s own FILESEXTRAPATHS:prepend also uses $&#123;PN&#125;, giving the same RT-only path. Consequently, file://luks-ftpm.cfg (which exists only in linux-ti-staging-7.3/) cannot be found when building the RT kernel on a k3 machine with &#39;luks&#39; in DISTRO_FEATURES, causing a fetch failure. The comment in the RT recipe (&quot;This will have priority over generic non-rt path&quot;) confirms the author expected the non-RT path to be present as a fallback. The fix is to hardcode the non-RT directory name in the base recipe: FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/linux-ti-staging-7.3:&quot; (or add a separate entry for it).</div>
-</div>
+<p class="muted">Took 19 min 44 s; 174461 tokens read, 2838 written; confidence medium; 1 refuted by the check pass; prompt v6</p>
+<p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/yocto-meta-ti/20261201161119.4166317-2-reatmon@ti.com/">[meta-ti][master][PATCH v2 2/3] u-boot-ti-staging: Add initial 2027.01 support</a></h3>
 <div class="finding sev-error">
@@ -176,15 +173,15 @@
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Layer &#39;meta-ti-bsp&#39; depends on layer &#39;meta-arm&#39;, but this layer is not enabled in your configuration</div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: Layer &#39;meta-ti-bsp&#39; depends on layer &#39;meta-arm&#39;, but this layer is not enabled in your configuration</div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <p class="muted">patchtest: 27 pass, 0 fail, 18 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 09:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 15:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

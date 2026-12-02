@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH 00/18] docs: refresh after layer configuration format changes</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH 00/18] docs: refresh after layer configuration format changes</h2>
+<dl>
+<dt>List</dt><dd><a href="../">yocto-docs</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-0-da34d4c770c6@bootlin.com/">lore</a></dd>
+<dt>Author</dt><dd>Antonin Godard</dd>
+<dt>Last message</dt><dd>2026-12-02 14:56</dd>
+<dt>Result</dt><dd><span class="warn">18 findings</span></dd>
+<dt>Checked against</dt><dd>yocto-docs master</dd>
+<dt>Base</dt><dd><code>1ced0db0c39b</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-1-da34d4c770c6@bootlin.com/">[PATCH 01/18] ref-manual/layers.rst: add document</a></h3>
+<details class="style model"><summary title="Took 2 min 30 s; 8594 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 30 s; 8594 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-2-da34d4c770c6@bootlin.com/">[PATCH 02/18] ref-manual/variables.rst: BBFILES: refresh the definition</a></h3>
+<details class="style model"><summary title="Took 1 min 9 s; 4933 tokens read, 19 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 9 s; 4933 tokens read, 19 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-3-da34d4c770c6@bootlin.com/">[PATCH 03/18] ref-manual/variables.rst: drop obsolete BBFILE* variables</a></h3>
+<details class="style model"><summary title="Took 2 min 31 s; 8554 tokens read, 15 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 31 s; 8554 tokens read, 15 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-4-da34d4c770c6@bootlin.com/">[PATCH 04/18] ref-manual/variables.rst: drop LAYERDIR_RE</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-5-da34d4c770c6@bootlin.com/">[PATCH 05/18] ref-manual/variables.rst: link bitbake-specific to the bitbake manual</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-6-da34d4c770c6@bootlin.com/">[PATCH 06/18] ref-manual/variables.rst: document LAYER_FRAGMENTS_OPTED_OUT/LAYER_FRAGMENT_RECOMMENDS_ANY</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:840</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBMASK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">837</span></span><span class="line"><span class="ln">838</span>      This example enables four layers, one of which is a custom,</span><span class="line"><span class="ln">839</span>      user-defined layer named ``meta-mykernel``.</span><span class="line here"><span class="ln">840</span></span><span class="line"><span class="ln">841</span>   :term:`BBLAYERS_FETCH_DIR`</span><span class="line"><span class="ln">842</span>      See :term:`bitbake:BBLAYERS_FETCH_DIR` in the BitBake manual.</span><span class="line"><span class="ln">843</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:2108</span></div>
+<div class="message">term not in glossary: &#39;bitbake:DEFAULT_PREFERENCE&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2105</span>      a package uses the ``__FILE__`` or ``assert()`` macros. See the</span><span class="line"><span class="ln">2106</span>      `reproducible-builds.org &lt;https://reproducible-builds.org/docs/build-path/&gt;`__</span><span class="line"><span class="ln">2107</span>      website for details.</span><span class="line here"><span class="ln">2108</span></span><span class="line"><span class="ln">2109</span>      This variable is set in the ``meta/conf/bitbake.conf`` file. It is</span><span class="line"><span class="ln">2110</span>      not intended to be user-configurable.</span><span class="line"><span class="ln">2111</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5804</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYER_PASSTHROUGH_VARS_PREFIXES&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5801</span>         LAYER_FRAGMENTS_OPTED_OUT = &quot;meta-virtualization/container meta-virtualization/k8s&quot;</span><span class="line"><span class="ln">5802</span></span><span class="line"><span class="ln">5803</span>      This would ignore the recommendation done by the</span><span class="line here"><span class="ln">5804</span>      :yocto_git:`meta-virtualization &lt;/meta-virtualization&gt;` layer to enable</span><span class="line"><span class="ln">5805</span>      the ``meta-virtualization/container`` and ``meta-virtualization/k8s``</span><span class="line"><span class="ln">5806</span>      fragments.</span><span class="line"><span class="ln">5807</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5807</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERDEPENDS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5804</span>      :yocto_git:`meta-virtualization &lt;/meta-virtualization&gt;` layer to enable</span><span class="line"><span class="ln">5805</span>      the ``meta-virtualization/container`` and ``meta-virtualization/k8s``</span><span class="line"><span class="ln">5806</span>      fragments.</span><span class="line here"><span class="ln">5807</span></span><span class="line"><span class="ln">5808</span>   :term:`LAYER_PASSTHROUGH_VARS_PREFIXES`</span><span class="line"><span class="ln">5809</span>      See :term:`bitbake:LAYER_PASSTHROUGH_VARS_PREFIXES` in the BitBake User Manual.</span><span class="line"><span class="ln">5810</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5810</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERDIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5807</span></span><span class="line"><span class="ln">5808</span>   :term:`LAYER_PASSTHROUGH_VARS_PREFIXES`</span><span class="line"><span class="ln">5809</span>      See :term:`bitbake:LAYER_PASSTHROUGH_VARS_PREFIXES` in the BitBake User Manual.</span><span class="line here"><span class="ln">5810</span></span><span class="line"><span class="ln">5811</span>   :term:`LAYERDEPENDS`</span><span class="line"><span class="ln">5812</span>      See :term:`bitbake:LAYERDEPENDS` in the BitBake User Manual.</span><span class="line"><span class="ln">5813</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5813</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERNAME&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5810</span></span><span class="line"><span class="ln">5811</span>   :term:`LAYERDEPENDS`</span><span class="line"><span class="ln">5812</span>      See :term:`bitbake:LAYERDEPENDS` in the BitBake User Manual.</span><span class="line here"><span class="ln">5813</span></span><span class="line"><span class="ln">5814</span>   :term:`LAYERDIR`</span><span class="line"><span class="ln">5815</span>      See :term:`bitbake:LAYERDIR` in the BitBake User Manual.</span><span class="line"><span class="ln">5816</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5816</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERRECOMMENDS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5813</span></span><span class="line"><span class="ln">5814</span>   :term:`LAYERDIR`</span><span class="line"><span class="ln">5815</span>      See :term:`bitbake:LAYERDIR` in the BitBake User Manual.</span><span class="line here"><span class="ln">5816</span></span><span class="line"><span class="ln">5817</span>   :term:`LAYERNAME`</span><span class="line"><span class="ln">5818</span>      See :term:`bitbake:LAYERNAME` in the BitBake User Manual.</span><span class="line"><span class="ln">5819</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5822</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERVERSION&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5819</span></span><span class="line"><span class="ln">5820</span>   :term:`LAYERRECOMMENDS`</span><span class="line"><span class="ln">5821</span>      See :term:`bitbake:LAYERRECOMMENDS` in the BitBake User Manual.</span><span class="line here"><span class="ln">5822</span></span><span class="line"><span class="ln">5823</span>   :term:`LAYERSERIES_COMPAT`</span><span class="line"><span class="ln">5824</span>      See :term:`bitbake:LAYERSERIES_COMPAT` in the BitBake manual.</span><span class="line"><span class="ln">5825</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-7-da34d4c770c6@bootlin.com/">[PATCH 07/18] migration-guides/migration-6.2.rst: add section on now layer format</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-8-da34d4c770c6@bootlin.com/">[PATCH 08/18] migration-guides/migration-6.2.rst: add a section on the new core layer names</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/migration-guides/migration-6.2.rst:125</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:parsing order and priorities&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">122</span></span><span class="line"><span class="ln">123</span>   Otherwise, a recipe can set the :term:`DEFAULT_PREFERENCE` variable.</span><span class="line"><span class="ln">124</span></span><span class="line here"><span class="ln">125</span>   See :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And</span><span class="line"><span class="ln">126</span>   Priorities` for more information on how the new priorities work.</span><span class="line"><span class="ln">127</span></span><span class="line"><span class="ln">128</span>New layer names</span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-9-da34d4c770c6@bootlin.com/">[PATCH 09/18] dev-manual/layers.rst: remove a leftover poky repo reference</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-10-da34d4c770c6@bootlin.com/">[PATCH 10/18] dev-manual/layers.rst: refresh after layer configuration format changes</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-11-da34d4c770c6@bootlin.com/">[PATCH 11/18] bsp-manual/bsp.rst: remove obsolete layer.conf references</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/bsp-manual/bsp.rst:98</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:parsing order and priorities&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 95</span></span><span class="line"><span class="ln"> 96</span>.. note::</span><span class="line"><span class="ln"> 97</span></span><span class="line here"><span class="ln"> 98</span>   Multiple layers may provide the same machine :term:`configuration file`. See</span><span class="line"><span class="ln"> 99</span>   the :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And</span><span class="line"><span class="ln">100</span>   Priorities` section for more information on how one is selected.</span><span class="line"><span class="ln">101</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-12-da34d4c770c6@bootlin.com/">[PATCH 12/18] kernel-dev/common.rst: remove obsolete layer.conf references</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-13-da34d4c770c6@bootlin.com/">[PATCH 13/18] docs-wide: rename core/* fragments to oe-core/*</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-14-da34d4c770c6@bootlin.com/">[PATCH 14/18] dev-manual/creating-fragments.rst: remove obsolete BBFILE_COLLECTIONS reference</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-15-da34d4c770c6@bootlin.com/">[PATCH 15/18] dev-manual/licenses.rst: refresh obsolete bblayers.conf.sample example</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-16-da34d4c770c6@bootlin.com/">[PATCH 16/18] dev-manual/new-recipe.rst: remove obsolete BBFILES statement</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/dev-manual/new-recipe.rst:173</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:locating and parsing recipes&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">170</span>   recipe through the layer&#39;s :ref:`structure-conf-layer.conf` file and the</span><span class="line"><span class="ln">171</span>   :term:`BBFILES` variable.</span><span class="line"><span class="ln">172</span></span><span class="line here"><span class="ln">173</span>   You can find more information on how layers are structured in the</span><span class="line"><span class="ln">174</span>   &quot;:ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing</span><span class="line"><span class="ln">175</span>   Recipes`&quot; section.</span><span class="line"><span class="ln">176</span></span></pre>
+</div>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-17-da34d4c770c6@bootlin.com/">[PATCH 17/18] security-manual/vulnerabilities.rst: rename core -&gt; oe-core in JSON snippet</a></h3>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202-layer-conf-changes-v1-18-da34d4c770c6@bootlin.com/">[PATCH 18/18] test-manual/runtime-testing.rst: fix wrong BBPATH statements</a></h3>
+<h3>Series</h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:82</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:extending python library code&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">79</span>      the :term:`metadata` part of the layer, see the</span><span class="line"><span class="ln">80</span>      :ref:`structure-conf-layervars.conf` file definition.</span><span class="line"><span class="ln">81</span></span><span class="line here"><span class="ln">82</span>-  The :ref:`addpylib &lt;bitbake-user-manual/bitbake-user-manual-metadata:Extending</span><span class="line"><span class="ln">83</span>   Python Library Code&gt;` directive can be used to make an internal Python</span><span class="line"><span class="ln">84</span>   library available to the :term:`metadata`.</span><span class="line"><span class="ln">85</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:113</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-intro:recipes&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">110</span>is not to explain what each of these types of :term:`metadata` do, but rather</span><span class="line"><span class="ln">111</span>enumerate and link to each part of the documentation associated with them:</span><span class="line"><span class="ln">112</span></span><span class="line here"><span class="ln">113</span>-  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`</span><span class="line"><span class="ln">114</span>   section for more information.</span><span class="line"><span class="ln">115</span></span><span class="line"><span class="ln">116</span>-  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:116</span></div>
+<div class="message">undefined label: &#39;bitbake:append-bbappend-files&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">113</span>-  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`</span><span class="line"><span class="ln">114</span>   section for more information.</span><span class="line"><span class="ln">115</span></span><span class="line here"><span class="ln">116</span>-  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`</span><span class="line"><span class="ln">117</span>   section for information.</span><span class="line"><span class="ln">118</span></span><span class="line"><span class="ln">119</span>-  Configuration files:</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:136</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:extending python library code&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">133</span></span><span class="line"><span class="ln">134</span>   See the :doc:`/ref-manual/classes` section for more information on classes.</span><span class="line"><span class="ln">135</span></span><span class="line here"><span class="ln">136</span>-  Internal Python libraries: see the</span><span class="line"><span class="ln">137</span>   :ref:`bitbake-user-manual/bitbake-user-manual-metadata:Extending</span><span class="line"><span class="ln">138</span>   Python Library Code` section for more information.</span><span class="line"><span class="ln">139</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:146</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:locating and parsing recipes&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">143</span>The BitBake User Manual contains additional information on layers which can be</span><span class="line"><span class="ln">144</span>found here:</span><span class="line"><span class="ln">145</span></span><span class="line here"><span class="ln">146</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.</span><span class="line"><span class="ln">147</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.</span><span class="line"><span class="ln">148</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:147</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:dynamic recipes and append files&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">144</span>found here:</span><span class="line"><span class="ln">145</span></span><span class="line"><span class="ln">146</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.</span><span class="line here"><span class="ln">147</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.</span><span class="line"><span class="ln">148</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/layers.rst:148</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:parsing order and priorities&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">145</span></span><span class="line"><span class="ln">146</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.</span><span class="line"><span class="ln">147</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.</span><span class="line here"><span class="ln">148</span>-  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.</span></pre>
+</div>
+<p class="muted">patchtest: 162 pass, 0 fail, 108 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-02 15:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

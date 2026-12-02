@@ -1,5 +1,28 @@
 bodnuti: [PATCH 0/7] Upgrades on 19th Nov and fixes
 base: bc95e2bc5ee7
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 7: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 73 pass, 0 fail, 32 skip
 0 findings: 0 errors, 0 warnings, 0 info

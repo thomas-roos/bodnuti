@@ -1,0 +1,5 @@
+bodnuti: [wrynose][PATCH 0/3] u-boot: Fix CVE-2025-70290 CVE-2025-70293
+base: 16a03ed6c2db
+
+patchtest: 39 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,5 @@
+bodnuti: [meta-networking][blacksail][PATCH 1/3] samba: Conditionally report CVE-2026-125634
+base: a0413b03fe80
+
+patchtest: 27 pass, 0 fail, 18 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -1,0 +1,10 @@
+bodnuti: [scarthgap][PATCH] openssh: fix CVE-2026-106553 and CVE-2026-106555
+base: d521a7d8364f
+
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-connectivity/openssh/openssh/CVE-2026-106553_CVE-2026-106555_p2.patch:16
+      2 changed lines are not in upstream commit 6f9cd19af05aa828d7778cfb047faaed1679e8b7: `+if (options.gss_deleg_creds == 0) {`, `+debug_f("delegate credential is disabled, doing nothing");`
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

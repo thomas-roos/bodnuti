@@ -1,0 +1,34 @@
+bodnuti: [PATCH] php: Fix xxhash always_inline build failure under DEBUG_BUILD
+base: 007067ebd8de
+
+[PATCH] php: Fix xxhash always_inline build failure under DEBUG_BUILD
+
+  ERROR   oelint oelint.vars.inconspaces  meta-oe/recipes-devtools/php/php_8.6.0.bb:140
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      137 | # default when cross compiling
+      138 | # See https://bugs.php.net/bug.php?id=60109
+      139 | CFLAGS += " -DHAVE_LIBDL "
+    > 140 | LDFLAGS += " -ldl "
+      141 | LDFLAGS:append:libc-musl = " -lucontext "
+      142 | LDFLAGS:append:riscv64 = " -latomic"
+      143 | 
+
+style
+
+  INFO    oelint oelint.vars.notneededspace  meta-oe/recipes-devtools/php/php_8.6.0.bb:140
+      Space at the beginning of the var is not needed
+      137 | # default when cross compiling
+      138 | # See https://bugs.php.net/bug.php?id=60109
+      139 | CFLAGS += " -DHAVE_LIBDL "
+    > 140 | LDFLAGS += " -ldl "
+      141 | LDFLAGS:append:libc-musl = " -lucontext "
+      142 | LDFLAGS:append:riscv64 = " -latomic"
+      143 | 
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+patchtest: 9 pass, 0 fail, 6 skip
+1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)

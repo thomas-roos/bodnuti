@@ -1,0 +1,5 @@
+bodnuti: [scarthgap][PATCH RESEND] sudo: fix CVE-2026-82474
+base: d521a7d8364f
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

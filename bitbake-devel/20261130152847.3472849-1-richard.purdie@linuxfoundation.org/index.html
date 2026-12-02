@@ -91,32 +91,38 @@
 <dt>Checked against</dt><dd>bitbake master</dd>
 <dt>Base</dt><dd><code>cd5d52ede6cb</code></dd>
 <dt>Note</dt><dd>checked against master at cd5d52ede6cb, before the first of its patches that had landed</dd>
+<dt>Upstream</dt><dd>probably applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-1-richard.purdie@linuxfoundation.org/">[PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=501435a635d881b48b8a63e249d5de77a2b1f64d"><code>501435a635d8</code></a></p>
 <details class="style model"><summary title="Took 22 min 22 s; 43232 tokens read, 4430 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 22 min 22 s; 43232 tokens read, 4430 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-2-richard.purdie@linuxfoundation.org/">[PATCH 02/17] cache: Add support for BB_CACHE_EXTRAVARS</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=d9769a54994d9f1465ed2e5758f8b56532bf1bcb"><code>d9769a54994d</code></a></p>
 <details class="style model"><summary title="Took 5 min 8 s; 13767 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 5 min 8 s; 13767 tokens read, 13 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-3-richard.purdie@linuxfoundation.org/">[PATCH 03/17] runqueue: Add a RecipeCheckEvent</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=cb9e4d26cbb11fcf0c063366e3e3cba4fd642588"><code>cb9e4d26cbb1</code></a></p>
 <details class="style model"><summary title="Took 3 min 56 s; 12678 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 3 min 56 s; 12678 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-4-richard.purdie@linuxfoundation.org/">[PATCH 04/17] providers: Drop support for changing preference level based upon layer priority</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=37fb887c69bad5564c0f76f8cbafa37e6f6aa071"><code>37fb887c69ba</code></a></p>
 <details class="style model"><summary title="Took 3 min 19 s; 9721 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 3 min 19 s; 9721 tokens read, 13 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-5-richard.purdie@linuxfoundation.org/">[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=6347a0f97b3397f75f6cc07c41a9971cd1c87df7"><code>6347a0f97b33</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:342</span></div>
 <div class="message">Undefined name `attrvalue`</div>
@@ -135,6 +141,7 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-6-richard.purdie@linuxfoundation.org/">[PATCH 06/17] cooker: Change layer.conf handling to new approach</a></h3>
+<p class="clean">probably applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=abcc7c451029f688ab1f8782cd6f3442e0a8e95d"><code>abcc7c451029</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bb/cookerdata.py:506</span></div>
 <div class="message">line is 232 characters long; patchtest fails a patch that adds a line over 200</div>
@@ -176,10 +183,15 @@
 <pre class="excerpt"><span class="line"><span class="ln">1182</span>      The most common usage of this is variable is to set it to &quot;-1&quot; within</span><span class="line"><span class="ln">1183</span>      a recipe for a development version of a piece of software. Using the</span><span class="line"><span class="ln">1184</span>      variable in this way causes the stable version of the recipe to build</span><span class="line here"><span class="ln">1185</span>      by default in the absence of :term:`PREFERRED_VERSION` being used to</span><span class="line"><span class="ln">1186</span>      build the development version.</span><span class="line"><span class="ln">1187</span></span><span class="line"><span class="ln">1188</span>      .. note::</span></pre>
 </div>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-7-richard.purdie@linuxfoundation.org/">[PATCH 07/17] tests/cooker: Drop obsolete collections test</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=da1a671470677920eb8ac104e6ae963220c794f0"><code>da1a67147067</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-8-richard.purdie@linuxfoundation.org/">[PATCH 08/17] default-registry: Update for new layer names</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=1faee746a935d1b42ba4789d565bba2067a08b33"><code>1faee746a935</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-9-richard.purdie@linuxfoundation.org/">[PATCH 09/17] utils: Switch to use layerdata in get_file_layer()</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=2f7918e863f58db468ecc8e8547c511ad94577b5"><code>2f7918e863f5</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-10-richard.purdie@linuxfoundation.org/">[PATCH 10/17] utils: Add bb.utils.have_layer() to simplify metadata layer checks</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=943bb37aa02c939113d2695e92499c5f5f8e0073"><code>943bb37aa02c</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-11-richard.purdie@linuxfoundation.org/">[PATCH 11/17] layerindexlib/cooker: Switch to Use layerdata data struture</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=3a5325fcfe19fb5ecdb0f682a392390ea413a8ba"><code>3a5325fcfe19</code></a></p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">lib/layerindexlib/tests/testdata/layer1/conf/layer.conf:1</span></div>
 <div class="message">LAYERNAME should not be set as part of a layer configuration</div>
@@ -438,6 +450,7 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-12-richard.purdie@linuxfoundation.org/">[PATCH 12/17] bblayers: Switch to use layerdata and new format layers</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=4bca2d0ea4046f912700e807ec684d570623352c"><code>4bca2d0ea404</code></a></p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">lib/bblayers/query.py:509</span></div>
 <div class="message">line is 210 characters long; patchtest fails a patch that adds a line over 200</div>
@@ -449,6 +462,7 @@
 <pre class="excerpt"><span class="line"><span class="ln">511</span>        parser_show_overlayed.add_argument(&#39;--mc&#39;, help=&#39;use specified multiconfig&#39;, default=&#39;&#39;)</span><span class="line"><span class="ln">512</span></span><span class="line"><span class="ln">513</span>        parser_show_recipes = self.add_command(sp, &#39;show-recipes&#39;, self.do_show_recipes)</span><span class="line here"><span class="ln">514</span>        parser_show_recipes.add_argument(&#39;-f&#39;, &#39;--filenames&#39;, help=&#39;instead of the default formatting, list filenames of preferred recipes with the ones they overlay indented underneath&#39;, action=&#39;stor</span><span class="line"><span class="ln">515</span>        parser_show_recipes.add_argument(&#39;-r&#39;, &#39;--recipes-only&#39;, help=&#39;instead of the default formatting, list recipes only&#39;, action=&#39;store_true&#39;)</span><span class="line"><span class="ln">516</span>        parser_show_recipes.add_argument(&#39;-m&#39;, &#39;--multiple&#39;, help=&#39;only list where multiple recipes (in the same layer or different layers) exist for the same recipe name&#39;, action=&#39;store_true&#39;)</span><span class="line"><span class="ln">517</span>        parser_show_recipes.add_argument(&#39;-i&#39;, &#39;--inherits&#39;, help=&#39;only list recipes that inherit the named class(es) - separate multiple classes using , (without spaces)&#39;, metavar=&#39;CLASS&#39;, default=&#39;&#39;</span></pre>
 </div>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-13-richard.purdie@linuxfoundation.org/">[PATCH 13/17] tests/runqueue: Add a test for RecipeCheckEvent/BB_CACHE_EXTRAVARS</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=22351597c047774bf389898f8c940f72c5cf646b"><code>22351597c047</code></a></p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.task.docstrings</code> <span class="where">lib/bb/tests/runqueue-tests/classes/recipecheckevent.bbclass:9</span></div>
@@ -457,9 +471,13 @@
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-14-richard.purdie@linuxfoundation.org/">[PATCH 14/17] tests: Add tests for wildcard version comparisions</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=aec95904add2312c84a9dea374bfd248d5a0a503"><code>aec95904add2</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-15-richard.purdie@linuxfoundation.org/">[PATCH 15/17] tests/layers: Add tests after layer changes</a></h3>
+<p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=9be22b8928626d2c7cd77a87642ae28a1c42fbcb"><code>9be22b892862</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-16-richard.purdie@linuxfoundation.org/">[PATCH 16/17] ast/cookerdata: Allow addfragments to be called more than once</a></h3>
+<p class="clean">probably applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=c8718d4fd11f0ec426aa9e962eb908a400985d73"><code>c8718d4fd11f</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-17-richard.purdie@linuxfoundation.org/">[PATCH 17/17] tests/layers: Add fragments tests</a></h3>
+<p class="clean">probably applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=6d60f7c03cde29b1168b0bb8138d11c1266fa771"><code>6d60f7c03cde</code></a></p>
 <h3>Series</h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">doc/bitbake-user-manual/bitbake-user-manual-hello.rst:316</span></div>
@@ -473,7 +491,7 @@
 </div>
 <p class="muted">patchtest: 170 pass, 0 fail, 85 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 09:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 15:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

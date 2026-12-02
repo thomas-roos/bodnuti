@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [PATCH docs v2] docs: document the GPG_SIGN_SERIALIZE variable</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[PATCH docs v2] docs: document the GPG_SIGN_SERIALIZE variable</h2>
+<dl>
+<dt>List</dt><dd><a href="../">yocto-docs</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-docs/20261202130047.312119-1-adarsh.jagadish.kamini@est.tech/">lore</a></dd>
+<dt>Author</dt><dd>Adarsh Jagadish Kamini</dd>
+<dt>Last message</dt><dd>2026-12-02 13:00</dd>
+<dt>Result</dt><dd><span class="warn">89 findings</span></dd>
+<dt>Checked against</dt><dd>yocto-docs master</dd>
+<dt>Base</dt><dd><code>1ced0db0c39b</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/yocto-docs/20261202130047.312119-1-adarsh.jagadish.kamini@est.tech/">[PATCH docs v2] docs: document the GPG_SIGN_SERIALIZE variable</a></h3>
+<h3>Series</h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/dev-manual/packages.rst:931</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-fetching:fetchers&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">928</span>   This section is left there if it is re-enabled in the future, but is</span><span class="line"><span class="ln">929</span>   currently obsolete.</span><span class="line"><span class="ln">930</span></span><span class="line here"><span class="ln">931</span>:wikipedia:`NPM &lt;Npm_(software)&gt;` is a package manager for the JavaScript</span><span class="line"><span class="ln">932</span>programming language. The Yocto Project supports the NPM</span><span class="line"><span class="ln">933</span>:ref:`fetcher &lt;bitbake-user-manual/bitbake-user-manual-fetching:fetchers&gt;`.</span><span class="line"><span class="ln">934</span>You can use this fetcher in combination with</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:259</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:basic syntax&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">256</span>      system.</span><span class="line"><span class="ln">257</span></span><span class="line"><span class="ln">258</span>      The list simply presents the tunes that are available. Not all tunes</span><span class="line here"><span class="ln">259</span>      may be compatible with a particular machine configuration, or with</span><span class="line"><span class="ln">260</span>      each other in a</span><span class="line"><span class="ln">261</span>      :ref:`Multilib &lt;dev-manual/libraries:combining multiple versions of library files into one image&gt;`</span><span class="line"><span class="ln">262</span>      configuration.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:266</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-fetching:fetchers&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">263</span></span><span class="line"><span class="ln">264</span>      To add a tune to the list, be sure to append it with spaces using the</span><span class="line"><span class="ln">265</span>      &quot;+=&quot; BitBake operator. Do not simply replace the list by using the</span><span class="line here"><span class="ln">266</span>      &quot;=&quot; operator. See the</span><span class="line"><span class="ln">267</span>      &quot;:ref:`bitbake-user-manual/bitbake-user-manual-metadata:basic syntax`&quot; section in the BitBake</span><span class="line"><span class="ln">268</span>      User Manual for more information.</span><span class="line"><span class="ln">269</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:399</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_BASEHASH_IGNORE_VARS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">396</span>      you want to use to :term:`PREMIRRORS` results in the source code being</span><span class="line"><span class="ln">397</span>      fetched from an allowed location and avoids raising an error when a</span><span class="line"><span class="ln">398</span>      host that is not allowed is in a :term:`SRC_URI`</span><span class="line here"><span class="ln">399</span>      statement. This is because the fetcher does not attempt to use the</span><span class="line"><span class="ln">400</span>      host listed in :term:`SRC_URI` after a successful fetch from the</span><span class="line"><span class="ln">401</span>      :term:`PREMIRRORS` occurs.</span><span class="line"><span class="ln">402</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:402</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_CACHEDIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">399</span>      statement. This is because the fetcher does not attempt to use the</span><span class="line"><span class="ln">400</span>      host listed in :term:`SRC_URI` after a successful fetch from the</span><span class="line"><span class="ln">401</span>      :term:`PREMIRRORS` occurs.</span><span class="line here"><span class="ln">402</span></span><span class="line"><span class="ln">403</span>   :term:`BB_BASEHASH_IGNORE_VARS`</span><span class="line"><span class="ln">404</span>      See :term:`bitbake:BB_BASEHASH_IGNORE_VARS` in the BitBake manual.</span><span class="line"><span class="ln">405</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:405</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_CHECK_SSL_CERTS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">402</span></span><span class="line"><span class="ln">403</span>   :term:`BB_BASEHASH_IGNORE_VARS`</span><span class="line"><span class="ln">404</span>      See :term:`bitbake:BB_BASEHASH_IGNORE_VARS` in the BitBake manual.</span><span class="line here"><span class="ln">405</span></span><span class="line"><span class="ln">406</span>   :term:`BB_CACHEDIR`</span><span class="line"><span class="ln">407</span>      See :term:`bitbake:BB_CACHEDIR` in the BitBake manual.</span><span class="line"><span class="ln">408</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:420</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_CONSOLELOG&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">417</span></span><span class="line"><span class="ln">418</span>   :term:`BB_CONF_FRAGMENT_SUMMARY`</span><span class="line"><span class="ln">419</span>      The :term:`BB_CONF_FRAGMENT_SUMMARY` variable defines the one-line textual</span><span class="line here"><span class="ln">420</span>      summary of a :term:`Configuration Fragment`. For details on how to use</span><span class="line"><span class="ln">421</span>      fragments, see the :doc:`/ref-manual/fragments` section of the Yocto</span><span class="line"><span class="ln">422</span>      Project Reference Manual.</span><span class="line"><span class="ln">423</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:423</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_CURRENT_MC&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">420</span>      summary of a :term:`Configuration Fragment`. For details on how to use</span><span class="line"><span class="ln">421</span>      fragments, see the :doc:`/ref-manual/fragments` section of the Yocto</span><span class="line"><span class="ln">422</span>      Project Reference Manual.</span><span class="line here"><span class="ln">423</span></span><span class="line"><span class="ln">424</span>   :term:`BB_CONSOLELOG`</span><span class="line"><span class="ln">425</span>      See :term:`bitbake:BB_CONSOLELOG` in the BitBake manual.</span><span class="line"><span class="ln">426</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:426</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_CURRENTTASK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">423</span></span><span class="line"><span class="ln">424</span>   :term:`BB_CONSOLELOG`</span><span class="line"><span class="ln">425</span>      See :term:`bitbake:BB_CONSOLELOG` in the BitBake manual.</span><span class="line here"><span class="ln">426</span></span><span class="line"><span class="ln">427</span>   :term:`BB_CURRENT_MC`</span><span class="line"><span class="ln">428</span>      See :term:`bitbake:BB_CURRENT_MC` in the BitBake manual.</span><span class="line"><span class="ln">429</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:429</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_DEFAULT_TASK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">426</span></span><span class="line"><span class="ln">427</span>   :term:`BB_CURRENT_MC`</span><span class="line"><span class="ln">428</span>      See :term:`bitbake:BB_CURRENT_MC` in the BitBake manual.</span><span class="line here"><span class="ln">429</span></span><span class="line"><span class="ln">430</span>   :term:`BB_CURRENTTASK`</span><span class="line"><span class="ln">431</span>      See :term:`bitbake:BB_CURRENTTASK` in the BitBake manual.</span><span class="line"><span class="ln">432</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:432</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_DEFAULT_UMASK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">429</span></span><span class="line"><span class="ln">430</span>   :term:`BB_CURRENTTASK`</span><span class="line"><span class="ln">431</span>      See :term:`bitbake:BB_CURRENTTASK` in the BitBake manual.</span><span class="line here"><span class="ln">432</span></span><span class="line"><span class="ln">433</span>   :term:`BB_DEFAULT_TASK`</span><span class="line"><span class="ln">434</span>      See :term:`bitbake:BB_DEFAULT_TASK` in the BitBake manual.</span><span class="line"><span class="ln">435</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:435</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_DEFER_BBCLASSES&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">432</span></span><span class="line"><span class="ln">433</span>   :term:`BB_DEFAULT_TASK`</span><span class="line"><span class="ln">434</span>      See :term:`bitbake:BB_DEFAULT_TASK` in the BitBake manual.</span><span class="line here"><span class="ln">435</span></span><span class="line"><span class="ln">436</span>   :term:`BB_DEFAULT_UMASK`</span><span class="line"><span class="ln">437</span>      See :term:`bitbake:BB_DEFAULT_UMASK` in the BitBake manual.</span><span class="line"><span class="ln">438</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:559</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_ENV_PASSTHROUGH&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">556</span>      OpenEmbedded build system to issue subsequent warnings each time the</span><span class="line"><span class="ln">557</span>      available disk space further reduces by 50 Mbytes or the number of</span><span class="line"><span class="ln">558</span>      free inodes further reduces by 5 Kbytes in the ``$&#123;SSTATE_DIR&#125;``</span><span class="line here"><span class="ln">559</span>      directory. Subsequent warnings based on the interval occur each time</span><span class="line"><span class="ln">560</span>      a respective interval is reached beyond the initial warning (i.e. 1</span><span class="line"><span class="ln">561</span>      Gbytes and 100 Kbytes).</span><span class="line"><span class="ln">562</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:562</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_ENV_PASSTHROUGH_ADDITIONS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">559</span>      directory. Subsequent warnings based on the interval occur each time</span><span class="line"><span class="ln">560</span>      a respective interval is reached beyond the initial warning (i.e. 1</span><span class="line"><span class="ln">561</span>      Gbytes and 100 Kbytes).</span><span class="line here"><span class="ln">562</span></span><span class="line"><span class="ln">563</span>   :term:`BB_ENV_PASSTHROUGH`</span><span class="line"><span class="ln">564</span>      See :term:`bitbake:BB_ENV_PASSTHROUGH` in the BitBake manual.</span><span class="line"><span class="ln">565</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:565</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_FETCH_PREMIRRORONLY&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">562</span></span><span class="line"><span class="ln">563</span>   :term:`BB_ENV_PASSTHROUGH`</span><span class="line"><span class="ln">564</span>      See :term:`bitbake:BB_ENV_PASSTHROUGH` in the BitBake manual.</span><span class="line here"><span class="ln">565</span></span><span class="line"><span class="ln">566</span>   :term:`BB_ENV_PASSTHROUGH_ADDITIONS`</span><span class="line"><span class="ln">567</span>      See :term:`bitbake:BB_ENV_PASSTHROUGH_ADDITIONS` in the BitBake manual.</span><span class="line"><span class="ln">568</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:568</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_FILENAME&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">565</span></span><span class="line"><span class="ln">566</span>   :term:`BB_ENV_PASSTHROUGH_ADDITIONS`</span><span class="line"><span class="ln">567</span>      See :term:`bitbake:BB_ENV_PASSTHROUGH_ADDITIONS` in the BitBake manual.</span><span class="line here"><span class="ln">568</span></span><span class="line"><span class="ln">569</span>   :term:`BB_FETCH_PREMIRRORONLY`</span><span class="line"><span class="ln">570</span>      See :term:`bitbake:BB_FETCH_PREMIRRORONLY` in the BitBake manual.</span><span class="line"><span class="ln">571</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:588</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_GENERATE_SHALLOW_TARBALLS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">585</span></span><span class="line"><span class="ln">586</span>      Set this variable in a :term:`configuration file`.</span><span class="line"><span class="ln">587</span></span><span class="line here"><span class="ln">588</span>      Once you have the tarballs containing your source files, you can</span><span class="line"><span class="ln">589</span>      clean up your :term:`DL_DIR` directory by deleting any Git or other</span><span class="line"><span class="ln">590</span>      source control work directories.</span><span class="line"><span class="ln">591</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:591</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_GIT_DEFAULT_DESTSUFFIX&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">588</span>      Once you have the tarballs containing your source files, you can</span><span class="line"><span class="ln">589</span>      clean up your :term:`DL_DIR` directory by deleting any Git or other</span><span class="line"><span class="ln">590</span>      source control work directories.</span><span class="line here"><span class="ln">591</span></span><span class="line"><span class="ln">592</span>   :term:`BB_GENERATE_SHALLOW_TARBALLS`</span><span class="line"><span class="ln">593</span>      See :term:`bitbake:BB_GENERATE_SHALLOW_TARBALLS` in the BitBake manual.</span><span class="line"><span class="ln">594</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:598</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_GIT_SHALLOW&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">595</span>   :term:`BB_GIT_DEFAULT_DESTSUFFIX`</span><span class="line"><span class="ln">596</span>      See :term:`bitbake:BB_GIT_DEFAULT_DESTSUFFIX` in the BitBake manual.</span><span class="line"><span class="ln">597</span></span><span class="line here"><span class="ln">598</span>      In :term:`OpenEmbedded-Core (OE-Core)`, this variable is set to</span><span class="line"><span class="ln">599</span>      :term:`BP` by default in :oe_git:`bitbake.conf</span><span class="line"><span class="ln">600</span>      &lt;/openembedded-core/tree/meta/conf/bitbake.conf&gt;`.</span><span class="line"><span class="ln">601</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:601</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_GIT_SHALLOW_DEPTH&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">598</span>      In :term:`OpenEmbedded-Core (OE-Core)`, this variable is set to</span><span class="line"><span class="ln">599</span>      :term:`BP` by default in :oe_git:`bitbake.conf</span><span class="line"><span class="ln">600</span>      &lt;/openembedded-core/tree/meta/conf/bitbake.conf&gt;`.</span><span class="line here"><span class="ln">601</span></span><span class="line"><span class="ln">602</span>   :term:`BB_GIT_SHALLOW`</span><span class="line"><span class="ln">603</span>      See :term:`bitbake:BB_GIT_SHALLOW` in the BitBake manual.</span><span class="line"><span class="ln">604</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:604</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_HASHCHECK_FUNCTION&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">601</span></span><span class="line"><span class="ln">602</span>   :term:`BB_GIT_SHALLOW`</span><span class="line"><span class="ln">603</span>      See :term:`bitbake:BB_GIT_SHALLOW` in the BitBake manual.</span><span class="line here"><span class="ln">604</span></span><span class="line"><span class="ln">605</span>   :term:`BB_GIT_SHALLOW_DEPTH`</span><span class="line"><span class="ln">606</span>      See :term:`bitbake:BB_GIT_SHALLOW_DEPTH` in the BitBake manual.</span><span class="line"><span class="ln">607</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:607</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_HASHCONFIG_IGNORE_VARS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">604</span></span><span class="line"><span class="ln">605</span>   :term:`BB_GIT_SHALLOW_DEPTH`</span><span class="line"><span class="ln">606</span>      See :term:`bitbake:BB_GIT_SHALLOW_DEPTH` in the BitBake manual.</span><span class="line here"><span class="ln">607</span></span><span class="line"><span class="ln">608</span>   :term:`BB_HASHCHECK_FUNCTION`</span><span class="line"><span class="ln">609</span>      See :term:`bitbake:BB_HASHCHECK_FUNCTION` in the BitBake manual.</span><span class="line"><span class="ln">610</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:610</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_HASHSERVE&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">607</span></span><span class="line"><span class="ln">608</span>   :term:`BB_HASHCHECK_FUNCTION`</span><span class="line"><span class="ln">609</span>      See :term:`bitbake:BB_HASHCHECK_FUNCTION` in the BitBake manual.</span><span class="line here"><span class="ln">610</span></span><span class="line"><span class="ln">611</span>   :term:`BB_HASHCONFIG_IGNORE_VARS`</span><span class="line"><span class="ln">612</span>      See :term:`bitbake:BB_HASHCONFIG_IGNORE_VARS` in the BitBake manual.</span><span class="line"><span class="ln">613</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:613</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_HASHSERVE_UPSTREAM&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">610</span></span><span class="line"><span class="ln">611</span>   :term:`BB_HASHCONFIG_IGNORE_VARS`</span><span class="line"><span class="ln">612</span>      See :term:`bitbake:BB_HASHCONFIG_IGNORE_VARS` in the BitBake manual.</span><span class="line here"><span class="ln">613</span></span><span class="line"><span class="ln">614</span>   :term:`BB_HASHSERVE`</span><span class="line"><span class="ln">615</span>      See :term:`bitbake:BB_HASHSERVE` in the BitBake manual.</span><span class="line"><span class="ln">616</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:616</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_INVALIDCONF&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">613</span></span><span class="line"><span class="ln">614</span>   :term:`BB_HASHSERVE`</span><span class="line"><span class="ln">615</span>      See :term:`bitbake:BB_HASHSERVE` in the BitBake manual.</span><span class="line here"><span class="ln">616</span></span><span class="line"><span class="ln">617</span>   :term:`BB_HASHSERVE_UPSTREAM`</span><span class="line"><span class="ln">618</span>      See :term:`bitbake:BB_HASHSERVE_UPSTREAM` in the BitBake manual.</span><span class="line"><span class="ln">619</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:627</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_LOGCONFIG&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">624</span>      The system load threshold above which :term:`BitBake` will stop running</span><span class="line"><span class="ln">625</span>      extra tasks.</span><span class="line"><span class="ln">626</span></span><span class="line here"><span class="ln">627</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">628</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">629</span>      Development Tasks Manual.</span><span class="line"><span class="ln">630</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:630</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_LOGFMT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">627</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">628</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">629</span>      Development Tasks Manual.</span><span class="line here"><span class="ln">630</span></span><span class="line"><span class="ln">631</span>   :term:`BB_LOGCONFIG`</span><span class="line"><span class="ln">632</span>      See :term:`bitbake:BB_LOGCONFIG` in the BitBake manual.</span><span class="line"><span class="ln">633</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:633</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_MULTI_PROVIDER_ALLOWED&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">630</span></span><span class="line"><span class="ln">631</span>   :term:`BB_LOGCONFIG`</span><span class="line"><span class="ln">632</span>      See :term:`bitbake:BB_LOGCONFIG` in the BitBake manual.</span><span class="line here"><span class="ln">633</span></span><span class="line"><span class="ln">634</span>   :term:`BB_LOGFMT`</span><span class="line"><span class="ln">635</span>      See :term:`bitbake:BB_LOGFMT` in the BitBake manual.</span><span class="line"><span class="ln">636</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:636</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_NICE_LEVEL&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">633</span></span><span class="line"><span class="ln">634</span>   :term:`BB_LOGFMT`</span><span class="line"><span class="ln">635</span>      See :term:`bitbake:BB_LOGFMT` in the BitBake manual.</span><span class="line here"><span class="ln">636</span></span><span class="line"><span class="ln">637</span>   :term:`BB_MULTI_PROVIDER_ALLOWED`</span><span class="line"><span class="ln">638</span>      See :term:`bitbake:BB_MULTI_PROVIDER_ALLOWED` in the BitBake manual.</span><span class="line"><span class="ln">639</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:639</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_NO_NETWORK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">636</span></span><span class="line"><span class="ln">637</span>   :term:`BB_MULTI_PROVIDER_ALLOWED`</span><span class="line"><span class="ln">638</span>      See :term:`bitbake:BB_MULTI_PROVIDER_ALLOWED` in the BitBake manual.</span><span class="line here"><span class="ln">639</span></span><span class="line"><span class="ln">640</span>   :term:`BB_NICE_LEVEL`</span><span class="line"><span class="ln">641</span>      See :term:`bitbake:BB_NICE_LEVEL` in the BitBake manual.</span><span class="line"><span class="ln">642</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:642</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_NUMBER_PARSE_THREADS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">639</span></span><span class="line"><span class="ln">640</span>   :term:`BB_NICE_LEVEL`</span><span class="line"><span class="ln">641</span>      See :term:`bitbake:BB_NICE_LEVEL` in the BitBake manual.</span><span class="line here"><span class="ln">642</span></span><span class="line"><span class="ln">643</span>   :term:`BB_NO_NETWORK`</span><span class="line"><span class="ln">644</span>      See :term:`bitbake:BB_NO_NETWORK` in the BitBake manual.</span><span class="line"><span class="ln">645</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:688</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_ORIGENV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">685</span>      An alternative to using :term:`BB_NUMBER_THREADS` to keep the usage</span><span class="line"><span class="ln">686</span>      of build system resources under control is to use the smarter</span><span class="line"><span class="ln">687</span>      :term:`BB_PRESSURE_MAX_CPU`, :term:`BB_PRESSURE_MAX_IO` or</span><span class="line here"><span class="ln">688</span>      :term:`BB_PRESSURE_MAX_MEMORY` controls. See the</span><span class="line"><span class="ln">689</span>      :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">690</span>      Development Tasks Manual.</span><span class="line"><span class="ln">691</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:691</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_PRESERVE_ENV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">688</span>      :term:`BB_PRESSURE_MAX_MEMORY` controls. See the</span><span class="line"><span class="ln">689</span>      :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">690</span>      Development Tasks Manual.</span><span class="line here"><span class="ln">691</span></span><span class="line"><span class="ln">692</span>   :term:`BB_ORIGENV`</span><span class="line"><span class="ln">693</span>      See :term:`bitbake:BB_ORIGENV` in the BitBake manual.</span><span class="line"><span class="ln">694</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:694</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_PRESSURE_MAX_CPU&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">691</span></span><span class="line"><span class="ln">692</span>   :term:`BB_ORIGENV`</span><span class="line"><span class="ln">693</span>      See :term:`bitbake:BB_ORIGENV` in the BitBake manual.</span><span class="line here"><span class="ln">694</span></span><span class="line"><span class="ln">695</span>   :term:`BB_PRESERVE_ENV`</span><span class="line"><span class="ln">696</span>      See :term:`bitbake:BB_PRESERVE_ENV` in the BitBake manual.</span><span class="line"><span class="ln">697</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:701</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_PRESSURE_MAX_IO&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">698</span>   :term:`BB_PRESSURE_MAX_CPU`</span><span class="line"><span class="ln">699</span>      See :term:`bitbake:BB_PRESSURE_MAX_CPU` in the BitBake manual.</span><span class="line"><span class="ln">700</span></span><span class="line here"><span class="ln">701</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">702</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">703</span>      Development Tasks Manual.</span><span class="line"><span class="ln">704</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:708</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_PRESSURE_MAX_MEMORY&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">705</span>   :term:`BB_PRESSURE_MAX_IO`</span><span class="line"><span class="ln">706</span>      See :term:`bitbake:BB_PRESSURE_MAX_IO` in the BitBake manual.</span><span class="line"><span class="ln">707</span></span><span class="line here"><span class="ln">708</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">709</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">710</span>      Development Tasks Manual.</span><span class="line"><span class="ln">711</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:715</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_RUNFMT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">712</span>   :term:`BB_PRESSURE_MAX_MEMORY`</span><span class="line"><span class="ln">713</span>      See :term:`bitbake:BB_PRESSURE_MAX_MEMORY` in the BitBake manual.</span><span class="line"><span class="ln">714</span></span><span class="line here"><span class="ln">715</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">716</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">717</span>      Development Tasks Manual.</span><span class="line"><span class="ln">718</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:718</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_RUNTASK&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">715</span>      For more information on how to limit the resources used during builds, see</span><span class="line"><span class="ln">716</span>      the :doc:`/dev-manual/limiting-resources` section of the Yocto Project</span><span class="line"><span class="ln">717</span>      Development Tasks Manual.</span><span class="line here"><span class="ln">718</span></span><span class="line"><span class="ln">719</span>   :term:`BB_RUNFMT`</span><span class="line"><span class="ln">720</span>      See :term:`bitbake:BB_RUNFMT` in the BitBake manual.</span><span class="line"><span class="ln">721</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:721</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SCHEDULER&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">718</span></span><span class="line"><span class="ln">719</span>   :term:`BB_RUNFMT`</span><span class="line"><span class="ln">720</span>      See :term:`bitbake:BB_RUNFMT` in the BitBake manual.</span><span class="line here"><span class="ln">721</span></span><span class="line"><span class="ln">722</span>   :term:`BB_RUNTASK`</span><span class="line"><span class="ln">723</span>      See :term:`bitbake:BB_RUNTASK` in the BitBake manual.</span><span class="line"><span class="ln">724</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:724</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SCHEDULERS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">721</span></span><span class="line"><span class="ln">722</span>   :term:`BB_RUNTASK`</span><span class="line"><span class="ln">723</span>      See :term:`bitbake:BB_RUNTASK` in the BitBake manual.</span><span class="line here"><span class="ln">724</span></span><span class="line"><span class="ln">725</span>   :term:`BB_SCHEDULER`</span><span class="line"><span class="ln">726</span>      See :term:`bitbake:BB_SCHEDULER` in the BitBake manual.</span><span class="line"><span class="ln">727</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:740</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SETSCENE_DEPVALID&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">737</span>      instructs the server to be unloaded after 20 seconds of inactivity::</span><span class="line"><span class="ln">738</span></span><span class="line"><span class="ln">739</span>         BB_SERVER_TIMEOUT = &quot;20&quot;</span><span class="line here"><span class="ln">740</span></span><span class="line"><span class="ln">741</span>      If you want the server to never be unloaded,</span><span class="line"><span class="ln">742</span>      set :term:`BB_SERVER_TIMEOUT` to &quot;-1&quot;.</span><span class="line"><span class="ln">743</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:743</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SIGNATURE_EXCLUDE_FLAGS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">740</span></span><span class="line"><span class="ln">741</span>      If you want the server to never be unloaded,</span><span class="line"><span class="ln">742</span>      set :term:`BB_SERVER_TIMEOUT` to &quot;-1&quot;.</span><span class="line here"><span class="ln">743</span></span><span class="line"><span class="ln">744</span>   :term:`BB_SETSCENE_DEPVALID`</span><span class="line"><span class="ln">745</span>      See :term:`bitbake:BB_SETSCENE_DEPVALID` in the BitBake manual.</span><span class="line"><span class="ln">746</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:746</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SIGNATURE_HANDLER&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">743</span></span><span class="line"><span class="ln">744</span>   :term:`BB_SETSCENE_DEPVALID`</span><span class="line"><span class="ln">745</span>      See :term:`bitbake:BB_SETSCENE_DEPVALID` in the BitBake manual.</span><span class="line here"><span class="ln">746</span></span><span class="line"><span class="ln">747</span>   :term:`BB_SIGNATURE_EXCLUDE_FLAGS`</span><span class="line"><span class="ln">748</span>      See :term:`bitbake:BB_SIGNATURE_EXCLUDE_FLAGS` in the BitBake manual.</span><span class="line"><span class="ln">749</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:749</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_SRCREV_POLICY&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">746</span></span><span class="line"><span class="ln">747</span>   :term:`BB_SIGNATURE_EXCLUDE_FLAGS`</span><span class="line"><span class="ln">748</span>      See :term:`bitbake:BB_SIGNATURE_EXCLUDE_FLAGS` in the BitBake manual.</span><span class="line here"><span class="ln">749</span></span><span class="line"><span class="ln">750</span>   :term:`BB_SIGNATURE_HANDLER`</span><span class="line"><span class="ln">751</span>      See :term:`bitbake:BB_SIGNATURE_HANDLER` in the BitBake manual.</span><span class="line"><span class="ln">752</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:752</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_STRICT_CHECKSUM&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">749</span></span><span class="line"><span class="ln">750</span>   :term:`BB_SIGNATURE_HANDLER`</span><span class="line"><span class="ln">751</span>      See :term:`bitbake:BB_SIGNATURE_HANDLER` in the BitBake manual.</span><span class="line here"><span class="ln">752</span></span><span class="line"><span class="ln">753</span>   :term:`BB_SRCREV_POLICY`</span><span class="line"><span class="ln">754</span>      See :term:`bitbake:BB_SRCREV_POLICY` in the BitBake manual.</span><span class="line"><span class="ln">755</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:755</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_TASK_IONICE_LEVEL&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">752</span></span><span class="line"><span class="ln">753</span>   :term:`BB_SRCREV_POLICY`</span><span class="line"><span class="ln">754</span>      See :term:`bitbake:BB_SRCREV_POLICY` in the BitBake manual.</span><span class="line here"><span class="ln">755</span></span><span class="line"><span class="ln">756</span>   :term:`BB_STRICT_CHECKSUM`</span><span class="line"><span class="ln">757</span>      See :term:`bitbake:BB_STRICT_CHECKSUM` in the BitBake manual.</span><span class="line"><span class="ln">758</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:758</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_TASK_NICE_LEVEL&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">755</span></span><span class="line"><span class="ln">756</span>   :term:`BB_STRICT_CHECKSUM`</span><span class="line"><span class="ln">757</span>      See :term:`bitbake:BB_STRICT_CHECKSUM` in the BitBake manual.</span><span class="line here"><span class="ln">758</span></span><span class="line"><span class="ln">759</span>   :term:`BB_TASK_IONICE_LEVEL`</span><span class="line"><span class="ln">760</span>      See :term:`bitbake:BB_TASK_IONICE_LEVEL` in the BitBake manual.</span><span class="line"><span class="ln">761</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:761</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_TASKHASH&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">758</span></span><span class="line"><span class="ln">759</span>   :term:`BB_TASK_IONICE_LEVEL`</span><span class="line"><span class="ln">760</span>      See :term:`bitbake:BB_TASK_IONICE_LEVEL` in the BitBake manual.</span><span class="line here"><span class="ln">761</span></span><span class="line"><span class="ln">762</span>   :term:`BB_TASK_NICE_LEVEL`</span><span class="line"><span class="ln">763</span>      See :term:`bitbake:BB_TASK_NICE_LEVEL` in the BitBake manual.</span><span class="line"><span class="ln">764</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:764</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_USE_HOME_NPMRC&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">761</span></span><span class="line"><span class="ln">762</span>   :term:`BB_TASK_NICE_LEVEL`</span><span class="line"><span class="ln">763</span>      See :term:`bitbake:BB_TASK_NICE_LEVEL` in the BitBake manual.</span><span class="line here"><span class="ln">764</span></span><span class="line"><span class="ln">765</span>   :term:`BB_TASKHASH`</span><span class="line"><span class="ln">766</span>      See :term:`bitbake:BB_TASKHASH` in the BitBake manual.</span><span class="line"><span class="ln">767</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:767</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_VERBOSE_LOGS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">764</span></span><span class="line"><span class="ln">765</span>   :term:`BB_TASKHASH`</span><span class="line"><span class="ln">766</span>      See :term:`bitbake:BB_TASKHASH` in the BitBake manual.</span><span class="line here"><span class="ln">767</span></span><span class="line"><span class="ln">768</span>   :term:`BB_USE_HOME_NPMRC`</span><span class="line"><span class="ln">769</span>      See :term:`bitbake:BB_USE_HOME_NPMRC` in the BitBake manual.</span><span class="line"><span class="ln">770</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:770</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BB_WORKERCONTEXT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">767</span></span><span class="line"><span class="ln">768</span>   :term:`BB_USE_HOME_NPMRC`</span><span class="line"><span class="ln">769</span>      See :term:`bitbake:BB_USE_HOME_NPMRC` in the BitBake manual.</span><span class="line here"><span class="ln">770</span></span><span class="line"><span class="ln">771</span>   :term:`BB_VERBOSE_LOGS`</span><span class="line"><span class="ln">772</span>      See :term:`bitbake:BB_VERBOSE_LOGS` in the BitBake manual.</span><span class="line"><span class="ln">773</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:803</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBDEBUG&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">800</span></span><span class="line"><span class="ln">801</span>         Even when using :term:`BBCLASSEXTEND`, the recipe is only parsed once.</span><span class="line"><span class="ln">802</span>         Parsing once adds some limitations. For example, it is not</span><span class="line here"><span class="ln">803</span>         possible to include a different file depending on the variant,</span><span class="line"><span class="ln">804</span>         since ``include`` statements are processed when the recipe is</span><span class="line"><span class="ln">805</span>         parsed.</span><span class="line"><span class="ln">806</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:882</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBINCLUDED&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">879</span></span><span class="line"><span class="ln">880</span>      .. code-block:: none</span><span class="line"><span class="ln">881</span></span><span class="line here"><span class="ln">882</span>         ERROR: BBFILES_DYNAMIC entries must be of the form &lt;collection name&gt;:&lt;filename pattern&gt;, not:</span><span class="line"><span class="ln">883</span>             /work/my-layer/dynamic-layers/meta-security-isafw/*/*/*.bbappend</span><span class="line"><span class="ln">884</span>             /work/my-layer/dynamic-layers/openembedded-core/meta/*/*/*.bbappend</span><span class="line"><span class="ln">885</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:909</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBLAYERS_FETCH_DIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">906</span>             /home/user/bitbake-builds/layers/meta-yocto-bsp \</span><span class="line"><span class="ln">907</span>             /home/user/bitbake-builds/layers/meta-mykernel \</span><span class="line"><span class="ln">908</span>             &quot;</span><span class="line here"><span class="ln">909</span></span><span class="line"><span class="ln">910</span>      This example enables four layers, one of which is a custom,</span><span class="line"><span class="ln">911</span>      user-defined layer named ``meta-mykernel``.</span><span class="line"><span class="ln">912</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:969</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBPATH&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">966</span>      ``mylayer/conf/multiconfig/configB.conf``).</span><span class="line"><span class="ln">967</span></span><span class="line"><span class="ln">968</span>      For information on how to use :term:`BBMULTICONFIG` in an environment</span><span class="line here"><span class="ln">969</span>      that supports building targets with multiple configurations, see the</span><span class="line"><span class="ln">970</span>      &quot;:ref:`dev-manual/building:building images for multiple targets using multiple configurations`&quot;</span><span class="line"><span class="ln">971</span>      section in the Yocto Project Development Tasks Manual.</span><span class="line"><span class="ln">972</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:985</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BBTARGETS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">982</span></span><span class="line"><span class="ln">983</span>         $ export BBSERVER=localhost:$port</span><span class="line"><span class="ln">984</span></span><span class="line here"><span class="ln">985</span>      By default, :term:`BBSERVER` also appears in :term:`BB_BASEHASH_IGNORE_VARS`.</span><span class="line"><span class="ln">986</span>      Consequently, :term:`BBSERVER` is excluded from checksum and dependency</span><span class="line"><span class="ln">987</span>      data.</span><span class="line"><span class="ln">988</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:1024</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BITBAKE_UI&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1021</span></span><span class="line"><span class="ln">1022</span>      For more information on how this variable works, see</span><span class="line"><span class="ln">1023</span>      ``meta/classes-recipe/binconfig.bbclass`` in :term:`OpenEmbedded-Core</span><span class="line here"><span class="ln">1024</span>      (OE-Core)`. You can also find general</span><span class="line"><span class="ln">1025</span>      information on the class in the</span><span class="line"><span class="ln">1026</span>      &quot;:ref:`ref-classes-binconfig`&quot; section.</span><span class="line"><span class="ln">1027</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:1475</span></div>
+<div class="message">term not in glossary: &#39;bitbake:BUILDNAME&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1472</span>      repository.</span><span class="line"><span class="ln">1473</span></span><span class="line"><span class="ln">1474</span>      By default, the :ref:`ref-classes-buildhistory` class sets the variable</span><span class="line here"><span class="ln">1475</span>      as follows::</span><span class="line"><span class="ln">1476</span></span><span class="line"><span class="ln">1477</span>         BUILDHISTORY_PUSH_REPO ?= &quot;&quot;</span><span class="line"><span class="ln">1478</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:2255</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:variable flags&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2252</span>      other recipes whose contents (e.g. headers and shared libraries) are</span><span class="line"><span class="ln">2253</span>      needed by the recipe at build time.</span><span class="line"><span class="ln">2254</span></span><span class="line here"><span class="ln">2255</span>      As an example, consider a recipe ``foo`` that contains the following</span><span class="line"><span class="ln">2256</span>      assignment::</span><span class="line"><span class="ln">2257</span></span><span class="line"><span class="ln">2258</span>          DEPENDS = &quot;bar&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:2309</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:tasks&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2306</span>            recipes that install precompiled components. For example, if</span><span class="line"><span class="ln">2307</span>            ``libfoo`` is a precompiled library that links against</span><span class="line"><span class="ln">2308</span>            ``libbar``, then linking against ``libfoo`` requires both</span><span class="line here"><span class="ln">2309</span>            ``libfoo`` and ``libbar`` to be available in the sysroot.</span><span class="line"><span class="ln">2310</span>            Without a :term:`DEPENDS` from the recipe that installs ``libfoo``</span><span class="line"><span class="ln">2311</span>            to the recipe that installs ``libbar``, other recipes might</span><span class="line"><span class="ln">2312</span>            fail to link against ``libfoo``.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:2309</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:dependencies&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">2306</span>            recipes that install precompiled components. For example, if</span><span class="line"><span class="ln">2307</span>            ``libfoo`` is a precompiled library that links against</span><span class="line"><span class="ln">2308</span>            ``libbar``, then linking against ``libfoo`` requires both</span><span class="line here"><span class="ln">2309</span>            ``libfoo`` and ``libbar`` to be available in the sysroot.</span><span class="line"><span class="ln">2310</span>            Without a :term:`DEPENDS` from the recipe that installs ``libfoo``</span><span class="line"><span class="ln">2311</span>            to the recipe that installs ``libbar``, other recipes might</span><span class="line"><span class="ln">2312</span>            fail to link against ``libfoo``.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3106</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3103</span>      added to the beginning of the environment variable ``PATH``. As an</span><span class="line"><span class="ln">3104</span>      example, the following prepends</span><span class="line"><span class="ln">3105</span>      &quot;$&#123;STAGING_BINDIR_NATIVE&#125;/foo:$&#123;STAGING_BINDIR_NATIVE&#125;/bar:&quot; to</span><span class="line here"><span class="ln">3106</span>      ``PATH``::</span><span class="line"><span class="ln">3107</span></span><span class="line"><span class="ln">3108</span>         EXTRANATIVEPATH = &quot;foo bar&quot;</span><span class="line"><span class="ln">3109</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3109</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOTBASEENV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3106</span>      ``PATH``::</span><span class="line"><span class="ln">3107</span></span><span class="line"><span class="ln">3108</span>         EXTRANATIVEPATH = &quot;foo bar&quot;</span><span class="line here"><span class="ln">3109</span></span><span class="line"><span class="ln">3110</span>   :term:`FAKEROOT`</span><span class="line"><span class="ln">3111</span>      See :term:`bitbake:FAKEROOT` in the BitBake manual.</span><span class="line"><span class="ln">3112</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3112</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOTCMD&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3109</span></span><span class="line"><span class="ln">3110</span>   :term:`FAKEROOT`</span><span class="line"><span class="ln">3111</span>      See :term:`bitbake:FAKEROOT` in the BitBake manual.</span><span class="line here"><span class="ln">3112</span></span><span class="line"><span class="ln">3113</span>   :term:`FAKEROOTBASEENV`</span><span class="line"><span class="ln">3114</span>      See :term:`bitbake:FAKEROOTBASEENV` in the BitBake manual.</span><span class="line"><span class="ln">3115</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3115</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOTDIRS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3112</span></span><span class="line"><span class="ln">3113</span>   :term:`FAKEROOTBASEENV`</span><span class="line"><span class="ln">3114</span>      See :term:`bitbake:FAKEROOTBASEENV` in the BitBake manual.</span><span class="line here"><span class="ln">3115</span></span><span class="line"><span class="ln">3116</span>   :term:`FAKEROOTCMD`</span><span class="line"><span class="ln">3117</span>      See :term:`bitbake:FAKEROOTCMD` in the BitBake manual.</span><span class="line"><span class="ln">3118</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3118</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOTENV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3115</span></span><span class="line"><span class="ln">3116</span>   :term:`FAKEROOTCMD`</span><span class="line"><span class="ln">3117</span>      See :term:`bitbake:FAKEROOTCMD` in the BitBake manual.</span><span class="line here"><span class="ln">3118</span></span><span class="line"><span class="ln">3119</span>   :term:`FAKEROOTDIRS`</span><span class="line"><span class="ln">3120</span>      See :term:`bitbake:FAKEROOTDIRS` in the BitBake manual.</span><span class="line"><span class="ln">3121</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3121</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FAKEROOTNOENV&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3118</span></span><span class="line"><span class="ln">3119</span>   :term:`FAKEROOTDIRS`</span><span class="line"><span class="ln">3120</span>      See :term:`bitbake:FAKEROOTDIRS` in the BitBake manual.</span><span class="line here"><span class="ln">3121</span></span><span class="line"><span class="ln">3122</span>   :term:`FAKEROOTENV`</span><span class="line"><span class="ln">3123</span>      See :term:`bitbake:FAKEROOTENV` in the BitBake manual.</span><span class="line"><span class="ln">3124</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3162</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FETCHCMD&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3159</span>      This example assumes you are serving</span><span class="line"><span class="ln">3160</span>      your packages over HTTP and your databases are located in a directory</span><span class="line"><span class="ln">3161</span>      named ``BOARD-dir``, which is underneath your HTTP server&#39;s</span><span class="line here"><span class="ln">3162</span>      document-root. In this case, the OpenEmbedded build system generates</span><span class="line"><span class="ln">3163</span>      a set of configuration files for you in your target that work with</span><span class="line"><span class="ln">3164</span>      the feed.</span><span class="line"><span class="ln">3165</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3165</span></div>
+<div class="message">term not in glossary: &#39;bitbake:FILE&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3162</span>      document-root. In this case, the OpenEmbedded build system generates</span><span class="line"><span class="ln">3163</span>      a set of configuration files for you in your target that work with</span><span class="line"><span class="ln">3164</span>      the feed.</span><span class="line here"><span class="ln">3165</span></span><span class="line"><span class="ln">3166</span>   :term:`FETCHCMD`</span><span class="line"><span class="ln">3167</span>      See :term:`bitbake:FETCHCMD` in the BitBake manual.</span><span class="line"><span class="ln">3168</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:3280</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:conditional syntax (overrides)&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">3277</span>         For a layer that supports a single BSP, the override could just be</span><span class="line"><span class="ln">3278</span>         the value of :term:`MACHINE`.</span><span class="line"><span class="ln">3279</span></span><span class="line here"><span class="ln">3280</span>      By prepending paths in ``.bbappend`` files, you allow multiple append</span><span class="line"><span class="ln">3281</span>      files that reside in different layers but are used for the same</span><span class="line"><span class="ln">3282</span>      recipe to correctly extend the path.</span><span class="line"><span class="ln">3283</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:4061</span></div>
+<div class="message">term not in glossary: &#39;bitbake:HGDIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">4058</span></span><span class="line"><span class="ln">4059</span>   :term:`GTKIMMODULES_PACKAGES`</span><span class="line"><span class="ln">4060</span>      When inheriting the :ref:`ref-classes-gtk-immodules-cache` class,</span><span class="line here"><span class="ln">4061</span>      this variable specifies the packages that contain the GTK+ input</span><span class="line"><span class="ln">4062</span>      method modules being installed when the modules are in packages other</span><span class="line"><span class="ln">4063</span>      than the main package.</span><span class="line"><span class="ln">4064</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:4468</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:appending (+=) and prepending (=+) with spaces&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">4465</span>            packages for installation. Instead, use the</span><span class="line"><span class="ln">4466</span>            :term:`PACKAGE_INSTALL` variable, which</span><span class="line"><span class="ln">4467</span>            allows the initial RAM filesystem (:term:`Initramfs`) recipe to use a</span><span class="line here"><span class="ln">4468</span>            fixed set of packages and not be affected by :term:`IMAGE_INSTALL`.</span><span class="line"><span class="ln">4469</span>            For information on creating an :term:`Initramfs`, see the</span><span class="line"><span class="ln">4470</span>            &quot;:ref:`dev-manual/building:building an initial ram filesystem (Initramfs) image`&quot;</span><span class="line"><span class="ln">4471</span>            section in the Yocto Project Development Tasks Manual.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:4468</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:setting a default value (?=)&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">4465</span>            packages for installation. Instead, use the</span><span class="line"><span class="ln">4466</span>            :term:`PACKAGE_INSTALL` variable, which</span><span class="line"><span class="ln">4467</span>            allows the initial RAM filesystem (:term:`Initramfs`) recipe to use a</span><span class="line here"><span class="ln">4468</span>            fixed set of packages and not be affected by :term:`IMAGE_INSTALL`.</span><span class="line"><span class="ln">4469</span>            For information on creating an :term:`Initramfs`, see the</span><span class="line"><span class="ln">4470</span>            &quot;:ref:`dev-manual/building:building an initial ram filesystem (Initramfs) image`&quot;</span><span class="line"><span class="ln">4471</span>            section in the Yocto Project Development Tasks Manual.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:4899</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:``inherit`` configuration directive&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">4896</span>   :term:`INHERIT`</span><span class="line"><span class="ln">4897</span>      Causes the named class or classes to be inherited globally. Anonymous</span><span class="line"><span class="ln">4898</span>      functions in the class or classes are not executed for the base</span><span class="line here"><span class="ln">4899</span>      configuration and in each individual recipe. The OpenEmbedded build</span><span class="line"><span class="ln">4900</span>      system ignores changes to :term:`INHERIT` in individual recipes.</span><span class="line"><span class="ln">4901</span>      Classes inherited using :term:`INHERIT` must be located in the</span><span class="line"><span class="ln">4902</span>      ``classes-global/`` or ``classes/`` subdirectories.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5945</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERDIR_RE&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5942</span></span><span class="line"><span class="ln">5943</span>   :term:`LAYERDIR`</span><span class="line"><span class="ln">5944</span>      When used inside the ``layer.conf`` configuration file, this variable</span><span class="line here"><span class="ln">5945</span>      provides the path of the current layer. This variable is not</span><span class="line"><span class="ln">5946</span>      available outside of ``layer.conf`` and references are expanded</span><span class="line"><span class="ln">5947</span>      immediately when parsing of the file completes.</span><span class="line"><span class="ln">5948</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:5965</span></div>
+<div class="message">term not in glossary: &#39;bitbake:LAYERSERIES_COMPAT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">5962</span>      In this previous example, version 3 of &quot;anotherlayer&quot; is compared</span><span class="line"><span class="ln">5963</span>      against ``LAYERVERSION_anotherlayer``.</span><span class="line"><span class="ln">5964</span></span><span class="line here"><span class="ln">5965</span>      This variable is used in the ``conf/layer.conf`` file and must be</span><span class="line"><span class="ln">5966</span>      suffixed with the name of the specific layer (e.g.</span><span class="line"><span class="ln">5967</span>      ``LAYERRECOMMENDS_mylayer``).</span><span class="line"><span class="ln">5968</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:6474</span></div>
+<div class="message">term not in glossary: &#39;bitbake:MIRRORS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">6471</span>      first tries the local download directory. If that location fails, the</span><span class="line"><span class="ln">6472</span>      build system tries locations defined by</span><span class="line"><span class="ln">6473</span>      :term:`PREMIRRORS`, the upstream source, and then</span><span class="line here"><span class="ln">6474</span>      locations specified by :term:`MIRRORS` in that order.</span><span class="line"><span class="ln">6475</span></span><span class="line"><span class="ln">6476</span>      The default value for :term:`MIRRORS` is defined in the</span><span class="line"><span class="ln">6477</span>      ``meta/classes-global/mirrors.bbclass`` file in the core metadata layer.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:6932</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:conditional syntax (overrides)&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">6929</span></span><span class="line"><span class="ln">6930</span>      As an example, if the string &quot;an-override&quot; appears as an element in</span><span class="line"><span class="ln">6931</span>      the colon-separated list in :term:`OVERRIDES`, then the following</span><span class="line here"><span class="ln">6932</span>      assignment will override ``FOO`` with the value &quot;overridden&quot; at the</span><span class="line"><span class="ln">6933</span>      end of parsing::</span><span class="line"><span class="ln">6934</span></span><span class="line"><span class="ln">6935</span>         FOO:an-override = &quot;overridden&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:6960</span></div>
+<div class="message">term not in glossary: &#39;bitbake:P4DIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">6957</span>         Project Development Tasks Manual for more information.</span><span class="line"><span class="ln">6958</span></span><span class="line"><span class="ln">6959</span>   :term:`P`</span><span class="line here"><span class="ln">6960</span>      The recipe name and version. :term:`P` is comprised of the following::</span><span class="line"><span class="ln">6961</span></span><span class="line"><span class="ln">6962</span>         $&#123;PN&#125;-$&#123;PV&#125;</span><span class="line"><span class="ln">6963</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:7602</span></div>
+<div class="message">term not in glossary: &#39;bitbake:PERSISTENT_DIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">7599</span>      :term:`PE` is the default value of the :term:`PKGE` variable.</span><span class="line"><span class="ln">7600</span></span><span class="line"><span class="ln">7601</span>   :term:`PEP517_WHEEL_PATH`</span><span class="line here"><span class="ln">7602</span>      When used by recipes that inherit the :ref:`ref-classes-python_pep517`</span><span class="line"><span class="ln">7603</span>      class, denotes the path to ``dist/`` (short for distribution) where the</span><span class="line"><span class="ln">7604</span>      binary archive ``wheel`` is built.</span><span class="line"><span class="ln">7605</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:7822</span></div>
+<div class="message">term not in glossary: &#39;bitbake:PREFERRED_PROVIDERS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">7819</span></span><span class="line"><span class="ln">7820</span>         If you use a ``virtual/\*`` item with :term:`PREFERRED_PROVIDER`, then any</span><span class="line"><span class="ln">7821</span>         recipe that :term:`PROVIDES` that item but is not selected (defined)</span><span class="line here"><span class="ln">7822</span>         by :term:`PREFERRED_PROVIDER` is prevented from building, which is usually</span><span class="line"><span class="ln">7823</span>         desirable since this mechanism is designed to select between mutually</span><span class="line"><span class="ln">7824</span>         exclusive alternative providers.</span><span class="line"><span class="ln">7825</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:7979</span></div>
+<div class="message">term not in glossary: &#39;bitbake:PREMIRRORS&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">7976</span>         &quot;</span><span class="line"><span class="ln">7977</span></span><span class="line"><span class="ln">7978</span>      These changes cause the</span><span class="line here"><span class="ln">7979</span>      build system to intercept Git, FTP, HTTP, and HTTPS requests and</span><span class="line"><span class="ln">7980</span>      direct them to the ``http://`` sources mirror. You can use</span><span class="line"><span class="ln">7981</span>      ``file://`` URLs to point to local directories or network shares as</span><span class="line"><span class="ln">7982</span>      well.</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:8513</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-metadata:tasks&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">8510</span>         You can use :term:`EXTENDPKGV` to provide a full package version</span><span class="line"><span class="ln">8511</span>         specification.</span><span class="line"><span class="ln">8512</span></span><span class="line here"><span class="ln">8513</span>      For example, the following sets up a dependency on version 1.2 or</span><span class="line"><span class="ln">8514</span>      greater of the package ``foo``::</span><span class="line"><span class="ln">8515</span></span><span class="line"><span class="ln">8516</span>         RDEPENDS:$&#123;PN&#125; = &quot;foo (&gt;= 1.2)&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:8513</span></div>
+<div class="message">undefined label: &#39;bitbake-user-manual/bitbake-user-manual-execution:dependencies&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">8510</span>         You can use :term:`EXTENDPKGV` to provide a full package version</span><span class="line"><span class="ln">8511</span>         specification.</span><span class="line"><span class="ln">8512</span></span><span class="line here"><span class="ln">8513</span>      For example, the following sets up a dependency on version 1.2 or</span><span class="line"><span class="ln">8514</span>      greater of the package ``foo``::</span><span class="line"><span class="ln">8515</span></span><span class="line"><span class="ln">8516</span>         RDEPENDS:$&#123;PN&#125; = &quot;foo (&gt;= 1.2)&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:8587</span></div>
+<div class="message">term not in glossary: &#39;bitbake:REPODIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">8584</span></span><span class="line"><span class="ln">8585</span>      For some recipes, after the new source has been unpacked, additional tasks</span><span class="line"><span class="ln">8586</span>      may need to be run during an upgrade. A good example of this is recipes</span><span class="line here"><span class="ln">8587</span>      which inherit :ref:`ref-classes-cargo-update-recipe-crates`, where the</span><span class="line"><span class="ln">8588</span>      `do_update_crates` task needs to be run whenever Cargo.toml/Cargo.lock have</span><span class="line"><span class="ln">8589</span>      changed in the source.</span><span class="line"><span class="ln">8590</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:10122</span></div>
+<div class="message">term not in glossary: &#39;bitbake:SRC_URI&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">10119</span>          EXTRA_OECONF += &quot;--disable-startup-msg --enable-img-fullscreen&quot;</span><span class="line"><span class="ln">10120</span></span><span class="line"><span class="ln">10121</span>      For information on append files, see the</span><span class="line here"><span class="ln">10122</span>      &quot;:ref:`dev-manual/layers:appending other layers metadata with your layer`&quot;</span><span class="line"><span class="ln">10123</span>      section.</span><span class="line"><span class="ln">10124</span></span><span class="line"><span class="ln">10125</span>   :term:`SRC_URI`</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:10214</span></div>
+<div class="message">term not in glossary: &#39;bitbake:SRCREV_FORMAT&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">10211</span></span><span class="line"><span class="ln">10212</span>         For information on limitations when inheriting the latest revision</span><span class="line"><span class="ln">10213</span>         of software using :term:`SRCREV`, see the :term:`AUTOREV` variable</span><span class="line here"><span class="ln">10214</span>         description and the</span><span class="line"><span class="ln">10215</span>         &quot;:ref:`dev-manual/packages:automatically incrementing a package version number`&quot;</span><span class="line"><span class="ln">10216</span>         section, which is in the Yocto Project Development Tasks Manual.</span><span class="line"><span class="ln">10217</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:10586</span></div>
+<div class="message">term not in glossary: &#39;bitbake:STAMPCLEAN&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">10583</span></span><span class="line"><span class="ln">10584</span>      See :term:`STAMPS_DIR`,</span><span class="line"><span class="ln">10585</span>      :term:`MULTIMACH_TARGET_SYS`,</span><span class="line here"><span class="ln">10586</span>      :term:`PN`, :term:`EXTENDPE`,</span><span class="line"><span class="ln">10587</span>      :term:`PV`, and :term:`PR` for related variable</span><span class="line"><span class="ln">10588</span>      information.</span><span class="line"><span class="ln">10589</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">docs</span> <code class="check">sphinx</code> <span class="where">documentation/ref-manual/variables.rst:11446</span></div>
+<div class="message">term not in glossary: &#39;bitbake:TOPDIR&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">11443</span>      Yocto Project development environment, see the</span><span class="line"><span class="ln">11444</span>      &quot;:ref:`sdk-manual/intro:the cross-development toolchain`&quot;</span><span class="line"><span class="ln">11445</span>      section in the Yocto Project Application Development and Software</span><span class="line here"><span class="ln">11446</span>      Development Kits (SDK/eSDK) Manual. For</span><span class="line"><span class="ln">11447</span>      information on setting up a cross-development environment, see the</span><span class="line"><span class="ln">11448</span>      :doc:`/sdk-manual/index` manual.</span><span class="line"><span class="ln">11449</span></span></pre>
+</div>
+<p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-02 15:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

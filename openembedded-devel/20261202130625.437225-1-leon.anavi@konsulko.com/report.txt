@@ -1,0 +1,27 @@
+bodnuti: [meta-oe][PATCH] x11vnc: Upgrade 0.9.16 -> 0.9.17
+base: 007067ebd8de
+
+[meta-oe][PATCH] x11vnc: Upgrade 0.9.16 -> 0.9.17
+
+  ERROR   patchtest test_patch.test_cve_tag_format
+      Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: "CVE: CVE-YYYY-XXXX"
+
+style
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-graphics/x11vnc/x11vnc_0.9.17.bb:33
+      On a multiline assignment, line indent is desirable. 1 set, 4 desirable
+      30 | PACKAGECONFIG ??= "\
+      31 | 	drm \
+      32 | 	${@bb.utils.contains('DISTRO_FEATURES', 'zeroconf', 'avahi', '', d)} \
+    > 33 | 	${@bb.utils.filter('DISTRO_FEATURES', 'x11', d)} \
+      34 | "
+      35 | 
+      36 | PACKAGECONFIG[drm] = "--with-drm,--without-drm,libdrm"
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+patchtest: 11 pass, 1 fail, 3 skip
+1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)
