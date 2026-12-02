@@ -39,6 +39,7 @@
   table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
   .superseded { opacity: .6; }
   .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
@@ -61,6 +62,7 @@
   details.style { margin: .4rem 0 .8rem; }
   details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
   p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
   .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
                  color: var(--muted); user-select: none; }
@@ -658,7 +660,7 @@
 <p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127201159.914833-3-alex.kanavin@gmail.com/">[PATCH 3/6] qemu: add a pipewire PACKAGECONFIG</a></h3>
-<details class="style model"><summary title="Took 26 min 52 s; 95894 tokens read, 8365 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<details class="style model" open><summary title="Took 26 min 52 s; 95894 tokens read, 8365 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 26 min 52 s; 95894 tokens read, 8365 written; confidence high; prompt v5</p>
 <div class="finding sev-warn">
@@ -701,7 +703,7 @@
 </details>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 05:57 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

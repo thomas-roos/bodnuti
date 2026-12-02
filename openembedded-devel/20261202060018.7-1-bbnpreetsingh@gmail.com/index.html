@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bodnuti: [meta-networking][PATCH v2] pgbouncer: add recipe</title>
+<link rel="icon" href="../../logo.svg" type="image/svg+xml">
+<style>
+  table.index th[data-mark]::after { content: " " attr(data-mark); opacity: .5; font-size: .8em; }
+  :root { --bg: #fafaf7; --fg: #1d1d1f; --muted: #6b6b70; --accent: #1f4e8c;
+          --ok: #2d7a3a; --warn: #9a6a00; --error: #b3261e; --line: #e2e2dc;
+          --card: #ffffff; --code: #f3f3ee; --here: #fbecc8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111214; --fg: #e8e8ea; --muted: #9a9aa0; --accent: #7fa8e0;
+            --ok: #7cc68a; --warn: #e0b660; --error: #f08a80; --line: #2a2b2f;
+            --card: #17181b; --code: #0c0d0f; --here: #3a3220; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 2rem 1rem; }
+  main { max-width: 90rem; margin: 0 auto; }
+  h1 { font: 600 1.8rem/1.1 ui-monospace, "SF Mono", Menlo, monospace; margin: 0 0 .25rem; }
+  h1 a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+  h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; overflow-wrap: anywhere; }
+  h3 { font-size: 1rem; font-weight: 500; margin: 1.25rem 0 .4rem; overflow-wrap: anywhere; }
+  .stitch { border: 0; border-top: 3px dashed var(--accent); margin: 1rem 0 1.5rem; width: 6rem; }
+  .muted, .tag { color: var(--muted); }
+  a { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  td.subject { overflow-wrap: anywhere; }
+  td.when, td.list, td.result, td.model, td.applied { white-space: nowrap; }
+  table.index { table-layout: fixed; font-size: .85rem; }
+  table.index th, table.index td { padding: .3rem .5rem; }
+  table.index tr:hover td { background: var(--card); }
+  table.index th.when { width: 8.5rem; } table.index th.list { width: 11rem; }
+  table.index th.author { width: 10rem; } table.index th.result { width: 9rem; }
+  table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
+  table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
+  code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
+  .superseded { opacity: .6; }
+  .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
+  .finding { border: 1px solid var(--line); border-left: 4px solid var(--muted);
+             border-radius: 4px; padding: .5rem .75rem; margin: .6rem 0; background: var(--card); }
+  .finding.sev-error { border-left-color: var(--error); }
+  .finding.sev-warn { border-left-color: var(--warn); }
+  .finding.sev-fixed { border-left-color: var(--ok); }
+  .finding-head { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: baseline; }
+  .badge { font: 600 .7rem/1.7 ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase;
+           padding: 0 .45rem; border-radius: 3px; color: var(--bg); background: var(--muted); }
+  .sev-error .badge { background: var(--error); } .sev-warn .badge { background: var(--warn); }
+  .sev-fixed .badge { background: var(--ok); }
+  .tool { font-weight: 600; } .where { color: var(--muted); overflow-wrap: anywhere; }
+  .finding .message { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .35rem; }
+  pre.excerpt { background: var(--code); border: 1px solid var(--line); border-radius: 4px;
+                padding: .35rem 0; margin: .5rem 0 0; overflow-x: auto; font-size: .8rem; }
+  .excerpt .line { display: block; padding: 0 .6rem; white-space: pre; }
+  .excerpt .here { background: var(--here); }
+  details.style { margin: .4rem 0 .8rem; }
+  details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
+  p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
+  .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
+                 color: var(--muted); user-select: none; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+  dt { color: var(--muted); } dd { margin: 0; overflow-wrap: anywhere; }
+  footer { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); }
+  /* The fixed columns take about 62rem; below 72rem the series would get
+     a sliver, so the wide ones go. */
+  @media (max-width: 72rem) { .wide { display: none; }
+    table.index { table-layout: auto; } table.index th { width: auto !important; }
+    table.index td.when, table.index td.result, table.index td.model { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+<h1><a href="../../"><img src="../../logo.svg" alt="" width="40" height="40"> bodnuti</a></h1>
+<p class="tag">Deterministic checks of Yocto Project &amp; OpenEmbedded patches.</p>
+<hr class="stitch">
+<h2>[meta-networking][PATCH v2] pgbouncer: add recipe</h2>
+<dl>
+<dt>List</dt><dd><a href="../">openembedded-devel</a></dd>
+<dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261202060018.7-1-bbnpreetsingh@gmail.com/">lore</a></dd>
+<dt>Author</dt><dd>Babanpreet Singh</dd>
+<dt>Last message</dt><dd>2026-12-02 06:00</dd>
+<dt>Result</dt><dd><span class="error">4 findings, 1 error</span> <span class="muted">· 4 style findings</span></dd>
+<dt>Checked against</dt><dd>meta-openembedded master</dd>
+<dt>Base</dt><dd><code>007067ebd8de</code></dd>
+</dl>
+<h3><a href="https://lore.kernel.org/openembedded-devel/20261202060018.7-1-bbnpreetsingh@gmail.com/">[meta-networking][PATCH v2] pgbouncer: add recipe</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.mandatoryvar.DESCRIPTION</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1</span></div>
+<div class="message">Variable &#39;DESCRIPTION&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> DESCRIPTION is not set, but SUMMARY is, so the default derivation applies; this is a style warning only. <span class="muted">Fix:</span> Set DESCRIPTION in the recipe, or accept the default derived from SUMMARY (a warning, not a build failure).</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2034</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:20</span></div>
+<div class="message">i appears unused. Verify use (or export if used externally).</div>
+<pre class="excerpt"><span class="line"><span class="ln">17</span></span><span class="line"><span class="ln">18</span>stop() &#123;</span><span class="line"><span class="ln">19</span>	start-stop-daemon -K -q -p $PIDFILE -x $DAEMON -s INT</span><span class="line here"><span class="ln">20</span>	for i in 1 2 3 4 5 6 7 8 9 10; do</span><span class="line"><span class="ln">21</span>		[ -f $PIDFILE ] &amp;&amp; kill -0 &quot;$(cat $PIDFILE)&quot; 2&gt;/dev/null || return 0</span><span class="line"><span class="ln">22</span>		sleep 1</span><span class="line"><span class="ln">23</span>	done</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> ShellCheck flags the loop variable as unused, but it is the for-loop counter and its omission from the body is by design. <span class="muted">Fix:</span> No change needed; the loop variable &#39;i&#39; is the iteration counter and its value is not referenced in the body, which is intentional.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC3037</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:28</span></div>
+<div class="message">In POSIX sh, echo flags are undefined.</div>
+<pre class="excerpt"><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span>case &quot;$1&quot; in</span><span class="line"><span class="ln">27</span>start)</span><span class="line here"><span class="ln">28</span>	echo -n &quot;Starting pgbouncer: &quot;</span><span class="line"><span class="ln">29</span>	mkdir -p /var/run/pgbouncer /var/log/pgbouncer</span><span class="line"><span class="ln">30</span>	chown pgbouncer:pgbouncer /var/run/pgbouncer /var/log/pgbouncer</span><span class="line"><span class="ln">31</span>	if start-stop-daemon -S -q -p $PIDFILE -c pgbouncer -x $DAEMON -- -d $CONF; then</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> echo -n is not portable in POSIX sh (dash/ash); however this is a cosmetic issue in an init script that is rarely exercised in Yocto builds. <span class="muted">Fix:</span> Replace &#39;echo -n &quot;msg&quot;&#39; with &#39;printf &quot;msg&quot;&#39; or use a variable to suppress the trailing newline.</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC3037</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:39</span></div>
+<div class="message">In POSIX sh, echo flags are undefined.</div>
+<pre class="excerpt"><span class="line"><span class="ln">36</span>	fi</span><span class="line"><span class="ln">37</span>	;;</span><span class="line"><span class="ln">38</span>stop)</span><span class="line here"><span class="ln">39</span>	echo -n &quot;Stopping pgbouncer: &quot;</span><span class="line"><span class="ln">40</span>	stop</span><span class="line"><span class="ln">41</span>	echo &quot;done&quot;</span><span class="line"><span class="ln">42</span>	;;</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> Same POSIX portability concern as line 28; low practical impact in an init script. <span class="muted">Fix:</span> Same as above; replace echo -n with printf.</p>
+<details class="style"><summary>Show 4 style findings</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.DEPENDS</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:20</span></div>
+<div class="message">&#39;DEPENDS&#39; should be placed before &#39;SRC_URI&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">17</span>UPSTREAM_CHECK_URI = &quot;https://www.pgbouncer.org/downloads/&quot;</span><span class="line"><span class="ln">18</span>UPSTREAM_CHECK_REGEX = &quot;pgbouncer-(?P&lt;pver&gt;\d+(\.\d+)+)\.tar\.gz&quot;</span><span class="line"><span class="ln">19</span></span><span class="line here"><span class="ln">20</span>DEPENDS = &quot;libevent&quot;</span><span class="line"><span class="ln">21</span></span><span class="line"><span class="ln">22</span>inherit autotools-brokensep pkgconfig systemd update-rc.d useradd</span><span class="line"><span class="ln">23</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.bbclassextend</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1</span></div>
+<div class="message">BBCLASSEXTEND should be set if possible</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.CVE_PRODUCT</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1</span></div>
+<div class="message">Variable &#39;CVE_PRODUCT&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.var.suggestedvar.SECTION</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1</span></div>
+<div class="message">Variable &#39;SECTION&#39; should be set</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
+</div>
+</details>
+<details class="style model" open><summary title="Took 90 min 8 s; 379860 tokens read, 26095 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 3 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 90 min 8 s; 379860 tokens read, 26095 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:36</span></div>
+<div class="message">pgbouncer: install -g pgbouncer fails during do_install because the pgbouncer group does not exist on the build system. The useradd class creates users in the target image via postinst scripts, not in the build environment, so the group lookup fails and the task aborts.</div>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:30</span></div>
+<div class="message">pgbouncer: bb.utils.filter(var, word, d) REMOVES &#39;word&#39; from var&#39;s value and returns the remainder. The author intends to conditionally add &#39;pam&#39; and &#39;systemd&#39; to PACKAGECONFIG when they appear in DISTRO_FEATURES, but this call instead returns DISTRO_FEATURES minus those words (e.g. &#39;x11 wayland opengl&#39;), so pam/systemd are never enabled and unrelated DISTRO_FEATURES words leak into PACKAGECONFIG. Use bb.utils.contains() per feature or the :distro-feature-X override.</div>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb</span></div>
+<div class="message">pgbouncer: The recipe fails to parse (BBHandledException). The root cause is not identifiable from the metadata alone, but this renders the recipe unusable for any user of the layer until fixed.</div>
+</div>
+</details>
+<p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
+<p class="muted"><a href="report.txt">Text report</a></p>
+<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+</main>
+</body>
+</html>

@@ -24,7 +24,7 @@ base: 39019629a4ad
       22 | do_configure[noexec] = "1"
 
   INFO    oelint oelint.file.inappropriatemsg  meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11
-      Patch '0002-perl.req-optionally-report-indented-require.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0001-perl.req-make-Fedora-VSP-optional.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
        8 | LICENSE = "GPL-1.0-or-later"
        9 | LIC_FILES_CHKSUM = "file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e"
       10 | 
@@ -34,7 +34,7 @@ base: 39019629a4ad
       14 |            "
 
   INFO    oelint oelint.file.inappropriatemsg  meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11
-      Patch '0001-perl.req-make-Fedora-VSP-optional.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0002-perl.req-optionally-report-indented-require.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
        8 | LICENSE = "GPL-1.0-or-later"
        9 | LIC_FILES_CHKSUM = "file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e"
       10 | 

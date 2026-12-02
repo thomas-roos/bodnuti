@@ -1,0 +1,77 @@
+bodnuti: [meta-networking][PATCH v2] pgbouncer: add recipe
+base: 007067ebd8de
+
+[meta-networking][PATCH v2] pgbouncer: add recipe
+
+  ERROR   oelint oelint.var.mandatoryvar.DESCRIPTION  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'DESCRIPTION' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
+
+  WARNING shellcheck SC2034  meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:20
+      i appears unused. Verify use (or export if used externally).
+      17 | 
+      18 | stop() {
+      19 | 	start-stop-daemon -K -q -p $PIDFILE -x $DAEMON -s INT
+    > 20 | 	for i in 1 2 3 4 5 6 7 8 9 10; do
+      21 | 		[ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null || return 0
+      22 | 		sleep 1
+      23 | 	done
+
+  WARNING shellcheck SC3037  meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:28
+      In POSIX sh, echo flags are undefined.
+      25 | 
+      26 | case "$1" in
+      27 | start)
+    > 28 | 	echo -n "Starting pgbouncer: "
+      29 | 	mkdir -p /var/run/pgbouncer /var/log/pgbouncer
+      30 | 	chown pgbouncer:pgbouncer /var/run/pgbouncer /var/log/pgbouncer
+      31 | 	if start-stop-daemon -S -q -p $PIDFILE -c pgbouncer -x $DAEMON -- -d $CONF; then
+
+  WARNING shellcheck SC3037  meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:39
+      In POSIX sh, echo flags are undefined.
+      36 | 	fi
+      37 | 	;;
+      38 | stop)
+    > 39 | 	echo -n "Stopping pgbouncer: "
+      40 | 	stop
+      41 | 	echo "done"
+      42 | 	;;
+
+style
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:20
+      'DEPENDS' should be placed before 'SRC_URI'
+      17 | UPSTREAM_CHECK_URI = "https://www.pgbouncer.org/downloads/"
+      18 | UPSTREAM_CHECK_REGEX = "pgbouncer-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
+      19 | 
+    > 20 | DEPENDS = "libevent"
+      21 | 
+      22 | inherit autotools-brokensep pkgconfig systemd update-rc.d useradd
+      23 | 
+
+  INFO    oelint oelint.var.bbclassextend  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
+
+  INFO    oelint oelint.var.suggestedvar.SECTION  meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:1
+      Variable 'SECTION' should be set
+    > 1 | SUMMARY = "Lightweight connection pooler for PostgreSQL"
+      2 | HOMEPAGE = "https://www.pgbouncer.org/"
+      3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
+      4 | LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
+
+patchtest: 9 pass, 0 fail, 6 skip
+4 findings: 1 errors, 3 warnings, 0 info (4 style, not counted)

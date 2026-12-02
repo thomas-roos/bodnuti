@@ -40,6 +40,7 @@
   table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
   .superseded { opacity: .6; }
   .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
@@ -62,6 +63,7 @@
   details.style { margin: .4rem 0 .8rem; }
   details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
   p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
   .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
                  color: var(--muted); user-select: none; }
@@ -84,7 +86,7 @@
 <p class="muted">Series on <a href="https://lore.kernel.org/yocto-meta-arm/">yocto-meta-arm</a>, newest first. <a href="../">All lists</a>.</p>
 <table class="index">
 <tr><th class="when">Last message</th><th class="subject">Series</th><th class="wide author">Author</th><th class="result">Result</th><th class="model">Model review</th><th class="wide applied">Upstream</th></tr>
-<tr><td class="when">2026-12-01 10:01</td><td class="subject"><a href="../yocto-meta-arm/20261201100057.136741-1-Oscar.Belshaw@arm.com/">[PATCH 0/2] arm-bsp/corstone1000: support larger secure boot variables</a></td><td class="wide author" title="Oscar Belshaw">Oscar Belshaw</td><td class="result clean">clean</td><td class="model" data-sort="0">no findings</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-12-01 10:01</td><td class="subject"><a href="../yocto-meta-arm/20261201100057.136741-1-Oscar.Belshaw@arm.com/">[PATCH 0/2] arm-bsp/corstone1000: support larger secure boot variables</a></td><td class="wide author" title="Oscar Belshaw">Oscar Belshaw</td><td class="result clean">clean</td><td class="model muted" data-sort="0">no findings</td><td class="wide applied"></td></tr>
 </table>
 <script>
 document.querySelectorAll("table.index th").forEach((th, i, all) => {
@@ -105,7 +107,7 @@ document.querySelectorAll("table.index th").forEach((th, i, all) => {
   };
 });
 </script>
-<footer>Generated 2026-12-02 05:57 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

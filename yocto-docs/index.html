@@ -40,6 +40,7 @@
   table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
   .superseded { opacity: .6; }
   .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
@@ -62,6 +63,7 @@
   details.style { margin: .4rem 0 .8rem; }
   details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
   p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
   .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
                  color: var(--muted); user-select: none; }
@@ -84,12 +86,12 @@
 <p class="muted">Series on <a href="https://lore.kernel.org/yocto-docs/">yocto-docs</a>, newest first. <a href="../">All lists</a>.</p>
 <table class="index">
 <tr><th class="when">Last message</th><th class="subject">Series</th><th class="wide author">Author</th><th class="result">Result</th><th class="model">Model review</th><th class="wide applied">Upstream</th></tr>
-<tr><td class="when">2026-12-01 15:23</td><td class="subject"><a href="../yocto-docs/20261201152251.2742634-1-twoerner@gmail.com/">[PATCH 00/16] docs: highlight code blocks as BitBake by default</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model" data-sort="0">no findings</td><td class="wide applied"></td></tr>
-<tr><td class="when">2026-11-30 18:34</td><td class="subject"><a href="../yocto-docs/20261130183439.2471243-1-tim.orling@konsulko.com/">[PATCH] ref-manual/qa-checks.rst: document perl-rdeps</a></td><td class="wide author" title="Tim Orling">Tim Orling</td><td class="result clean">clean</td><td class="model" data-sort="0">no findings</td><td class="wide applied"></td></tr>
-<tr><td class="when">2026-11-27 12:05</td><td class="subject"><a href="../yocto-docs/20261127120528.837051-1-twoerner@gmail.com/">[PATCH v3 0/4] sphinx: add lexers for wic kickstart files and pydevshell sessions</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model" data-sort="0">no findings</td><td class="wide applied"></td></tr>
-<tr><td class="when">2026-11-26 22:36</td><td class="subject"><a href="../yocto-docs/20261126223650.3701672-1-twoerner@gmail.com/">[PATCH v2 0/2] sphinx: add lexers for wic kickstart files and pydevshell sessions</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
-<tr><td class="when">2026-11-26 13:13</td><td class="subject"><a href="../yocto-docs/20261126131309.2581142-1-sean@geanix.com/">[PATCH] ref-manual/variables.rst: INCOMPATIBLE_LICENSE: document SDK check opt-out</a></td><td class="wide author" title="Sean Nyekjaer">Sean Nyekjaer</td><td class="result warn">88 findings</td><td class="model" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
-<tr><td class="when">2026-11-25 15:45</td><td class="subject"><a href="../yocto-docs/20261125154535.3486104-1-twoerner@gmail.com/">[PATCH 0/7] sphinx: carry lexers for the languages the manuals show</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result error">4 findings, 4 errors</td><td class="model" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-12-01 15:23</td><td class="subject"><a href="../yocto-docs/20261201152251.2742634-1-twoerner@gmail.com/">[PATCH 00/16] docs: highlight code blocks as BitBake by default</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model muted" data-sort="0">no findings</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-11-30 18:34</td><td class="subject"><a href="../yocto-docs/20261130183439.2471243-1-tim.orling@konsulko.com/">[PATCH] ref-manual/qa-checks.rst: document perl-rdeps</a></td><td class="wide author" title="Tim Orling">Tim Orling</td><td class="result clean">clean</td><td class="model muted" data-sort="0">no findings</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-11-27 12:05</td><td class="subject"><a href="../yocto-docs/20261127120528.837051-1-twoerner@gmail.com/">[PATCH v3 0/4] sphinx: add lexers for wic kickstart files and pydevshell sessions</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model muted" data-sort="0">no findings</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-11-26 22:36</td><td class="subject"><a href="../yocto-docs/20261126223650.3701672-1-twoerner@gmail.com/">[PATCH v2 0/2] sphinx: add lexers for wic kickstart files and pydevshell sessions</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result muted">not checked</td><td class="model muted" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-11-26 13:13</td><td class="subject"><a href="../yocto-docs/20261126131309.2581142-1-sean@geanix.com/">[PATCH] ref-manual/variables.rst: INCOMPATIBLE_LICENSE: document SDK check opt-out</a></td><td class="wide author" title="Sean Nyekjaer">Sean Nyekjaer</td><td class="result warn">88 findings</td><td class="model muted" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
+<tr><td class="when">2026-11-25 15:45</td><td class="subject"><a href="../yocto-docs/20261125154535.3486104-1-twoerner@gmail.com/">[PATCH 0/7] sphinx: carry lexers for the languages the manuals show</a></td><td class="wide author" title="Trevor Woerner">Trevor Woerner</td><td class="result error">4 findings, 4 errors</td><td class="model muted" data-sort="-1">&ndash;</td><td class="wide applied"></td></tr>
 </table>
 <script>
 document.querySelectorAll("table.index th").forEach((th, i, all) => {
@@ -110,7 +112,7 @@ document.querySelectorAll("table.index th").forEach((th, i, all) => {
   };
 });
 </script>
-<footer>Generated 2026-12-02 05:57 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

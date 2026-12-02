@@ -39,6 +39,7 @@
   table.index th.applied { width: 8rem; } table.index th.model { width: 8rem; }
   table.index td.list, table.index td.author { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .clean { color: var(--ok); } .warn { color: var(--warn); } .error { color: var(--error); }
+  td.model.found { font-weight: 600; }
   code, pre { font: .88rem/1.45 ui-monospace, "SF Mono", Menlo, monospace; }
   .superseded { opacity: .6; }
   .revision { border-left: 3px solid var(--line); padding-left: .75rem; margin: .5rem 0; }
@@ -61,6 +62,7 @@
   details.style { margin: .4rem 0 .8rem; }
   details.style > summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
   details.style[open] > summary { margin-bottom: .2rem; }
+  details.notes > summary { color: var(--warn); }
   p.explain { margin: -.4rem 0 .8rem 1rem; font-size: .9rem; }
   .excerpt .ln { display: inline-block; min-width: 3.5em; padding-right: .8rem; text-align: right;
                  color: var(--muted); user-select: none; }
@@ -104,14 +106,14 @@
 <p class="explain"><span class="muted">Model, unverified:</span> oelint warns that native must be inherited last, though in this recipe it is the only inherit and thus trivially last. <span class="muted">Fix:</span> Ensure `inherit native` (or `inherit_defer native`) is the last inherit statement in the recipe; here it already is (line 19 is the only inherit), so this is a false positive from the lint tool.</p>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11</span></div>
-<div class="message">Patch &#39;0002-perl.req-optionally-report-indented-require.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<div class="message">Patch &#39;0001-perl.req-make-Fedora-VSP-optional.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-1.0-or-later&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>SRC_URI = &quot;https://jplesnik.fedorapeople.org/generators/generators-$&#123;PV&#125;.tar.gz \</span><span class="line"><span class="ln">12</span>           file://0001-perl.req-make-Fedora-VSP-optional.patch \</span><span class="line"><span class="ln">13</span>           file://0002-perl.req-optionally-report-indented-require.patch \</span><span class="line"><span class="ln">14</span>           &quot;</span></pre>
 </div>
 <p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0002 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> The patch header uses `Inappropriate [OE-specific: used to generate perl-rdepends.txt]` which oelint&#39;s regex does not match; reword to `Inappropriate [oe-specific: used to generate perl-rdepends.txt]` to satisfy the linter.</p>
 <p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0001 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> Reword to `Inappropriate [oe-specific: avoids Fedora::VSP dependency]` to match oelint&#39;s accepted token list.</p>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11</span></div>
-<div class="message">Patch &#39;0001-perl.req-make-Fedora-VSP-optional.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<div class="message">Patch &#39;0002-perl.req-optionally-report-indented-require.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-1.0-or-later&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>SRC_URI = &quot;https://jplesnik.fedorapeople.org/generators/generators-$&#123;PV&#125;.tar.gz \</span><span class="line"><span class="ln">12</span>           file://0001-perl.req-make-Fedora-VSP-optional.patch \</span><span class="line"><span class="ln">13</span>           file://0002-perl.req-optionally-report-indented-require.patch \</span><span class="line"><span class="ln">14</span>           &quot;</span></pre>
 </div>
 <p class="explain"><span class="muted">Model, unverified:</span> The Upstream-Status line in patch 0002 uses capital &#39;OE-specific&#39; which oelint&#39;s pattern does not accept. <span class="muted">Fix:</span> The patch header uses `Inappropriate [OE-specific: used to generate perl-rdepends.txt]` which oelint&#39;s regex does not match; reword to `Inappropriate [oe-specific: used to generate perl-rdepends.txt]` to satisfy the linter.</p>
@@ -184,7 +186,7 @@
 </details>
 <p class="muted">patchtest: 56 pass, 0 fail, 19 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 05:57 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
