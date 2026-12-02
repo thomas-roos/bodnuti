@@ -1,5 +1,10 @@
 bodnuti: [meta-oe][wrynose][PATCH 1/2] rsyslog: Fix CVE-2026-55556
 base: c0fcd7cca376
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-55556.patch:46
+      1 changed line is not in upstream commit acde2ba25ea33816694b787859f4a727a247b6d6: `+auth->pworkbuf = calloc(1, len);`
+
 patchtest: 24 pass, 0 fail, 6 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

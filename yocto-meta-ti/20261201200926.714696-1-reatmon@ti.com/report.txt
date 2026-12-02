@@ -42,7 +42,7 @@ base: adbf7f70136c
 style
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb:7
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc
       4 | 
       5 | # Look in the generic major.minor directory for files
       6 | # This will have priority over generic non-rt path
@@ -51,7 +51,7 @@ style
       9 | include ${@ 'recipes-kernel/linux/ti-extras-rt.inc' if d.getVar('TI_EXTRAS') else ''}
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging-rt_7.3.bb,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb
       18 | DEPENDS += "gmp-native libmpc-native"
       19 | 
       20 | # Look in the generic major.minor directory for files
@@ -61,7 +61,7 @@ style
       24 | 		      ${EXTRA_DTC_ARGS}"
 
   WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:21
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-SJ3X4s/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-7Tu90Z/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb
       18 | DEPENDS += "gmp-native libmpc-native"
       19 | 
       20 | # Look in the generic major.minor directory for files

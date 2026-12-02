@@ -87,12 +87,24 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125090033.2807645-1-deeratho@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Deepak Rathore -X (deeratho - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-25 09:00</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 4 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 6 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-virtualization wrynose</dd>
 <dt>Base</dt><dd><code>f27e2594ab43</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125090033.2807645-1-deeratho@cisco.com/">[meta-virtualization][wrynose][PATCH 1/3] docker-moby: fix CVE-2026-17106</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">recipes-containers/docker/files/CVE-2026-17106_p1.patch:23</span></div>
+<div class="message">952 changed lines are not in upstream commit 2a3ab8fcc0c5e4b9bfce4577e7baddc842032298: `+options := daemon.defaultTarCopyOptions(allowOverwriteDirWithFile)`, `-options := daemon.defaultTarCopyOptions(allowOverwriteDirWithFile)`, `-var err error`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125090033.2807645-2-deeratho@cisco.com/">[meta-virtualization][wrynose][PATCH 2/3] docker-moby: fix CVE-2026-115538</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">recipes-containers/docker/files/CVE-2026-115538.patch:22</span></div>
+<div class="message">5 changed lines are not in upstream commit f006a6abcf0558072802d0e0d5f8121fc4d96a10: `+// Do not roll back the mangle rule if the input rule cannot be restored.`, `+// The network is still in use, and encrypting outgoing traffic is better`, `-d.initOS.Do(applyOStweaks)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/yocto-meta-virtualization/20261125090033.2807645-3-deeratho@cisco.com/">[meta-virtualization][wrynose][PATCH 3/3] docker-moby: fix CVE-2026-115539</a></h3>
 <details class="style"><summary>Show 4 style findings</summary>
 <div class="finding sev-info">
@@ -131,7 +143,7 @@
 </div>
 <p class="muted">patchtest: 36 pass, 0 fail, 9 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,13 @@
+bodnuti: [OE-core][wrynose][PATCH 1/2] perl: fix CVE-2026-15534
+base: 16a03ed6c2db
+
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-devtools/perl/files/CVE-2026-15534_p2.patch:27
+      10 changed lines are not in upstream commit 54cf3d44cbbedd17d774e9a37921963e8fd5d0cb: `+else`, `+goto whilem_no_cache;`, `-SSize_t offset, mask;`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-devtools/perl/files/CVE-2026-82560_p2.patch:13
+      3 changed lines are not in upstream commit 092070954c04cffeb6ffd57a78d796eed2f66e9c: `-# Copyright 2002, 2004, 2006-2009, 2012, 2018-2020, 2022, 2024`, `-use Test::More tests => 69;`, `+use Test::More tests => 71;`
+
+patchtest: 26 pass, 0 fail, 4 skip
+0 findings: 0 errors, 0 warnings, 0 info (2 style, not counted)

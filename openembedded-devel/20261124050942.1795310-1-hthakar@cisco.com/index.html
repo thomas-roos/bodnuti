@@ -87,25 +87,113 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-1-hthakar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Hetvi Thakar -X (hthakar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 05:09</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 16 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded scarthgap</dd>
 <dt>Base</dt><dd><code>96c2c78e13ff</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-2-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 01/12]  python3-virtualenv: fix CVE-2024-53899</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/powershell-curly-quotes.patch:15</span></div>
+<div class="message">42 changed lines are not in upstream commit 876c5ba473a311c14933eb767cc18f5d4ab3df7c: `+for delimiter in &quot;&#39;\u2018\u2019\u201a\u201b&quot;:`, `+&quot;&quot;&quot;PowerShell&#39;s single-quoted literals recognize typographic delimiters.&quot;&quot;&quot;`, `+from __future__ import annotations`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-3-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 02/12]  python3-virtualenv: fix CVE-2026-113776</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113776.patch:17</span></div>
+<div class="message">62 changed lines are not in upstream commit 602b26623a724827ff171bf11fef4ad186d01f74: `+def substitutions(self, replacements, creator):`, `+&quot;&quot;&quot;Keep placeholder names in activation values as literal data.&quot;&quot;&quot;`, `+from __future__ import annotations`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-4-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 03/12]  python3-virtualenv: fix CVE-2026-113732</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113732.patch:14</span></div>
+<div class="message">7 changed lines are not in upstream commit 3bddeaf8d02c3ee7f576503efb082f8f494cfcab: `+def quote(string):`, `+(&quot;value&quot;, &quot;expected&quot;),`, `+(&quot;&quot;, &quot;&#39;&#39;&quot;),`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/fish3-multibyte-quoting.patch:10</span></div>
+<div class="message">70 changed lines are not in upstream commit 685435d7fb53da12da99e195ee2753f5ca083249: `+from __future__ import annotations`, `+import os`, `+import shutil`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-5-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 04/12]  python3-virtualenv: fix CVE-2026-113726</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113726.patch:17</span></div>
+<div class="message">29 changed lines are not in upstream commit 5b915367da82bd024b2a0d28d2f98007034b4aa2: `+@pytest.mark.skipif(IS_WIN, reason=&quot;requires POSIX shell activation&quot;)`, `+@pytest.mark.parametrize(&quot;shell&quot;, [&quot;zsh&quot;])`, `+@pytest.mark.parametrize(&quot;prompt&quot;, [&quot;plain&quot;, r&quot;a\$HOME%tail&quot;, r&quot;doubled\\slashes&quot;])`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-6-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 05/12]  python3-virtualenv: fix CVE-2026-113725</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113725.patch:31</span></div>
+<div class="message">2 changed lines are not in upstream commit c3104e02474b652832a9bbaae79f6e1696296932: `-@pytest.mark.parametrize(&quot;shell&quot;, [&quot;zsh&quot;])`, `+@pytest.mark.parametrize(&quot;shell&quot;, [&quot;bash&quot;, &quot;zsh&quot;])`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-7-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 06/12]  python3-virtualenv: fix CVE-2026-113715</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113715.patch:10</span></div>
+<div class="message">27 changed lines are not in upstream commit b0008a58885ded9227faf8f910c6c402712c750a: `+def validate_dest(cls, raw_value):`, `+raw_value = cls._check_line_boundaries(raw_value)`, `+return cls._check_line_boundaries(super().validate_dest(raw_value))`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-8-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 07/12]  python3-virtualenv: fix CVE-2026-113716</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113716.patch:10</span></div>
+<div class="message">30 changed lines are not in upstream commit 554d9f9d4f7758f5cf53f993031e29787f1f74c5: `+# stdlib venv writes interpreter files, configuration and activation scripts in place, so a planted symlink or`, `+# hard link would receive them outside the environment`, `+for directory in (self.bin_dir, *self.libs):`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/ensure-within-prerequisite.patch:11</span></div>
+<div class="message">13 changed lines are not in upstream commit d25f28699eefb1fc34a251e5adf2b5de844c36cd: `+from ._sync import copy, copytree, ensure_dir, ensure_within, safe_delete, symlink`, `-from stat import S_IWUSR`, `+from stat import S_ISDIR, S_ISLNK, S_IWUSR`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-9-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 08/12]  python3-virtualenv: fix CVE-2026-113723</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113723.patch:10</span></div>
+<div class="message">4 changed lines are not in upstream commit 5f48d711731311428aebfae61d46957762155b22: `-export PS1`, `-return self.print_os_env_var(&quot;PS1&quot;)`, `+return (`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/bash-prompt-state-followup.patch:9</span></div>
+<div class="message">56 changed lines are not in upstream commit 3598e201f6f044e389136b2347a8a919ac03c5f4: `+_VIRTUAL_PROMPT=&quot;$&#123;_VIRTUAL_PROMPT//\$/\\\$&#125;&quot;`, `+_VIRTUAL_PROMPT=&quot;$&#123;_VIRTUAL_PROMPT//\`/\\\`&#125;&quot;`, `+_VIRTUAL_PROMPT=&quot;$&#123;_VIRTUAL_PROMPT//\%/%%&#125;&quot;`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-10-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 09/12]  python3-virtualenv: fix CVE-2026-113720</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113720.patch:10</span></div>
+<div class="message">48 changed lines are not in upstream commit 35f0b33562790176dd186d0a3c517af3acc7a0e1: `-from stat import S_ISDIR, S_ISLNK, S_IWUSR`, `+from stat import S_ISDIR, S_ISLNK, S_IWUSR, S_IXGRP, S_IXOTH, S_IXUSR`, `+dest_dir = Path(dest) / os.path.relpath(root, src)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-11-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 10/12]  python3-virtualenv: fix CVE-2026-113719</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113719.patch:10</span></div>
+<div class="message">54 changed lines are not in upstream commit e3cea6fa10a50fa29cf1fdddd772458fba076d5f: `-def _uninstall_dist(dist):`, `+def _uninstall_dist(dist, env_dir):`, `+root = env_dir.resolve()`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-12-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 11/12]  python3-virtualenv: fix CVE-2026-113721</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113721.patch:12</span></div>
+<div class="message">61 changed lines are not in upstream commit d25f28699eefb1fc34a251e5adf2b5de844c36cd: `+# Write bytes to avoid platform specific line normalization (\n -&gt; \r\n).`, `-self.path.write_text(text, encoding=&quot;utf-8&quot;)`, `+# stdlib venv writes these paths in place; detach existing links first.`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124050942.1795310-13-hthakar@cisco.com/">[meta-python][scarthgap][PATCH 12/12]  python3-virtualenv: fix CVE-2026-113722</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113722.patch:10</span></div>
+<div class="message">70 changed lines are not in upstream commit 2519941bed33ee0d3ac99277f67913e439e476a9: `+import os`, `+from pathlib import Path`, `+from virtualenv.seed.embed.via_app_data.pip_install.base import shell_shebang`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-virtualenv/seed-record-exclusive-write.patch:9</span></div>
+<div class="message">1 changed line is not in upstream commit 3598e201f6f044e389136b2347a8a919ac03c5f4: `+buffer = io.StringIO(newline=&quot;&quot;)`</div>
+</div>
+</details>
 <p class="muted">patchtest: 144 pass, 0 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

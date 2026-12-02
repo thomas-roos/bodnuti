@@ -87,17 +87,12 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124062123.4168678-1-yurade@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Yogita Urade</dd>
 <dt>Last message</dt><dd>2026-11-24 06:21</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 2 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124062123.4168678-2-yurade@cisco.com/">[OE-core][wrynose][PATCH 1/1] glibc: Fix CVE-2026-121758</a></h3>
-<details class="style"><summary>Show 2 style findings</summary>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-core/glibc/glibc_2.43.bb:65</span></div>
-<div class="message">Variable &#39;B&#39; is set by &#39;autotools.bbclass,glibc_2.43.bb&#39;</div>
-<pre class="excerpt"><span class="line"><span class="ln">62</span>           file://0022-Propagate-ffile-prefix-map-from-CFLAGS-to-ASFLAGS.patch \</span><span class="line"><span class="ln">63</span>           file://CVE-2026-121758.patch \</span><span class="line"><span class="ln">64</span>&quot;</span><span class="line here"><span class="ln">65</span>B = &quot;$&#123;WORKDIR&#125;/build-$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">66</span></span><span class="line"><span class="ln">67</span>PACKAGES_DYNAMIC = &quot;&quot;</span><span class="line"><span class="ln">68</span></span></pre>
-</div>
+<details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-core/glibc/glibc_2.43.bb:63</span></div>
 <div class="message">On a multiline assignment, line indent is desirable. 11 set, 12 desirable</div>
@@ -106,7 +101,7 @@
 </details>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

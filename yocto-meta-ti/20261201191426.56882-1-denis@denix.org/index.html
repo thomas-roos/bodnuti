@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-ti/20261201191426.56882-1-denis@denix.org/">lore</a></dd>
 <dt>Author</dt><dd>Denys Dmytriyenko</dd>
 <dt>Last message</dt><dd>2026-12-01 19:14</dd>
-<dt>Result</dt><dd><span class="error">11 findings, 3 errors</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="warn">8 findings</span> <span class="muted">· 5 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-ti master</dd>
 <dt>Base</dt><dd><code>adbf7f70136c</code></dd>
 </dl>
@@ -140,21 +140,6 @@
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
 </div>
 <p class="explain"><span class="muted">Model, unverified:</span> oelint cannot identify LAYERRECOMMENDS as a known variable; it is a valid layer variable in the garburn format. <span class="muted">Fix:</span> No action needed</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb:13: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
-</div>
-<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-dm-fw.bb requires ti-linux-fw.inc which is not found in the test environment; unrelated to the layer.conf format change. <span class="muted">Fix:</span> Ensure recipes-bsp/ti-linux-fw/ti-linux-fw.inc exists or is required after this patch is applied in context.</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb:10: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
-</div>
-<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-eth-fw.bb requires ti-linux-fw.inc which is not found. <span class="muted">Fix:</span> Same as above.</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb:26: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc</div>
-</div>
-<p class="explain"><span class="muted">Model, unverified:</span> Pre-existing parse failure: ti-rtos-echo-test-fw.bb requires ti-linux-fw.inc which is not found. <span class="muted">Fix:</span> Same as above.</p>
 <details class="style"><summary>Show 5 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
@@ -189,7 +174,7 @@
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

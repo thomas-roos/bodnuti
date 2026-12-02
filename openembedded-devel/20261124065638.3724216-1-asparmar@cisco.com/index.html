@@ -87,15 +87,21 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261124065638.3724216-1-asparmar@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Ashishkumar Parmar X (asparmar - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-24 06:56</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124065638.3724216-1-asparmar@cisco.com/">[meta-oe][wrynose][PATCH 1/2] rsyslog: Fix CVE-2026-55556</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-55556.patch:46</span></div>
+<div class="message">1 changed line is not in upstream commit acde2ba25ea33816694b787859f4a727a247b6d6: `+auth-&gt;pworkbuf = calloc(1, len);`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124065638.3724216-2-asparmar@cisco.com/">[meta-oe][wrynose][PATCH 2/2] rsyslog: Fix CVE-2026-61548</a></h3>
 <p class="muted">patchtest: 24 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

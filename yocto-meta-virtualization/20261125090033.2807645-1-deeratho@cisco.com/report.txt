@@ -43,6 +43,12 @@ style
       72 | 
       73 | DOCKER_COMMIT = "${SRCREV_moby}"
 
+  INFO    bodnuti bodnuti.upstream.backport-differs  recipes-containers/docker/files/CVE-2026-17106_p1.patch:23
+      952 changed lines are not in upstream commit 2a3ab8fcc0c5e4b9bfce4577e7baddc842032298: `+options := daemon.defaultTarCopyOptions(allowOverwriteDirWithFile)`, `-options := daemon.defaultTarCopyOptions(allowOverwriteDirWithFile)`, `-var err error`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  recipes-containers/docker/files/CVE-2026-115538.patch:22
+      5 changed lines are not in upstream commit f006a6abcf0558072802d0e0d5f8121fc4d96a10: `+// Do not roll back the mangle rule if the input rule cannot be restored.`, `+// The network is still in use, and encrypting outgoing traffic is better`, `-d.initOS.Do(applyOStweaks)`
+
 not checked
 
   bodnuti
@@ -55,4 +61,4 @@ not checked
       BitBake values for patch 3: the configuration did not parse: Layer 'virtualization-layer' depends on layer 'openembedded-layer', but this layer is not enabled in your configuration
 
 patchtest: 36 pass, 0 fail, 9 skip
-0 findings: 0 errors, 0 warnings, 0 info (4 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (6 style, not counted)

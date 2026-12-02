@@ -73,15 +73,6 @@ base: adbf7f70136c
       12 |     meta-oe-multimedia \
       13 |     meta-security \
 
-  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb
-      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-dm-fw/ti-dm-fw.bb:13: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
-
-  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb
-      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-eth-fw/ti-eth-fw.bb:10: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
-
-  ERROR   bodnuti bodnuti.bitbake.parse  meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb
-      BitBake no longer parses the recipe: bb.parse.ParseError: ParseError at /tmp/.tmpyo9yvA/after/meta-ti-bsp/recipes-bsp/ti-rtos-fw/ti-rtos-echo-test-fw.bb:26: Could not include required file recipes-bsp/ti-linux-fw/ti-linux-fw.inc
-
 style
 
   ERROR   oelint oelint.var.override  meta-ti-bsp/conf/layer.conf:1
@@ -129,4 +120,4 @@ style
       13 |     meta-security \
 
 patchtest: 10 pass, 0 fail, 5 skip
-11 findings: 3 errors, 8 warnings, 0 info (5 style, not counted)
+8 findings: 0 errors, 8 warnings, 0 info (5 style, not counted)

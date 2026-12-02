@@ -163,5 +163,20 @@ style
       32 | 
       33 | SRC_URI[sha256sum] = "1deb272358cb6be1e3e8fc6f9c8b36f78eb0fa7c2233d2dbe11ec6fee04ea316"
 
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813-regression.patch:7
+      7 changed lines are not in upstream commit 80d4907046def3e839b30dfff860564cb0311082: `+def test_discardedResponses(self):`, `+Responses to queries sent with the wrong host address or port are`, `+ignored until a response from the queried endpoint arrives.`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p2.patch:7
+      1 changed line is not in upstream commit fce7991ca2a2c17f3e8f86fb18c2aa17eed2c7e1: `+def _clearFailed(self, deferred, id):`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p3.patch:9
+      1 changed line is not in upstream commit 83f2165703766ba1fd7dc40638ac462bae6924d1: `+self._addressValidation.pop(m.id)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p2.patch:7
+      1 changed line is not in upstream commit 073ba878c6c07d569cb61abc5ae76d46eff1b529: `-def _bufferSubnegotiation(self, b):`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p4.patch:7
+      1 changed line is not in upstream commit 1baff09a1d56ca9254a6d6f02005f17a7c53a282: `-if self.transport.disconnecting:`
+
 patchtest: 60 pass, 0 fail, 15 skip
-0 findings: 0 errors, 0 warnings, 0 info (16 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (21 style, not counted)

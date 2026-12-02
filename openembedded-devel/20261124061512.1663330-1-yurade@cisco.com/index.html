@@ -87,16 +87,26 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261124061512.1663330-1-yurade@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Yogita Urade</dd>
 <dt>Last message</dt><dd>2026-11-24 06:15</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124061512.1663330-1-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 1/3] python3-tornado: Fix CVE-2026-123535</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124061512.1663330-2-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 2/3] python3-tornado: Fix CVE-2026-123534</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p1.patch:19</span></div>
+<div class="message">5 changed lines are not in upstream commit 6371c4b67a19766b86d0eb7c7b0c913fc37722fe: `+class StaticFileVersionPathTest(unittest.TestCase):`, `-def get_version(cls, settings: Dict[str, Any], path: str) -&gt; Optional[str]:`, `+def get_version(cls, settings: dict[str, Any], path: str) -&gt; str | None:`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p2.patch:27</span></div>
+<div class="message">16 changed lines are not in upstream commit 2b230bf89604fa7cfaf7e1d0922aeb2ed919f3a4: `+def test_static_windows_special_filenames(self):`, `+# The 403 below is raised with a log message, so it must be`, `+# expected here. It is not required because the 404 path (and`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124061512.1663330-3-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 3/3] python3-tornado: Fix CVE-2026-126347</a></h3>
 <p class="muted">patchtest: 36 pass, 0 fail, 9 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -87,15 +87,39 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-1-yurade@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Yogita Urade</dd>
 <dt>Last message</dt><dd>2026-11-24 06:00</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 16 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 21 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-2-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 1/5] python3-twisted: Fix CVE-2026-83813</a></h3>
+<details class="style notes" open><summary>3 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813-regression.patch:7</span></div>
+<div class="message">7 changed lines are not in upstream commit 80d4907046def3e839b30dfff860564cb0311082: `+def test_discardedResponses(self):`, `+Responses to queries sent with the wrong host address or port are`, `+ignored until a response from the queried endpoint arrives.`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p2.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit fce7991ca2a2c17f3e8f86fb18c2aa17eed2c7e1: `+def _clearFailed(self, deferred, id):`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p3.patch:9</span></div>
+<div class="message">1 changed line is not in upstream commit 83f2165703766ba1fd7dc40638ac462bae6924d1: `+self._addressValidation.pop(m.id)`</div>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-3-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 2/5] python3-twisted: Fix CVE-2026-115877</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-4-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 3/5] python3-twisted: Fix CVE-2026-115774</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-5-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 4/5] python3-twisted: Fix CVE-2026-115776</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261124060035.1651451-6-yurade@cisco.com/">[oe][meta-python][wrynose][PATCH 5/5] python3-twisted: Fix CVE-2026-115778</a></h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p2.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit 073ba878c6c07d569cb61abc5ae76d46eff1b529: `-def _bufferSubnegotiation(self, b):`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p4.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit 1baff09a1d56ca9254a6d6f02005f17a7c53a282: `-if self.transport.disconnecting:`</div>
+</div>
+</details>
 <details class="style"><summary>Show 16 style findings</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:15</span></div>
@@ -180,7 +204,7 @@
 </details>
 <p class="muted">patchtest: 60 pass, 0 fail, 15 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 07:31 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-02 08:27 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

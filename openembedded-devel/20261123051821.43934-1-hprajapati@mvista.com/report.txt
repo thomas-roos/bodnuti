@@ -1,5 +1,10 @@
 bodnuti: [meta-oe][scarthgap][PATCH 1/2] libdbi-perl: fix for CVE-2026-88815
 base: 96c2c78e13ff
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-88815.patch:15
+      1 changed line is not in upstream commit e5ad87e5602da995d28b4d65df222368b58d6702: `+# CVE-2026-88815`
+
 patchtest: 24 pass, 0 fail, 6 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
