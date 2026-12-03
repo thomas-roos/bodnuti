@@ -1,0 +1,10 @@
+bodnuti: [PATCH] meta-initramfs, meta-python: Align layer.conf with the other layers
+base: 007067ebd8de
+
+[PATCH] meta-initramfs, meta-python: Align layer.conf with the other layers
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: sha1 information is lacking or useless (meta-initramfs/conf/layer.conf).
+
+patchtest: 9 pass, 0 fail, 6 skip
+1 findings: 1 errors, 0 warnings, 0 info

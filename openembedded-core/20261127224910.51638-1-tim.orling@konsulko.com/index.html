@@ -87,17 +87,14 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261127224910.51638-1-tim.orling@konsulko.com/">lore</a></dd>
 <dt>Author</dt><dd>Tim Orling</dd>
 <dt>Last message</dt><dd>2026-11-27 22:49</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span> <span class="muted">· 4 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 4 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>cb27d83dde38</code></dd>
+<dt>Note</dt><dd>checked against master at cb27d83dde38, before the first of its patches that had landed</dd>
 <dt>Upstream</dt><dd>applied</dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261127224910.51638-1-tim.orling@konsulko.com/">[PATCH] python3-babel: upgrade 2.18.0 -&gt; 2.19.0</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/openembedded-core/commit/?id=afe756162a593fc4708e7d36b157c429e944a821"><code>afe756162a59</code></a></p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.bitbake.parse</code> <span class="where">meta/recipes-devtools/python/python3-babel_2.18.0.bb</span></div>
-<div class="message">BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpWgXdgF/after/meta/recipes-devtools/python/python3-babel_2.18.0.bb not found</div>
-</div>
 <details class="style"><summary>Show 4 style findings</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta/recipes-devtools/python/python3-babel_2.19.0.bb:3</span></div>
@@ -125,9 +122,14 @@
 <p class="muted">Took 10 min 21 s; 14860 tokens read, 13 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 03:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 04:46 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

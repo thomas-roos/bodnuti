@@ -4,7 +4,7 @@ base: 16a03ed6c2db
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-support/vim/vim-tiny_9.2.bb:14
-      Variable 'ALTERNATIVE_TARGET' is set by 'vim-tiny_9.2.bb,vim.inc'
+      Variable 'ALTERNATIVE_TARGET' is set by 'vim.inc,vim-tiny_9.2.bb'
       11 | }
       12 | 
       13 | ALTERNATIVE_PRIORITY = "90"
