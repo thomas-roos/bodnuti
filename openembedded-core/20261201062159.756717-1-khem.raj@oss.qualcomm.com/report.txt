@@ -1,10 +1,22 @@
 bodnuti: [PATCH] glib-2.0: Fix the string test build with clang on unsigned char targets
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
-[PATCH] glib-2.0: Fix the string test build with clang on unsigned char targets
+style
 
-  ERROR   bodnuti bodnuti.apply
-      does not apply to 39019629a4ad: Failed to merge in the changes.
+  INFO    oelint oelint.vars.multilineident  meta/recipes-core/glib-2.0/glib.inc:240
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      237 |            file://skip-monotonic-time-similar.patch \
+      238 |            file://0001-tests-gdbus-server-auth-Create-the-long-path-inside-.patch \
+      239 |            file://0001-girepository-Only-prepend-library-path-for-g-ir-scann.patch \
+    > 240 |            file://0001-Wsign-conversion-warning-on-arm64-OpenBSD-in-GString-tests.patch \
+      241 |            "
+      242 | SRC_URI:append:class-native = " file://relocate-modules.patch \
+      243 |                                 file://0001-meson.build-do-not-enable-pidfd-features-on-native-g.patch \
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 13 pass, 0 fail, 2 skip
-1 findings: 1 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

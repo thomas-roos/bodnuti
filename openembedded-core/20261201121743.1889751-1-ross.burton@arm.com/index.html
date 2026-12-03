@@ -87,29 +87,85 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-1-ross.burton@arm.com/">lore</a></dd>
 <dt>Author</dt><dd>Ross Burton</dd>
 <dt>Last message</dt><dd>2026-12-01 12:17</dd>
-<dt>Result</dt><dd><span class="error">2 findings, 2 errors</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-1-ross.burton@arm.com/">[PATCH 1/8] ltp: remove obsolete zip-native DEPENDS</a></h3>
+<details class="style model"><summary title="Took 1 min 46 s; 9768 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 46 s; 9768 tokens read, 13 written; confidence high; prompt v5</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-2-ross.burton@arm.com/">[PATCH 2/8] build-appliance-image: use bsdtar instead of zip to create the .zip</a></h3>
+<details class="style model"><summary title="Took 4 min 40 s; 14038 tokens read, 13 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 40 s; 14038 tokens read, 13 written; confidence high; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-3-ross.burton@arm.com/">[PATCH 3/8] classes/populate_sdk_base: use bsdtar instead of zip to create the .zip</a></h3>
+<details class="style model"><summary title="Took 3 min 39 s; 9920 tokens read, 15 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 39 s; 9920 tokens read, 15 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-4-ross.burton@arm.com/">[PATCH 4/8] classes/image_types: use bsdtar instead of zip to create the .zip</a></h3>
+<details class="style model"><summary title="Took 3 min 38 s; 12332 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 38 s; 12332 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-5-ross.burton@arm.com/">[PATCH 5/8] packagegroup-self-hosted: pull in bsdtar instead of zip</a></h3>
+<details class="style model"><summary title="Took 2 min 8 s; 9956 tokens read, 15 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 8 s; 9956 tokens read, 15 written; confidence high; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-6-ross.burton@arm.com/">[PATCH 6/8] busybox: set pipefail so run-ptest fails if tests fail</a></h3>
-<h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-7-ross.burton@arm.com/">[PATCH 7/8] busybox: remove dependency on zip</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.apply</code></div>
-<div class="message">does not apply to 39019629a4ad: Failed to merge in the changes.</div>
+<details class="style model" open><summary title="Took 6 min 23 s; 24945 tokens read, 2344 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 6 min 23 s; 24945 tokens read, 2344 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7</p>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">message</code> <span class="where">meta/recipes-core/busybox/files/run-ptest</span></div>
+<div class="message">Commit message typo: says &#39;pipefile&#39; but means &#39;pipefail&#39;. The added line is `set -o pipefail`. Should read &#39;busybox&#39;s ash supports pipefail, so we can enable that.&#39;</div>
+<pre class="excerpt"><span class="line">busybox&#39;s ash supports pipefile, so we can enable that.</span></pre>
 </div>
+</details>
+<h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-7-ross.burton@arm.com/">[PATCH 7/8] busybox: remove dependency on zip</a></h3>
+<details class="style model"><summary title="Took 20 min 45 s; 34585 tokens read, 16 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 20 min 45 s; 34585 tokens read, 16 written; confidence high; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-8-ross.burton@arm.com/">[PATCH 8/8] zip: remove zip from oe-core</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta/recipes-extended/zip/zip_3.0.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 83 pass, 0 fail, 37 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 08:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 09:12 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
