@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261125155508.3024814-1-tgamblin@baylibre.com/">lore</a></dd>
 <dt>Author</dt><dd>Trevor Gamblin</dd>
 <dt>Last message</dt><dd>2026-11-25 15:55</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 4 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">6 findings, 2 errors</span> <span class="muted">· 4 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>2c6f137c23b7</code></dd>
 <dt>Note</dt><dd>checked against master at 2c6f137c23b7, before the first of its patches that had landed</dd>
@@ -115,6 +115,11 @@
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_signed_off_by_presence</code></div>
 <div class="message">A patch file has been added without a Signed-off-by tag: &#39;0001-tests-allow-overriding-the-hyperfine-binary-with-HYP.patch&#39;</div>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2164</code> <span class="where">meta/recipes-devtools/hyperfine/files/run-ptest:6</span></div>
+<div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span># ptest-cargo appends the test binary invocations to this script.</span><span class="line"><span class="ln">4</span># The integration tests run hyperfine from the tests/ directory and</span><span class="line"><span class="ln">5</span># compare its output against the insta snapshots installed there.</span><span class="line here"><span class="ln">6</span>cd &quot;$(dirname &quot;$0&quot;)&quot;</span><span class="line"><span class="ln">7</span>export INSTA_UPDATE=no</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.file.patchsignedoff</code> <span class="where">meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:9</span></div>
@@ -180,14 +185,9 @@
 <p class="muted">Took 4 min 53 s; 15530 tokens read, 393 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/ptest-cargo.bbclass): no [review.escalate]; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">shellcheck</span></div>
-<div class="message">shellcheck could not parse meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb at line 22: Couldn&#39;t parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked</div>
-</div>
 <p class="muted">patchtest: 62 pass, 1 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:37 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

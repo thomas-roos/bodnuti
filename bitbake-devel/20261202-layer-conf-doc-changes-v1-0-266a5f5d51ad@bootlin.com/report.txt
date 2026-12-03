@@ -1,5 +1,5 @@
 bodnuti: [PATCH 0/9] doc: refresh after layer configuration format changes
-base: 4a1b464811e1
+base: cc80f877a098
 
 [PATCH 9/9] doc/bitbake-user-manual-execution: add a Parsing Order and Priorities section
 

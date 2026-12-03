@@ -1,5 +1,5 @@
 bodnuti: [PATCH] utils: fix NameError in profile_function()
-base: 4a1b464811e1
+base: 44acfb1fe63f
 
 patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info

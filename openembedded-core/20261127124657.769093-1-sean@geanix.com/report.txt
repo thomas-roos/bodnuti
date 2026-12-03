@@ -37,10 +37,5 @@ style
       138 | }
       139 | do_rm_work_populate_sdk[recrdeptask] = "do_rm_work"
 
-not checked
-
-  shellcheck
-      shellcheck could not parse meta/classes/rm_work.bbclass at line 22: Couldn't parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked
-
 patchtest: 21 pass, 0 fail, 9 skip
 2 findings: 0 errors, 2 warnings, 0 info (1 style, not counted)

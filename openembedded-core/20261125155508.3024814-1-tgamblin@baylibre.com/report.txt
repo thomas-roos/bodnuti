@@ -18,6 +18,14 @@ base: 2c6f137c23b7
   ERROR   patchtest test_patch.test_signed_off_by_presence
       A patch file has been added without a Signed-off-by tag: '0001-tests-allow-overriding-the-hyperfine-binary-with-HYP.patch'
 
+  WARNING shellcheck SC2164  meta/recipes-devtools/hyperfine/files/run-ptest:6
+      Use 'cd ... || exit' or 'cd ... || return' in case cd fails.
+      3 | # ptest-cargo appends the test binary invocations to this script.
+      4 | # The integration tests run hyperfine from the tests/ directory and
+      5 | # compare its output against the insta snapshots installed there.
+    > 6 | cd "$(dirname "$0")"
+      7 | export INSTA_UPDATE=no
+
   WARNING oelint oelint.file.patchsignedoff  meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb:9
       Patch '0001-tests-allow-overriding-the-hyperfine-binary-with-HYP.patch' should contain a Signed-off-by entry
        6 | 
@@ -84,10 +92,5 @@ style
       3 | LICENSE = "Apache-2.0 OR MIT"
       4 | LIC_FILES_CHKSUM = "file://LICENSE-MIT;md5=50c79cd7360537975dfbbd15f8d01a34 \
 
-not checked
-
-  shellcheck
-      shellcheck could not parse meta/recipes-devtools/hyperfine/hyperfine_2.0.0.bb at line 22: Couldn't parse this brace group. Fix to allow more checks. (SC1073); its shell was not checked
-
 patchtest: 62 pass, 1 fail, 27 skip
-5 findings: 2 errors, 2 warnings, 1 info (4 style, not counted)
+6 findings: 2 errors, 3 warnings, 1 info (4 style, not counted)
