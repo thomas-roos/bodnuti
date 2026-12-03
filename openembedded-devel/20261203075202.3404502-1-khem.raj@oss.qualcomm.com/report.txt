@@ -1,0 +1,22 @@
+bodnuti: [meta-oe][PATCH 00/13] Recipe upgrades for meta-oe
+base: 007067ebd8de
+
+[meta-oe][PATCH 01/13] bpftool-native: Upgrade 7.3.6 -> 7.3.7
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: Failed to merge in the changes.
+
+[meta-oe][PATCH 12/13] simpleiot: Upgrade 0.36.3 -> 0.36.9
+
+  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/simpleiot/simpleiot-licenses.inc:30
+      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+      27 |     file://pkg/mod/github.com/golang/protobuf@v1.5.4/LICENSE;md5=939cce1ec101726fa754e698ac871622;spdx=BSD-3-Clause \
+      28 |     file://pkg/mod/github.com/golang-jwt/jwt/v4@v4.5.2/LICENSE;md5=a21b708d8b320c68979c44ac9dba9b0d;spdx=MIT \
+      29 |     file://pkg/mod/github.com/google/uuid@v1.6.0/LICENSE;md5=88073b6dd8ec00fe09da59e0b6dfded1;spdx=BSD-3-Clause \
+    > 30 |     file://pkg/mod/github.com/gorilla/websocket@v1.5.3/LICENSE;md5=c007b54a1743d596f46b2748d9f8c044;spdx=BSD-2-Clause \
+      31 |     file://pkg/mod/github.com/influxdata/influxdb-client-go/v2@v2.14.0/LICENSE;md5=d9c113dde7e4204f5f9d358891a4e443;spdx=MIT \
+      32 |     file://pkg/mod/github.com/influxdata/line-protocol@v0.0.0-20210922203350-b1ad95c89adf/LICENSE;md5=f39a8d10930fb37bd59adabb3b9d0bd6;spdx=MIT \
+      33 |     file://pkg/mod/github.com/kevinburke/go-types@v1.3.0/LICENSE;md5=4204bfe0edce818653d44307464444b7;spdx=MIT \
+
+patchtest: 120 pass, 0 fail, 75 skip
+2 findings: 2 errors, 0 warnings, 0 info

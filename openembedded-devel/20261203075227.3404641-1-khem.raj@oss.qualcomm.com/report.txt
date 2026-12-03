@@ -1,0 +1,13 @@
+bodnuti: [meta-gnome][PATCH 0/2] meta-gnome: mutter upgrade and help files fragment
+base: 007067ebd8de
+
+[meta-gnome][PATCH 2/2] meta-gnome: Move the help files setup to a configuration fragment
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: sha1 information is lacking or useless (meta-gnome/conf/layer.conf).
+
+  ERROR   bodnuti bodnuti.metadata.line-length  meta-gnome/conf/fragments/helpfiles.conf:2
+      line is 208 characters long; patchtest fails a patch that adds a line over 200
+
+patchtest: 18 pass, 0 fail, 12 skip
+2 findings: 2 errors, 0 warnings, 0 info

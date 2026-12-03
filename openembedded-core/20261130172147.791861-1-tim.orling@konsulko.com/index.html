@@ -87,9 +87,9 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-1-tim.orling@konsulko.com/">lore</a></dd>
 <dt>Author</dt><dd>Tim Orling</dd>
 <dt>Last message</dt><dd>2026-11-30 17:22</dd>
-<dt>Result</dt><dd><span class="warn">5 findings</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 5 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130172147.791861-2-tim.orling@konsulko.com/">[PATCH v2 1/8] perl-generators-native: add recipe for 1.16</a></h3>
 <div class="finding sev-warn">
@@ -192,14 +192,35 @@
 <div class="message">Tasks that don&#39;t contain valid python code (e.g. shell code), should not be prefixed with python in function header</div>
 <pre class="excerpt"><span class="line"><span class="ln">389</span></span><span class="line"><span class="ln">390</span># Regenerate files/perl-rdepends.txt from the split module packages. Written</span><span class="line"><span class="ln">391</span># with the help of an AI tool (Claude Code).</span><span class="line here"><span class="ln">392</span>python do_create_rdepends_inc() &#123;</span><span class="line"><span class="ln">393</span>    import oe.package</span><span class="line"><span class="ln">394</span></span><span class="line"><span class="ln">395</span>    preamble = &quot;&quot;&quot;</span></pre>
 </div>
-<details class="style model"><summary title="Prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<details class="style model"><summary title="Prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Prompt v5</p>
+<p class="muted">Prompt v7</p>
 <p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 86 pass, 0 fail, 34 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 07:56 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 08:29 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

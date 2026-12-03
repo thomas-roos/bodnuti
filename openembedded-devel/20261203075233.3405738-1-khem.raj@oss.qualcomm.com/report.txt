@@ -1,0 +1,10 @@
+bodnuti: [meta-perl][PATCH] adduser: Upgrade 3.160 -> 3.161
+base: 007067ebd8de
+
+[meta-perl][PATCH] adduser: Upgrade 3.160 -> 3.161
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 007067ebd8de: Failed to merge in the changes.
+
+patchtest: 9 pass, 0 fail, 6 skip
+1 findings: 1 errors, 0 warnings, 0 info

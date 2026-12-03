@@ -1,0 +1,10 @@
+bodnuti: [scarthgap][PATCH] curl: fix for CVE-2026-8458
+base: d521a7d8364f
+
+[scarthgap][PATCH] curl: fix for CVE-2026-8458
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to d521a7d8364f: sha1 information is lacking or useless (meta/recipes-support/curl/curl_8.7.1.bb).
+
+patchtest: 13 pass, 0 fail, 2 skip
+1 findings: 1 errors, 0 warnings, 0 info

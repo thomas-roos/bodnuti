@@ -1,5 +1,5 @@
 bodnuti: [PATCH v2 0/8] perl: generate module dependencies with perl.req
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH v2 1/8] perl-generators-native: add recipe for 1.16
 
@@ -99,6 +99,23 @@ style
       6 | HOMEPAGE = "https://github.com/jplesnik/generators"
       7 | SECTION = "devel"
       8 | LICENSE = "GPL-1.0-or-later"
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 7: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 8: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 86 pass, 0 fail, 34 skip
 5 findings: 0 errors, 3 warnings, 2 info (5 style, not counted)

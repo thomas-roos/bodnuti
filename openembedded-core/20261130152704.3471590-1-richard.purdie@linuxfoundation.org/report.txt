@@ -1,207 +1,22 @@
 bodnuti: [PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS
-base: 39019629a4ad
+base: cce92d1b1a9c
 
 [PATCH 01/16] bitbake/base: Implement RECIPE_HOSTTOOLS
 
-  WARNING oelint oelint.vars.mispell.unknown  meta/classes-recipe/testimage.bbclass:98
-      'RECIPE_HOSTTOOLS' is unknown. Consider adding it via --constantmods
-       95 | 
-       96 | TEST_SUITES ?= "${DEFAULT_TEST_SUITES}"
-       97 | 
-    >  98 | RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
-       99 | 
-      100 | QEMU_USE_KVM ?= "1"
-      101 | TEST_QEMUBOOT_TIMEOUT ?= "1000"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/classes-recipe/testsdk.bbclass:24
-      'RECIPE_HOSTTOOLS' is unknown. Consider adding it via --constantmods
-      21 | TESTSDKEXT_CLASS_NAME ?= "oeqa.sdkext.testsdk.TestSDKExt"
-      22 | TESTSDK_CASE_DIRS ?= "sdk"
-      23 | 
-    > 24 | RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
-      25 | 
-      26 | def import_and_run(name, d):
-      27 |     import importlib
+  ERROR   bodnuti bodnuti.apply
+      does not apply to cce92d1b1a9c: Failed to merge in the changes.
 
 [PATCH 06/16] core: Migrate to new layer format
 
-  ERROR   oelint oelint.vars.inconspaces  meta-selftest/conf/layer.conf:8
-      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
-      5 | 
-      6 | LAYERSERIES_COMPAT_selftest = "garburn"
-      7 | 
-    > 8 | OE_FRAGMENTS_BUILTIN += " selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE"
-
   ERROR   bodnuti bodnuti.metadata.line-length  meta/conf/bitbake.conf:520
       line is 297 characters long; patchtest fails a patch that adds a line over 200
-      517 | # Toolchain info.
-      518 | ##################################################################
-      519 | 
-    > 520 | export PATH = "${COREBASE}/scripts:${STAGING_BINDIR_TOOLCHAIN}:${STAGING_BINDIR_CROSS}:${STAGING_DIR_NATIVE}${sbindir_native}:${STAGING_BINDIR_NATIVE}:${STAGING_DIR_NATIVE}${base_sbindir_native}:${STA
-      521 | 
-      522 | ##################################################################
-      523 | # Build utility info.
-
-  WARNING oelint oelint.vars.layerconf  meta-selftest/conf/layer.conf:2
-      LAYERNAME should not be set as part of a layer configuration
-      1 | 
-    > 2 | LAYERNAME = "selftest"
-      3 | 
-      4 | addpylib ${LAYERDIR}/lib oeqa
-      5 | 
-
-  WARNING oelint oelint.vars.mispell.unknown  meta-selftest/conf/layer.conf:2
-      'LAYERNAME' is unknown. Consider adding it via --constantmods
-      1 | 
-    > 2 | LAYERNAME = "selftest"
-      3 | 
-      4 | addpylib ${LAYERDIR}/lib oeqa
-      5 | 
-
-  WARNING oelint oelint.vars.mispell.unknown  meta-selftest/conf/layer.conf:6
-      'LAYERSERIES_COMPAT_selftest' is unknown. Consider adding it via --constantmods
-      3 | 
-      4 | addpylib ${LAYERDIR}/lib oeqa
-      5 | 
-    > 6 | LAYERSERIES_COMPAT_selftest = "garburn"
-      7 | 
-      8 | OE_FRAGMENTS_BUILTIN += " selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE"
-
-  WARNING oelint oelint.vars.layerconf  meta-skeleton/conf/layer.conf:1
-      LAYERNAME should not be set as part of a layer configuration
-    > 1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta-skeleton/conf/layer.conf:1
-      'LAYERNAME' is unknown. Consider adding it via --constantmods
-    > 1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.layerconf  meta-skeleton/conf/layer.conf:2
-      LAYERVERSION should not be set as part of a layer configuration
-      1 | LAYERNAME = "skeleton"
-    > 2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.layerconf  meta-skeleton/conf/layer.conf:3
-      LAYERDEPENDS should not be set as part of a layer configuration
-      1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-    > 3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.layerconf  meta-skeleton/conf/layer.conf:4
-      LAYERSERIES_COMPAT should not be set as part of a layer configuration
-      1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-    > 4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta-skeleton/conf/layer.conf:4
-      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
-      1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-    > 4 | LAYERSERIES_COMPAT = "garburn"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/bitbake.conf:526
-      'BB_CACHE_EXTRAVARS' is unknown. Consider adding it via --constantmods
-      523 | # Build utility info.
-      524 | ##################################################################
-      525 | 
-    > 526 | BB_CACHE_EXTRAVARS += "RECIPE_HOSTTOOLS"
-      527 | # Directory with symlinks to host tools used by build
-      528 | HOSTTOOLS_DIR = "${TMPDIR}/hosttools"
-      529 | RECIPE_HOSTTOOLS_DIR = "${WORKDIR}/recipe-hosttools"
-
-  WARNING oelint oelint.vars.layerconf  meta/conf/layer.conf:1
-      LAYERNAME should not be set as part of a layer configuration
-    > 1 | LAYERNAME = "oe-core"
-      2 | 
-      3 | LAYERSERIES_CORENAMES = "garburn"
-      4 | 
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/layer.conf:1
-      'LAYERNAME' is unknown. Consider adding it via --constantmods
-    > 1 | LAYERNAME = "oe-core"
-      2 | 
-      3 | LAYERSERIES_CORENAMES = "garburn"
-      4 | 
-
-  WARNING oelint oelint.vars.layerconf  meta/conf/layer.conf:7
-      LAYERVERSION should not be set as part of a layer configuration
-       4 | 
-       5 | # This should only be incremented on significant changes that will
-       6 | # cause compatibility issues with other layers
-    >  7 | LAYERVERSION = "15"
-       8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-      10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-
-  WARNING oelint oelint.vars.layerconf  meta/conf/layer.conf:8
-      LAYERSERIES_COMPAT should not be set as part of a layer configuration
-       5 | # This should only be incremented on significant changes that will
-       6 | # cause compatibility issues with other layers
-       7 | LAYERVERSION = "15"
-    >  8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-      10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/layer.conf:8
-      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
-       5 | # This should only be incremented on significant changes that will
-       6 | # cause compatibility issues with other layers
-       7 | LAYERVERSION = "15"
-    >  8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-      10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-
-  WARNING oelint oelint.vars.layerconf  meta/conf/layer.conf:10
-      LAYER_PASSTHROUGH_VARS_PREFIXES should not be set as part of a layer configuration
-       7 | LAYERVERSION = "15"
-       8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-    > 10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-      12 |     PREFERRED_RPROVIDER \
-      13 |     PREFERRED_PROVIDER \
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/layer.conf:10
-      'LAYER_PASSTHROUGH_VARS_PREFIXES' is unknown. Consider adding it via --constantmods
-       7 | LAYERVERSION = "15"
-       8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-    > 10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-      12 |     PREFERRED_RPROVIDER \
-      13 |     PREFERRED_PROVIDER \
-
-  WARNING oelint oelint.vars.layerconf  meta/conf/layer.conf:26
-      BBLAYERS_LAYERINDEX_NAME_oe-core should not be set as part of a layer configuration
-      23 |     DISTRO_FEATURES_FILTER_NATIVESDK \
-      24 | "
-      25 | 
-    > 26 | BBLAYERS_LAYERINDEX_NAME_oe-core = "openembedded-core"
-      27 | 
-      28 | # opkg-utils is for update-alternatives :(
-      29 | SIGGEN_EXCLUDERECIPES_ABISAFE += " \
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/layer.conf:26
-      'BBLAYERS_LAYERINDEX_NAME_oe-core' is unknown. Consider adding it via --constantmods
-      23 |     DISTRO_FEATURES_FILTER_NATIVESDK \
-      24 | "
-      25 | 
-    > 26 | BBLAYERS_LAYERINDEX_NAME_oe-core = "openembedded-core"
-      27 | 
-      28 | # opkg-utils is for update-alternatives :(
-      29 | SIGGEN_EXCLUDERECIPES_ABISAFE += " \
+      517 | 
+      518 | PATH:prepend = "${COREBASE}/scripts:${STAGING_BINDIR_TOOLCHAIN}:${STAGING_BINDIR_CROSS}:${STAGING_DIR_NATIVE}${sbindir_native}:${STAGING_BINDIR_NATIVE}:${STAGING_DIR_NATIVE}${base_sbindir_native}:${ST
+      519 | export PATH
+    > 520 | 
+      521 | ##################################################################
+      522 | # Build utility info.
+      523 | ##################################################################
 
 [PATCH 07/16] documentation.conf: Update layer variables for new layer handling
 
@@ -210,80 +25,50 @@ base: 39019629a4ad
       80 | BB_GENERATE_MIRROR_TARBALLS[doc] = "Causes tarballs of the Git repositories to be placed in the DL_DIR directory."
       81 | BB_NUMBER_THREADS[doc] = "The maximum number of tasks BitBake should run in parallel at any one time. A good rule of thumb is to set this variable to twice the number of cores."
       82 | BBCLASSEXTEND[doc] = "Allows you to extend a recipe so that it builds variants of the software. Common variants for recipes are 'native', 'cross', 'nativesdk' and multilibs."
-    > 83 | BBFILES[doc] = "List of recipe files used by BitBake to build software. This is constructed automatically by BitBake from the recipes* directories of the configured layers and should not be set in lay
-      84 | BBINCLUDELOGS[doc] = "Variable that controls how BitBake displays logs on build failure."
-      85 | BBINCLUDELOGS_LINES[doc] = "Amount of log lines printed on failure."
-      86 | BBLAYERS[doc] = "Lists the layers to enable during the build. This variable is defined in the bblayers.conf configuration file."
+    > 83 | BBFILE_COLLECTIONS[doc] = "Lists the names of configured layers. These names are used to find the other BBFILE_* variables."
+      84 | BBFILE_PATTERN[doc] = "Variable that expands to match files from BBFILES in a particular layer. This variable is used in the layer.conf file and must be suffixed with the name of a layer."
+      85 | BBFILE_PRIORITY[doc] = "Assigns the priority for recipe files in each layer. Setting this variable allows you to prioritize a layer against other layers that contain the same recipe."
+      86 | BBFILES[doc] = "List of recipe files used by BitBake to build software."
 
   ERROR   bodnuti bodnuti.metadata.line-length  meta/conf/documentation.conf:88
       line is 263 characters long; patchtest fails a patch that adds a line over 200
-      85 | BBINCLUDELOGS_LINES[doc] = "Amount of log lines printed on failure."
-      86 | BBLAYERS[doc] = "Lists the layers to enable during the build. This variable is defined in the bblayers.conf configuration file."
-      87 | BBMASK[doc] = "Prevents BitBake from processing specific recipes or recipe append files."
-    > 88 | BBPATH[doc] = "Used by BitBake to locate .bbclass and configuration files. This variable is analogous to the PATH variable. It is constructed automatically by BitBake from the configured layers, order
-      89 | BBSERVER[doc] = "Points to the server that runs memory-resident BitBake."
-      90 | BINCONFIG_GLOB[doc] = "When inheriting binconfig.bbclass from a recipe, this variable specifies a wildcard for configuration scripts that need editing."
-      91 | BP[doc] = "The base recipe name and version but without any special recipe name suffix (i.e. -native, lib64-, and so forth). BP is comprised of ${BPN}-${PV}"
+      85 | BBFILE_PRIORITY[doc] = "Assigns the priority for recipe files in each layer. Setting this variable allows you to prioritize a layer against other layers that contain the same recipe."
+      86 | BBFILES[doc] = "List of recipe files used by BitBake to build software."
+      87 | BBINCLUDELOGS[doc] = "Variable that controls how BitBake displays logs on build failure."
+    > 88 | BBINCLUDELOGS_LINES[doc] = "Amount of log lines printed on failure."
+      89 | BBLAYERS[doc] = "Lists the layers to enable during the build. This variable is defined in the bblayers.conf configuration file."
+      90 | BBMASK[doc] = "Prevents BitBake from processing specific recipes or recipe append files."
+      91 | BBPATH[doc] = "Used by BitBake to locate .bbclass and configuration files. This variable is analogous to the PATH variable."
 
   ERROR   bodnuti bodnuti.metadata.line-length  meta/conf/documentation.conf:250
       line is 284 characters long; patchtest fails a patch that adds a line over 200
-      247 | 
-      248 | #L
-      249 | 
-    > 250 | LAYERDEPENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers
-      251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-      252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-      253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
+      247 | KFEATURE_DESCRIPTION[doc] = "Provides a short description of a configuration fragment. You use this variable in the .scc file that describes a configuration fragment file."
+      248 | KMACHINE[doc] = "The machine as known by the kernel."
+      249 | KTYPE[doc] = "Defines the kernel type to be used in assembling the configuration."
+    > 250 | 
+      251 | #L
+      252 | 
+      253 | LAYERDEPENDS[doc] = "Lists the layers, separated by spaces, upon which this recipe depends. This variable is used in the conf/layer.conf file and must be suffixed with the name of the specific layer."
 
   ERROR   bodnuti bodnuti.metadata.line-length  meta/conf/documentation.conf:251
       line is 209 characters long; patchtest fails a patch that adds a line over 200
-      248 | #L
-      249 | 
-      250 | LAYERDEPENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers
-    > 251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-      252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-      253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
-      254 | LAYERSERIES_COMPAT[doc] = "Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file."
+      248 | KMACHINE[doc] = "The machine as known by the kernel."
+      249 | KTYPE[doc] = "Defines the kernel type to be used in assembling the configuration."
+      250 | 
+    > 251 | #L
+      252 | 
+      253 | LAYERDEPENDS[doc] = "Lists the layers, separated by spaces, upon which this recipe depends. This variable is used in the conf/layer.conf file and must be suffixed with the name of the specific layer."
+      254 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer."
 
   ERROR   bodnuti bodnuti.metadata.line-length  meta/conf/documentation.conf:252
       line is 207 characters long; patchtest fails a patch that adds a line over 200
-      249 | 
-      250 | LAYERDEPENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers
-      251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-    > 252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-      253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
-      254 | LAYERSERIES_COMPAT[doc] = "Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file."
-      255 | LAYERVERSION[doc] = "Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file."
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/documentation.conf:252
-      'LAYERNAME' is unknown. Consider adding it via --constantmods
-      249 | 
-      250 | LAYERDEPENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers
-      251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-    > 252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-      253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
-      254 | LAYERSERIES_COMPAT[doc] = "Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file."
-      255 | LAYERVERSION[doc] = "Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file."
-
-  WARNING oelint oelint.vars.mispell  meta/conf/documentation.conf:253
-      'LAYERRECOMMENDS' is unknown, maybe you meant 'RRECOMMENDS'
-      250 | LAYERDEPENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, upon which this layer depends, optionally with version constraints. This variable is used in the conf/layer.conf file. Layers
-      251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-      252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-    > 253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
-      254 | LAYERSERIES_COMPAT[doc] = "Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file."
-      255 | LAYERVERSION[doc] = "Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file."
-      256 | LEAD_SONAME[doc] = "Specifies the lead (or primary) compiled library file (.so) that the debian class applies its naming policy to given a recipe that packages multiple libraries."
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/documentation.conf:254
-      'LAYERSERIES_COMPAT' is unknown. Consider adding it via --constantmods
-      251 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer. The path of each configured layer is also available globally as LAYERDIR_<lay
-      252 | LAYERNAME[doc] = "The name of the layer, which must be set in the conf/layer.conf file and be unique amongst the configured layers. Other layers refer to the layer by this name, for example in LAYERDE
-      253 | LAYERRECOMMENDS[doc] = "Lists the layers (by LAYERNAME), separated by spaces, which this layer recommends, optionally with version constraints. This variable is used in the conf/layer.conf file."
-    > 254 | LAYERSERIES_COMPAT[doc] = "Lists the OpenEmbedded-Core release series names the layer is compatible with. This variable is used in the conf/layer.conf file."
-      255 | LAYERVERSION[doc] = "Optionally specifies the version of a layer as a single number, used to check version constraints in LAYERDEPENDS. This variable is used in the conf/layer.conf file."
-      256 | LEAD_SONAME[doc] = "Specifies the lead (or primary) compiled library file (.so) that the debian class applies its naming policy to given a recipe that packages multiple libraries."
-      257 | LIC_FILES_CHKSUM[doc] = "Checksums of the license text in the recipe source code."
+      249 | KTYPE[doc] = "Defines the kernel type to be used in assembling the configuration."
+      250 | 
+      251 | #L
+    > 252 | 
+      253 | LAYERDEPENDS[doc] = "Lists the layers, separated by spaces, upon which this recipe depends. This variable is used in the conf/layer.conf file and must be suffixed with the name of the specific layer."
+      254 | LAYERDIR[doc] = "When used inside the layer.conf configuration file, this variable provides the path of the current layer."
+      255 | LAYERVERSION[doc] = "Optionally specifies the version of a layer as a single number. This variable is used in the conf/layer.conf file and must be suffixed with the name of the specific layer."
 
 [PATCH 10/16] devtool: Prefer workspace recipes now layer priorities are gone
 
@@ -292,207 +77,10 @@ base: 39019629a4ad
       26 | 
       27 | import oe.recipeutils
       28 | from devtool import standard
-    > 29 | from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version, get_workspace_appends_dir, WORKSPACE_PREFERENC
+    > 29 | from devtool import exec_build_env_command, setup_tinfoil, DevtoolError, parse_recipe, use_external_build, update_unlockedsigs, check_prerelease_version
       30 | 
       31 | logger = logging.getLogger('devtool')
       32 | 
 
-style
-
-  INFO    oelint oelint.task.docstrings  meta/classes-global/base.bbclass:294
-      Every custom task should have a doc string set by task[doc] = '...'
-      291 | 
-      292 | addhandler base_task_eventhandler
-      293 | base_task_eventhandler[eventmask] = "bb.build.TaskStarted"
-    > 294 | python base_task_eventhandler() {
-      295 |     if d.getVar('RECIPE_HOSTTOOLS'):
-      296 |         toolsdir = d.getVar('RECIPE_HOSTTOOLS_DIR')
-      297 |         with bb.utils.fileslocked([toolsdir + ".lock"]):
-
-  INFO    oelint oelint.task.docstrings  meta/classes-global/base.bbclass:303
-      Every custom task should have a doc string set by task[doc] = '...'
-      300 | 
-      301 | addhandler base_recipetools_eventhandler
-      302 | base_recipetools_eventhandler[eventmask] = "bb.runqueue.RecipeCheckEvent"
-    > 303 | python base_recipetools_eventhandler() {
-      304 |     recipedata = e.recipedata
-      305 |     needed = set()
-      306 |     for recipe in recipedata:
-
-  ERROR   oelint oelint.var.override  meta-selftest/conf/layer.conf:2
-      Variable 'LAYERNAME' is set by 'layer.conf'
-      1 | 
-    > 2 | LAYERNAME = "selftest"
-      3 | 
-      4 | addpylib ${LAYERDIR}/lib oeqa
-      5 | 
-
-  ERROR   oelint oelint.var.override  meta-skeleton/conf/layer.conf:1
-      Variable 'LAYERNAME' is set by 'layer.conf'
-    > 1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  ERROR   oelint oelint.var.override  meta-skeleton/conf/layer.conf:2
-      Variable 'LAYERVERSION' is set by 'layer.conf'
-      1 | LAYERNAME = "skeleton"
-    > 2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  ERROR   oelint oelint.var.override  meta-skeleton/conf/layer.conf:3
-      Variable 'LAYERDEPENDS' is set by 'layer.conf'
-      1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-    > 3 | LAYERDEPENDS = "oe-core"
-      4 | LAYERSERIES_COMPAT = "garburn"
-
-  ERROR   oelint oelint.var.override  meta-skeleton/conf/layer.conf:4
-      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
-      1 | LAYERNAME = "skeleton"
-      2 | LAYERVERSION = "1"
-      3 | LAYERDEPENDS = "oe-core"
-    > 4 | LAYERSERIES_COMPAT = "garburn"
-
-  ERROR   oelint oelint.var.override  meta/conf/layer.conf:1
-      Variable 'LAYERNAME' is set by 'layer.conf'
-    > 1 | LAYERNAME = "oe-core"
-      2 | 
-      3 | LAYERSERIES_CORENAMES = "garburn"
-      4 | 
-
-  ERROR   oelint oelint.var.override  meta/conf/layer.conf:7
-      Variable 'LAYERVERSION' is set by 'layer.conf'
-       4 | 
-       5 | # This should only be incremented on significant changes that will
-       6 | # cause compatibility issues with other layers
-    >  7 | LAYERVERSION = "15"
-       8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-      10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-
-  ERROR   oelint oelint.var.override  meta/conf/layer.conf:8
-      Variable 'LAYERSERIES_COMPAT' is set by 'layer.conf'
-       5 | # This should only be incremented on significant changes that will
-       6 | # cause compatibility issues with other layers
-       7 | LAYERVERSION = "15"
-    >  8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-      10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-
-  ERROR   oelint oelint.var.override  meta/conf/layer.conf:10
-      Variable 'LAYER_PASSTHROUGH_VARS_PREFIXES' is set by 'layer.conf'
-       7 | LAYERVERSION = "15"
-       8 | LAYERSERIES_COMPAT = "garburn"
-       9 | 
-    > 10 | LAYER_PASSTHROUGH_VARS_PREFIXES = " \
-      11 |     BBMASK \
-      12 |     PREFERRED_RPROVIDER \
-      13 |     PREFERRED_PROVIDER \
-
-  ERROR   oelint oelint.var.override  meta/conf/layer.conf:26
-      Variable 'BBLAYERS_LAYERINDEX_NAME_oe-core' is set by 'layer.conf'
-      23 |     DISTRO_FEATURES_FILTER_NATIVESDK \
-      24 | "
-      25 | 
-    > 26 | BBLAYERS_LAYERINDEX_NAME_oe-core = "openembedded-core"
-      27 | 
-      28 | # opkg-utils is for update-alternatives :(
-      29 | SIGGEN_EXCLUDERECIPES_ABISAFE += " \
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:393
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      390 | # FILESPATH is set in base.bbclass
-      391 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
-      392 | # This default was only used for checking
-    > 393 | FILESEXTRAPATHS ?= "__default:"
-      394 | 
-      395 | # The default list of fs-perms files to process.  If the list is empty only
-      396 | # the builtin definitions will be used.  Builtin definitions included:
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:545
-      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      542 | "
-      543 | 
-      544 | # Link to these if present
-    > 545 | HOSTTOOLS_NONFATAL += "gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat sudo"
-      546 | 
-      547 | CCACHE ??= ""
-      548 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:791
-      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      788 | LIBCOVERRIDE ?= ""
-      789 | CLASSOVERRIDE ?= "class-target"
-      790 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
-    > 791 | MACHINEOVERRIDES ?= "${MACHINE}"
-      792 | 
-      793 | FILESOVERRIDES = "${TRANSLATED_TARGET_ARCH}:${MACHINEOVERRIDES}:${DISTROOVERRIDES}"
-      794 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:882
-      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      879 | # Machine properties and packagegroup-base stuff
-      880 | ##################################################################
-      881 | 
-    > 882 | MACHINE_FEATURES:append = " ${@oe.utils.filter_default_features('MACHINE_FEATURES', d)}"
-      883 | SDK_MACHINE_FEATURES ?= ""
-      884 | SDK_FEATURES ?= ""
-      885 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:891
-      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      888 | DISTRO_EXTRA_RDEPENDS ?= ""
-      889 | DISTRO_EXTRA_RRECOMMENDS ?= ""
-      890 | MACHINE_EXTRA_RDEPENDS ?= ""
-    > 891 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-      892 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-      893 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      894 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:892
-      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      889 | DISTRO_EXTRA_RRECOMMENDS ?= ""
-      890 | MACHINE_EXTRA_RDEPENDS ?= ""
-      891 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-    > 892 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-      893 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      894 | 
-      895 | EXTRA_IMAGE_FEATURES ??= ""
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:893
-      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-SPLEkr/tree/meta/conf/documentation.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-SPLEkr/tree/meta/classes-global/sanity.bbclass,/tmp/.tmpvhettA/bodnuti-stub5_1.0.bb,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/sanity.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/licenses.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-SPLEkr/tree/meta/conf/bitbake.conf,/tmp/bodnuti-SPLEkr/tree/meta/conf/abi_version.conf
-      890 | MACHINE_EXTRA_RDEPENDS ?= ""
-      891 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-      892 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-    > 893 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      894 | 
-      895 | EXTRA_IMAGE_FEATURES ??= ""
-      896 | IMAGE_FEATURES += "${EXTRA_IMAGE_FEATURES}"
-
-  INFO    oelint oelint.vars.notneededspace  meta-selftest/conf/layer.conf:8
-      Space at the beginning of the var is not needed
-      5 | 
-      6 | LAYERSERIES_COMPAT_selftest = "garburn"
-      7 | 
-    > 8 | OE_FRAGMENTS_BUILTIN += " selftest-fragment:SELFTEST_BUILTIN_FRAGMENT_VARIABLE"
-
-  INFO    oelint oelint.vars.notneededspace  meta/conf/layer.conf:57
-      Space at the beginning of the var is not needed
-      54 |   os-release \
-      55 | "
-      56 | 
-    > 57 | SIGGEN_EXCLUDE_SAFE_RECIPE_DEPS += " \
-      58 |   *->patch-native \
-      59 |   *->quilt-native \
-      60 |   *->subversion-native \
-
-not checked
-
-  bodnuti
-      BitBake values for patch 6: the configuration did not parse: Unable to parse /bitbake/lib/bb/parse/__init__.py
-
 patchtest: 160 pass, 0 fail, 80 skip
-32 findings: 8 errors, 24 warnings, 0 info (21 style, not counted)
+8 findings: 8 errors, 0 warnings, 0 info

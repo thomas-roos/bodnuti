@@ -1,0 +1,20 @@
+bodnuti: [meta-xfce][PATCH] libxfce4ui: Upgrade 4.21.9 -> 4.21.10
+base: 007067ebd8de
+
+style
+
+  ERROR   oelint oelint.var.override  meta-xfce/recipes-xfce/libxfce4ui/libxfce4ui_4.21.10.bb:2
+      Variable 'HOMEPAGE' is set by 'libxfce4ui_4.21.10.bb,xfce.bbclass'
+      1 | SUMMARY = "Xfce4 Widget library and X Window System interaction"
+    > 2 | HOMEPAGE = "https://docs.xfce.org/xfce/libxfce4ui/start"
+      3 | SECTION = "x11/libs"
+      4 | LICENSE = "LGPL-2.0-or-later"
+      5 | LIC_FILES_CHKSUM = "file://COPYING;md5=4cf66a4984120007c9881cc871cf49db"
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+patchtest: 9 pass, 0 fail, 6 skip
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)
