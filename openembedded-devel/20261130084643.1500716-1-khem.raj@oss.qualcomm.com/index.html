@@ -464,31 +464,69 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-59-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 58/72] ttf-mplus: Update to latest tip on master</a></h3>
+<details class="style model"><summary title="Took 15 min 50 s; 20284 tokens read, 17 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 15 min 50 s; 20284 tokens read, 17 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-60-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 59/72] qad: Update to latest tip on main</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/qad/qad_git.bb:11</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span>LICENSE = &quot;GPL-2.0-or-later AND MIT&quot;</span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=402cce7fbcb6ea9ab5a0378dd7f40806 \</span><span class="line"><span class="ln">10</span>                    file://openqa/COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \</span><span class="line here"><span class="ln">11</span>                    file://src/cjson/LICENSE;md5=218947f77e8cb8e2fa02918dc41c50d0 \</span><span class="line"><span class="ln">12</span>                   &quot;</span><span class="line"><span class="ln">13</span>SRC_URI = &quot;git://gitlab.com/CodethinkLabs/qad/qad;branch=main;protocol=https;name=qad \</span><span class="line"><span class="ln">14</span>           git://github.com/DaveGamble/cJSON.git;branch=master;protocol=https;name=cjson;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/src/cjson \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The commit message explains that the cJSON MIT license file is added to LIC_FILES_CHKSUM, but the bodnuti tool expects an explicit `License-Update:` tag in the commit message when LIC_FILES_CHKSUM changes. <span class="muted">Fix:</span> Add a `License-Update:` line to the commit message body, e.g. `License-Update: Add MIT checksum for vendored cJSON (src/cjson/LICENSE)`.</p>
+<details class="style model"><summary title="Took 7 min 8 s; 20233 tokens read, 107 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 7 min 8 s; 20233 tokens read, 107 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-61-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 60/72] ripgrep: Upgrade 15.2.0 -&gt; 16.0.0</a></h3>
+<details class="style model"><summary title="Took 3 min 31 s; 25274 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 31 s; 25274 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-62-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 61/72] syzkaller: Update to latest tip on master</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-test/syzkaller/syzkaller-licenses.inc:10</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND Apache-2.0 AND BSD-3-Clause AND ISC AND MIT&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line here"><span class="ln">10</span>    file://pkg/mod/cel.dev/expr@v0.25.2/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/cloud.google.com/go/auth/oauth2adapt@v0.3.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/cloud.google.com/go/auth@v0.24.1-0.20261001053825-dbc26066f70a/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span><span class="line"><span class="ln">13</span>    file://pkg/mod/cloud.google.com/go/compute/metadata@v0.10.0/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \</span></pre>
 </div>
+<details class="style model"><summary title="Took 15 min 41 s; 43668 tokens read, 27 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 15 min 41 s; 43668 tokens read, 27 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-63-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 62/72] gnulib: Upgrade 202601 -&gt; 202607</a></h3>
+<details class="style model"><summary title="Took 47 s; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): skipped</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 47 s; prompt v6</p>
+<p class="muted">Skipped: model review skipped: a version bump whose upstream build files did not change</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-64-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 63/72] breakpad: Upgrade 2024.02.16 -&gt; 2026.07.24</a></h3>
+<details class="style model"><summary title="Took 8 min 59 s; 26843 tokens read, 19 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 8 min 59 s; 26843 tokens read, 19 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-65-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 64/72] edid-decode: Remove in favor of the copy in v4l-utils</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-multimedia/v4l2apps/v4l-utils_1.32.0.bb:6</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln">3</span>LICENSE = &quot;GPL-2.0-only AND LGPL-2.1-only AND MIT&quot;</span><span class="line"><span class="ln">4</span>LICENSE:edid-decode = &quot;MIT&quot;</span><span class="line"><span class="ln">5</span>LIC_FILES_CHKSUM = &quot;file://COPYING;md5=0ebceacbd7029b5e7051e9f529542b7c \</span><span class="line here"><span class="ln">6</span>                    file://COPYING.libv4l;md5=88b8889c2c4329d4cf18ce5895e64c16 \</span><span class="line"><span class="ln">7</span>                    file://utils/edid-decode/LICENSE;md5=de537142868e19a8ec361b70bd96aa8c&quot;</span><span class="line"><span class="ln">8</span>PROVIDES = &quot;libv4l media-ctl&quot;</span><span class="line"><span class="ln">9</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The LIC_FILES_CHKSUM in v4l-utils gained a new entry for utils/edid-decode/LICENSE, which is a license-related change that the commit message does not flag with a License-Update: line. <span class="muted">Fix:</span> Add a &#39;License-Update:&#39; line to the commit message explaining that the MIT license file path changed from the standalone edid-decode repo to utils/edid-decode/LICENSE within the v4l-utils source tree, with a different md5.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-support/edid-decode/edid-decode_git.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The deleted edid-decode_git.bb had its own LIC_FILES_CHKSUM entry that is now gone, which also constitutes a license metadata change not annotated in the commit message. <span class="muted">Fix:</span> This is handled by the deletion of the file; no further action needed beyond the License-Update: line in the commit message noted in finding 0.</p>
+<details class="style model"><summary title="Took 10 min 24 s; 20722 tokens read, 197 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 10 min 24 s; 20722 tokens read, 197 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-66-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 65/72] minio: Build the server from the PGSTY silo fork</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-extended/minio/minio-licenses.inc:7</span></div>
@@ -509,29 +547,53 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio_git.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<details class="style model"><summary title="Prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): not reviewed</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Prompt v6</p>
+<p class="muted">Not reviewed: the patch does not fit context_tokens = 49152 with max_tokens = 16000</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-67-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 66/72] minio-client: Add recipe</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio-client-licenses.inc:9</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span>LICENSE += &quot;AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND MPL-2.0 AND Unlicense&quot;</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM += &quot;\</span><span class="line"><span class="ln">10</span>    file://pkg/mod/github.com/!vivid!cortex/ewma@v1.2.0/LICENSE;md5=02f9c958f7269e29e5a7bcb918fce9d5;spdx=MIT \</span><span class="line"><span class="ln">11</span>    file://pkg/mod/github.com/acarl005/stripansi@v0.0.0-20180116102854-5a71ef0e047d/LICENSE;md5=79b5f699d6d4dacfd73b90d3d02967b6;spdx=MIT \</span><span class="line"><span class="ln">12</span>    file://pkg/mod/github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE;md5=1a0d772267e294ecc2591f71600b31be;spdx=MIT \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The bodnuti license-update check flags that LIC_FILES_CHKSUM was set without a License-Update commit-message line, but this is a new recipe so there is no prior license to compare. <span class="muted">Fix:</span> For a brand-new recipe this is not applicable; the check fires because the tooling sees a new LIC_FILES_CHKSUM without a License-Update line, but there is no prior version to compare against.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:9</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 6</span>SECTION = &quot;net&quot;</span><span class="line"><span class="ln"> 7</span></span><span class="line"><span class="ln"> 8</span>LICENSE = &quot;AGPL-3.0-or-later&quot;</span><span class="line here"><span class="ln"> 9</span>LIC_FILES_CHKSUM = &quot;file://src/$&#123;GO_IMPORT&#125;/LICENSE;md5=eb1e647870add0502f8f010b19de32af&quot;</span><span class="line"><span class="ln">10</span>require $&#123;BPN&#125;-licenses.inc</span><span class="line"><span class="ln">11</span></span><span class="line"><span class="ln">12</span>RELEASE_TAG = &quot;RELEASE.$&#123;PV&#125;T00-00-00Z&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Same as above: the .bb file sets the base LIC_FILES_CHKSUM for a brand-new recipe, so there is no prior value that changed. <span class="muted">Fix:</span> Same as above – no action needed for a new recipe.</p>
+<details class="style model"><summary title="Took 18 min 28 s; 42301 tokens read, 156 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 18 min 28 s; 42301 tokens read, 156 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-68-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 67/72] vulkan-cts: upgrade 1.4.5.2 -&gt; 1.4.7.1</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:19</span></div>
 <div class="message">line is 211 characters long; patchtest fails a patch that adds a line over 200</div>
 <pre class="excerpt"><span class="line"><span class="ln">16</span>    git://github.com/KhronosGroup/glslang.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/glslang/src;rev=2ff6f609379ce43c4291c732cf6a19dd2461a680 \</span><span class="line"><span class="ln">17</span>    git://github.com/KhronosGroup/SPIRV-Headers.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/spirv-headers/src;rev=cb42dec3830d3ac67fa449ecdc0c0f73d5e74498 \</span><span class="line"><span class="ln">18</span>    git://github.com/KhronosGroup/Vulkan-Docs.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-docs/src;rev=01aaacd99480487bf63830959513c5ca8ceb996d \</span><span class="line here"><span class="ln">19</span>    git://github.com/KhronosGroup/Vulkan-ValidationLayers.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-validationlayers/src;rev=1a06355117c974d9d8034e27e08e45f</span><span class="line"><span class="ln">20</span>    git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \</span><span class="line"><span class="ln">21</span>    git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \</span><span class="line"><span class="ln">22</span>    git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The two flagged long lines in vulkan-cts-sources.inc are part of the generated SRC_URI block that follows the same pattern as before; the patch only updates SHA values and adds the VulkanSC-pcutil entry following the identical destsuffix structure. <span class="muted">Fix:</span> These are pre-existing long lines from the generated file; they are not introduced by this patch&#39;s logic changes.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.line-length</code> <span class="where">meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc:23</span></div>
 <div class="message">line is 205 characters long; patchtest fails a patch that adds a line over 200</div>
 <pre class="excerpt"><span class="line"><span class="ln">20</span>    git://github.com/google/amber.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/amber/src;rev=c9f1e2871ccbb0b0564c4a33e359801144f6b7c1 \</span><span class="line"><span class="ln">21</span>    git://github.com/open-source-parsers/jsoncpp.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/jsoncpp/src;rev=89e2973c754a9c02a49974d839779b151e95afd6 \</span><span class="line"><span class="ln">22</span>    git://github.com/KhronosGroup/VulkanSC-pcutil.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkansc-pcutil/src;rev=f67d9e8e1c04f179ebeb837d21ab06192ad43fa0 \</span><span class="line here"><span class="ln">23</span>    git://github.com/KhronosGroup/Vulkan-Video-Samples.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/vulkan-video-samples/src;rev=a193f6496760d69afcd39eab4ae63bf32ec8b</span><span class="line"><span class="ln">24</span>    git://github.com/Igalia/video_generator.git;protocol=https;nobranch=1;destsuffix=$&#123;BB_GIT_DEFAULT_DESTSUFFIX&#125;/external/video_generator/src;rev=fc9c40136a8ca36706f138b9e3d67a0cbac25767 \</span><span class="line"><span class="ln">25</span>&quot;</span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> Same generated-srcuri pattern; the line-length is a formatting concern already handled by the tooling layer. <span class="muted">Fix:</span> Same as above; no action needed beyond what bodnuti already flags.</p>
+<details class="style model"><summary title="Took 10 min 47 s; 21204 tokens read, 143 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 10 min 47 s; 21204 tokens read, 143 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-69-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 68/72] rasdaemon: Do not leave an empty /usr/lib without usrmerge</a></h3>
+<details class="style model"><summary title="Took 20 min 0 s; 8646 tokens read, 18 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 20 min 0 s; 8646 tokens read, 18 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-70-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 69/72] coremark-pro: Fix races in parallel builds</a></h3>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261130084643.1500716-71-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 70/72] libflux: Add recipe</a></h3>
 <div class="finding sev-error">
@@ -847,7 +909,7 @@
 </div>
 <p class="muted">patchtest: 657 pass, 0 fail, 423 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 04:46 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 06:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

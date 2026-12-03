@@ -1,5 +1,10 @@
 bodnuti: [OE-core][wrynose][PATCH v3] curl: fix CVE-2026-80231
 base: 16a03ed6c2db
 
+style
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta/recipes-support/curl/curl/CVE-2026-80231.patch:14
+      26 changed lines are not in upstream commit 7be1e70cb6bcd83e130ecfe8cb91b6a7dcdeff42: `-ssl->native_ca_store = !!(arg & CURLSSLOPT_NATIVE_CA);`, `+config->native_ca_store = !!(arg & CURLSSLOPT_NATIVE_CA);`, `+primary = &((struct Curl_easy *)curl)->set.ssl.primary;`
+
 patchtest: 13 pass, 0 fail, 2 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

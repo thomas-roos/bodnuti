@@ -87,14 +87,20 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261128090756.2595052-1-dkelaiya@cisco.com/">lore</a></dd>
 <dt>Author</dt><dd>Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)</dd>
 <dt>Last message</dt><dd>2026-11-28 09:08</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core wrynose</dd>
 <dt>Base</dt><dd><code>16a03ed6c2db</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261128090756.2595052-1-dkelaiya@cisco.com/">[OE-core][wrynose][PATCH v3] curl: fix CVE-2026-80231</a></h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta/recipes-support/curl/curl/CVE-2026-80231.patch:14</span></div>
+<div class="message">26 changed lines are not in upstream commit 7be1e70cb6bcd83e130ecfe8cb91b6a7dcdeff42: `-ssl-&gt;native_ca_store = !!(arg &amp; CURLSSLOPT_NATIVE_CA);`, `+config-&gt;native_ca_store = !!(arg &amp; CURLSSLOPT_NATIVE_CA);`, `+primary = &amp;((struct Curl_easy *)curl)-&gt;set.ssl.primary;`</div>
+</div>
+</details>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 04:46 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 06:39 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

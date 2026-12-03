@@ -1,5 +1,5 @@
 bodnuti: [PATCH] m4: patch CVE-2026-107189
-base: 39019629a4ad
+base: e676909ba520
 
 patchtest: 13 pass, 0 fail, 2 skip
 0 findings: 0 errors, 0 warnings, 0 info
