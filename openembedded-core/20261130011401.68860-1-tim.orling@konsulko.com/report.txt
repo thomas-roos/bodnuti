@@ -1,5 +1,5 @@
 bodnuti: [PATCH 0/5] perl: generate module dependencies with perl.req
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH 1/5] perl-generators-native: add recipe for 1.16
 
@@ -24,7 +24,7 @@ base: 39019629a4ad
       22 | do_configure[noexec] = "1"
 
   INFO    oelint oelint.file.inappropriatemsg  meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11
-      Patch '0001-perl.req-make-Fedora-VSP-optional.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0002-perl.req-optionally-report-indented-require.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
        8 | LICENSE = "GPL-1.0-or-later"
        9 | LIC_FILES_CHKSUM = "file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e"
       10 | 
@@ -34,7 +34,7 @@ base: 39019629a4ad
       14 |            "
 
   INFO    oelint oelint.file.inappropriatemsg  meta/recipes-devtools/rpm/perl-generators-native_1.16.bb:11
-      Patch '0002-perl.req-optionally-report-indented-require.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      Patch '0001-perl.req-make-Fedora-VSP-optional.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
        8 | LICENSE = "GPL-1.0-or-later"
        9 | LIC_FILES_CHKSUM = "file://template/bin/perl.req;beginline=3;endline=5;md5=7e481c192a18a8dbf8ed22f568489e1e"
       10 | 
@@ -109,6 +109,17 @@ style
       6 | HOMEPAGE = "https://github.com/jplesnik/generators"
       7 | SECTION = "devel"
       8 | LICENSE = "GPL-1.0-or-later"
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 56 pass, 0 fail, 19 skip
 5 findings: 0 errors, 3 warnings, 2 info (6 style, not counted)

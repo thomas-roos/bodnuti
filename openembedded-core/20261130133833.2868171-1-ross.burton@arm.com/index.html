@@ -87,9 +87,9 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261130133833.2868171-1-ross.burton@arm.com/">lore</a></dd>
 <dt>Author</dt><dd>Ross Burton</dd>
 <dt>Last message</dt><dd>2026-11-30 13:38</dd>
-<dt>Result</dt><dd><span class="error">4 findings, 4 errors</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261130133833.2868171-2-ross.burton@arm.com/">[RFC PATCH 1/3] pypi: add provides for the pypi package name</a></h3>
 <div class="finding sev-error">
@@ -118,13 +118,29 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_commit_message_presence</code></div>
 <div class="message">Please include a commit message on your patch explaining the change</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The commit subject &#39;license-expression: use class&#39; is terse but the series cover letter explains the full context; this is a known layer-1 check about message presence, not a code defect. <span class="muted">Fix:</span> The cover letter and series context make the intent clear; a reviewer would typically request a fuller message in an RFC discussion. No code fix needed beyond the message itself.</p>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_mbox.test_signed_off_by_presence</code></div>
 <div class="message">Mbox is missing Signed-off-by. Add it manually or with &quot;git commit --amend -s&quot;</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The mbox lacks a Signed-off-by trailer, which is a process requirement, not a code defect introduced by the diff. <span class="muted">Fix:</span> Add a Signed-off-by line with &#39;git commit --amend -s&#39;.</p>
+<details class="style model"><summary title="Took 7 min 52 s; 15217 tokens read, 147 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 7 min 52 s; 15217 tokens read, 147 written; confidence high; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 26 pass, 4 fail, 15 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 07:26 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 07:56 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
