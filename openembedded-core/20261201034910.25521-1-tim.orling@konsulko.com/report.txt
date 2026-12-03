@@ -52,10 +52,5 @@ style
       21 | SRCREV = "16aaea36649f556bae5a5ee972c247f58a0de1c4"
       22 | 
 
-not checked
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 70 pass, 0 fail, 35 skip
 0 findings: 0 errors, 0 warnings, 0 info (5 style, not counted)

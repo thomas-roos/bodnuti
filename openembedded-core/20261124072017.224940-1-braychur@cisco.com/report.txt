@@ -4,7 +4,7 @@ base: 16a03ed6c2db
 [OE-core][wrynose][PATCH] dpkg: fix CVE-2026-91094
 
   WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
-      CVE-2026-91094_p2.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
+      CVE-2026-91094_p1.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
       1 | require dpkg.inc
       2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
       3 | 
@@ -24,7 +24,7 @@ base: 16a03ed6c2db
       7 |            file://arch_pm.patch \
 
   WARNING oelint bodnuti.backport-source  meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4
-      CVE-2026-91094_p1.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
+      CVE-2026-91094_p2.patch says Backport, but its URL is a distribution's, not upstream's: a Backport is a commit merged upstream
       1 | require dpkg.inc
       2 | LIC_FILES_CHKSUM = "file://COPYING;md5=751419260aa954499f7abaabaa882bbe"
       3 | 

@@ -11,10 +11,5 @@ style
       4 | LICENSE = "LGPL-2.0-or-later"
       5 | LIC_FILES_CHKSUM = "file://COPYING;md5=4cf66a4984120007c9881cc871cf49db"
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 9 pass, 0 fail, 6 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

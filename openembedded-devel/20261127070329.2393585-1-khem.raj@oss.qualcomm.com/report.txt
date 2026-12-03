@@ -1,16 +1,5 @@
 bodnuti: [meta-initramfs][PATCH 0/3] grubby, kexec-tools-klibc and rsinit fixes
 base: 0bc5258108fa
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 27 pass, 0 fail, 18 skip
 0 findings: 0 errors, 0 warnings, 0 info

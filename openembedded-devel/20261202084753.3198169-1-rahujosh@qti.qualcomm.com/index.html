@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261202084753.3198169-1-rahujosh@qti.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Rahul Joshi</dd>
 <dt>Last message</dt><dd>2026-12-02 09:48</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="error">1 finding, 1 error</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
@@ -104,14 +104,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">137</span># default when cross compiling</span><span class="line"><span class="ln">138</span># See https://bugs.php.net/bug.php?id=60109</span><span class="line"><span class="ln">139</span>CFLAGS += &quot; -DHAVE_LIBDL &quot;</span><span class="line here"><span class="ln">140</span>LDFLAGS += &quot; -ldl &quot;</span><span class="line"><span class="ln">141</span>LDFLAGS:append:libc-musl = &quot; -lucontext &quot;</span><span class="line"><span class="ln">142</span>LDFLAGS:append:riscv64 = &quot; -latomic&quot;</span><span class="line"><span class="ln">143</span></span></pre>
 </div>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
 <p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

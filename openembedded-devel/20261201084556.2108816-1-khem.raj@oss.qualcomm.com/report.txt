@@ -11,10 +11,5 @@ base: 007067ebd8de
   WARNING bodnuti bodnuti.upstream.submission-merged  meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch:21
       upstream merged https://github.com/performancecopilot/pcp/pull/2816 as commit 72606e316ad8cf2545139616336c399c40637966: its Upstream-Status is Backport of that commit, not Submitted
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 18 pass, 0 fail, 12 skip
 1 findings: 0 errors, 1 warnings, 0 info

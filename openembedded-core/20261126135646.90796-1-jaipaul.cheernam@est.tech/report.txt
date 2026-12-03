@@ -6,16 +6,5 @@ base: 275c83364421
   WARNING bodnuti bodnuti.upstream.submission-merged  meta/recipes-devtools/meson/meson/0003-utils-keep-can_use_env-when-merging-EnvironmentVaria.patch:16
       upstream merged https://github.com/mesonbuild/meson/pull/16383 as commit 05fd822351bd6178893f5200866c12467cb10d5f: its Upstream-Status is Backport of that commit, not Submitted
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 36 pass, 0 fail, 9 skip
 1 findings: 0 errors, 1 warnings, 0 info

@@ -25,10 +25,5 @@ style
       142 | LDFLAGS:append:riscv64 = " -latomic"
       143 | 
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 9 pass, 0 fail, 6 skip
 1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)

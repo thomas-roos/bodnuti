@@ -87,30 +87,35 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261124060835.2127766-1-Harish.Sadineni@windriver.com/">lore</a></dd>
 <dt>Author</dt><dd>Harish.Sadineni@windriver.com</dd>
 <dt>Last message</dt><dd>2026-11-24 06:10</dd>
-<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 6 style findings</span></dd>
 <dt>Checked against</dt><dd>openembedded-core blacksail</dd>
 <dt>Base</dt><dd><code>5b458838c126</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124060835.2127766-1-Harish.Sadineni@windriver.com/">[blacksail][PATCH] gcc: Fix for CVE-2026-115456</a></h3>
-<details class="style"><summary>Show 5 style findings</summary>
+<details class="style"><summary>Show 6 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:9</span></div>
-<div class="message">Variable &#39;BINV&#39; is set by &#39;gcc-common.inc,gcc-16.2.inc&#39;</div>
+<div class="message">Variable &#39;BINV&#39; is set by &#39;gcc-16.2.inc,gcc-common.inc&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 6</span></span><span class="line"><span class="ln"> 7</span># BINV should be incremented to a revision after a minor gcc release</span><span class="line"><span class="ln"> 8</span></span><span class="line here"><span class="ln"> 9</span>BINV = &quot;16.2.0&quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>FILESEXTRAPATHS =. &quot;$&#123;FILE_DIRNAME&#125;/gcc:$&#123;FILE_DIRNAME&#125;/gcc/backport:&quot;</span><span class="line"><span class="ln">12</span></span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:81</span></div>
-<div class="message">Variable &#39;UNPACKDIR&#39; is set by &#39;gcc-common.inc,gcc-16.2.inc&#39;</div>
+<div class="message">Variable &#39;UNPACKDIR&#39; is set by &#39;gcc-16.2.inc,gcc-common.inc&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">78</span>	   file://0027-CVE-2026-115456.patch \</span><span class="line"><span class="ln">79</span>&quot;</span><span class="line"><span class="ln">80</span></span><span class="line here"><span class="ln">81</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span><span class="line"><span class="ln">82</span>S = &quot;$&#123;UNPACKDIR&#125;/$&#123;SOURCEDIR&#125;&quot;</span><span class="line"><span class="ln">83</span>B = &quot;$&#123;WORKDIR&#125;/gcc-$&#123;PV&#125;/build.$&#123;HOST_SYS&#125;.$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">84</span></span></pre>
 </div>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:82</span></div>
-<div class="message">Variable &#39;S&#39; is set by &#39;gcc-common.inc,gcc-16.2.inc&#39;</div>
+<div class="message">Variable &#39;S&#39; is set by &#39;gcc-16.2.inc,gcc-common.inc&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">79</span>&quot;</span><span class="line"><span class="ln">80</span></span><span class="line"><span class="ln">81</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span><span class="line here"><span class="ln">82</span>S = &quot;$&#123;UNPACKDIR&#125;/$&#123;SOURCEDIR&#125;&quot;</span><span class="line"><span class="ln">83</span>B = &quot;$&#123;WORKDIR&#125;/gcc-$&#123;PV&#125;/build.$&#123;HOST_SYS&#125;.$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">84</span></span><span class="line"><span class="ln">85</span># Language Overrides</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:83</span></div>
+<div class="message">Variable &#39;B&#39; is set by &#39;gcc-16.2.inc,autotools.bbclass&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">80</span></span><span class="line"><span class="ln">81</span>UNPACKDIR = &quot;$&#123;TMPDIR&#125;/work-shared/gcc-$&#123;PV&#125;-$&#123;PR&#125;/sources&quot;</span><span class="line"><span class="ln">82</span>S = &quot;$&#123;UNPACKDIR&#125;/$&#123;SOURCEDIR&#125;&quot;</span><span class="line here"><span class="ln">83</span>B = &quot;$&#123;WORKDIR&#125;/gcc-$&#123;PV&#125;/build.$&#123;HOST_SYS&#125;.$&#123;TARGET_SYS&#125;&quot;</span><span class="line"><span class="ln">84</span></span><span class="line"><span class="ln">85</span># Language Overrides</span><span class="line"><span class="ln">86</span>FORTRAN ?= &quot;&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/recipes-devtools/gcc/gcc-16.2.inc:11</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpr9MUcT/bodnuti-stub0_1.0.bb,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-oWG5fa/tree/meta/recipes-devtools/gcc/gcc-16.2.inc,/tmp/bodnuti-oWG5fa/tree/meta/classes-recipe/autotools.bbclass</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-ICl1U6/tree/meta/classes-recipe/texinfo.bbclass,/tmp/bodnuti-ICl1U6/tree/meta/classes-recipe/siteinfo.bbclass,/tmp/bodnuti-ICl1U6/tree/meta/recipes-devtools/gcc/gcc-common.inc,/tmp/bodnuti-ICl1U6/tree/meta/classes-recipe/gettext.bbclass,/tmp/bodnuti-ICl1U6/tree/meta/classes-recipe/autotools.bbclass,/tmp/.tmpeB2mxx/bodnuti-stub0_1.0.bb,/tmp/bodnuti-ICl1U6/tree/meta/recipes-devtools/gcc/gcc-16.2.inc</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>BINV = &quot;16.2.0&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>FILESEXTRAPATHS =. &quot;$&#123;FILE_DIRNAME&#125;/gcc:$&#123;FILE_DIRNAME&#125;/gcc/backport:&quot;</span><span class="line"><span class="ln">12</span></span><span class="line"><span class="ln">13</span>TOOLCHAIN = &quot;gcc&quot;</span><span class="line"><span class="ln">14</span>TOOLCHAIN_NATIVE = &quot;gcc&quot;</span></pre>
 </div>
 <div class="finding sev-info">
@@ -121,7 +126,7 @@
 </details>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -13,10 +13,5 @@ base: 1897cc49a6c9
       37 | INSANE_SKIP:${PN}-ptest = "dev-deps"
       38 | 
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 10 pass, 0 fail, 5 skip
 1 findings: 1 errors, 0 warnings, 0 info

@@ -19,13 +19,5 @@ base: 4b4fc6d149e0
   ERROR   patchtest test_mbox.test_signed_off_by_presence
       Mbox is missing Signed-off-by. Add it manually or with "git commit --amend -s"
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 26 pass, 4 fail, 15 skip
 4 findings: 4 errors, 0 warnings, 0 info

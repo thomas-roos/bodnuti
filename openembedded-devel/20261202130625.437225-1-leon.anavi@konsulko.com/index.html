@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261202130625.437225-1-leon.anavi@konsulko.com/">lore</a></dd>
 <dt>Author</dt><dd>Leon Anavi</dd>
 <dt>Last message</dt><dd>2026-12-02 13:06</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="error">1 finding, 1 error</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
@@ -96,6 +96,7 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_cve_tag_format</code></div>
 <div class="message">Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: &quot;CVE: CVE-YYYY-XXXX&quot;</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The removed CVE-2020-29074.patch carried a &#39;CVE: CVE-2020-29074&#39; tag; its removal is expected since the fix is now in the upstream 0.9.17 release. <span class="muted">Fix:</span> No action needed; the CVE patch is removed because the fix is now in the 0.9.17 upstream release, which is the correct treatment for a version upgrade.</p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-oe/recipes-graphics/x11vnc/x11vnc_0.9.17.bb:33</span></div>
@@ -103,14 +104,14 @@
 <pre class="excerpt"><span class="line"><span class="ln">30</span>PACKAGECONFIG ??= &quot;\</span><span class="line"><span class="ln">31</span>	drm \</span><span class="line"><span class="ln">32</span>	$&#123;@bb.utils.contains(&#39;DISTRO_FEATURES&#39;, &#39;zeroconf&#39;, &#39;avahi&#39;, &#39;&#39;, d)&#125; \</span><span class="line here"><span class="ln">33</span>	$&#123;@bb.utils.filter(&#39;DISTRO_FEATURES&#39;, &#39;x11&#39;, d)&#125; \</span><span class="line"><span class="ln">34</span>&quot;</span><span class="line"><span class="ln">35</span></span><span class="line"><span class="ln">36</span>PACKAGECONFIG[drm] = &quot;--with-drm,--without-drm,libdrm&quot;</span></pre>
 </div>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
+<details class="style model"><summary title="Took 10 min 23 s; 18429 tokens read, 119 written; confidence high; prompt v8">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 10 min 23 s; 18429 tokens read, 119 written; confidence high; prompt v8</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 11 pass, 1 fail, 3 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -1,16 +1,5 @@
 bodnuti: [PATCH 01/18] python3: fix packaging of libdir/python3.15/config/
 base: c88df9d0ef9b
 
-not checked
-
-  bodnuti
-      BitBake values for patch 16: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 17: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 18: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 180 pass, 0 fail, 90 skip
 0 findings: 0 errors, 0 warnings, 0 info

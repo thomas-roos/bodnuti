@@ -565,10 +565,5 @@ style
       3772 |     ${firmwaredir}/ueagle-atm/DSP4p.bin* \
       3773 |     ${firmwaredir}/ueagle-atm/eagleIV.fw* \
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 10 pass, 0 fail, 5 skip
 6 findings: 4 errors, 2 warnings, 0 info (50 style, not counted)

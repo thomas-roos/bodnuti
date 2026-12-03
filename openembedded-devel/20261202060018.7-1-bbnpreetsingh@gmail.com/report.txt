@@ -73,10 +73,5 @@ style
       3 | BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
       4 | LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 9 pass, 0 fail, 6 skip
 4 findings: 1 errors, 3 warnings, 0 info (4 style, not counted)

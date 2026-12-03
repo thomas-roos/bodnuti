@@ -110,16 +110,5 @@ style
       7 | SECTION = "devel"
       8 | LICENSE = "GPL-1.0-or-later"
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 56 pass, 0 fail, 19 skip
 5 findings: 0 errors, 3 warnings, 2 info (6 style, not counted)

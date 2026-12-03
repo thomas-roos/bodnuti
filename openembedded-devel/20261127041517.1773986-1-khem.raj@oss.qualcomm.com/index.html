@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127041517.1773986-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 04:15</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 51 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">28 findings, 8 errors</span> <span class="muted">· 51 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>dd22c06b84a3</code></dd>
 <dt>Note</dt><dd>checked against master at dd22c06b84a3, before the first of its patches that had landed</dd>
@@ -516,42 +516,9 @@
 <pre class="excerpt"><span class="line"><span class="ln">54</span>                -DBUILD_SYSDIG_MODERN_BPF=OFF \</span><span class="line"><span class="ln">55</span>                -DCREATE_TEST_TARGETS=OFF \</span><span class="line"><span class="ln">56</span>                -DCURSES_INCLUDE_DIR=$&#123;STAGING_INCDIR&#125; \</span><span class="line here"><span class="ln">57</span>                -DCURSES_LIBRARIES=$&#123;STAGING_LIBDIR&#125;/libncurses.so\;$&#123;STAGING_LIBDIR&#125;/libform.so \</span><span class="line"><span class="ln">58</span>&quot;</span><span class="line"><span class="ln">59</span></span><span class="line"><span class="ln">60</span># sysdig&#39;s chisel code does #include &quot;lua.h&quot;, but the only lua.h it must ever</span></pre>
 </div>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 4: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
 <p class="muted">patchtest: 83 pass, 1 fail, 36 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

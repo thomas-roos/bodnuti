@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261125235548.323036-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-25 23:55</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>2e773b3338d9</code></dd>
 <dt>Note</dt><dd>checked against master at 2e773b3338d9, before the first of its patches that had landed</dd>
@@ -95,14 +95,16 @@
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261125235548.323036-1-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH v2] libgpiod: Fix intermittent gpiocli monitor ptest failures</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/meta-openembedded/commit/?id=e10a938eb1c72b843f50e6acbe8dfbb2ce63c34c"><code>e10a938eb1c7</code></a></p>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+<details class="style"><summary>Show 1 style finding</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb:24</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-IrDFMl/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc,/tmp/bodnuti-IrDFMl/tree/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb</div>
+<pre class="excerpt"><span class="line"><span class="ln">21</span>    file://LICENSES/CC0-1.0.txt;md5=65d3616852dbf7b1a6d4b53b00626032 \</span><span class="line"><span class="ln">22</span>&quot;</span><span class="line"><span class="ln">23</span></span><span class="line here"><span class="ln">24</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;BPN&#125;-2.x:&quot;</span><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span>SRC_URI += &quot; \</span><span class="line"><span class="ln">27</span>    file://gpio-manager.init \</span></pre>
 </div>
+</details>
 <p class="muted">patchtest: 12 pass, 0 fail, 3 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

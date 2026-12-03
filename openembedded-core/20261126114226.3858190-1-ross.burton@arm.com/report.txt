@@ -1,10 +1,5 @@
 bodnuti: [PATCH] openssl: drop redundant test timeout change
 base: 237acc3840fd
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info

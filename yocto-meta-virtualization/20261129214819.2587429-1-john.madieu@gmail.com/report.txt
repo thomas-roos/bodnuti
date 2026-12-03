@@ -1,10 +1,5 @@
 bodnuti: [meta-virtualization][PATCH 0/2] docker-moby, container-registry: fix check-config and registry defaults
 base: 89b00d096a43
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 18 pass, 0 fail, 12 skip
 0 findings: 0 errors, 0 warnings, 0 info

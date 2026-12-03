@@ -1,10 +1,17 @@
 bodnuti: [meta-oe][PATCH v2] libgpiod: Fix intermittent gpiocli monitor ptest failures
 base: 2e773b3338d9
 
-not checked
+style
 
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+  WARNING oelint oelint.vars.outofcontext  meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb:24
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-IrDFMl/tree/meta-oe/recipes-support/libgpiod/libgpiod.inc,/tmp/bodnuti-IrDFMl/tree/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
+      21 |     file://LICENSES/CC0-1.0.txt;md5=65d3616852dbf7b1a6d4b53b00626032 \
+      22 | "
+      23 | 
+    > 24 | FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}-2.x:"
+      25 | 
+      26 | SRC_URI += " \
+      27 |     file://gpio-manager.init \
 
 patchtest: 12 pass, 0 fail, 3 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

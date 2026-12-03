@@ -4,7 +4,7 @@ base: 4b4fc6d149e0
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/classes-recipe/image.bbclass:41
-      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/populate_sdk_base.bbclass
+      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-unboMe/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-unboMe/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-unboMe/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-unboMe/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-unboMe/tree/meta/classes-recipe/populate_sdk_base.bbclass
       38 | INHIBIT_DEFAULT_DEPS = "1"
       39 | 
       40 | # IMAGE_FEATURES may contain any available package group
@@ -12,11 +12,6 @@ style
       42 | IMAGE_FEATURES[type] = "list"
       43 | IMAGE_FEATURES[validitems] += "read-only-rootfs read-only-rootfs-delayed-postinsts stateless-rootfs empty-root-password allow-empty-password allow-root-login serial-autologin-root post-install-logging
       44 | 
-
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 10 pass, 0 fail, 5 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

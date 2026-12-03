@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-ti/20261201161339.4166714-1-reatmon@ti.com/">lore</a></dd>
 <dt>Author</dt><dd>Ryan Eatmon</dd>
 <dt>Last message</dt><dd>2026-12-01 16:14</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">4 findings, 2 errors</span> <span class="muted">· 5 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-ti wrynose</dd>
 <dt>Base</dt><dd><code>06c8a2a00684</code></dd>
 </dl>
@@ -95,7 +95,7 @@
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb:16</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-nvXrvR/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-nvXrvR/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb,/tmp/bodnuti-nvXrvR/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-mBsZc9/tree/meta-ti-bsp/recipes-kernel/linux/ti-kernel.inc,/tmp/bodnuti-mBsZc9/tree/meta-ti-bsp/recipes-kernel/linux/setup-defconfig.inc,/tmp/bodnuti-mBsZc9/tree/meta-ti-bsp/recipes-kernel/linux/linux-ti-staging_7.3.bb</div>
 <pre class="excerpt"><span class="line"><span class="ln">13</span>DEPENDS += &quot;gmp-native libmpc-native&quot;</span><span class="line"><span class="ln">14</span></span><span class="line"><span class="ln">15</span># Look in the generic major.minor directory for files</span><span class="line here"><span class="ln">16</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/$&#123;PN&#125;-7.3:&quot;</span><span class="line"><span class="ln">17</span></span><span class="line"><span class="ln">18</span>KERNEL_EXTRA_ARGS += &quot;LOADADDR=$&#123;UBOOT_ENTRYPOINT&#125; \</span><span class="line"><span class="ln">19</span>		      $&#123;EXTRA_DTC_ARGS&#125;&quot;</span></pre>
 </div>
 </details>
@@ -143,18 +143,9 @@
 <div class="message">&#39;BSP_ROGUE_DRIVER_PROVIDER&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">108</span></span><span class="line"><span class="ln">109</span>BSP_SGX_DRIVER_PROVIDER ?= &quot;&quot;</span><span class="line"><span class="ln">110</span>BSP_SGX_DRIVER_VERSION ?= &quot;&quot;</span><span class="line here"><span class="ln">111</span>BSP_ROGUE_DRIVER_PROVIDER ?= &quot;&quot;</span><span class="line"><span class="ln">112</span>BSP_ROGUE_DRIVER_VERSION ?= &quot;&quot;</span><span class="line"><span class="ln">113</span>BSP_MESA_PVR_VERSION ?= &quot;&quot;</span><span class="line"><span class="ln">114</span></span></pre>
 </div>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Layer &#39;meta-ti-bsp&#39; depends on layer &#39;meta-arm&#39;, but this layer is not enabled in your configuration</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: Layer &#39;meta-ti-bsp&#39; depends on layer &#39;meta-arm&#39;, but this layer is not enabled in your configuration</div>
-</div>
 <p class="muted">patchtest: 27 pass, 0 fail, 18 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

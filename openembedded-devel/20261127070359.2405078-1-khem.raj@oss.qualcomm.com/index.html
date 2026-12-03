@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261127070359.2405078-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-11-27 07:04</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 2 style findings</span></dd>
+<dt>Result</dt><dd><span class="clean">clean</span> <span class="muted">· 2 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>3b0c4043d8f2</code></dd>
 <dt>Note</dt><dd>checked against master at 3b0c4043d8f2, before the first of its patches that had landed</dd>
@@ -111,18 +111,9 @@
 <pre class="excerpt"><span class="line"><span class="ln"> 4</span>LICENSE = &quot;GPL-2.0-or-later&quot;</span><span class="line"><span class="ln"> 5</span>LIC_FILES_CHKSUM = &quot;file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>DEPENDS = &quot;glib-2.0 libxslt-native docbook-xsl-stylesheets-native&quot;</span><span class="line"><span class="ln"> 8</span>DEPENDS:append:class-target = &quot; $&#123;BPN&#125;-native&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line"><span class="ln">10</span>SRC_URI = &quot;https://archive.xfce.org/src/xfce/$&#123;BPN&#125;/$&#123;@&#39;$&#123;PV&#125;&#39;[0:4]&#125;/$&#123;BP&#125;.tar.xz \</span></pre>
 </div>
 </details>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
-</div>
 <p class="muted">patchtest: 18 pass, 0 fail, 12 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

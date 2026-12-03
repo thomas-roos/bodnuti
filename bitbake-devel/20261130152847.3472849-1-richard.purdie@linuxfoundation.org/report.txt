@@ -229,14 +229,14 @@ base: cd5d52ede6cb
     > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
 
   WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
-      'BBLAYERS_LAYERINDEX_NAME_networking-' is unknown. Consider adding it via --constantmods
+      'BBLAYERS_LAYERINDEX_NAME_networking-layer' is unknown. Consider adding it via --constantmods
       10 | 
       11 | LAYERSERIES_COMPAT = "sumo"
       12 | 
     > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
 
   WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
-      'BBLAYERS_LAYERINDEX_NAME_networking-layer' is unknown. Consider adding it via --constantmods
+      'BBLAYERS_LAYERINDEX_NAME_networking-' is unknown. Consider adding it via --constantmods
       10 | 
       11 | LAYERSERIES_COMPAT = "sumo"
       12 | 

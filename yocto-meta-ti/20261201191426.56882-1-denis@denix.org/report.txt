@@ -119,10 +119,5 @@ style
       12 |     meta-oe-multimedia \
       13 |     meta-security \
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 10 pass, 0 fail, 5 skip
 8 findings: 0 errors, 8 warnings, 0 info (5 style, not counted)

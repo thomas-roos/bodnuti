@@ -10,13 +10,5 @@ style
       88 | # we need coreutils' dd for the cli-tests because busybox's dd doesn't support "status=none"
     > 89 | RDEPENDS:${PN}-ptest += "bash grep less python3-core python3-modules coreutils"
 
-not checked
-
-  bodnuti
-      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 20 pass, 0 fail, 10 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

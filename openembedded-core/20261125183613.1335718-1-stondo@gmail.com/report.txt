@@ -67,10 +67,5 @@ style
       38 | 	# Some recipes inherit cargo without being a cargo project
       39 | 	if [ ! -f "${CARGO_MANIFEST_PATH}" ]; then
 
-not checked
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
-
 patchtest: 40 pass, 0 fail, 20 skip
 4 findings: 3 errors, 1 warnings, 0 info (2 style, not counted)

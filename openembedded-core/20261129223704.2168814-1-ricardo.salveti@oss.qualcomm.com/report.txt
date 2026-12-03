@@ -4,17 +4,12 @@ base: 4b4fc6d149e0
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/recipes-core/systemd/systemd-boot-native_262.2.bb:2
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-3JJ8PL/tree/meta/classes/relocatable.bbclass,/tmp/bodnuti-3JJ8PL/tree/meta/classes-recipe/native.bbclass,/tmp/bodnuti-3JJ8PL/tree/meta/recipes-core/systemd/systemd.inc,/tmp/bodnuti-3JJ8PL/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-3JJ8PL/tree/meta/classes-recipe/upstream-stable-release-point.bbclass,/tmp/bodnuti-3JJ8PL/tree/meta/recipes-core/systemd/systemd-boot-native_262.2.bb
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-DsfSgs/tree/meta/recipes-core/systemd/systemd-boot-native_262.2.bb,/tmp/bodnuti-DsfSgs/tree/meta/classes-recipe/native.bbclass,/tmp/bodnuti-DsfSgs/tree/meta/recipes-core/systemd/systemd.inc,/tmp/bodnuti-DsfSgs/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-DsfSgs/tree/meta/classes-recipe/upstream-stable-release-point.bbclass,/tmp/bodnuti-DsfSgs/tree/meta/classes/relocatable.bbclass
       1 | require systemd.inc
     > 2 | FILESEXTRAPATHS =. "${FILE_DIRNAME}/systemd:"
       3 | 
       4 | inherit native
       5 | 
-
-not checked
-
-  bodnuti
-      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 30 pass, 0 fail, 15 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

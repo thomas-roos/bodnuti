@@ -94,7 +94,7 @@
 <h3><a href="https://lore.kernel.org/openembedded-core/20261124072017.224940-1-braychur@cisco.com/">[OE-core][wrynose][PATCH] dpkg: fix CVE-2026-91094</a></h3>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">bodnuti.backport-source</code> <span class="where">meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4</span></div>
-<div class="message">CVE-2026-91094_p2.patch says Backport, but its URL is a distribution&#39;s, not upstream&#39;s: a Backport is a commit merged upstream</div>
+<div class="message">CVE-2026-91094_p1.patch says Backport, but its URL is a distribution&#39;s, not upstream&#39;s: a Backport is a commit merged upstream</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>require dpkg.inc</span><span class="line"><span class="ln">2</span>LIC_FILES_CHKSUM = &quot;file://COPYING;md5=751419260aa954499f7abaabaa882bbe&quot;</span><span class="line"><span class="ln">3</span></span><span class="line here"><span class="ln">4</span>SRC_URI = &quot;git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">5</span>           file://noman.patch \</span><span class="line"><span class="ln">6</span>           file://remove-tar-no-timestamp.patch \</span><span class="line"><span class="ln">7</span>           file://arch_pm.patch \</span></pre>
 </div>
 <div class="finding sev-warn">
@@ -104,12 +104,12 @@
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">bodnuti.backport-source</code> <span class="where">meta/recipes-devtools/dpkg/dpkg_1.23.7.bb:4</span></div>
-<div class="message">CVE-2026-91094_p1.patch says Backport, but its URL is a distribution&#39;s, not upstream&#39;s: a Backport is a commit merged upstream</div>
+<div class="message">CVE-2026-91094_p2.patch says Backport, but its URL is a distribution&#39;s, not upstream&#39;s: a Backport is a commit merged upstream</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>require dpkg.inc</span><span class="line"><span class="ln">2</span>LIC_FILES_CHKSUM = &quot;file://COPYING;md5=751419260aa954499f7abaabaa882bbe&quot;</span><span class="line"><span class="ln">3</span></span><span class="line here"><span class="ln">4</span>SRC_URI = &quot;git://salsa.debian.org/dpkg-team/dpkg.git;protocol=https;branch=main;tag=$&#123;PV&#125; \</span><span class="line"><span class="ln">5</span>           file://noman.patch \</span><span class="line"><span class="ln">6</span>           file://remove-tar-no-timestamp.patch \</span><span class="line"><span class="ln">7</span>           file://arch_pm.patch \</span></pre>
 </div>
 <p class="muted">patchtest: 13 pass, 0 fail, 2 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 12:03 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
