@@ -92,10 +92,24 @@
 <dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261202224846.576290-1-ross.burton@arm.com/">[PATCH 1/2] populate_sdk_base: fix typo in error message</a></h3>
+<details class="style model"><summary title="Took 1 min 4 s; 6983 tokens read, 19 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/populate_sdk_base.bbclass): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 1 min 4 s; 6983 tokens read, 19 written; confidence high; layer 4: not escalated (touches meta/classes-recipe/populate_sdk_base.bbclass): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261202224846.576290-2-ross.burton@arm.com/">[PATCH 2/2] oeqa/selftest/sdk: add install tests for all SDK_ARCHIVE_TYPE variants</a></h3>
+<details class="style model" open><summary title="Took 12 min 51 s; 101241 tokens read, 3604 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 12 min 51 s; 101241 tokens read, 3604 written; confidence high; prompt v6</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oeqa/selftest/cases/sdk.py:151</span></div>
+<div class="message">test_sdk_install_7z passes &quot;7z&quot; as the SDK_ARCHIVE_TYPE, but populate_sdk_base.bbclass only recognises &quot;7zip&quot; (it checks `d.getVar(&#39;SDK_ARCHIVE_TYPE&#39;) == &#39;7zip&#39;`). The value &quot;7z&quot; falls through to the else branch which calls `bb.fatal(...)`, so the bitbake build will abort and the test will always fail when it runs.</div>
+<pre class="excerpt"><span class="line">        self.do_install_with_compression(&quot;7z&quot;)</span></pre>
+</div>
+</details>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 01:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 03:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

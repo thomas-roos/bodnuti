@@ -1,0 +1,10 @@
+bodnuti: [PATCH v2] u-boot: fix CVE-2026-29007 and CVE-2026-29008
+base: 4b4fc6d149e0
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+patchtest: 13 pass, 0 fail, 2 skip
+0 findings: 0 errors, 0 warnings, 0 info

@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/cover.1796132396.git.anuj.mittal@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Marek Vasut</dd>
 <dt>Last message</dt><dd>2026-12-02 03:05</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 21 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 47 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded wrynose</dd>
 <dt>Base</dt><dd><code>c0fcd7cca376</code></dd>
 <dt>Note</dt><dd>pull request: https://git.openembedded.org/meta-openembedded-contrib anujm/wrynose, c0fcd7cca376..e720cf76b343</dd>
@@ -107,9 +107,33 @@
 </details>
 <h3>[PATCH 002/108] libdbi-perl: fix CVE-2026-78030</h3>
 <h3>[PATCH 003/108] libdbi-perl: fix CVE-2026-111879</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-111879.patch:30</span></div>
+<div class="message">14 changed lines are not in upstream commit 99bbf2ab9d137e6f042a770bd3bbba3bc0b3a901: `-# We have to close the file before unlinking it: Some OS&#39;es will`, `-# refuse the unlink otherwise.`, `+# We have to close the file before unlinking it: Some OS&#39;es will`</div>
+</div>
+</details>
 <h3>[PATCH 004/108] libdbi-perl: fix CVE-2026-88815</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-88815_p1.patch:7</span></div>
+<div class="message">8 changed lines are not in upstream commit e5ad87e5602da995d28b4d65df222368b58d6702: `+$tests += 2; # Pure IV/NV SQL_NUMERIC regressions.`, `+# Exercise SQL_NUMERIC with values that have no string representation.`, `+my $numeric_iv = 42;`</div>
+</div>
+</details>
 <h3>[PATCH 005/108] libdbi-perl: fix CVE-2026-88816</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-88816.patch:8</span></div>
+<div class="message">3 changed lines are not in upstream commit 70962570212dc60a5428098cf2a0462ad5945851: `+my $h = DBI-&gt;connect(&quot;dbi:ExampleP:&quot;, &quot;&quot;, &quot;&quot;, &#123; RaiseError =&gt; 1, PrintError =&gt; 0 &#125;);`, `+$h-&gt;&#123;FetchHashKeyName&#125; = 42;`, `+my $s = $h-&gt;prepare(&quot;select mode,size,name from .&quot;);`</div>
+</div>
+</details>
 <h3>[PATCH 006/108] libdbi-perl: fix CVE-2026-108518</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-108518.patch:7</span></div>
+<div class="message">2 changed lines are not in upstream commit c2ff4df575d7af625bb4d0d1ef7539f90b22d8b2: `-plan tests =&gt; 60;`, `+plan tests =&gt; 62;`</div>
+</div>
+</details>
 <h3>[PATCH 007/108] nodejs: upgrade 22.23.4 -&gt; 22.23.5</h3>
 <h3>[PATCH 008/108] tiobench: update to latest upstream version</h3>
 <h3>[PATCH 009/108] tiobench: Allow large file support with musl</h3>
@@ -118,8 +142,19 @@
 <h3>[PATCH 012/108] mongodb: upgrade 4.4.29 -&gt; 4.4.30</h3>
 <h3>[PATCH 013/108] mongodb: ignore CVE-2025-14911</h3>
 <h3>[PATCH 014/108] mongodb: Fix build with current python, SCons, clang and OpenSSL</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb/0003-boost-Fix-build-with-clang-23.patch:21</span></div>
+<div class="message">19 changed lines are not in upstream commit 50a1eae942effb0a9b90724323ef8f2a67e7984a: `+#include &lt;boost/type_traits/integral_constant.hpp&gt;`, `-struct thread_access_mode_of&lt; no_lock&lt; MutexT &gt; &gt; : mpl::integral_c&lt; lock_access_mode, unlocked_access &gt;`, `+struct thread_access_mode_of&lt; no_lock&lt; MutexT &gt; &gt; : boost::integral_constant&lt; lock_access_mode, unlocked_access &gt;`</div>
+</div>
+</details>
 <h3>[PATCH 015/108] mongodb: Backport fix for SERVER-49099</h3>
 <h3>[PATCH 016/108] mongodb: Keep build paths out of buildInfo</h3>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
+<div class="message">Patch &#39;0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
+<pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
+</div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
 <div class="message">Patch &#39;0004-ssl-Fix-build-with-OpenSSL-4.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
@@ -130,25 +165,38 @@
 <div class="message">Patch &#39;0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
 <pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
 </div>
-<div class="finding sev-info">
-<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.file.inappropriatemsg</code> <span class="where">meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17</span></div>
-<div class="message">Patch &#39;0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch&#39; with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*</div>
-<pre class="excerpt"><span class="line"><span class="ln">14</span>PV = &quot;4.4.30&quot;</span><span class="line"><span class="ln">15</span>#v4.4.30</span><span class="line"><span class="ln">16</span>SRCREV = &quot;1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0&quot;</span><span class="line here"><span class="ln">17</span>SRC_URI = &quot;git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \</span><span class="line"><span class="ln">18</span>           file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \</span><span class="line"><span class="ln">19</span>           file://0001-Use-long-long-instead-of-int64_t.patch \</span><span class="line"><span class="ln">20</span>           file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \</span></pre>
-</div>
 <h3>[PATCH 017/108] frr: Fix build with bison rejecting paths in output directives</h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">patchtest</span> <code class="check">test_patch.test_cve_tag_format</code></div>
 <div class="message">Missing or incorrectly formatted CVE tag in patch file. Correct or include the CVE tag in the patch with format: &quot;CVE: CVE-YYYY-XXXX&quot;</div>
 </div>
 <h3>[PATCH 018/108] python3-oauthlib: fix CVE-2026-49265</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-49265_p2.patch:10</span></div>
+<div class="message">24 changed lines are not in upstream commit 9cf6654bf44bbd47a9187b9204a2c2503a7c97d3: `-from oauthlib.common import Request`, `+from oauthlib.common import Request, urlencode`, `+from oauthlib.oauth2.rfc6749.endpoints import TokenEndpoint`</div>
+</div>
+</details>
 <h3>[PATCH 019/108] python3-oauthlib: fix CVE-2026-49264</h3>
 <h3>[PATCH 020/108] python3-oauthlib: fix CVE-2026-118669</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-118669.patch:8</span></div>
+<div class="message">44 changed lines are not in upstream commit c951a1d09f99f14e3240973fa83c4f4287d4753d: `+from types import SimpleNamespace`, `+from unittest import mock`, `+from oauthlib.common import Request`</div>
+</div>
+</details>
 <h3>[PATCH 021/108] python3-oauthlib: fix CVE-2026-49272</h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.inconspaces</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7</span></div>
 <div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 4</span>LICENSE = &quot;BSD-3-Clause&quot;</span><span class="line"><span class="ln"> 5</span>LIC_FILES_CHKSUM = &quot;file://LICENSE;md5=2699a9fb0d71d5eafd75d8d7c302f7df&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>SRC_URI += &quot; \</span><span class="line"><span class="ln"> 8</span>    file://CVE-2026-49265_p1.patch \</span><span class="line"><span class="ln"> 9</span>    file://CVE-2026-49265_p2.patch \</span><span class="line"><span class="ln">10</span>    file://CVE-2026-49264_p1.patch \</span></pre>
 </div>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-49272_p2.patch:16</span></div>
+<div class="message">39 changed lines are not in upstream commit 5edac41fb1164485582f4bc4d2abd9c50eb6df47: `-# validate_scopes runs (otherwise it would fall back to default scopes).`, `+# the approved scopes are checked against the client&#39;s scope policy.`, `-self.validate_scopes(request)`</div>
+</div>
+</details>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta-python/recipes-devtools/python/python3-oauthlib_3.3.1.bb:7</span></div>
@@ -162,15 +210,45 @@
 <div class="message">Use &#39;cd ... || exit&#39; or &#39;cd ... || return&#39; in case cd fails.</div>
 <pre class="excerpt"><span class="line"><span class="ln">11</span></span><span class="line"><span class="ln">12</span># Regenerate the sdist&#39;s C from the patched Cython source.</span><span class="line"><span class="ln">13</span>do_configure:prepend() &#123;</span><span class="line here"><span class="ln">14</span>    cd $&#123;S&#125;</span><span class="line"><span class="ln">15</span>    cython3 msgpack/_cmsgpack.pyx</span><span class="line"><span class="ln">16</span>&#125;</span><span class="line"><span class="ln">17</span></span></pre>
 </div>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-msgpack/CVE-2026-57585.patch:11</span></div>
+<div class="message">36 changed lines are not in upstream commit 2c56ddb5d0025ed481d962c0f5d62d19dec7476d: `+/* Consumes k and v on both success and failure; borrows the container. */`, `+Py_DECREF(k);`, `+Py_DECREF(v);`</div>
+</div>
+</details>
 <h3>[PATCH 023/108] python3-h2: fix CVE-2026-71554</h3>
 <h3>[PATCH 024/108] cups-filters: Ignore CVE-2024-47850</h3>
 <h3>[PATCH 025/108] python3-socketio: Fix CVE-2026-48804</h3>
 <h3>[PATCH 026/108] 7zip: upgrade 26.00 -&gt; 26.01</h3>
 <h3>[PATCH 027/108] python3-twisted: Fix CVE-2026-83813</h3>
+<details class="style notes" open><summary>3 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813-regression.patch:7</span></div>
+<div class="message">7 changed lines are not in upstream commit 80d4907046def3e839b30dfff860564cb0311082: `+def test_discardedResponses(self):`, `+Responses to queries sent with the wrong host address or port are`, `+ignored until a response from the queried endpoint arrives.`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p2.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit fce7991ca2a2c17f3e8f86fb18c2aa17eed2c7e1: `+def _clearFailed(self, deferred, id):`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p3.patch:9</span></div>
+<div class="message">1 changed line is not in upstream commit 83f2165703766ba1fd7dc40638ac462bae6924d1: `+self._addressValidation.pop(m.id)`</div>
+</div>
+</details>
 <h3>[PATCH 028/108] python3-twisted: Fix CVE-2026-115877</h3>
 <h3>[PATCH 029/108] python3-twisted: Fix CVE-2026-115774</h3>
 <h3>[PATCH 030/108] python3-twisted: Fix CVE-2026-115776</h3>
 <h3>[PATCH 031/108] python3-twisted: Fix CVE-2026-115778</h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p2.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit 073ba878c6c07d569cb61abc5ae76d46eff1b529: `-def _bufferSubnegotiation(self, b):`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p4.patch:7</span></div>
+<div class="message">1 changed line is not in upstream commit 1baff09a1d56ca9254a6d6f02005f17a7c53a282: `-if self.transport.disconnecting:`</div>
+</div>
+</details>
 <details class="style"><summary>Show 16 style findings</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-python/recipes-devtools/python/python3-twisted_25.5.0.bb:15</span></div>
@@ -255,8 +333,24 @@
 </details>
 <h3>[PATCH 032/108] python3-tornado: Fix CVE-2026-123535</h3>
 <h3>[PATCH 033/108] python3-tornado: Fix CVE-2026-123534</h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p1.patch:19</span></div>
+<div class="message">5 changed lines are not in upstream commit 6371c4b67a19766b86d0eb7c7b0c913fc37722fe: `+class StaticFileVersionPathTest(unittest.TestCase):`, `-def get_version(cls, settings: Dict[str, Any], path: str) -&gt; Optional[str]:`, `+def get_version(cls, settings: dict[str, Any], path: str) -&gt; str | None:`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p2.patch:27</span></div>
+<div class="message">16 changed lines are not in upstream commit 2b230bf89604fa7cfaf7e1d0922aeb2ed919f3a4: `+def test_static_windows_special_filenames(self):`, `+# The 403 below is raised with a log message, so it must be`, `+# expected here. It is not required because the 404 path (and`</div>
+</div>
+</details>
 <h3>[PATCH 034/108] python3-tornado: Fix CVE-2026-126347</h3>
 <h3>[PATCH 035/108] rsyslog: Fix CVE-2026-55556</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-55556.patch:46</span></div>
+<div class="message">1 changed line is not in upstream commit acde2ba25ea33816694b787859f4a727a247b6d6: `+auth-&gt;pworkbuf = calloc(1, len);`</div>
+</div>
+</details>
 <h3>[PATCH 036/108] rsyslog: Fix CVE-2026-61548</h3>
 <h3>[PATCH 037/108] openldap: mark CVE-2020-15719 as disputed</h3>
 <h3>[PATCH 038/108] jq: fix CVE-2026-40164</h3>
@@ -264,15 +358,67 @@
 <h3>[PATCH 040/108] tnftp: mark CVE-2004-1294 as fixed</h3>
 <h3>[PATCH 041/108] wireshark: upgrade 4.6.9 -&gt; 4.6.10</h3>
 <h3>[PATCH 042/108] python3-aiohttp: fix CVE-2026-123817</h3>
+<details class="style notes" open><summary>2 upstream notes: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p1.patch:9</span></div>
+<div class="message">1 changed line is not in upstream commit 09bcaa73ff084a0c539bbf16a0a78743acb7141f: `+parser = WebSocketReader(out, max_msg_size, compress=False)`</div>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p2.patch:8</span></div>
+<div class="message">6 changed lines are not in upstream commit 6a4f6682817839313b04b8e5cea2b39c1a88ab4f: `-parser = WebSocketReader(out, max_msg_size, compress=False)`, `+parser = PyWebSocketReader(out, max_msg_size, compress=False)`, `+mock.Mock(), max_msg_size, compress=False`</div>
+</div>
+</details>
 <h3>[PATCH 043/108] python3-aiohttp: fix CVE-2026-128124</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128124.patch:9</span></div>
+<div class="message">9 changed lines are not in upstream commit c6ac0e44c3c573ff9616f4a6a532992538b31e43: `-mask = self._domain.replace(&quot;.&quot;, r&quot;\.&quot;).replace(&quot;*&quot;, &quot;.*&quot;)`, `-self._mask = re.compile(mask)`, `+self._pattern = self._domain.replace(&quot;.&quot;, r&quot;\.&quot;).replace(&quot;*&quot;, &quot;.*&quot;)`</div>
+</div>
+</details>
 <h3>[PATCH 044/108] python3-aiohttp: fix CVE-2026-128125</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128125.patch:11</span></div>
+<div class="message">106 changed lines are not in upstream commit 6963ee0befec1502b6bb7b4db6c72d044c08f4fa: `-from http.cookies import Morsel`, `-from typing import List, Optional, Sequence, Tuple, cast`, `+from http.cookies import CookieError, Morsel`</div>
+</div>
+</details>
 <h3>[PATCH 045/108] python3-aiohttp: fix CVE-2026-128126</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128126.patch:11</span></div>
+<div class="message">17 changed lines are not in upstream commit 615fec3d4f088f30d2ee72cad760152e92aa1c53: `+Added the ``client_max_fields`` argument to`, `+:class:`~aiohttp.web.Application` (default ``1000``) to cap the number`, `+of URL-encoded and multipart form fields accepted by`</div>
+</div>
+</details>
 <h3>[PATCH 046/108] python3-aiohttp: fix CVE-2026-128127</h3>
 <h3>[PATCH 047/108] python3-aiohttp: fix CVE-2026-128128</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128128.patch:13</span></div>
+<div class="message">50 changed lines are not in upstream commit 8cfbe9abe5e11b84006a10f9bdf82bf607671dab: `+cdef unsigned long long MAX_PAYLOAD_LEN`, `+frame_len=&quot;unsigned long long&quot;,`, `+import sys`</div>
+</div>
+</details>
 <h3>[PATCH 048/108] python3-aiohttp: fix CVE-2026-128129</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128129.patch:9</span></div>
+<div class="message">92 changed lines are not in upstream commit 3d850ee9b92573c7e913821cbcb96005beb3f4df: `-if self._request_parser is not None:`, `+# Handle feeding the message tail following an upgrade request that`, `+# was declined.`</div>
+</div>
+</details>
 <h3>[PATCH 049/108] python3-aiohttp: ignore CVE-2026-128131</h3>
 <h3>[PATCH 050/108] python3-aiohttp: fix CVE-2026-128132</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128132.patch:12</span></div>
+<div class="message">19 changed lines are not in upstream commit 0ae507423f681161efa77d20052b4054397c7fb6: `-conn_proto.set_parser(`, `-WebSocketReader(reader, max_msg_size, compress=bool(compress)), reader`, `-)`</div>
+</div>
+</details>
 <h3>[PATCH 051/108] python3-aiohttp: mark CVE-2026-128130 patched</h3>
+<details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.backport-differs</code> <span class="where">meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-54273_p2.patch:13</span></div>
+<div class="message">13 changed lines are not in upstream commit 47babd8c23ca79e2bae6cc8dcb5752b61e369fc7: `-self._request_parser.feed_data(self._message_tail)`, `-self._message_tail = b&quot;&quot;`, `+messages, _upgraded, tail = self._request_parser.feed_data(`</div>
+</div>
+</details>
 <h3>[PATCH 052/108] python3-scapy: fix CVE-2026-128237 and CVE-2026-128238</h3>
 <h3>[PATCH 053/108] nginx: fix CVE-2026-97205</h3>
 <h3>[PATCH 054/108] nginx: fix CVE-2026-123633</h3>
@@ -351,435 +497,435 @@
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 1: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 2: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 3: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 4: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 4: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 5: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 6: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 7: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 8: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 9: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 9: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 10: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 10: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 11: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 11: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 12: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 12: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 13: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 13: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 14: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 14: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 15: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 15: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 16: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 16: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 17: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 17: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 18: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 18: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 19: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 19: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 20: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 20: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 21: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 21: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 22: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 22: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 23: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 23: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 24: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 24: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 25: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 25: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 26: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 26: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 27: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 27: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 28: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 28: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 29: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 29: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 30: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 30: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 31: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 32: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 32: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 33: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 33: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 34: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 34: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 35: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 35: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 36: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 36: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 37: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 37: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 38: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 38: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 39: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 39: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 40: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 40: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 41: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 41: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 42: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 42: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 43: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 43: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 44: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 44: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 45: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 45: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 46: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 46: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 47: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 47: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 48: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 48: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 49: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 49: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 50: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 50: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 52: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 52: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 53: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 53: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 54: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 54: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 55: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 55: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 56: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 56: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 57: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 57: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 58: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 58: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 59: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 59: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 60: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 60: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 61: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 61: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 62: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 62: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 63: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 63: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 64: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 64: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 65: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 65: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 66: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 66: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 67: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 67: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 68: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 68: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 69: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 69: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 70: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 70: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 71: the configuration did not parse: Layer multimedia-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 71: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 72: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 72: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 73: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 73: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 74: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 74: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 75: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 75: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 76: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 76: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 77: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 77: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 78: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 78: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 79: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 79: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 80: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 80: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 81: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 81: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 82: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 82: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 83: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 83: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 84: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 84: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 85: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 85: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 86: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 86: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 87: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 87: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 88: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 88: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 89: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 89: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 90: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 90: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 91: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 91: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 92: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 92: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 93: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 93: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 94: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 94: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 95: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 95: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 96: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 96: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 97: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 97: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 98: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 98: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 99: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 99: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 100: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 100: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 101: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 101: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 102: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 102: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 103: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 103: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 104: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 104: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 105: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 105: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 106: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)</div>
+<div class="message">BitBake values for patch 106: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 107: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 107: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
-<div class="message">BitBake values for patch 108: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)</div>
+<div class="message">BitBake values for patch 108: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
 </div>
 <p class="muted">patchtest: 1130 pass, 1 fail, 489 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 01:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 03:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

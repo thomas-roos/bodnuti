@@ -1,5 +1,5 @@
 bodnuti: [PATCH] ffmpeg: Use the external assembler for RISC-V with clang
-base: 39019629a4ad
+base: da6047ba96ab
 
 [PATCH] ffmpeg: Use the external assembler for RISC-V with clang
 
@@ -22,6 +22,11 @@ base: 39019629a4ad
       39 | 
       40 | # Should be API compatible with libav (which was a fork of ffmpeg)
       41 | PROVIDES = "libav"
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 10 pass, 0 fail, 5 skip
 2 findings: 2 errors, 0 warnings, 0 info

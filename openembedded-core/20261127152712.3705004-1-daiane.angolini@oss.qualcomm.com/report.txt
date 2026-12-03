@@ -1,5 +1,5 @@
 bodnuti: [PATCH] meta/conf/fragments/yocto/rm-work.conf: add fragment
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 style
 

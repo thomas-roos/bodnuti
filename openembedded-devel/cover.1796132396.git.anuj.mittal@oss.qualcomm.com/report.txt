@@ -4,6 +4,16 @@ base: c0fcd7cca376
 [PATCH 016/108] mongodb: Keep build paths out of buildInfo
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
+      Patch '0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      14 | PV = "4.4.30"
+      15 | #v4.4.30
+      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
+    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
+      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
+      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
+      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
       Patch '0004-ssl-Fix-build-with-OpenSSL-4.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       14 | PV = "4.4.30"
       15 | #v4.4.30
@@ -15,16 +25,6 @@ base: c0fcd7cca376
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
       Patch '0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
-      14 | PV = "4.4.30"
-      15 | #v4.4.30
-      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
-    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
-      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
-      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
-      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
-
-  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
-      Patch '0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       14 | PV = "4.4.30"
       15 | #v4.4.30
       16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
@@ -275,328 +275,406 @@ style
       27 | inherit autotools features_check gettext python3native python3-dir pkgconfig gtk-doc
       28 | 
 
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-111879.patch:30
+      14 changed lines are not in upstream commit 99bbf2ab9d137e6f042a770bd3bbba3bc0b3a901: `-# We have to close the file before unlinking it: Some OS'es will`, `-# refuse the unlink otherwise.`, `+# We have to close the file before unlinking it: Some OS'es will`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-88815_p1.patch:7
+      8 changed lines are not in upstream commit e5ad87e5602da995d28b4d65df222368b58d6702: `+$tests += 2; # Pure IV/NV SQL_NUMERIC regressions.`, `+# Exercise SQL_NUMERIC with values that have no string representation.`, `+my $numeric_iv = 42;`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-88816.patch:8
+      3 changed lines are not in upstream commit 70962570212dc60a5428098cf2a0462ad5945851: `+my $h = DBI->connect("dbi:ExampleP:", "", "", { RaiseError => 1, PrintError => 0 });`, `+$h->{FetchHashKeyName} = 42;`, `+my $s = $h->prepare("select mode,size,name from .");`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-devtools/perl/libdbi-perl/CVE-2026-108518.patch:7
+      2 changed lines are not in upstream commit c2ff4df575d7af625bb4d0d1ef7539f90b22d8b2: `-plan tests => 60;`, `+plan tests => 62;`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb/0003-boost-Fix-build-with-clang-23.patch:21
+      19 changed lines are not in upstream commit 50a1eae942effb0a9b90724323ef8f2a67e7984a: `+#include <boost/type_traits/integral_constant.hpp>`, `-struct thread_access_mode_of< no_lock< MutexT > > : mpl::integral_c< lock_access_mode, unlocked_access >`, `+struct thread_access_mode_of< no_lock< MutexT > > : boost::integral_constant< lock_access_mode, unlocked_access >`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-49265_p2.patch:10
+      24 changed lines are not in upstream commit 9cf6654bf44bbd47a9187b9204a2c2503a7c97d3: `-from oauthlib.common import Request`, `+from oauthlib.common import Request, urlencode`, `+from oauthlib.oauth2.rfc6749.endpoints import TokenEndpoint`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-118669.patch:8
+      44 changed lines are not in upstream commit c951a1d09f99f14e3240973fa83c4f4287d4753d: `+from types import SimpleNamespace`, `+from unittest import mock`, `+from oauthlib.common import Request`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-oauthlib/CVE-2026-49272_p2.patch:16
+      39 changed lines are not in upstream commit 5edac41fb1164485582f4bc4d2abd9c50eb6df47: `-# validate_scopes runs (otherwise it would fall back to default scopes).`, `+# the approved scopes are checked against the client's scope policy.`, `-self.validate_scopes(request)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-msgpack/CVE-2026-57585.patch:11
+      36 changed lines are not in upstream commit 2c56ddb5d0025ed481d962c0f5d62d19dec7476d: `+/* Consumes k and v on both success and failure; borrows the container. */`, `+Py_DECREF(k);`, `+Py_DECREF(v);`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813-regression.patch:7
+      7 changed lines are not in upstream commit 80d4907046def3e839b30dfff860564cb0311082: `+def test_discardedResponses(self):`, `+Responses to queries sent with the wrong host address or port are`, `+ignored until a response from the queried endpoint arrives.`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p2.patch:7
+      1 changed line is not in upstream commit fce7991ca2a2c17f3e8f86fb18c2aa17eed2c7e1: `+def _clearFailed(self, deferred, id):`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-83813_p3.patch:9
+      1 changed line is not in upstream commit 83f2165703766ba1fd7dc40638ac462bae6924d1: `+self._addressValidation.pop(m.id)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p2.patch:7
+      1 changed line is not in upstream commit 073ba878c6c07d569cb61abc5ae76d46eff1b529: `-def _bufferSubnegotiation(self, b):`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-twisted/CVE-2026-115778_p4.patch:7
+      1 changed line is not in upstream commit 1baff09a1d56ca9254a6d6f02005f17a7c53a282: `-if self.transport.disconnecting:`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p1.patch:19
+      5 changed lines are not in upstream commit 6371c4b67a19766b86d0eb7c7b0c913fc37722fe: `+class StaticFileVersionPathTest(unittest.TestCase):`, `-def get_version(cls, settings: Dict[str, Any], path: str) -> Optional[str]:`, `+def get_version(cls, settings: dict[str, Any], path: str) -> str | None:`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-tornado/CVE-2026-123534_p2.patch:27
+      16 changed lines are not in upstream commit 2b230bf89604fa7cfaf7e1d0922aeb2ed919f3a4: `+def test_static_windows_special_filenames(self):`, `+# The 403 below is raised with a log message, so it must be`, `+# expected here. It is not required because the 404 path (and`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-55556.patch:46
+      1 changed line is not in upstream commit acde2ba25ea33816694b787859f4a727a247b6d6: `+auth->pworkbuf = calloc(1, len);`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p1.patch:9
+      1 changed line is not in upstream commit 09bcaa73ff084a0c539bbf16a0a78743acb7141f: `+parser = WebSocketReader(out, max_msg_size, compress=False)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-123817_p2.patch:8
+      6 changed lines are not in upstream commit 6a4f6682817839313b04b8e5cea2b39c1a88ab4f: `-parser = WebSocketReader(out, max_msg_size, compress=False)`, `+parser = PyWebSocketReader(out, max_msg_size, compress=False)`, `+mock.Mock(), max_msg_size, compress=False`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128124.patch:9
+      9 changed lines are not in upstream commit c6ac0e44c3c573ff9616f4a6a532992538b31e43: `-mask = self._domain.replace(".", r"\.").replace("*", ".*")`, `-self._mask = re.compile(mask)`, `+self._pattern = self._domain.replace(".", r"\.").replace("*", ".*")`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128125.patch:11
+      106 changed lines are not in upstream commit 6963ee0befec1502b6bb7b4db6c72d044c08f4fa: `-from http.cookies import Morsel`, `-from typing import List, Optional, Sequence, Tuple, cast`, `+from http.cookies import CookieError, Morsel`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128126.patch:11
+      17 changed lines are not in upstream commit 615fec3d4f088f30d2ee72cad760152e92aa1c53: `+Added the ``client_max_fields`` argument to`, `+:class:`~aiohttp.web.Application` (default ``1000``) to cap the number`, `+of URL-encoded and multipart form fields accepted by`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128128.patch:13
+      50 changed lines are not in upstream commit 8cfbe9abe5e11b84006a10f9bdf82bf607671dab: `+cdef unsigned long long MAX_PAYLOAD_LEN`, `+frame_len="unsigned long long",`, `+import sys`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128129.patch:9
+      92 changed lines are not in upstream commit 3d850ee9b92573c7e913821cbcb96005beb3f4df: `-if self._request_parser is not None:`, `+# Handle feeding the message tail following an upgrade request that`, `+# was declined.`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-128132.patch:12
+      19 changed lines are not in upstream commit 0ae507423f681161efa77d20052b4054397c7fb6: `-conn_proto.set_parser(`, `-WebSocketReader(reader, max_msg_size, compress=bool(compress)), reader`, `-)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-aiohttp/CVE-2026-54273_p2.patch:13
+      13 changed lines are not in upstream commit 47babd8c23ca79e2bae6cc8dcb5752b61e369fc7: `-self._request_parser.feed_data(self._message_tail)`, `-self._message_tail = b""`, `+messages, _upgraded, tail = self._request_parser.feed_data(`
+
 not checked
 
   bodnuti
-      BitBake values for patch 1: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 2: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 3: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 4: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 5: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 6: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 7: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 7: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 8: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 8: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 9: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 9: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 10: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 10: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 11: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 11: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 12: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 12: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 13: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 13: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 14: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 14: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 15: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 15: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 16: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 16: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 17: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 17: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 18: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 18: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 19: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 19: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 20: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 20: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 21: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 21: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 22: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 22: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 23: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 23: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 24: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 24: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 25: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 25: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 26: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 26: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 27: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 27: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 28: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 28: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 29: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 29: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 30: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 30: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 31: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 32: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 32: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 33: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 33: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 34: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 34: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 35: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 35: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 36: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 36: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 37: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 37: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 38: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 38: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 39: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 39: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 40: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 40: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 41: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 41: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 42: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 42: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 43: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 43: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 44: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 44: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 45: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 45: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 46: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 46: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 47: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 47: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 48: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 48: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 49: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 49: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 50: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 50: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 52: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 52: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 53: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 53: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 54: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 54: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 55: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 55: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 56: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 56: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 57: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 57: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 58: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 58: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 59: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 59: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 60: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 60: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 61: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 61: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 62: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 62: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 63: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 63: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 64: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 64: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 65: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 65: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 66: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 66: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 67: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 67: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 68: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 68: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 69: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 69: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 70: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 70: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 71: the configuration did not parse: Layer multimedia-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 71: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 72: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 72: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 73: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 73: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 74: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 74: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 75: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 75: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 76: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 76: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 77: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 77: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 78: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 78: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 79: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 79: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 80: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 80: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 81: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 81: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 82: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 82: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 83: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 83: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 84: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 84: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 85: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 85: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 86: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 86: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 87: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 87: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 88: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 88: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 89: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 89: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 90: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 90: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 91: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 91: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 92: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 92: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 93: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 93: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 94: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 94: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 95: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 95: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 96: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 96: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 97: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 97: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 98: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 98: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 99: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 99: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 100: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 100: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 101: the configuration did not parse: Layer perl-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 101: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 102: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 102: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 103: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 103: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 104: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 104: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 105: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 105: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 106: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with whinlatter wrynose)
+      BitBake values for patch 106: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 107: the configuration did not parse: Layer gnome-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 107: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 108: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with wrynose whinlatter)
+      BitBake values for patch 108: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 1130 pass, 1 fail, 489 skip
-7 findings: 2 errors, 2 warnings, 3 info (21 style, not counted)
+7 findings: 2 errors, 2 warnings, 3 info (47 style, not counted)

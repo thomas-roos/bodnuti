@@ -1,5 +1,5 @@
 bodnuti: [PATCH 1/6] doxygen: move a recipe from meta-oe
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH 1/6] doxygen: move a recipe from meta-oe
 
@@ -329,14 +329,6 @@ base: 39019629a4ad
       70 |     find . -maxdepth 2 -type f -executable -exec install -D {} ${D}${PTEST_PATH}/{} \;
       71 | 
       72 |     install -m 644 ${S}/tests/wp/component-loader.conf ${D}${PTEST_PATH}/data/
-
-[PATCH 6/6] pulseaudio: remove the recipe
-
-  ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpKitCpT/after/meta/recipes-multimedia/pulseaudio/pulseaudio_17.0.bb not found
-
-  ERROR   bodnuti bodnuti.bitbake.parse  meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb
-      BitBake no longer parses the recipe: FileNotFoundError: [Errno 2] file /tmp/.tmpKitCpT/after/meta/recipes-sato/pulseaudio-sato/pulseaudio-client-conf-sato_1.bb not found
 
 style
 
@@ -1080,7 +1072,7 @@ style
       183 | "
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
-      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-ZFFX7R/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp323bB2/conf/distro/bodnuti-stub8.conf
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-TwJ0dR/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpKfJahv/conf/distro/bodnuti-stub8.conf
       38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
       39 | # Set of common licenses used for license.bbclass
       40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"
@@ -1089,5 +1081,22 @@ style
       43 | BB_GENERATE_MIRROR_TARBALLS ??= "0"
       44 | 
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 63 pass, 0 fail, 27 skip
-36 findings: 14 errors, 22 warnings, 0 info (77 style, not counted)
+34 findings: 12 errors, 22 warnings, 0 info (77 style, not counted)

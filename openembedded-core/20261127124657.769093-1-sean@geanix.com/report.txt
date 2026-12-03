@@ -1,5 +1,5 @@
 bodnuti: [PATCH 0/2] rm_work: remove work directories for do_populate_sdk
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH 1/2] rm_work: also remove work directories for do_populate_sdk
 
