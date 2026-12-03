@@ -88,23 +88,24 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261201165213.1801508-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-12-01 16:52</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
-<dt>Base</dt><dd><code>39019629a4ad</code></dd>
+<dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201165213.1801508-1-khem.raj@oss.qualcomm.com/">[PATCH v3] elfutils: Fix backtrace ptests on musl</a></h3>
-<details class="style model" open><summary title="Took 35 min 5 s; 142407 tokens read, 20348 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<details class="style model"><summary title="Took 3 min 8 s; 17001 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 35 min 5 s; 142407 tokens read, 20348 written; confidence medium; prompt v5</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/recipes-devtools/elfutils/elfutils_0.197.bb:68</span></div>
-<div class="message">Two separate `PTEST_XFAILS:append:libc-musl` assignments are made. In BitBake, `:append` with a given override set is a single variable slot; a second `=` assignment to it overwrites (or, in current BitBake, raises a BBHandledException for). The bitbake parse check confirms the file does not parse after the patch. The two musl-specific appends must be combined into a single assignment.</div>
-<pre class="excerpt"><span class="line">PTEST_XFAILS:append:libc-musl = &quot; run-large-elf-file.sh run-backtrace-native.sh run-backtrace-native-core.sh run-stack-d-test.sh run-stack-i-test.sh run-stack-demangled-test.sh run-compress-test.sh&quot;</span><span class="line">PTEST_XFAILS:append:libc-musl = &quot;$&#123;@bb.utils.contains(&#39;DISTRO_FEATURES&#39;, &#39;ld-is-lld&#39;, &#39; run-deleted.sh&#39;, &#39;&#39;, d)&#125;&quot;</span></pre>
-</div>
+<p class="muted">Took 3 min 8 s; 17001 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7</p>
+<p class="muted">No findings.</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 09:12 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 09:38 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
