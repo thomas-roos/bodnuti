@@ -36,7 +36,7 @@ base: 3aa2fc50b757
 style
 
   WARNING oelint oelint.vars.outofcontext  meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:36
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpj4gBBn/bodnuti-stub1_1.0.bb,/tmp/bodnuti-89yshV/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc
       33 | EXTRA_OECMAKE:append:corstone1000-mps3 = " -DCORSTONE1000_SKIP_PROVISIONING_FOR_DEBUG=${@bb.utils.contains('MACHINE_FEATURES', 'secure-debug', 'ON', 'OFF', d)}"
       34 | EXTRA_OECMAKE:append:corstone1000-mps3 = " -DPLATFORM_PSA_ADAC_SOURCE_PATH=${S}/external/tfm-psa-adac -DPLATFORM_PSA_ADAC_BUILD_PATH=${B}/tfm-psa-adac-build"
       35 | 
@@ -46,7 +46,7 @@ style
       39 |     file://0002-Corstone-1000-Enable-different-DRBG-configurations.patch \
 
   WARNING oelint oelint.vars.outofcontext  meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:55
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpj4gBBn/bodnuti-stub1_1.0.bb,/tmp/bodnuti-89yshV/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc
       52 |     file://0015-platform-corstone1000-enlarge-protected-storage-assets.patch \
       53 |     "
       54 | 

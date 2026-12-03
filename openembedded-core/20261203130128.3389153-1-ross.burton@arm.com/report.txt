@@ -1,0 +1,10 @@
+bodnuti: [PATCH] python3-unittest-automake-output: upgrade 0.4 -> 0.5
+base: 4b4fc6d149e0
+
+[PATCH] python3-unittest-automake-output: upgrade 0.4 -> 0.5
+
+  ERROR   bodnuti bodnuti.apply
+      does not apply to 4b4fc6d149e0: Failed to merge in the changes.
+
+patchtest: 10 pass, 0 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info

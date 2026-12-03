@@ -183,17 +183,17 @@
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/conf/layervars.conf:1</span></div>
-<div class="message">LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/layervars.conf,/tmp/.tmp6IeqC7/bodnuti-stub2_1.0.bb</div>
+<div class="message">LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/.tmptrHk0z/bodnuti-stub2_1.0.bb,/tmp/bodnuti-X0XTsY/tree/meta-ti-bsp/conf/layervars.conf</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>LICENSE_PATH += &quot;$&#123;LAYERDIR_meta-ti-bsp&#125;/licenses&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>MIRRORS += &quot; \</span><span class="line"><span class="ln">4</span>    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/conf/multiconfig/k3r5.conf:7</span></div>
-<div class="message">MACHINE should be only set in machine configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/multiconfig/k3r5.conf,/tmp/.tmp6IeqC7/bodnuti-stub3_1.0.bb</div>
+<div class="message">MACHINE should be only set in machine configuration(s) but is used in /tmp/.tmptrHk0z/bodnuti-stub3_1.0.bb,/tmp/bodnuti-X0XTsY/tree/meta-ti-bsp/conf/multiconfig/k3r5.conf</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 4</span>DEPLOY_DIR_IMAGE:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/images/$&#123;MAINMACHINE&#125;&quot;</span><span class="line"><span class="ln"> 5</span>SDK_DEPLOY:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/sdk&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>MACHINE:append = &quot;-k3r5&quot;</span><span class="line"><span class="ln"> 8</span>TCLIBC = &quot;baremetal&quot;</span><span class="line"><span class="ln"> 9</span>TI_TMPDIR_APPEND ?= &quot;-k3r5&quot;</span><span class="line"><span class="ln">10</span>TMPDIR:append = &quot;$&#123;TI_TMPDIR_APPEND&#125;&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc:3</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmp6IeqC7/bodnuti-stub4_1.0.bb,/tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-X0XTsY/tree/meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc,/tmp/.tmptrHk0z/bodnuti-stub4_1.0.bb</div>
 <pre class="excerpt"><span class="line"><span class="ln">1</span>PR:append = &quot;.ti0&quot;</span><span class="line"><span class="ln">2</span></span><span class="line here"><span class="ln">3</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/pipewire:&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span># AM62D-specific config files</span><span class="line"><span class="ln">6</span>SRC_URI:append:am62dxx-evm = &quot; \</span></pre>
 </div>
 <div class="finding sev-info">
@@ -209,7 +209,7 @@
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

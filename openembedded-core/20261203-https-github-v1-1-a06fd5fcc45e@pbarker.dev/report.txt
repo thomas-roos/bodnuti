@@ -8,14 +8,15 @@ base: 4b4fc6d149e0
 
 style
 
-  ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-gitdb_4.0.12.bb:3
-      Variable 'SECTION' is set by 'python3-gitdb_4.0.12.bb,pypi.bbclass'
-      1 | SUMMARY = "A pure-Python git object database"
-      2 | HOMEPAGE = "https://github.com/gitpython-developers/gitdb"
-    > 3 | SECTION = "devel/python"
-      4 | LICENSE = "BSD-3-Clause"
-      5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=59e5ecb13339a936eedf83282eaf4528"
-      6 | 
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-git_3.2.1.bb:7
+      Variable 'SECTION' is set by 'pypi.bbclass,python3-git_3.2.1.bb'
+       4 | index directly, handle remotes, or go down to low-level object database \
+       5 | access with big-files support."
+       6 | HOMEPAGE = "https://github.com/gitpython-developers/GitPython"
+    >  7 | SECTION = "devel/python"
+       8 | LICENSE = "BSD-3-Clause"
+       9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=5279a7ab369ba336989dcf2a107e5c8e"
+      10 | 
 
 patchtest: 9 pass, 1 fail, 5 skip
 1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)

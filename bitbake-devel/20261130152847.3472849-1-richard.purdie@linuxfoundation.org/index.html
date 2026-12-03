@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-1-richard.purdie@linuxfoundation.org/">lore</a></dd>
 <dt>Author</dt><dd>Richard Purdie</dd>
 <dt>Last message</dt><dd>2026-11-30 15:29</dd>
-<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 19 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">47 findings, 9 errors</span> <span class="muted">· 19 style findings</span></dd>
 <dt>Checked against</dt><dd>bitbake master</dd>
 <dt>Base</dt><dd><code>cd5d52ede6cb</code></dd>
 <dt>Note</dt><dd>checked against master at cd5d52ede6cb, before the first of its patches that had landed</dd>
@@ -123,6 +123,18 @@
 </details>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261130152847.3472849-5-richard.purdie@linuxfoundation.org/">[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority</a></h3>
 <p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=6347a0f97b3397f75f6cc07c41a9971cd1c87df7"><code>6347a0f97b33</code></a></p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:342</span></div>
+<div class="message">Undefined name `attrvalue`</div>
+<pre class="excerpt"><span class="line"><span class="ln">339</span>        else:</span><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line here"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> After removing the `bbfile_config_priorities` elif branch, the trailing `self._cache[name] = attrvalue` and `return attrvalue` lines are unreachable and reference an undefined name. <span class="muted">Fix:</span> Remove the two dead lines (`self._cache[name] = attrvalue` and `return attrvalue`) after the if/else block in `TinfoilCookerAdapter.__getattr__`.</p>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">ruff</span> <code class="check">F821</code> <span class="where">lib/bb/tinfoil.py:343</span></div>
+<div class="message">Undefined name `attrvalue`</div>
+<pre class="excerpt"><span class="line"><span class="ln">340</span>            raise AttributeError(&quot;%s instance has no attribute &#39;%s&#39;&quot; % (self.__class__.__name__, name))</span><span class="line"><span class="ln">341</span></span><span class="line"><span class="ln">342</span>        self._cache[name] = attrvalue</span><span class="line here"><span class="ln">343</span>        return attrvalue</span><span class="line"><span class="ln">344</span></span><span class="line"><span class="ln">345</span>    def findBestProvider(self, pn):</span><span class="line"><span class="ln">346</span>        return self.tinfoil.find_best_provider(pn)</span></pre>
+</div>
+<p class="explain"><span class="muted">Model, unverified:</span> The `return attrvalue` line is the second of the two unreachable dead-code lines referencing the never-bound name `attrvalue`. <span class="muted">Fix:</span> Same as finding 0 — delete the two dead lines.</p>
 <details class="style model"><summary title="Took 9 min 3 s; 23373 tokens read, 201 written; confidence medium; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 9 min 3 s; 23373 tokens read, 201 written; confidence medium; prompt v5</p>
@@ -252,12 +264,12 @@
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
-<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-layer&#39; is unknown. Consider adding it via --constantmods</div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13</span></div>
-<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-&#39; is unknown. Consider adding it via --constantmods</div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_networking-layer&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">12</span></span><span class="line here"><span class="ln">13</span>BBLAYERS_LAYERINDEX_NAME_networking-layer = &quot;networking-layer&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
@@ -337,12 +349,12 @@
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
-<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-&#39; is unknown. Consider adding it via --constantmods</div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-layer&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">lib/layerindexlib/tests/testdata/layer4/conf/layer.conf:11</span></div>
-<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-layer&#39; is unknown. Consider adding it via --constantmods</div>
+<div class="message">&#39;BBLAYERS_LAYERINDEX_NAME_openembedded-&#39; is unknown. Consider adding it via --constantmods</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 8</span></span><span class="line"><span class="ln"> 9</span>LAYERSERIES_COMPAT = &quot;sumo&quot;</span><span class="line"><span class="ln">10</span></span><span class="line here"><span class="ln">11</span>BBLAYERS_LAYERINDEX_NAME_openembedded-layer = &quot;openembedded-layer&quot;</span></pre>
 </div>
 <details class="style"><summary>Show 18 style findings</summary>
@@ -477,25 +489,9 @@
 <div class="message">term not in glossary: &#39;BBFILE_PATTERN&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">313</span>      LAYERSERIES_CORENAMES = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">314</span>      LAYERSERIES_COMPAT_mylayer = &quot;hello_world_example&quot;</span><span class="line"><span class="ln">315</span></span><span class="line here"><span class="ln">316</span>    For information on these variables, click on :term:`BBFILES`,</span><span class="line"><span class="ln">317</span>    :term:`LAYERDIR`, :term:`BBFILE_COLLECTIONS`, :term:`BBFILE_PATTERN_mylayer &lt;BBFILE_PATTERN&gt;`</span><span class="line"><span class="ln">318</span>    or :term:`LAYERSERIES_COMPAT` to go to the definitions in the glossary.</span><span class="line"><span class="ln">319</span></span></pre>
 </div>
-<h3>Not checked</h3>
-<div class="finding toolerror">
-<div class="finding-head"><span class="badge">not run</span> <span class="tool">ruff</span></div>
-<div class="message">/opt/venv/bin/ruff failed: error: invalid value &#39;lint.builtins = [&#39;bb&#39;]&#39; for &#39;--config &lt;CONFIG_OPTION&gt;&#39;
-
-  tip: A `--config` flag must either be a path to a `.toml` configuration file
-       or a TOML `&lt;KEY&gt; = &lt;VALUE&gt;` pair overriding a specific configuration
-       option
-
-Could not parse the supplied argument as a `ruff.toml` configuration option:
-
-unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
-in `lint`
-
-For more information, try &#39;--help&#39;.</div>
-</div>
 <p class="muted">patchtest: 170 pass, 0 fail, 85 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

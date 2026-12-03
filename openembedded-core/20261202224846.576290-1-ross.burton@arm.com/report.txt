@@ -1,21 +1,5 @@
 bodnuti: [PATCH 1/2] populate_sdk_base: fix typo in error message
 base: 4b4fc6d149e0
 
-not checked
-
-  ruff
-      /opt/venv/bin/ruff failed: error: invalid value 'lint.builtins = ['bb']' for '--config <CONFIG_OPTION>'
-      
-        tip: A `--config` flag must either be a path to a `.toml` configuration file
-             or a TOML `<KEY> = <VALUE>` pair overriding a specific configuration
-             option
-      
-      Could not parse the supplied argument as a `ruff.toml` configuration option:
-      
-      unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
-      in `lint`
-      
-      For more information, try '--help'.
-
 patchtest: 20 pass, 0 fail, 10 skip
 0 findings: 0 errors, 0 warnings, 0 info

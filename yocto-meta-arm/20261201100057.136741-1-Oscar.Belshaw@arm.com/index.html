@@ -116,12 +116,12 @@
 <details class="style"><summary>Show 5 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:36</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpj4gBBn/bodnuti-stub1_1.0.bb,/tmp/bodnuti-89yshV/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc</div>
 <pre class="excerpt"><span class="line"><span class="ln">33</span>EXTRA_OECMAKE:append:corstone1000-mps3 = &quot; -DCORSTONE1000_SKIP_PROVISIONING_FOR_DEBUG=$&#123;@bb.utils.contains(&#39;MACHINE_FEATURES&#39;, &#39;secure-debug&#39;, &#39;ON&#39;, &#39;OFF&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">34</span>EXTRA_OECMAKE:append:corstone1000-mps3 = &quot; -DPLATFORM_PSA_ADAC_SOURCE_PATH=$&#123;S&#125;/external/tfm-psa-adac -DPLATFORM_PSA_ADAC_BUILD_PATH=$&#123;B&#125;/tfm-psa-adac-build&quot;</span><span class="line"><span class="ln">35</span></span><span class="line here"><span class="ln">36</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/files:&quot;</span><span class="line"><span class="ln">37</span>SRC_URI:append:corstone1000 = &quot; \</span><span class="line"><span class="ln">38</span>    file://0001-CC312-alignment-of-cc312-differences-between-fvp-and.patch \</span><span class="line"><span class="ln">39</span>    file://0002-Corstone-1000-Enable-different-DRBG-configurations.patch \</span></pre>
 </div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:55</span></div>
-<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb</div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmpj4gBBn/bodnuti-stub1_1.0.bb,/tmp/bodnuti-89yshV/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc</div>
 <pre class="excerpt"><span class="line"><span class="ln">52</span>    file://0015-platform-corstone1000-enlarge-protected-storage-assets.patch \</span><span class="line"><span class="ln">53</span>    &quot;</span><span class="line"><span class="ln">54</span></span><span class="line here"><span class="ln">55</span>FILESEXTRAPATHS:prepend:corstone1000-mps3 := &quot;$&#123;THISDIR&#125;/files/corstone1000/psa-adac:&quot;</span><span class="line"><span class="ln">56</span>SRC_URI:append:corstone1000-mps3 = &quot; \</span><span class="line"><span class="ln">57</span>    file://0001-PSA-revert-header-versions.patch;patchdir=external/tfm-psa-adac \</span><span class="line"><span class="ln">58</span>    file://0002-cmake-Update-psa_adac_psa_crypto-dependencies.patch;patchdir=external/tfm-psa-adac \</span></pre>
 </div>
 <div class="finding sev-info">
@@ -147,7 +147,7 @@
 </details>
 <p class="muted">patchtest: 23 pass, 0 fail, 7 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
