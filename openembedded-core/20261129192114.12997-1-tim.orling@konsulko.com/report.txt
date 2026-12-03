@@ -1,16 +1,51 @@
 bodnuti: [PATCH 00/11] python3-flit-core: upgrade to 4.2.0, fix recipes that pin flit_core <4
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 style
 
   ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-docutils_0.23.bb:3
-      Variable 'SECTION' is set by 'python3-docutils_0.23.bb,pypi.bbclass'
+      Variable 'SECTION' is set by 'pypi.bbclass,python3-docutils_0.23.bb'
       1 | SUMMARY = "Docutils is a modular system for processing documentation into useful formats"
       2 | HOMEPAGE = "http://docutils.sourceforge.net"
     > 3 | SECTION = "devel/python"
       4 | LICENSE = "BSD-2-Clause AND CC0-1.0 AND GPL-3.0-only"
       5 | LIC_FILES_CHKSUM = "file://COPYING.rst;md5=ce467b04b35c7ac3429b6908fc8b318e"
       6 | 
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 7: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 8: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 9: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 10: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 11: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 137 pass, 0 fail, 28 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

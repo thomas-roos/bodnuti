@@ -1,5 +1,5 @@
 bodnuti: [PATCH] python_flit_core: Drop upper bounds on flit_core in build requires
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 [PATCH] python_flit_core: Drop upper bounds on flit_core in build requires
 
@@ -24,6 +24,11 @@ style
       26 |     cd ${PEP517_SOURCE_PATH}
       27 |     nativepython3 -m flit_core.wheel --outdir ${PEP517_WHEEL_PATH} .
       28 | }
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 10 pass, 0 fail, 5 skip
 1 findings: 0 errors, 1 warnings, 0 info (1 style, not counted)

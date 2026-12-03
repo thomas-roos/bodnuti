@@ -1,0 +1,17 @@
+bodnuti: [PATCH 1/2] migration-guide: add release notes for 6.0.5
+base: 1ced0db0c39b
+
+[PATCH 1/2] migration-guide: add release notes for 6.0.5
+
+  WARNING docs sphinx-lint.trailing-whitespace  documentation/migration-guides/release-notes-6.0.5.rst:6
+      trailing whitespace
+      3 | Release notes for Yocto-6.0.5 (Wrynose)
+      4 | ---------------------------------------
+      5 | 
+    > 6 | dropbear added follow-up patches for :cve_nist:`2019-6111` now change 
+      7 | "`scp -r host:dir <existing dir>`" to errors instead of doing something that could be exploited.
+      8 | 
+      9 | python3-urllib3 patches for :cve_nist:`2026-97687` may throw a new warning in a configuration that
+
+patchtest: 18 pass, 0 fail, 12 skip
+1 findings: 0 errors, 1 warnings, 0 info

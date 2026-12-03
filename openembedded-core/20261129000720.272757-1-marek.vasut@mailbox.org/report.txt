@@ -1,5 +1,5 @@
 bodnuti: [PATCH 1/2] selftest: uboot: Test UBOOT_ELF
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 patchtest: 20 pass, 0 fail, 10 skip
 0 findings: 0 errors, 0 warnings, 0 info

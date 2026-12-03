@@ -1,146 +1,15 @@
 bodnuti: [PATCH 1/5] bitbake/base: Implement RECIPE_HOSTTOOLS
-base: 39019629a4ad
+base: cce92d1b1a9c
 
 [PATCH 1/5] bitbake/base: Implement RECIPE_HOSTTOOLS
 
-  WARNING oelint oelint.vars.mispell.unknown  meta/classes-recipe/testimage.bbclass:98
-      'RECIPE_HOSTTOOLS' is unknown. Consider adding it via --constantmods
-       95 | 
-       96 | TEST_SUITES ?= "${DEFAULT_TEST_SUITES}"
-       97 | 
-    >  98 | RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
-       99 | 
-      100 | QEMU_USE_KVM ?= "1"
-      101 | TEST_QEMUBOOT_TIMEOUT ?= "1000"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/classes-recipe/testsdk.bbclass:24
-      'RECIPE_HOSTTOOLS' is unknown. Consider adding it via --constantmods
-      21 | TESTSDKEXT_CLASS_NAME ?= "oeqa.sdkext.testsdk.TestSDKExt"
-      22 | TESTSDK_CASE_DIRS ?= "sdk"
-      23 | 
-    > 24 | RECIPE_HOSTTOOLS += "ip ping ps scp ssh stty"
-      25 | 
-      26 | def import_and_run(name, d):
-      27 |     import importlib
+  ERROR   bodnuti bodnuti.apply
+      does not apply to cce92d1b1a9c: Failed to merge in the changes.
 
 [PATCH 2/5] bitbake.conf/base: Add recipe hosttools warning to the start of builds
 
   ERROR   patchtest test_mbox.test_commit_message_presence
       Please include a commit message on your patch explaining the change
 
-[PATCH 5/5] bitbake.conf/base: Further HOSTTOOLS cleanup
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/bitbake.conf:525
-      'BB_CACHE_EXTRAVARS' is unknown. Consider adding it via --constantmods
-      522 | # Build utility info.
-      523 | ##################################################################
-      524 | 
-    > 525 | BB_CACHE_EXTRAVARS += "RECIPE_HOSTTOOLS"
-      526 | # Directory with symlinks to host tools used by build
-      527 | HOSTTOOLS_DIR = "${TMPDIR}/hosttools"
-      528 | RECIPE_HOSTTOOLS_DIR = "${WORKDIR}/recipe-hosttools"
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/conf/bitbake.conf:528
-      'RECIPE_HOSTTOOLS_DIR' is unknown. Consider adding it via --constantmods
-      525 | BB_CACHE_EXTRAVARS += "RECIPE_HOSTTOOLS"
-      526 | # Directory with symlinks to host tools used by build
-      527 | HOSTTOOLS_DIR = "${TMPDIR}/hosttools"
-    > 528 | RECIPE_HOSTTOOLS_DIR = "${WORKDIR}/recipe-hosttools"
-      529 | 
-      530 | # Tools needed to run builds with OE-Core
-      531 | HOSTTOOLS += " \
-
-style
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:391
-      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      388 | # FILESPATH is set in base.bbclass
-      389 | #FILESPATH = "${FILE_DIRNAME}/${PF}:${FILE_DIRNAME}/${P}:${FILE_DIRNAME}/${PN}:${FILE_DIRNAME}/${BP}:${FILE_DIRNAME}/${BPN}:${FILE_DIRNAME}/files:${FILE_DIRNAME}"
-      390 | # This default was only used for checking
-    > 391 | FILESEXTRAPATHS ?= "__default:"
-      392 | 
-      393 | # The default list of fs-perms files to process.  If the list is empty only
-      394 | # the builtin definitions will be used.  Builtin definitions included:
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:544
-      HOSTTOOLS_NONFATAL should be only set in layer configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      541 | "
-      542 | 
-      543 | # Link to these if present
-    > 544 | HOSTTOOLS_NONFATAL += "gcc-ar git-lfs gpg gpg-agent ld.bfd nc pigz socat sudo"
-      545 | 
-      546 | CCACHE ??= ""
-      547 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:790
-      MACHINEOVERRIDES should be only set in machine configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      787 | LIBCOVERRIDE ?= ""
-      788 | CLASSOVERRIDE ?= "class-target"
-      789 | DISTROOVERRIDES ?= "${@d.getVar('DISTRO') or ''}"
-    > 790 | MACHINEOVERRIDES ?= "${MACHINE}"
-      791 | 
-      792 | FILESOVERRIDES = "${TRANSLATED_TARGET_ARCH}:${MACHINEOVERRIDES}:${DISTROOVERRIDES}"
-      793 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:881
-      MACHINE_FEATURES should be only set in machine configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      878 | # Machine properties and packagegroup-base stuff
-      879 | ##################################################################
-      880 | 
-    > 881 | MACHINE_FEATURES:append = " ${@oe.utils.filter_default_features('MACHINE_FEATURES', d)}"
-      882 | SDK_MACHINE_FEATURES ?= ""
-      883 | SDK_FEATURES ?= ""
-      884 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:890
-      MACHINE_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      887 | DISTRO_EXTRA_RDEPENDS ?= ""
-      888 | DISTRO_EXTRA_RRECOMMENDS ?= ""
-      889 | MACHINE_EXTRA_RDEPENDS ?= ""
-    > 890 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-      891 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-      892 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      893 | 
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:891
-      MACHINE_ESSENTIAL_EXTRA_RDEPENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      888 | DISTRO_EXTRA_RRECOMMENDS ?= ""
-      889 | MACHINE_EXTRA_RDEPENDS ?= ""
-      890 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-    > 891 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-      892 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      893 | 
-      894 | EXTRA_IMAGE_FEATURES ??= ""
-
-  WARNING oelint oelint.vars.outofcontext  meta/conf/bitbake.conf:892
-      MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS should be only set in machine configuration(s) but is used in /tmp/bodnuti-EnlQBv/tree/meta/conf/abi_version.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/time64.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/cve-check-map.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/uninative-flags.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/defaultsetup.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/bitbake.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/licenses.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-uninative.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/no-static-libs.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/sanity.conf,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/yocto-space-optimize.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/distro/include/default-providers.inc,/tmp/bodnuti-EnlQBv/tree/meta/conf/documentation.conf,/tmp/bodnuti-EnlQBv/tree/meta/classes-global/sanity.bbclass,/tmp/.tmphApcbv/bodnuti-stub5_1.0.bb
-      889 | MACHINE_EXTRA_RDEPENDS ?= ""
-      890 | MACHINE_EXTRA_RRECOMMENDS ?= ""
-      891 | MACHINE_ESSENTIAL_EXTRA_RDEPENDS ?= ""
-    > 892 | MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS ?= ""
-      893 | 
-      894 | EXTRA_IMAGE_FEATURES ??= ""
-      895 | IMAGE_FEATURES += "${EXTRA_IMAGE_FEATURES}"
-
-  INFO    oelint oelint.task.docstrings  meta/classes-global/base.bbclass:294
-      Every custom task should have a doc string set by task[doc] = '...'
-      291 | 
-      292 | addhandler base_task_eventhandler
-      293 | base_task_eventhandler[eventmask] = "bb.build.TaskStarted"
-    > 294 | python base_task_eventhandler() {
-      295 |     if d.getVar('RECIPE_HOSTTOOLS'):
-      296 |         toolsdir = d.getVar('RECIPE_HOSTTOOLS_DIR')
-      297 |         with bb.utils.fileslocked([toolsdir + ".lock"]):
-
-  INFO    oelint oelint.task.docstrings  meta/classes-global/base.bbclass:303
-      Every custom task should have a doc string set by task[doc] = '...'
-      300 | 
-      301 | addhandler base_recipetools_eventhandler
-      302 | base_recipetools_eventhandler[eventmask] = "bb.runqueue.RecipeCheckEvent"
-    > 303 | python base_recipetools_eventhandler() {
-      304 |     recipedata = e.recipedata
-      305 |     needed = set()
-      306 |     for recipe in recipedata:
-
 patchtest: 49 pass, 1 fail, 25 skip
-5 findings: 1 errors, 4 warnings, 0 info (9 style, not counted)
+2 findings: 2 errors, 0 warnings, 0 info
