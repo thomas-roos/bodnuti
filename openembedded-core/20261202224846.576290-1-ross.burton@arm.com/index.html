@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261202224846.576290-1-ross.burton@arm.com/">lore</a></dd>
 <dt>Author</dt><dd>Ross Burton</dd>
 <dt>Last message</dt><dd>2026-12-02 22:48</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
@@ -102,14 +102,30 @@
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 16 min 20 s; 113375 tokens read, 10467 written; confidence high; prompt v8</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oeqa/selftest/cases/sdk.py:153</span></div>
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta/lib/oeqa/selftest/cases/sdk.py:153</span></div>
 <div class="message">The test passes &quot;7z&quot; as the SDK_ARCHIVE_TYPE value, but the valid value in populate_sdk_base.bbclass is &quot;7zip&quot; (line 106: `elif d.getVar(&#39;SDK_ARCHIVE_TYPE&#39;) == &#39;7zip&#39;:`). This causes the python block to fall through to the `else` branch and call `bb.fatal(...)`, so the bitbake invocation in the test will always fail with &quot;Invalid SDK_ARCHIVE_TYPE: 7z&quot;. The correct value is &quot;7zip&quot;.</div>
 <pre class="excerpt"><span class="line">        self.do_install_with_compression(&quot;7z&quot;)</span></pre>
 </div>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">ruff</span></div>
+<div class="message">/opt/venv/bin/ruff failed: error: invalid value &#39;lint.builtins = [&#39;bb&#39;]&#39; for &#39;--config &lt;CONFIG_OPTION&gt;&#39;
+
+  tip: A `--config` flag must either be a path to a `.toml` configuration file
+       or a TOML `&lt;KEY&gt; = &lt;VALUE&gt;` pair overriding a specific configuration
+       option
+
+Could not parse the supplied argument as a `ruff.toml` configuration option:
+
+unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
+in `lint`
+
+For more information, try &#39;--help&#39;.</div>
+</div>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

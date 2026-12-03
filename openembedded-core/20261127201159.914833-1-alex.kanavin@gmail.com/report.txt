@@ -670,7 +670,7 @@ style
       97 |     ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd systemd-system-service systemd-user-service', '', d)} \
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130
-      PACKAGECONFIG[media-session] has no enable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[media-session] has no disable option, so the build system may detect the feature by itself
       127 | PACKAGECONFIG[libcamera] = "-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm"
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
@@ -680,7 +680,7 @@ style
       133 | PACKAGECONFIG[pipewire-alsa] = "-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130
-      PACKAGECONFIG[media-session] has no disable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[media-session] has no enable option, so the build system may detect the feature by itself
       127 | PACKAGECONFIG[libcamera] = "-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm"
       128 | PACKAGECONFIG[libcanberra] = "-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra"
       129 | PACKAGECONFIG[libusb] = "-Dlibusb=enabled,-Dlibusb=disabled,libusb"
@@ -710,7 +710,7 @@ style
       134 | PACKAGECONFIG[pipewire-jack] = "-Dpipewire-jack=enabled -Dlibjack-path=${libdir}/${PW_MODULE_SUBDIR}/jack,-Dpipewire-jack=disabled,jack,,${MLPREFIX}pipewire-jack,jack"
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154
-      PACKAGECONFIG[wireplumber] has no enable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[wireplumber] has no disable option, so the build system may detect the feature by itself
       151 | PACKAGECONFIG[volume] = "-Dvolume=enabled,-Dvolume=disabled"
       152 | PACKAGECONFIG[vulkan] = "-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader"
       153 | PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
@@ -720,7 +720,7 @@ style
       157 | PACKAGESPLITFUNCS:append = " set_dynamic_metapkg_rdepends "
 
   INFO    oelint bodnuti.packageconfig-auto  meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154
-      PACKAGECONFIG[wireplumber] has no disable option, so the build system may detect the feature by itself
+      PACKAGECONFIG[wireplumber] has no enable option, so the build system may detect the feature by itself
       151 | PACKAGECONFIG[volume] = "-Dvolume=enabled,-Dvolume=disabled"
       152 | PACKAGECONFIG[vulkan] = "-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader"
       153 | PACKAGECONFIG[webrtc-echo-cancelling] = "-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2"
@@ -1072,7 +1072,7 @@ style
       183 | "
 
   WARNING oelint oelint.vars.outofcontext  meta/conf/distro/include/default-distrovars.inc:41
-      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-sB1qlU/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpS3IuwW/conf/distro/bodnuti-stub8.conf
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-z8WCSh/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp1k7JYB/conf/distro/bodnuti-stub8.conf
       38 | # COMMERCIAL_VIDEO_PLUGINS ?= "gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse"
       39 | # Set of common licenses used for license.bbclass
       40 | COMMON_LICENSE_DIR ??= "${COREBASE}/meta/files/common-licenses"

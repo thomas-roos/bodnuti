@@ -96,14 +96,14 @@
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 11 min 30 s; 110070 tokens read, 3577 written; confidence high; prompt v5</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/recipes-devtools/pseudo/pseudo_git.bb:12</span></div>
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">dependency</code> <span class="where">meta/recipes-devtools/pseudo/pseudo_git.bb:12</span></div>
 <div class="message">pseudo: The changelog for 1.99.2 includes &quot;makewrappers: Allow the wrapper architecture to be set for cross builds&quot;, which is the same feature implemented by the local patch `0001-makewrappers-Allow-the-wrapper-architecture-to-be-se.patch` still referenced in SRC_URI. Since the functionality is now upstream, this local patch will fail to apply (reversed/conflicting hunks) and break the build for all variants (target, native, nativesdk). The SRC_URI entry (and the patch file) should be removed.</div>
 <pre class="excerpt"><span class="line">file://0001-makewrappers-Allow-the-wrapper-architecture-to-be-se.patch \</span><span class="line">SRC_URI[prebuilt.sha256sum] = &quot;ed9f456856e9d86359f169f46a70ad7be4190d6040282b84c8d97b99072485aa&quot;</span><span class="line"></span><span class="line">SRCREV = &quot;ca3223c55f51c046605fedc87c2c0de8deef4f7e&quot;</span><span class="line">PV = &quot;1.99.2+git&quot;</span></pre>
 </div>
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

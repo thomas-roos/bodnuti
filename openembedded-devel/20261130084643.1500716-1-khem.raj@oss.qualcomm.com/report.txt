@@ -13,15 +13,17 @@ base: 007067ebd8de
       8 | SRC_URI = "git://github.com/googlefonts/noto-emoji;branch=main;protocol=https;lfs=0;tag=v2026-09-24-unicode18_0"
       9 | SRCREV = "e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e"
 
-[meta-oe][PATCH 04/72] ttf-droid: Remove the recipe
+[meta-oe][PATCH 35/72] pty-forward-native: Update to latest tip on master
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-graphics/ttf-fonts/ttf-droid_git.bb:0
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-
-[meta-oe][PATCH 05/72] ctapi-common: Remove the recipe
-
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb:0
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+  WARNING oelint oelint.vars.fileextrapaths  meta-oe/recipes-support/serial-utils/pty-forward-native.bb:8
+      'FILESEXTRAPATHS' should be used only in a bbappend file
+       5 | SRCREV = "07c6fdede0870edc37a8d51d033b6e7e29aa7c91"
+       6 | PV = "1.1+git"
+       7 | 
+    >  8 | FILESEXTRAPATHS:prepend := "${THISDIR}/serial-forward:"
+       9 | SRC_URI = "git://github.com/freesmartphone/cornucopia.git;protocol=https;branch=master \
+      10 |            file://0001-correct-the-typo-in-include-file-name-string.h.patch;striplevel=3 \
+      11 |           "
 
 [meta-oe][PATCH 59/72] qad: Update to latest tip on main
 
@@ -59,9 +61,6 @@ base: 007067ebd8de
       8 | PROVIDES = "libv4l media-ctl"
       9 | 
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-support/edid-decode/edid-decode_git.bb:0
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-
 [meta-oe][PATCH 65/72] minio: Build the server from the PGSTY silo fork
 
   ERROR   bodnuti bodnuti.metadata.line-length  meta-oe/recipes-extended/minio/minio-licenses.inc:7
@@ -74,50 +73,27 @@ base: 007067ebd8de
        9 | LIC_FILES_CHKSUM += "\
       10 |     file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-licenses.inc:9
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-       6 | 
-       7 | LICENSE += "AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-2-Clause-Views AND BSD-3-Clause AND CC0-1.0 AND EPL-2.0 AND ISC AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND 
-       8 | 
-    >  9 | LIC_FILES_CHKSUM += "\
-      10 |     file://pkg/mod/aead.dev/mem@v0.2.0/LICENSE;md5=af3b30f7bec5084599cce65e4f6ff63b;spdx=MIT \
-      11 |     file://pkg/mod/aead.dev/minisign@v0.3.0/LICENSE;md5=dc2090b454a6572cd35920c952f1f18c;spdx=MIT \
-      12 |     file://pkg/mod/aead.dev/mtls@v0.4.0/LICENSE;md5=c446a1e15f69fd9149c22181d1c1e8a9;spdx=MIT \
-
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:9
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-       6 | SECTION = "net"
-       7 | 
-       8 | LICENSE = "AGPL-3.0-or-later"
-    >  9 | LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
-      10 | require ${BPN}-licenses.inc
-      11 | 
-      12 | RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
-
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio_git.bb:0
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+  ERROR   oelint oelint.vars.specific  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:24
+      'GOBUILDFLAGS' is set specific to ['arm'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      21 | GO_LINKSHARED = ""
+      22 | CGO_ENABLED = "0"
+      23 | # Without cgo, Go links PIE only on some arches (not arm, x86, riscv64)
+    > 24 | GOBUILDFLAGS:remove:arm = "-buildmode=pie"
+      25 | GOBUILDFLAGS:remove:x86 = "-buildmode=pie"
+      26 | GOBUILDFLAGS:remove:riscv64 = "-buildmode=pie"
+      27 | 
 
 [meta-oe][PATCH 66/72] minio-client: Add recipe
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-client-licenses.inc:9
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-       6 | 
-       7 | LICENSE += "AND AGPL-3.0-or-later AND Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause AND LGPL-3.0-only WITH LGPL-3.0-linking-exception AND MIT AND MPL-2.0 AND Unlicense"
-       8 | 
-    >  9 | LIC_FILES_CHKSUM += "\
-      10 |     file://pkg/mod/github.com/!vivid!cortex/ewma@v1.2.0/LICENSE;md5=02f9c958f7269e29e5a7bcb918fce9d5;spdx=MIT \
-      11 |     file://pkg/mod/github.com/acarl005/stripansi@v0.0.0-20180116102854-5a71ef0e047d/LICENSE;md5=79b5f699d6d4dacfd73b90d3d02967b6;spdx=MIT \
-      12 |     file://pkg/mod/github.com/aymanbagabas/go-osc52/v2@v2.0.1/LICENSE;md5=1a0d772267e294ecc2591f71600b31be;spdx=MIT \
-
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:9
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-       6 | SECTION = "net"
-       7 | 
-       8 | LICENSE = "AGPL-3.0-or-later"
-    >  9 | LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
-      10 | require ${BPN}-licenses.inc
-      11 | 
-      12 | RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
+  ERROR   oelint oelint.vars.specific  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:24
+      'GOBUILDFLAGS' is set specific to ['arm'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      21 | GO_LINKSHARED = ""
+      22 | CGO_ENABLED = "0"
+      23 | # Without cgo, Go links PIE only on some arches (not arm, x86, riscv64)
+    > 24 | GOBUILDFLAGS:remove:arm = "-buildmode=pie"
+      25 | GOBUILDFLAGS:remove:x86 = "-buildmode=pie"
+      26 | GOBUILDFLAGS:remove:riscv64 = "-buildmode=pie"
+      27 | 
 
 [meta-oe][PATCH 67/72] vulkan-cts: upgrade 1.4.5.2 -> 1.4.7.1
 
@@ -140,17 +116,37 @@ base: 007067ebd8de
       24 |     git://github.com/Igalia/video_generator.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/video_generator/src;rev=fc9c40136a8ca36706f138b9e3d67a0cbac25767 \
       25 | "
 
+  WARNING oelint oelint.vars.srcuridomains  meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb:10
+      Recipe is pulling from different domains, this will likely cause issues
+       7 | require vulkan-cts-sources.inc
+       8 | 
+       9 | # shaderc for Vulkan-Video-Samples' FetchContent (FindShaderc.cmake SHADERC_VERSION, not in fetch_sources.py)
+    > 10 | SRC_URI += "git://github.com/google/shaderc.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/shaderc/src;rev=301b4ede53d59b68bf55f95bb26412d9233c8187"
+      11 | EXTRA_OECMAKE += "-DFETCHCONTENT_SOURCE_DIR_SHADERC=${S}/external/shaderc/src"
+      12 | 
+      13 | # Workaround an optimization bug that breaks createMeshShaderMiscTestsEXT
+
 [meta-oe][PATCH 70/72] libflux: Add recipe
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:9
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
-       6 | SECTION = "libs"
-       7 | 
-       8 | LICENSE = "MIT"
-    >  9 | LIC_FILES_CHKSUM = "file://LICENSE;md5=f39a8d10930fb37bd59adabb3b9d0bd6"
-      10 | 
-      11 | SRC_URI = "git://github.com/influxdata/flux.git;protocol=https;branch=master;tag=v${PV}"
-      12 | SRCREV = "b03b6bce7c27b8accc0cd00b12e32439a8fe19c3"
+  ERROR   oelint oelint.vars.inconspaces  meta-oe/recipes-dbs/influxdb/libflux-crates.inc:4
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      1 | # Autogenerated with 'bitbake -c update_crates libflux'
+      2 | 
+      3 | # from Cargo.lock
+    > 4 | SRC_URI += " \
+      5 |     crate://crates.io/adler32/1.2.0 \
+      6 |     crate://crates.io/aho-corasick/1.1.4 \
+      7 |     crate://crates.io/allocator-api2/0.2.21 \
+
+  WARNING oelint oelint.task.heredocs  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:26
+      Usage of heredocs should be avoided. Use files instead
+      23 |     install -d ${D}${libdir}/pkgconfig ${D}${includedir}/influxdata
+      24 |     install -m 0644 ${B}/target/${CARGO_TARGET_SUBDIR}/libflux.a ${D}${libdir}/
+      25 |     install -m 0644 ${S}/libflux/include/influxdata/flux.h ${D}${includedir}/influxdata/
+    > 26 |     cat > ${D}${libdir}/pkgconfig/flux.pc <<EOF
+      27 | prefix=${prefix}
+      28 | libdir=${libdir}
+      29 | includedir=${includedir}
 
 [meta-oe][PATCH 71/72] influxdb: upgrade 1.8.10 -> 1.13.2
 
@@ -184,10 +180,1841 @@ base: 007067ebd8de
       33 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.6.2/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
       34 |     file://pkg/mod/github.com/aws/aws-sdk-go-v2/config@v1.32.12/LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57;spdx=Apache-2.0 \
 
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mattn/go-runewidth twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/kr/text twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/consul/sdk twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mitchellh/mapstructure twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/streadway/amqp twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/modern-go/reflect2 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/google/flatbuffers twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/cespare/xxhash/v2 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://k8s.io/klog twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/sirupsen/logrus twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/line-protocol/v2 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/swag twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/pmezard/go-difflib twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/globalsign/mgo twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/envoyproxy/protoc-gen-validate twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gorilla/mux twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/pkg/profile twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/line-protocol-corpus twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-sql-driver/mysql twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-sockaddr twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/serf twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/googleapis/gnostic twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://go.mongodb.org/mongo-driver twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/tdigest twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/aws/aws-sdk-go twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/jsonreference twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/Azure/go-autorest/autorest/adal twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/kr/pretty twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/consul/api twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/PuerkitoBio/purell twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/creack/pty twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/docker/go-units twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://cloud.google.com/go/bigtable twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/Azure/go-autorest/autorest/mocks twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/julienschmidt/httprouter twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/openzipkin/zipkin-go twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/ryanuber/columnize twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mattn/go-colorable twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/aws/aws-sdk-go-v2 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gophercloud/gophercloud twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/kr/pty twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mitchellh/go-homedir twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/nats-io/jwt twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/imdario/mergo twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/antihax/optional twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/nats-io/nkeys twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/flux twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/packd twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/uber/jaeger-lib twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/ghodss/yaml twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mailru/easyjson twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-rootcerts twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/mapi twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/golang/snappy twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/strfmt twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/onsi/ginkgo twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/runtime twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-logr/logr twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-hclog twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/willf/bitset twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gorilla/websocket twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/valyala/fasttemplate twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/jsonpointer twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/pierrec/lz4 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/frankban/quicktest twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/influxql twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/tinylib/msgp twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-gl/glfw/v3.3/glfw twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/kylelemons/godebug twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://k8s.io/utils twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/oklog/run twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/pascaldekloe/goe twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/grpc-ecosystem/grpc-gateway twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/envy twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/mdns twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/loads twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/validate twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/alecthomas/units twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/apache/thrift twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/DATA-DOG/go-sqlmock twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://gopkg.in/yaml.v3 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/cenkalti/backoff twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/rogpeppe/go-internal twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/onsi/gomega twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/alecthomas/template twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-immutable-radix twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/google/uuid twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/miekg/dns twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/konsorten/go-windows-terminal-sequences twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/influxdata/line-protocol twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/spec twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/jsternberg/zap-logfmt twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/errors twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/Azure/go-autorest/autorest/date twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-openapi/analysis twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://golang.org/x/term twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/modern-go/concurrent twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/memberlist twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/fatih/color twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/depgen twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/urfave/cli twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/flect twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/satori/go.uuid twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-cleanhttp twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/armon/go-metrics twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/hashicorp/go-uuid twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/genny twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mwitkow/go-conntrack twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/packr/v2 twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/rivo/uniseg twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://google.golang.org/protobuf twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/spf13/pflag twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/gobuffalo/gogen twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/uber/jaeger-client-go twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/karrick/godirwalk twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/mattn/go-isatty twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/rogpeppe/fastuuid twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/klauspost/compress twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://go.uber.org/zap twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/go-kit/kit twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/PuerkitoBio/urlesc twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/Azure/go-autorest/autorest twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/envoyproxy/go-control-plane twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/dustin/go-humanize twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/eclipse/paho.mqtt.golang twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://cloud.google.com/go/datastore twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/sergi/go-diff twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/BurntSushi/toml twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/jmespath/go-jmespath twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/asaskevich/govalidator twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+  WARNING oelint bodnuti.srcuri-duplicate  meta-oe/recipes-dbs/influxdb/influxdb-go-mods.inc:7
+      SRC_URI names gomod://github.com/json-iterator/go twice
+       4 | # Do not modify it by hand, as the contents will be replaced when
+       5 | # running the update-modules task.
+       6 | 
+    >  7 | SRC_URI += "\
+       8 |     gomod://cel.dev/expr;version=v0.25.1;sha256sum=12652bea2461aa29004d23052d3a08cb5911ab0a652469ef5da6efb37c12ee87 \
+       9 |     gomod://cloud.google.com/go;version=v0.121.0;sha256sum=b21cc2760f7d9dbea1dcb59f1f07f573becf0dfccea034971574b050932b9da4 \
+      10 |     gomod://cloud.google.com/go;version=v0.26.0;mod=1;sha256sum=2218a34f20b971bc195216d4195f57520a2acbd85de7fc31acfc440266704c11 \
+
+[meta-oe][PATCH 72/72] hunspell-dictionaries: Update to latest tip on main
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:70
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      67 | HUNSPELL_DICT_LICENSE[ko] = "GPL-3.0-or-later"
+      68 | HUNSPELL_DICT_LICENSE[la] = "GPL-2.0-only"
+      69 | HUNSPELL_DICT_LICENSE[lb] = "EUPL-1.1"
+    > 70 | HUNSPELL_DICT_LICENSE[lt] = "BSD-3-Clause"
+      71 | HUNSPELL_DICT_LICENSE[ltg] = "LGPL-2.1-only"
+      72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:71
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      68 | HUNSPELL_DICT_LICENSE[la] = "GPL-2.0-only"
+      69 | HUNSPELL_DICT_LICENSE[lb] = "EUPL-1.1"
+      70 | HUNSPELL_DICT_LICENSE[lt] = "BSD-3-Clause"
+    > 71 | HUNSPELL_DICT_LICENSE[ltg] = "LGPL-2.1-only"
+      72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:72
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      69 | HUNSPELL_DICT_LICENSE[lb] = "EUPL-1.1"
+      70 | HUNSPELL_DICT_LICENSE[lt] = "BSD-3-Clause"
+      71 | HUNSPELL_DICT_LICENSE[ltg] = "LGPL-2.1-only"
+    > 72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:73
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      70 | HUNSPELL_DICT_LICENSE[lt] = "BSD-3-Clause"
+      71 | HUNSPELL_DICT_LICENSE[ltg] = "LGPL-2.1-only"
+      72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+    > 73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:74
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      71 | HUNSPELL_DICT_LICENSE[ltg] = "LGPL-2.1-only"
+      72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+    > 74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:75
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      72 | HUNSPELL_DICT_LICENSE[lv] = "LGPL-2.1-or-later"
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+    > 75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:76
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      73 | HUNSPELL_DICT_LICENSE[mk] = "GPL-3.0-only"
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+    > 76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:77
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      74 | HUNSPELL_DICT_LICENSE[mn] = "LPPL-1.3c"
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+    > 77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:78
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      75 | HUNSPELL_DICT_LICENSE[nb] = "GPL-2.0-only"
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+    > 78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:79
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      76 | HUNSPELL_DICT_LICENSE[nds] = "GPL-3.0-only"
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+    > 79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:80
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      77 | HUNSPELL_DICT_LICENSE[ne] = "LGPL-2.1-only"
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+    > 80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:81
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      78 | HUNSPELL_DICT_LICENSE[nl] = "BSD-3-Clause OR CC-BY-3.0"
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+    > 81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:82
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      79 | HUNSPELL_DICT_LICENSE[nn] = "GPL-2.0-only"
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+    > 82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:83
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      80 | HUNSPELL_DICT_LICENSE[oc] = "GPL-2.0-or-later"
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+    > 83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:84
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      81 | HUNSPELL_DICT_LICENSE[pl] = "GPL-3.0-only OR LGPL-3.0-only OR MPL-2.0"
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+    > 84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:85
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      82 | HUNSPELL_DICT_LICENSE[pt] = "LGPL-3.0-only OR MPL-2.0"
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+    > 85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:86
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      83 | HUNSPELL_DICT_LICENSE[pt-PT] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+    > 86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:87
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      84 | HUNSPELL_DICT_LICENSE[ro] = "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1"
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+    > 87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:88
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      85 | HUNSPELL_DICT_LICENSE[ru] = "LicenseRef-hunspell-ru"
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+    > 88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:89
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      86 | HUNSPELL_DICT_LICENSE[rw] = "GPL-3.0-only"
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+    > 89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:90
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      87 | HUNSPELL_DICT_LICENSE[sk] = "GPL-2.0-only OR LGPL-2.1-only OR MPL-1.1"
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+    > 90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:91
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      88 | HUNSPELL_DICT_LICENSE[sl] = "GPL-3.0-only OR LGPL-2.1-only"
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+    > 91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+      94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:92
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      89 | HUNSPELL_DICT_LICENSE[sr] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+    > 92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+      94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+      95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:93
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      90 | HUNSPELL_DICT_LICENSE[sr-Latn] = "LGPL-2.1-or-later OR MPL-1.1 OR GPL-2.0-or-later OR CC-BY-SA-3.0"
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+    > 93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+      94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+      95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+      96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:94
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      91 | HUNSPELL_DICT_LICENSE[sv] = "LGPL-3.0-only"
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+    > 94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+      95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+      96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+      97 | HUNSPELL_DICT_LICENSE[uk] = "GPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:95
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      92 | HUNSPELL_DICT_LICENSE[sv-FI] = "LGPL-3.0-only"
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+      94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+    > 95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+      96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+      97 | HUNSPELL_DICT_LICENSE[uk] = "GPL-3.0-only"
+      98 | HUNSPELL_DICT_LICENSE[vi] = "GPL-3.0-only"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:96
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+      93 | HUNSPELL_DICT_LICENSE[tk] = "Apache-2.0"
+      94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+      95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+    > 96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+      97 | HUNSPELL_DICT_LICENSE[uk] = "GPL-3.0-only"
+      98 | HUNSPELL_DICT_LICENSE[vi] = "GPL-3.0-only"
+      99 | NO_GENERIC_LICENSE[SCOWL] = "dictionaries/en/license"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:97
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+       94 | HUNSPELL_DICT_LICENSE[tlh] = "Apache-2.0"
+       95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+       96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+    >  97 | HUNSPELL_DICT_LICENSE[uk] = "GPL-3.0-only"
+       98 | HUNSPELL_DICT_LICENSE[vi] = "GPL-3.0-only"
+       99 | NO_GENERIC_LICENSE[SCOWL] = "dictionaries/en/license"
+      100 | NO_GENERIC_LICENSE[hunspell-ru] = "dictionaries/ru/license"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-oe/recipes-support/hunspell/hunspell-dictionaries.bb:98
+      'HUNSPELL_DICT_LICENSE' is unknown. Consider adding it via --constantmods
+       95 | HUNSPELL_DICT_LICENSE[tlh-Latn] = "Apache-2.0"
+       96 | HUNSPELL_DICT_LICENSE[tr] = "MIT"
+       97 | HUNSPELL_DICT_LICENSE[uk] = "GPL-3.0-only"
+    >  98 | HUNSPELL_DICT_LICENSE[vi] = "GPL-3.0-only"
+       99 | NO_GENERIC_LICENSE[SCOWL] = "dictionaries/en/license"
+      100 | NO_GENERIC_LICENSE[hunspell-ru] = "dictionaries/ru/license"
+      101 | 
+
 style
+
+  WARNING oelint oelint.vars.outofcontext  meta-oe/recipes-support/serial-utils/pty-forward-native.bb:8
+      FILESEXTRAPATHS should be only set in bbappend(s)
+       5 | SRCREV = "07c6fdede0870edc37a8d51d033b6e7e29aa7c91"
+       6 | PV = "1.1+git"
+       7 | 
+    >  8 | FILESEXTRAPATHS:prepend := "${THISDIR}/serial-forward:"
+       9 | SRC_URI = "git://github.com/freesmartphone/cornucopia.git;protocol=https;branch=master \
+      10 |            file://0001-correct-the-typo-in-include-file-name-string.h.patch;striplevel=3 \
+      11 |           "
+
+  WARNING oelint oelint.var.order.PV  meta-oe/recipes-extended/qad/qad_git.bb:29
+      'PV' should be placed before 'SRC_URI'
+      26 | # Upstream repo does not tag
+      27 | UPSTREAM_CHECK_COMMITS = "1"
+      28 | 
+    > 29 | PV = "0.0+git"
+      30 | 
+      31 | DEPENDS = "libmicrohttpd libdrm libpng"
+      32 | 
+
+  INFO    oelint oelint.task.docstrings  meta-oe/recipes-test/syzkaller/syzkaller_git.bb:94
+      Every custom task should have a doc string set by task[doc] = '...'
+      91 |     oe_runmake GO="${GO}" REV=${SRCREV} target
+      92 | }
+      93 | 
+    > 94 | install_native() {
+      95 |     SYZ_BINS_NATIVE="syz-manager syz-repro syz-mutate syz-prog2c syz-db \
+      96 |                      syz-upgrade"
+      97 | 
+
+  WARNING oelint oelint.var.order.SUMMARY  meta-oe/recipes-multimedia/v4l2apps/v4l-utils_1.32.0.bb:51
+      'SUMMARY' should be placed before 'FILES'
+      48 | 
+      49 | FILES:media-ctl = "${bindir}/media-ctl ${libdir}/libmediactl.so.*"
+      50 | 
+    > 51 | SUMMARY:edid-decode = "Decode EDID data in human-readable format"
+      52 | FILES:edid-decode = "${bindir}/edid-decode"
+      53 | FILES:qv4l2 = "\
+      54 |     ${bindir}/qv4l2 \
+
+  WARNING oelint oelint.var.filesoverride  meta-oe/recipes-multimedia/v4l2apps/v4l-utils_1.32.0.bb:73
+      'FILES' should not be overridden
+      70 | 
+      71 | FILES:rc-keymaps = "${sysconfdir}/rc* ${base_libdir}/udev/rc*"
+      72 | 
+    > 73 | FILES:${PN} = "${bindir} ${sbindir}"
+      74 | 
+      75 | FILES:libv4l += "${libdir}/libv4l*${SOLIBS} ${libdir}/libv4l/*.so ${libdir}/libv4l/plugins/*.so \
+      76 |                  ${libdir}/libdvbv5*${SOLIBS} \
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "S3 compatible object storage server"
+      2 | DESCRIPTION = "Silo is a community maintained fork of the open source MinIO \
+    > 3 | object storage server, with the web console. It keeps the MinIO S3 API and \
+      4 | the MINIO_* configuration variables."
+      5 | HOMEPAGE = "https://github.com/pgsty/silo"
+      6 | SECTION = "net"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "S3 compatible object storage server"
+      2 | DESCRIPTION = "Silo is a community maintained fork of the open source MinIO \
+      3 | object storage server, with the web console. It keeps the MinIO S3 API and \
+    > 4 | the MINIO_* configuration variables."
+      5 | HOMEPAGE = "https://github.com/pgsty/silo"
+      6 | SECTION = "net"
+      7 | 
+
+  INFO    oelint oelint.task.docstrings  meta-oe/recipes-extended/minio/minio_2026-11-12.bb:30
+      Every custom task should have a doc string set by task[doc] = '...'
+      27 | 
+      28 | # Extract every module in LIC_FILES_CHKSUM from the module cache, also those
+      29 | # only built on other arches, so do_populate_lic finds all license files
+    > 30 | python go_extract_lic_modules() {
+      31 |     import os, re, zipfile
+      32 |     cache = d.getVar('GOMODCACHE')
+      33 |     for mod in sorted(set(re.findall(r'pkg/mod/([^;@]+@[^/;]+)', d.getVar('LIC_FILES_CHKSUM')))):
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Command line client for S3 compatible object storage"
+      2 | DESCRIPTION = "mcli is the PGSTY maintained fork of the MinIO client (mc), a \
+      3 | replacement for ls, cp, mkdir, diff and rsync for filesystems and S3 \
+      4 | compatible object storage."
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "Command line client for S3 compatible object storage"
+      2 | DESCRIPTION = "mcli is the PGSTY maintained fork of the MinIO client (mc), a \
+      3 | replacement for ls, cp, mkdir, diff and rsync for filesystems and S3 \
+      4 | compatible object storage."
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Command line client for S3 compatible object storage"
+      2 | DESCRIPTION = "mcli is the PGSTY maintained fork of the MinIO client (mc), a \
+      3 | replacement for ls, cp, mkdir, diff and rsync for filesystems and S3 \
+      4 | compatible object storage."
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Command line client for S3 compatible object storage"
+      2 | DESCRIPTION = "mcli is the PGSTY maintained fork of the MinIO client (mc), a \
+    > 3 | replacement for ls, cp, mkdir, diff and rsync for filesystems and S3 \
+      4 | compatible object storage."
+      5 | HOMEPAGE = "https://github.com/pgsty/mc"
+      6 | SECTION = "net"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Command line client for S3 compatible object storage"
+      2 | DESCRIPTION = "mcli is the PGSTY maintained fork of the MinIO client (mc), a \
+      3 | replacement for ls, cp, mkdir, diff and rsync for filesystems and S3 \
+    > 4 | compatible object storage."
+      5 | HOMEPAGE = "https://github.com/pgsty/mc"
+      6 | SECTION = "net"
+      7 | 
+
+  INFO    oelint oelint.task.docstrings  meta-oe/recipes-extended/minio/minio-client_2026-11-12.bb:30
+      Every custom task should have a doc string set by task[doc] = '...'
+      27 | 
+      28 | # Extract every module in LIC_FILES_CHKSUM from the module cache, also those
+      29 | # only built on other arches, so do_populate_lic finds all license files
+    > 30 | python go_extract_lic_modules() {
+      31 |     import os, re, zipfile
+      32 |     cache = d.getVar('GOMODCACHE')
+      33 |     for mod in sorted(set(re.findall(r'pkg/mod/([^;@]+@[^/;]+)', d.getVar('LIC_FILES_CHKSUM')))):
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb:19
+      'DEPENDS' should be placed before 'SRC_URI'
+      16 | REQUIRED_DISTRO_FEATURES = "vulkan"
+      17 | inherit features_check
+      18 | 
+    > 19 | DEPENDS += " vulkan-loader"
+      20 | 
+      21 | # deqp-vksc (Vulkan SC) needs VulkanSC-pcutil, whose update_deps.py fetches at build time
+      22 | EXTRA_OECMAKE += "-DSELECTED_BUILD_TARGETS=deqp-vk"
+
+  INFO    oelint bodnuti.git-tag  meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb:10
+      the git URI has no tag=: name the release tag, such as tag=v${PV}, so the fetcher checks SRCREV against it
+       7 | require vulkan-cts-sources.inc
+       8 | 
+       9 | # shaderc for Vulkan-Video-Samples' FetchContent (FindShaderc.cmake SHADERC_VERSION, not in fetch_sources.py)
+    > 10 | SRC_URI += "git://github.com/google/shaderc.git;protocol=https;nobranch=1;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/external/shaderc/src;rev=301b4ede53d59b68bf55f95bb26412d9233c8187"
+      11 | EXTRA_OECMAKE += "-DFETCHCONTENT_SOURCE_DIR_SHADERC=${S}/external/shaderc/src"
+      12 | 
+      13 | # Workaround an optimization bug that breaks createMeshShaderMiscTestsEXT
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-benchmark/coremark-pro/coremark-pro_git.bb:14
+      On a multiline assignment, line indent is desirable. 11 set, 12 desirable
+      11 | 
+      12 | # Apply patch to allow cross-compilation
+      13 | SRC_URI += "file://0001-allow-toolchain-override.patch \
+    > 14 |            file://0002-Fix-races-in-parallel-builds.patch \
+      15 |            "
+      16 | 
+      17 | inherit pkgconfig
+
+  INFO    oelint oelint.vars.notneededspace  meta-oe/recipes-dbs/influxdb/libflux-crates.inc:4
+      Space at the beginning of the var is not needed
+      1 | # Autogenerated with 'bitbake -c update_crates libflux'
+      2 | 
+      3 | # from Cargo.lock
+    > 4 | SRC_URI += " \
+      5 |     crate://crates.io/adler32/1.2.0 \
+      6 |     crate://crates.io/aho-corasick/1.1.4 \
+      7 |     crate://crates.io/allocator-api2/0.2.21 \
+
+  INFO    oelint oelint.var.bbclassextend  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:1
+      BBCLASSEXTEND should be set if possible
+    > 1 | SUMMARY = "Flux data scripting language core library"
+      2 | DESCRIPTION = "libflux is the Rust part of the Flux language: the parser, \
+      3 | semantic analysis and the compiled standard library. InfluxDB 1.x links it \
+      4 | in statically through cgo."
+
+  INFO    oelint oelint.var.suggestedvar.BUGTRACKER  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:1
+      Variable 'BUGTRACKER' should be set
+    > 1 | SUMMARY = "Flux data scripting language core library"
+      2 | DESCRIPTION = "libflux is the Rust part of the Flux language: the parser, \
+      3 | semantic analysis and the compiled standard library. InfluxDB 1.x links it \
+      4 | in statically through cgo."
+
+  INFO    oelint oelint.var.suggestedvar.CVE_PRODUCT  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:1
+      Variable 'CVE_PRODUCT' should be set
+    > 1 | SUMMARY = "Flux data scripting language core library"
+      2 | DESCRIPTION = "libflux is the Rust part of the Flux language: the parser, \
+      3 | semantic analysis and the compiled standard library. InfluxDB 1.x links it \
+      4 | in statically through cgo."
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:3
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Flux data scripting language core library"
+      2 | DESCRIPTION = "libflux is the Rust part of the Flux language: the parser, \
+    > 3 | semantic analysis and the compiled standard library. InfluxDB 1.x links it \
+      4 | in statically through cgo."
+      5 | HOMEPAGE = "https://github.com/influxdata/flux"
+      6 | SECTION = "libs"
+
+  INFO    oelint oelint.vars.multilineident  meta-oe/recipes-dbs/influxdb/libflux_0.200.0.bb:4
+      On a multiline assignment, line indent is desirable. 0 set, 15 desirable
+      1 | SUMMARY = "Flux data scripting language core library"
+      2 | DESCRIPTION = "libflux is the Rust part of the Flux language: the parser, \
+      3 | semantic analysis and the compiled standard library. InfluxDB 1.x links it \
+    > 4 | in statically through cgo."
+      5 | HOMEPAGE = "https://github.com/influxdata/flux"
+      6 | SECTION = "libs"
+      7 | 
+
+  WARNING oelint oelint.var.order.DEPENDS  meta-oe/recipes-dbs/influxdb/influxdb_1.13.2.bb:29
+      'DEPENDS' should be placed before 'SRCREV'
+      26 | inherit go-mod pkgconfig systemd update-rc.d useradd
+      27 | 
+      28 | # The Flux query engine is Rust code linked in through cgo (#cgo pkg-config: flux)
+    > 29 | DEPENDS += "libflux"
+      30 | 
+      31 | # go -linkshared fails for influxd: cannot target DYNIMPORT sym in section-relative reloc
+      32 | GO_LINKSHARED = ""
+
+  INFO    oelint oelint.task.docstrings  meta-oe/recipes-dbs/influxdb/influxdb_1.13.2.bb:36
+      Every custom task should have a doc string set by task[doc] = '...'
+      33 | 
+      34 | # Extract every module in LIC_FILES_CHKSUM from the module cache, also those
+      35 | # only built on other arches, so do_populate_lic finds all license files
+    > 36 | python go_extract_lic_modules() {
+      37 |     import os, re, zipfile
+      38 |     cache = d.getVar('GOMODCACHE')
+      39 |     for mod in sorted(set(re.findall(r'pkg/mod/([^;@]+@[^/;]+)', d.getVar('LIC_FILES_CHKSUM')))):
 
   WARNING bodnuti bodnuti.upstream.srcrev-tag  meta-oe/recipes-kernel/trace-cmd/trace-cmd_3.4.bb:12
       SRCREV 3ce20923b3ef is not the commit of upstream's tag trace-cmd-v3.3.4 (3360b56d57ab): the version names a release the source is not
 
 patchtest: 657 pass, 0 fail, 423 skip
-19 findings: 19 errors, 0 warnings, 0 info (1 style, not counted)
+176 findings: 13 errors, 163 warnings, 0 info (26 style, not counted)

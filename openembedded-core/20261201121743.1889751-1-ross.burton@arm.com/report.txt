@@ -1,10 +1,16 @@
 bodnuti: [PATCH 1/8] ltp: remove obsolete zip-native DEPENDS
 base: 4b4fc6d149e0
 
-[PATCH 8/8] zip: remove zip from oe-core
+[PATCH 6/8] busybox: set pipefail so run-ptest fails if tests fail
 
-  ERROR   bodnuti bodnuti.metadata.license-update  meta/recipes-extended/zip/zip_3.0.bb:0
-      LIC_FILES_CHKSUM changed without a "License-Update:" line in the commit message saying why
+  WARNING shellcheck SC3040  meta/recipes-core/busybox/files/run-ptest:3
+      In POSIX sh, set option pipefail is undefined.
+      1 | #!/bin/sh
+      2 | 
+    > 3 | set -o pipefail
+      4 | 
+      5 | current_path=$(readlink -f $0)
+      6 | export bindir=$(dirname $current_path)
 
 patchtest: 83 pass, 0 fail, 37 skip
-1 findings: 1 errors, 0 warnings, 0 info
+1 findings: 0 errors, 1 warnings, 0 info

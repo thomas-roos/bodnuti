@@ -450,12 +450,12 @@
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.packageconfig-auto</code> <span class="where">meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130</span></div>
-<div class="message">PACKAGECONFIG[media-session] has no enable option, so the build system may detect the feature by itself</div>
+<div class="message">PACKAGECONFIG[media-session] has no disable option, so the build system may detect the feature by itself</div>
 <pre class="excerpt"><span class="line"><span class="ln">127</span>PACKAGECONFIG[libcamera] = &quot;-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm&quot;</span><span class="line"><span class="ln">128</span>PACKAGECONFIG[libcanberra] = &quot;-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra&quot;</span><span class="line"><span class="ln">129</span>PACKAGECONFIG[libusb] = &quot;-Dlibusb=enabled,-Dlibusb=disabled,libusb&quot;</span><span class="line here"><span class="ln">130</span>PACKAGECONFIG[media-session] = &quot;,,,pipewire-media-session,,wireplumber&quot;</span><span class="line"><span class="ln">131</span>PACKAGECONFIG[ncurses] = &quot;,,ncurses&quot;</span><span class="line"><span class="ln">132</span>PACKAGECONFIG[pulseaudio] = &quot;-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,$&#123;MLPREFIX&#125;pipewire-pulse&quot;</span><span class="line"><span class="ln">133</span>PACKAGECONFIG[pipewire-alsa] = &quot;-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib&quot;</span></pre>
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.packageconfig-auto</code> <span class="where">meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:130</span></div>
-<div class="message">PACKAGECONFIG[media-session] has no disable option, so the build system may detect the feature by itself</div>
+<div class="message">PACKAGECONFIG[media-session] has no enable option, so the build system may detect the feature by itself</div>
 <pre class="excerpt"><span class="line"><span class="ln">127</span>PACKAGECONFIG[libcamera] = &quot;-Dlibcamera=enabled,-Dlibcamera=disabled,libcamera libdrm&quot;</span><span class="line"><span class="ln">128</span>PACKAGECONFIG[libcanberra] = &quot;-Dlibcanberra=enabled,-Dlibcanberra=disabled,libcanberra&quot;</span><span class="line"><span class="ln">129</span>PACKAGECONFIG[libusb] = &quot;-Dlibusb=enabled,-Dlibusb=disabled,libusb&quot;</span><span class="line here"><span class="ln">130</span>PACKAGECONFIG[media-session] = &quot;,,,pipewire-media-session,,wireplumber&quot;</span><span class="line"><span class="ln">131</span>PACKAGECONFIG[ncurses] = &quot;,,ncurses&quot;</span><span class="line"><span class="ln">132</span>PACKAGECONFIG[pulseaudio] = &quot;-Dlibpulse=enabled,-Dlibpulse=disabled,pulseaudio,,$&#123;MLPREFIX&#125;pipewire-pulse&quot;</span><span class="line"><span class="ln">133</span>PACKAGECONFIG[pipewire-alsa] = &quot;-Dpipewire-alsa=enabled,-Dpipewire-alsa=disabled,alsa-lib&quot;</span></pre>
 </div>
 <div class="finding sev-info">
@@ -470,12 +470,12 @@
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.packageconfig-auto</code> <span class="where">meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154</span></div>
-<div class="message">PACKAGECONFIG[wireplumber] has no enable option, so the build system may detect the feature by itself</div>
+<div class="message">PACKAGECONFIG[wireplumber] has no disable option, so the build system may detect the feature by itself</div>
 <pre class="excerpt"><span class="line"><span class="ln">151</span>PACKAGECONFIG[volume] = &quot;-Dvolume=enabled,-Dvolume=disabled&quot;</span><span class="line"><span class="ln">152</span>PACKAGECONFIG[vulkan] = &quot;-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader&quot;</span><span class="line"><span class="ln">153</span>PACKAGECONFIG[webrtc-echo-cancelling] = &quot;-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2&quot;</span><span class="line here"><span class="ln">154</span>PACKAGECONFIG[wireplumber] = &quot;,,,wireplumber,,media-session&quot;</span><span class="line"><span class="ln">155</span></span><span class="line"><span class="ln">156</span>PACKAGESPLITFUNCS:prepend = &quot; split_dynamic_packages &quot;</span><span class="line"><span class="ln">157</span>PACKAGESPLITFUNCS:append = &quot; set_dynamic_metapkg_rdepends &quot;</span></pre>
 </div>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">bodnuti.packageconfig-auto</code> <span class="where">meta/recipes-multimedia/pipewire/pipewire_1.6.11.bb:154</span></div>
-<div class="message">PACKAGECONFIG[wireplumber] has no disable option, so the build system may detect the feature by itself</div>
+<div class="message">PACKAGECONFIG[wireplumber] has no enable option, so the build system may detect the feature by itself</div>
 <pre class="excerpt"><span class="line"><span class="ln">151</span>PACKAGECONFIG[volume] = &quot;-Dvolume=enabled,-Dvolume=disabled&quot;</span><span class="line"><span class="ln">152</span>PACKAGECONFIG[vulkan] = &quot;-Dvulkan=enabled,-Dvulkan=disabled,vulkan-headers vulkan-loader&quot;</span><span class="line"><span class="ln">153</span>PACKAGECONFIG[webrtc-echo-cancelling] = &quot;-Decho-cancel-webrtc=enabled,-Decho-cancel-webrtc=disabled,webrtc-audio-processing-2&quot;</span><span class="line here"><span class="ln">154</span>PACKAGECONFIG[wireplumber] = &quot;,,,wireplumber,,media-session&quot;</span><span class="line"><span class="ln">155</span></span><span class="line"><span class="ln">156</span>PACKAGESPLITFUNCS:prepend = &quot; split_dynamic_packages &quot;</span><span class="line"><span class="ln">157</span>PACKAGESPLITFUNCS:append = &quot; set_dynamic_metapkg_rdepends &quot;</span></pre>
 </div>
 <div class="finding sev-info">
@@ -664,7 +664,7 @@
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 15 min 12 s; 98074 tokens read, 7004 written; confidence medium; prompt v6</p>
 <div class="finding sev-info">
-<div class="finding-head"><span class="badge">info, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/recipes-devtools/qemu/qemu.inc</span></div>
+<div class="finding-head"><span class="badge">info, medium confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta/recipes-devtools/qemu/qemu.inc</span></div>
 <div class="message">qemu: duplicate PACKAGECONFIG[pipewire] entry. The file already contains `PACKAGECONFIG[pipewire] = &quot;--enable-pipewire,--disable-pipewire,pipewire&quot;` later (after `PACKAGECONFIG[debuginfo]`). The patch adds a second, identical assignment after `PACKAGECONFIG[libnfs]`. In BitBake the last `=` wins, so the entry after `debuginfo` is the effective one and the newly added line is dead. The new line should not have been added, or the pre-existing one should be removed.</div>
 <pre class="excerpt"><span class="line">PACKAGECONFIG[pipewire] = &quot;--enable-pipewire,--disable-pipewire,pipewire&quot;</span><span class="line">PACKAGECONFIG[pmem] = &quot;--enable-libpmem,--disable-libpmem,pmdk&quot;</span></pre>
 </div>
@@ -679,7 +679,7 @@
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta/conf/distro/include/default-distrovars.inc:41</span></div>
-<div class="message">LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-sB1qlU/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmpS3IuwW/conf/distro/bodnuti-stub8.conf</div>
+<div class="message">LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-z8WCSh/tree/meta/conf/distro/include/default-distrovars.inc,/tmp/.tmp1k7JYB/conf/distro/bodnuti-stub8.conf</div>
 <pre class="excerpt"><span class="line"><span class="ln">38</span># COMMERCIAL_VIDEO_PLUGINS ?= &quot;gst-plugins-ugly-mpeg2dec gst-plugins-ugly-mpegstream gst-plugins-bad-mpegvideoparse&quot;</span><span class="line"><span class="ln">39</span># Set of common licenses used for license.bbclass</span><span class="line"><span class="ln">40</span>COMMON_LICENSE_DIR ??= &quot;$&#123;COREBASE&#125;/meta/files/common-licenses&quot;</span><span class="line here"><span class="ln">41</span>LICENSE_PATH ??= &quot;&quot;</span><span class="line"><span class="ln">42</span></span><span class="line"><span class="ln">43</span>BB_GENERATE_MIRROR_TARBALLS ??= &quot;0&quot;</span><span class="line"><span class="ln">44</span></span></pre>
 </div>
 </details>
@@ -696,7 +696,7 @@
 </details>
 <p class="muted">patchtest: 63 pass, 0 fail, 27 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -87,11 +87,26 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-ti/20261201191426.56882-1-denis@denix.org/">lore</a></dd>
 <dt>Author</dt><dd>Denys Dmytriyenko</dd>
 <dt>Last message</dt><dd>2026-12-01 19:14</dd>
-<dt>Result</dt><dd><span class="warn">8 findings</span> <span class="muted">· 5 style findings</span></dd>
+<dt>Result</dt><dd><span class="error">11 findings, 2 errors</span> <span class="muted">· 9 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-ti master</dd>
 <dt>Base</dt><dd><code>adbf7f70136c</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-ti/20261201191426.56882-1-denis@denix.org/">[master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.inconspaces</code> <span class="where">meta-ti-bsp/conf/layervars.conf:3</span></div>
+<div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LICENSE_PATH += &quot;$&#123;LAYERDIR_meta-ti-bsp&#125;/licenses&quot;</span><span class="line"><span class="ln">2</span></span><span class="line here"><span class="ln">3</span>MIRRORS += &quot; \</span><span class="line"><span class="ln">4</span>    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \</span><span class="line"><span class="ln">5</span>    gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;protocol=https \</span><span class="line"><span class="ln">6</span>&quot;</span></pre>
+</div>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta-ti-bsp/conf/multiconfig/k3r5.conf:5</span></div>
+<div class="message">&#39;SDK_DEPLOY&#39; is set specific to [&#39;k3r5&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
+<pre class="excerpt"><span class="line"><span class="ln">2</span>MAIN_DEPLOY_DIR := &quot;$&#123;DEPLOY_DIR&#125;&quot;</span><span class="line"><span class="ln">3</span></span><span class="line"><span class="ln">4</span>DEPLOY_DIR_IMAGE:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/images/$&#123;MAINMACHINE&#125;&quot;</span><span class="line here"><span class="ln">5</span>SDK_DEPLOY:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/sdk&quot;</span><span class="line"><span class="ln">6</span></span><span class="line"><span class="ln">7</span>MACHINE:append = &quot;-k3r5&quot;</span><span class="line"><span class="ln">8</span>TCLIBC = &quot;baremetal&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-ti-bsp/classes/ti-secdev.bbclass:19</span></div>
+<div class="message">&#39;RECIPE_HOSTTOOLS&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">16</span>TI_SECURE_DEV_PKG:ti43x = &quot;$&#123;TI_SECURE_DEV_PKG_CAT&#125;/am4x&quot;</span><span class="line"><span class="ln">17</span>TI_SECURE_DEV_PKG:am57xx = &quot;$&#123;TI_SECURE_DEV_PKG_AUTO&#125;/am5x&quot;</span><span class="line"><span class="ln">18</span></span><span class="line here"><span class="ln">19</span>RECIPE_HOSTTOOLS += &quot;truncate&quot;</span><span class="line"><span class="ln">20</span></span><span class="line"><span class="ln">21</span># The SECDEV scripts may need their own location provided through the environment</span><span class="line"><span class="ln">22</span>export TI_SECURE_DEV_PKG</span></pre>
+</div>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.layerconf</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
 <div class="message">LAYERNAME should not be set as part of a layer configuration</div>
@@ -140,7 +155,7 @@
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
 </div>
 <p class="explain"><span class="muted">Model, unverified:</span> oelint cannot identify LAYERRECOMMENDS as a known variable; it is a valid layer variable in the garburn format. <span class="muted">Fix:</span> No action needed</p>
-<details class="style"><summary>Show 5 style findings</summary>
+<details class="style"><summary>Show 9 style findings</summary>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.var.override</code> <span class="where">meta-ti-bsp/conf/layer.conf:1</span></div>
 <div class="message">Variable &#39;LAYERNAME&#39; is set by &#39;layer.conf&#39;</div>
@@ -166,15 +181,35 @@
 <div class="message">Variable &#39;LAYERRECOMMENDS&#39; is set by &#39;layer.conf&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln"> 7</span>    meta-arm \</span><span class="line"><span class="ln"> 8</span>&quot;</span><span class="line"><span class="ln"> 9</span></span><span class="line here"><span class="ln">10</span>LAYERRECOMMENDS = &quot; \</span><span class="line"><span class="ln">11</span>    meta-oe \</span><span class="line"><span class="ln">12</span>    meta-oe-multimedia \</span><span class="line"><span class="ln">13</span>    meta-security \</span></pre>
 </div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/conf/layervars.conf:1</span></div>
+<div class="message">LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/layervars.conf,/tmp/.tmp6IeqC7/bodnuti-stub2_1.0.bb</div>
+<pre class="excerpt"><span class="line here"><span class="ln">1</span>LICENSE_PATH += &quot;$&#123;LAYERDIR_meta-ti-bsp&#125;/licenses&quot;</span><span class="line"><span class="ln">2</span></span><span class="line"><span class="ln">3</span>MIRRORS += &quot; \</span><span class="line"><span class="ln">4</span>    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/conf/multiconfig/k3r5.conf:7</span></div>
+<div class="message">MACHINE should be only set in machine configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/multiconfig/k3r5.conf,/tmp/.tmp6IeqC7/bodnuti-stub3_1.0.bb</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span>DEPLOY_DIR_IMAGE:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/images/$&#123;MAINMACHINE&#125;&quot;</span><span class="line"><span class="ln"> 5</span>SDK_DEPLOY:k3r5 = &quot;$&#123;MAIN_DEPLOY_DIR&#125;/sdk&quot;</span><span class="line"><span class="ln"> 6</span></span><span class="line here"><span class="ln"> 7</span>MACHINE:append = &quot;-k3r5&quot;</span><span class="line"><span class="ln"> 8</span>TCLIBC = &quot;baremetal&quot;</span><span class="line"><span class="ln"> 9</span>TI_TMPDIR_APPEND ?= &quot;-k3r5&quot;</span><span class="line"><span class="ln">10</span>TMPDIR:append = &quot;$&#123;TI_TMPDIR_APPEND&#125;&quot;</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc:3</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmp6IeqC7/bodnuti-stub4_1.0.bb,/tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>PR:append = &quot;.ti0&quot;</span><span class="line"><span class="ln">2</span></span><span class="line here"><span class="ln">3</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/pipewire:&quot;</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span># AM62D-specific config files</span><span class="line"><span class="ln">6</span>SRC_URI:append:am62dxx-evm = &quot; \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta-ti-bsp/conf/layervars.conf:3</span></div>
+<div class="message">Space at the beginning of the var is not needed</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>LICENSE_PATH += &quot;$&#123;LAYERDIR_meta-ti-bsp&#125;/licenses&quot;</span><span class="line"><span class="ln">2</span></span><span class="line here"><span class="ln">3</span>MIRRORS += &quot; \</span><span class="line"><span class="ln">4</span>    git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \</span><span class="line"><span class="ln">5</span>    gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;protocol=https \</span><span class="line"><span class="ln">6</span>&quot;</span></pre>
+</div>
 </details>
-<details class="style model"><summary title="Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<details class="style model"><summary title="Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by a second model pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
+<p class="muted">Took 15 min 36 s; 153905 tokens read, 3114 written; confidence medium; 1 refuted by a second model pass; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -1,5 +1,89 @@
 bodnuti: [PATCH 0/2] arm-bsp/corstone1000: support larger secure boot variables
 base: 3aa2fc50b757
 
+[PATCH 1/2] arm-bsp/corstone1000: keep OP-TEE components on 4.10
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-arm-bsp/conf/machine/include/corstone1000.inc:22
+      'PREFERRED_VERSION_optee-os-tadevkit' is unknown. Consider adding it via --constantmods
+      19 | # Keep the OP-TEE components aligned with the supported OS version.
+      20 | PREFERRED_VERSION_optee-os ?= "4.10.%"
+      21 | PREFERRED_VERSION_optee-client ?= "4.10.%"
+    > 22 | PREFERRED_VERSION_optee-os-tadevkit ?= "4.10.%"
+      23 | PREFERRED_VERSION_optee-test ?= "4.10.%"
+      24 | PREFERRED_VERSION_optee-examples ?= "4.10.%"
+      25 | 
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-arm-bsp/conf/machine/include/corstone1000.inc:23
+      'PREFERRED_VERSION_optee-test' is unknown. Consider adding it via --constantmods
+      20 | PREFERRED_VERSION_optee-os ?= "4.10.%"
+      21 | PREFERRED_VERSION_optee-client ?= "4.10.%"
+      22 | PREFERRED_VERSION_optee-os-tadevkit ?= "4.10.%"
+    > 23 | PREFERRED_VERSION_optee-test ?= "4.10.%"
+      24 | PREFERRED_VERSION_optee-examples ?= "4.10.%"
+      25 | 
+      26 | # Trusted Services
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-arm-bsp/conf/machine/include/corstone1000.inc:24
+      'PREFERRED_VERSION_optee-examples' is unknown. Consider adding it via --constantmods
+      21 | PREFERRED_VERSION_optee-client ?= "4.10.%"
+      22 | PREFERRED_VERSION_optee-os-tadevkit ?= "4.10.%"
+      23 | PREFERRED_VERSION_optee-test ?= "4.10.%"
+    > 24 | PREFERRED_VERSION_optee-examples ?= "4.10.%"
+      25 | 
+      26 | # Trusted Services
+      27 | TS_PLATFORM = "arm/corstone1000"
+
+style
+
+  WARNING oelint oelint.vars.outofcontext  meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:36
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb
+      33 | EXTRA_OECMAKE:append:corstone1000-mps3 = " -DCORSTONE1000_SKIP_PROVISIONING_FOR_DEBUG=${@bb.utils.contains('MACHINE_FEATURES', 'secure-debug', 'ON', 'OFF', d)}"
+      34 | EXTRA_OECMAKE:append:corstone1000-mps3 = " -DPLATFORM_PSA_ADAC_SOURCE_PATH=${S}/external/tfm-psa-adac -DPLATFORM_PSA_ADAC_BUILD_PATH=${B}/tfm-psa-adac-build"
+      35 | 
+    > 36 | FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
+      37 | SRC_URI:append:corstone1000 = " \
+      38 |     file://0001-CC312-alignment-of-cc312-differences-between-fvp-and.patch \
+      39 |     file://0002-Corstone-1000-Enable-different-DRBG-configurations.patch \
+
+  WARNING oelint oelint.vars.outofcontext  meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:55
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb
+      52 |     file://0015-platform-corstone1000-enlarge-protected-storage-assets.patch \
+      53 |     "
+      54 | 
+    > 55 | FILESEXTRAPATHS:prepend:corstone1000-mps3 := "${THISDIR}/files/corstone1000/psa-adac:"
+      56 | SRC_URI:append:corstone1000-mps3 = " \
+      57 |     file://0001-PSA-revert-header-versions.patch;patchdir=external/tfm-psa-adac \
+      58 |     file://0002-cmake-Update-psa_adac_psa_crypto-dependencies.patch;patchdir=external/tfm-psa-adac \
+
+  INFO    oelint oelint.vars.multilineident  meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:6
+      On a multiline assignment, line indent is desirable. 4 set, 37 desirable
+      3 | # Keep the MM region in sync with U-Boot and libts. The stored database
+      4 | # excludes the authentication descriptor carried in the larger MM request.
+      5 | EXTRA_OECMAKE:append:corstone1000 = " -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \
+    > 6 |     -DUEFI_MAX_VARIABLE_SIZE=8192 \
+      7 |     -DMM_COMM_BUFFER_ADDRESS="0x00000000 0x81FFC000" \
+      8 |     -DMM_COMM_BUFFER_PAGE_COUNT=4 \
+      9 |     "
+
+  INFO    oelint oelint.vars.multilineident  meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:7
+      On a multiline assignment, line indent is desirable. 4 set, 37 desirable
+       4 | # excludes the authentication descriptor carried in the larger MM request.
+       5 | EXTRA_OECMAKE:append:corstone1000 = " -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \
+       6 |     -DUEFI_MAX_VARIABLE_SIZE=8192 \
+    >  7 |     -DMM_COMM_BUFFER_ADDRESS="0x00000000 0x81FFC000" \
+       8 |     -DMM_COMM_BUFFER_PAGE_COUNT=4 \
+       9 |     "
+      10 | 
+
+  INFO    oelint oelint.vars.multilineident  meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:8
+      On a multiline assignment, line indent is desirable. 4 set, 37 desirable
+       5 | EXTRA_OECMAKE:append:corstone1000 = " -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \
+       6 |     -DUEFI_MAX_VARIABLE_SIZE=8192 \
+       7 |     -DMM_COMM_BUFFER_ADDRESS="0x00000000 0x81FFC000" \
+    >  8 |     -DMM_COMM_BUFFER_PAGE_COUNT=4 \
+       9 |     "
+      10 | 
+      11 | EXTRA_OECMAKE:append:fvp-base = " -DMM_COMM_BUFFER_ADDRESS="0x00000000 0x81000000" \
+
 patchtest: 23 pass, 0 fail, 7 skip
-0 findings: 0 errors, 0 warnings, 0 info
+3 findings: 0 errors, 3 warnings, 0 info (5 style, not counted)

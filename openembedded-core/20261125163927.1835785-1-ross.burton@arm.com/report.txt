@@ -1,5 +1,53 @@
 bodnuti: [PATCH 01/18] python3: fix packaging of libdir/python3.15/config/
 base: c88df9d0ef9b
 
+style
+
+  WARNING oelint oelint.var.order.PACKAGES  meta/recipes-devtools/python/python3_3.15.2.bb:517
+      'PACKAGES' should be placed before 'RDEPENDS'
+      514 | RDEPENDS:${PN}-modules:append:class-target = " ${@bb.utils.contains('PACKAGECONFIG', 'gdbm', '${MLPREFIX}python3-gdbm', '', d)}"
+      515 | 
+      516 | # catch manpage
+    > 517 | PACKAGES += "${PN}-man"
+      518 | FILES:${PN}-man = "${datadir}/man"
+      519 | 
+      520 | # See https://bugs.python.org/issue18748 and https://bugs.python.org/issue37395
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-devtools/python/python3-pytest_9.2.0.bb:14
+      'RDEPENDS' entries should be ordered alphabetically
+      11 | 
+      12 | inherit update-alternatives pypi python_setuptools_build_meta
+      13 | 
+    > 14 | RDEPENDS:${PN} += " \
+      15 |     python3-crypt \
+      16 |     python3-colorama \
+      17 |     python3-debugger \
+
+  WARNING oelint oelint.vars.dependsordered  meta/recipes-devtools/python/python3-pygobject_3.58.1.bb:52
+      'RDEPENDS' entries should be ordered alphabetically
+      49 | 
+      50 | FILES:${PN}-ptest += "${libdir}/${BPN}/gi-tests"
+      51 | 
+    > 52 | RDEPENDS:${PN}-ptest += " \
+      53 |     bash \
+      54 |     python3-ctypes \
+      55 |     python3-pydoc \
+
+not checked
+
+  ruff
+      /opt/venv/bin/ruff failed: error: invalid value 'lint.builtins = ['bb']' for '--config <CONFIG_OPTION>'
+      
+        tip: A `--config` flag must either be a path to a `.toml` configuration file
+             or a TOML `<KEY> = <VALUE>` pair overriding a specific configuration
+             option
+      
+      Could not parse the supplied argument as a `ruff.toml` configuration option:
+      
+      unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
+      in `lint`
+      
+      For more information, try '--help'.
+
 patchtest: 180 pass, 0 fail, 90 skip
-0 findings: 0 errors, 0 warnings, 0 info
+0 findings: 0 errors, 0 warnings, 0 info (3 style, not counted)

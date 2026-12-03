@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-1-ross.burton@arm.com/">lore</a></dd>
 <dt>Author</dt><dd>Ross Burton</dd>
 <dt>Last message</dt><dd>2026-12-01 12:17</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
+<dt>Result</dt><dd><span class="warn">1 finding</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
@@ -122,11 +122,16 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-6-ross.burton@arm.com/">[PATCH 6/8] busybox: set pipefail so run-ptest fails if tests fail</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC3040</code> <span class="where">meta/recipes-core/busybox/files/run-ptest:3</span></div>
+<div class="message">In POSIX sh, set option pipefail is undefined.</div>
+<pre class="excerpt"><span class="line"><span class="ln">1</span>#!/bin/sh</span><span class="line"><span class="ln">2</span></span><span class="line here"><span class="ln">3</span>set -o pipefail</span><span class="line"><span class="ln">4</span></span><span class="line"><span class="ln">5</span>current_path=$(readlink -f $0)</span><span class="line"><span class="ln">6</span>export bindir=$(dirname $current_path)</span></pre>
+</div>
 <details class="style model" open><summary title="Took 6 min 23 s; 24945 tokens read, 2344 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 6 min 23 s; 24945 tokens read, 2344 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v7</p>
 <div class="finding sev-info">
-<div class="finding-head"><span class="badge">info, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">message</code> <span class="where">meta/recipes-core/busybox/files/run-ptest</span></div>
+<div class="finding-head"><span class="badge">info, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">message</code> <span class="where">meta/recipes-core/busybox/files/run-ptest</span></div>
 <div class="message">Commit message typo: says &#39;pipefile&#39; but means &#39;pipefail&#39;. The added line is `set -o pipefail`. Should read &#39;busybox&#39;s ash supports pipefail, so we can enable that.&#39;</div>
 <pre class="excerpt"><span class="line">busybox&#39;s ash supports pipefile, so we can enable that.</span></pre>
 </div>
@@ -138,11 +143,6 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261201121743.1889751-8-ross.burton@arm.com/">[PATCH 8/8] zip: remove zip from oe-core</a></h3>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta/recipes-extended/zip/zip_3.0.bb:0</span></div>
-<div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
-</div>
-<p class="explain"><span class="muted">Model, unverified:</span> The flagged &#39;LIC_FILES_CHKSUM changed&#39; is a false positive: the patch deletes the entire zip_3.0.bb file, so LIC_FILES_CHKSUM is not being modified—there is no license update to document. <span class="muted">Fix:</span> No fix needed; the automated check misclassifies a whole-file deletion as a license change.</p>
 <details class="style model"><summary title="Took 4 min 19 s; 25586 tokens read, 120 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 4 min 19 s; 25586 tokens read, 120 written; confidence high; prompt v7</p>
@@ -150,7 +150,7 @@
 </details>
 <p class="muted">patchtest: 83 pass, 0 fail, 37 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

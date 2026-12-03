@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/bitbake-devel/20261201165013.288011-1-richard.purdie@linuxfoundation.org/">lore</a></dd>
 <dt>Author</dt><dd>Richard Purdie</dd>
 <dt>Last message</dt><dd>2026-12-01 16:50</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>bitbake master</dd>
 <dt>Base</dt><dd><code>9be22b892862</code></dd>
 <dt>Note</dt><dd>checked against master at 9be22b892862, before the first of its patches that had landed</dd>
@@ -97,9 +97,25 @@
 <p class="clean">applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=c8718d4fd11f0ec426aa9e962eb908a400985d73"><code>c8718d4fd11f</code></a></p>
 <h3><a href="https://lore.kernel.org/bitbake-devel/20261201165013.288011-2-richard.purdie@linuxfoundation.org/">[PATCH v2 2/2] tests/layers: Add fragments tests</a></h3>
 <p class="clean">probably applied to master as <a href="https://git.openembedded.org/bitbake/commit/?id=6d60f7c03cde29b1168b0bb8138d11c1266fa771"><code>6d60f7c03cde</code></a></p>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">ruff</span></div>
+<div class="message">/opt/venv/bin/ruff failed: error: invalid value &#39;lint.builtins = [&#39;bb&#39;]&#39; for &#39;--config &lt;CONFIG_OPTION&gt;&#39;
+
+  tip: A `--config` flag must either be a path to a `.toml` configuration file
+       or a TOML `&lt;KEY&gt; = &lt;VALUE&gt;` pair overriding a specific configuration
+       option
+
+Could not parse the supplied argument as a `ruff.toml` configuration option:
+
+unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
+in `lint`
+
+For more information, try &#39;--help&#39;.</div>
+</div>
 <p class="muted">patchtest: 20 pass, 0 fail, 10 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

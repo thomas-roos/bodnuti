@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/bitbake-devel/20261202063219.3544589-1-ragaprasanth@gmail.com/">lore</a></dd>
 <dt>Author</dt><dd>Prasanth R</dd>
 <dt>Last message</dt><dd>2026-12-02 06:32</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span></dd>
 <dt>Checked against</dt><dd>bitbake master</dd>
 <dt>Base</dt><dd><code>44acfb1fe63f</code></dd>
 <dt>Note</dt><dd>checked against master at 44acfb1fe63f, before the first of its patches that had landed</dd>
@@ -100,9 +100,25 @@
 <p class="muted">Took 5 min 36 s; 9879 tokens read, 193 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">ruff</span></div>
+<div class="message">/opt/venv/bin/ruff failed: error: invalid value &#39;lint.builtins = [&#39;bb&#39;]&#39; for &#39;--config &lt;CONFIG_OPTION&gt;&#39;
+
+  tip: A `--config` flag must either be a path to a `.toml` configuration file
+       or a TOML `&lt;KEY&gt; = &lt;VALUE&gt;` pair overriding a specific configuration
+       option
+
+Could not parse the supplied argument as a `ruff.toml` configuration option:
+
+unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
+in `lint`
+
+For more information, try &#39;--help&#39;.</div>
+</div>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

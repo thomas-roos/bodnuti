@@ -1,0 +1,21 @@
+bodnuti: [PATCH] recipes: Use https URLs for github.com
+base: 4b4fc6d149e0
+
+[PATCH] recipes: Use https URLs for github.com
+
+  ERROR   patchtest test_mbox.test_commit_message_presence
+      Please include a commit message on your patch explaining the change
+
+style
+
+  ERROR   oelint oelint.var.override  meta/recipes-devtools/python/python3-gitdb_4.0.12.bb:3
+      Variable 'SECTION' is set by 'python3-gitdb_4.0.12.bb,pypi.bbclass'
+      1 | SUMMARY = "A pure-Python git object database"
+      2 | HOMEPAGE = "https://github.com/gitpython-developers/gitdb"
+    > 3 | SECTION = "devel/python"
+      4 | LICENSE = "BSD-3-Clause"
+      5 | LIC_FILES_CHKSUM = "file://LICENSE;md5=59e5ecb13339a936eedf83282eaf4528"
+      6 | 
+
+patchtest: 9 pass, 1 fail, 5 skip
+1 findings: 1 errors, 0 warnings, 0 info (1 style, not counted)

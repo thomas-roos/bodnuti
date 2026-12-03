@@ -3,6 +3,35 @@ base: adbf7f70136c
 
 [master][RFC PATCH] meta-ti-bsp: migrate to the new layer config format
 
+  ERROR   oelint oelint.vars.inconspaces  meta-ti-bsp/conf/layervars.conf:3
+      Assignment should be 'VAR += "foo"' not 'VAR += " foo"'
+      1 | LICENSE_PATH += "${LAYERDIR_meta-ti-bsp}/licenses"
+      2 | 
+    > 3 | MIRRORS += " \
+      4 |     git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \
+      5 |     gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;protocol=https \
+      6 | "
+
+  ERROR   oelint oelint.vars.specific  meta-ti-bsp/conf/multiconfig/k3r5.conf:5
+      'SDK_DEPLOY' is set specific to ['k3r5'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      2 | MAIN_DEPLOY_DIR := "${DEPLOY_DIR}"
+      3 | 
+      4 | DEPLOY_DIR_IMAGE:k3r5 = "${MAIN_DEPLOY_DIR}/images/${MAINMACHINE}"
+    > 5 | SDK_DEPLOY:k3r5 = "${MAIN_DEPLOY_DIR}/sdk"
+      6 | 
+      7 | MACHINE:append = "-k3r5"
+      8 | TCLIBC = "baremetal"
+
+  WARNING oelint oelint.vars.mispell.unknown  meta-ti-bsp/classes/ti-secdev.bbclass:19
+      'RECIPE_HOSTTOOLS' is unknown. Consider adding it via --constantmods
+      16 | TI_SECURE_DEV_PKG:ti43x = "${TI_SECURE_DEV_PKG_CAT}/am4x"
+      17 | TI_SECURE_DEV_PKG:am57xx = "${TI_SECURE_DEV_PKG_AUTO}/am5x"
+      18 | 
+    > 19 | RECIPE_HOSTTOOLS += "truncate"
+      20 | 
+      21 | # The SECDEV scripts may need their own location provided through the environment
+      22 | export TI_SECURE_DEV_PKG
+
   WARNING oelint oelint.vars.layerconf  meta-ti-bsp/conf/layer.conf:1
       LAYERNAME should not be set as part of a layer configuration
     > 1 | LAYERNAME = "meta-ti-bsp"
@@ -119,5 +148,40 @@ style
       12 |     meta-oe-multimedia \
       13 |     meta-security \
 
+  WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/conf/layervars.conf:1
+      LICENSE_PATH should be only set in layer configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/layervars.conf,/tmp/.tmp6IeqC7/bodnuti-stub2_1.0.bb
+    > 1 | LICENSE_PATH += "${LAYERDIR_meta-ti-bsp}/licenses"
+      2 | 
+      3 | MIRRORS += " \
+      4 |     git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \
+
+  WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/conf/multiconfig/k3r5.conf:7
+      MACHINE should be only set in machine configuration(s) but is used in /tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/conf/multiconfig/k3r5.conf,/tmp/.tmp6IeqC7/bodnuti-stub3_1.0.bb
+       4 | DEPLOY_DIR_IMAGE:k3r5 = "${MAIN_DEPLOY_DIR}/images/${MAINMACHINE}"
+       5 | SDK_DEPLOY:k3r5 = "${MAIN_DEPLOY_DIR}/sdk"
+       6 | 
+    >  7 | MACHINE:append = "-k3r5"
+       8 | TCLIBC = "baremetal"
+       9 | TI_TMPDIR_APPEND ?= "-k3r5"
+      10 | TMPDIR:append = "${TI_TMPDIR_APPEND}"
+
+  WARNING oelint oelint.vars.outofcontext  meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc:3
+      FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/.tmp6IeqC7/bodnuti-stub4_1.0.bb,/tmp/bodnuti-RDIOiR/tree/meta-ti-bsp/dynamic-recipes/meta-oe-multimedia/recipes-multimedia/pipewire/pipewire-ti.inc
+      1 | PR:append = ".ti0"
+      2 | 
+    > 3 | FILESEXTRAPATHS:prepend := "${THISDIR}/pipewire:"
+      4 | 
+      5 | # AM62D-specific config files
+      6 | SRC_URI:append:am62dxx-evm = " \
+
+  INFO    oelint oelint.vars.notneededspace  meta-ti-bsp/conf/layervars.conf:3
+      Space at the beginning of the var is not needed
+      1 | LICENSE_PATH += "${LAYERDIR_meta-ti-bsp}/licenses"
+      2 | 
+    > 3 | MIRRORS += " \
+      4 |     git://git.ti.com/.* git://github.com/TexasInstruments/BASENAME;protocol=https \
+      5 |     gitsm://git.ti.com/.* gitsm://github.com/TexasInstruments/BASENAME;protocol=https \
+      6 | "
+
 patchtest: 10 pass, 0 fail, 5 skip
-8 findings: 0 errors, 8 warnings, 0 info (5 style, not counted)
+11 findings: 2 errors, 9 warnings, 0 info (9 style, not counted)

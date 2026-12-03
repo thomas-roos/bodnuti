@@ -4,7 +4,7 @@ base: 007067ebd8de
 style
 
   ERROR   oelint oelint.var.override  meta-xfce/recipes-xfce/libxfce4ui/libxfce4ui_4.21.10.bb:2
-      Variable 'HOMEPAGE' is set by 'libxfce4ui_4.21.10.bb,xfce.bbclass'
+      Variable 'HOMEPAGE' is set by 'xfce.bbclass,libxfce4ui_4.21.10.bb'
       1 | SUMMARY = "Xfce4 Widget library and X Window System interaction"
     > 2 | HOMEPAGE = "https://docs.xfce.org/xfce/libxfce4ui/start"
       3 | SECTION = "x11/libs"

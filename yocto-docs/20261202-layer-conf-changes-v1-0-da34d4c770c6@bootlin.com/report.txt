@@ -1,6 +1,72 @@
 bodnuti: [PATCH 00/18] docs: refresh after layer configuration format changes
 base: 1ced0db0c39b
 
+[PATCH 01/18] ref-manual/layers.rst: add document
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:82
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-metadata:extending python library code'
+      79 |       the :term:`metadata` part of the layer, see the
+      80 |       :ref:`structure-conf-layervars.conf` file definition.
+      81 | 
+    > 82 | -  The :ref:`addpylib <bitbake-user-manual/bitbake-user-manual-metadata:Extending
+      83 |    Python Library Code>` directive can be used to make an internal Python
+      84 |    library available to the :term:`metadata`.
+      85 | 
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:113
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-intro:recipes'
+      110 | is not to explain what each of these types of :term:`metadata` do, but rather
+      111 | enumerate and link to each part of the documentation associated with them:
+      112 | 
+    > 113 | -  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`
+      114 |    section for more information.
+      115 | 
+      116 | -  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:116
+      undefined label: 'bitbake:append-bbappend-files'
+      113 | -  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`
+      114 |    section for more information.
+      115 | 
+    > 116 | -  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`
+      117 |    section for information.
+      118 | 
+      119 | -  Configuration files:
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:136
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-metadata:extending python library code'
+      133 | 
+      134 |    See the :doc:`/ref-manual/classes` section for more information on classes.
+      135 | 
+    > 136 | -  Internal Python libraries: see the
+      137 |    :ref:`bitbake-user-manual/bitbake-user-manual-metadata:Extending
+      138 |    Python Library Code` section for more information.
+      139 | 
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:146
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:locating and parsing recipes'
+      143 | The BitBake User Manual contains additional information on layers which can be
+      144 | found here:
+      145 | 
+    > 146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
+      147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
+      148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:147
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:dynamic recipes and append files'
+      144 | found here:
+      145 | 
+      146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
+    > 147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
+      148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
+
+  WARNING docs sphinx  documentation/ref-manual/layers.rst:148
+      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:parsing order and priorities'
+      145 | 
+      146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
+      147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
+    > 148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
+
 [PATCH 06/18] ref-manual/variables.rst: document LAYER_FRAGMENTS_OPTED_OUT/LAYER_FRAGMENT_RECOMMENDS_ANY
 
   WARNING docs sphinx  documentation/ref-manual/variables.rst:840
@@ -118,72 +184,6 @@ base: 1ced0db0c39b
       174 |    ":ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing
       175 |    Recipes`" section.
       176 | 
-
-series
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:82
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-metadata:extending python library code'
-      79 |       the :term:`metadata` part of the layer, see the
-      80 |       :ref:`structure-conf-layervars.conf` file definition.
-      81 | 
-    > 82 | -  The :ref:`addpylib <bitbake-user-manual/bitbake-user-manual-metadata:Extending
-      83 |    Python Library Code>` directive can be used to make an internal Python
-      84 |    library available to the :term:`metadata`.
-      85 | 
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:113
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-intro:recipes'
-      110 | is not to explain what each of these types of :term:`metadata` do, but rather
-      111 | enumerate and link to each part of the documentation associated with them:
-      112 | 
-    > 113 | -  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`
-      114 |    section for more information.
-      115 | 
-      116 | -  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:116
-      undefined label: 'bitbake:append-bbappend-files'
-      113 | -  Recipes: see the :ref:`bitbake-user-manual/bitbake-user-manual-intro:Recipes`
-      114 |    section for more information.
-      115 | 
-    > 116 | -  Append files (bbappends): see the :ref:`bitbake:append-bbappend-files`
-      117 |    section for information.
-      118 | 
-      119 | -  Configuration files:
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:136
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-metadata:extending python library code'
-      133 | 
-      134 |    See the :doc:`/ref-manual/classes` section for more information on classes.
-      135 | 
-    > 136 | -  Internal Python libraries: see the
-      137 |    :ref:`bitbake-user-manual/bitbake-user-manual-metadata:Extending
-      138 |    Python Library Code` section for more information.
-      139 | 
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:146
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:locating and parsing recipes'
-      143 | The BitBake User Manual contains additional information on layers which can be
-      144 | found here:
-      145 | 
-    > 146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
-      147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
-      148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:147
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:dynamic recipes and append files'
-      144 | found here:
-      145 | 
-      146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
-    > 147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
-      148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
-
-  WARNING docs sphinx  documentation/ref-manual/layers.rst:148
-      undefined label: 'bitbake-user-manual/bitbake-user-manual-execution:parsing order and priorities'
-      145 | 
-      146 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Locating and Parsing Recipes`.
-      147 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Dynamic Recipes and Append Files`.
-    > 148 | -  :ref:`bitbake-user-manual/bitbake-user-manual-execution:Parsing Order And Priorities`.
 
 patchtest: 162 pass, 0 fail, 108 skip
 18 findings: 0 errors, 18 warnings, 0 info

@@ -87,17 +87,59 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/yocto-meta-arm/20261201100057.136741-1-Oscar.Belshaw@arm.com/">lore</a></dd>
 <dt>Author</dt><dd>Oscar Belshaw</dd>
 <dt>Last message</dt><dd>2026-12-01 10:01</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="warn">3 findings</span> <span class="muted">· 5 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-arm master</dd>
 <dt>Base</dt><dd><code>3aa2fc50b757</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/yocto-meta-arm/20261201100057.136741-2-Oscar.Belshaw@arm.com/">[PATCH 1/2] arm-bsp/corstone1000: keep OP-TEE components on 4.10</a></h3>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-arm-bsp/conf/machine/include/corstone1000.inc:22</span></div>
+<div class="message">&#39;PREFERRED_VERSION_optee-os-tadevkit&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">19</span># Keep the OP-TEE components aligned with the supported OS version.</span><span class="line"><span class="ln">20</span>PREFERRED_VERSION_optee-os ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">21</span>PREFERRED_VERSION_optee-client ?= &quot;4.10.%&quot;</span><span class="line here"><span class="ln">22</span>PREFERRED_VERSION_optee-os-tadevkit ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">23</span>PREFERRED_VERSION_optee-test ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">24</span>PREFERRED_VERSION_optee-examples ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">25</span></span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-arm-bsp/conf/machine/include/corstone1000.inc:23</span></div>
+<div class="message">&#39;PREFERRED_VERSION_optee-test&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">20</span>PREFERRED_VERSION_optee-os ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">21</span>PREFERRED_VERSION_optee-client ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">22</span>PREFERRED_VERSION_optee-os-tadevkit ?= &quot;4.10.%&quot;</span><span class="line here"><span class="ln">23</span>PREFERRED_VERSION_optee-test ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">24</span>PREFERRED_VERSION_optee-examples ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span># Trusted Services</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.mispell.unknown</code> <span class="where">meta-arm-bsp/conf/machine/include/corstone1000.inc:24</span></div>
+<div class="message">&#39;PREFERRED_VERSION_optee-examples&#39; is unknown. Consider adding it via --constantmods</div>
+<pre class="excerpt"><span class="line"><span class="ln">21</span>PREFERRED_VERSION_optee-client ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">22</span>PREFERRED_VERSION_optee-os-tadevkit ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">23</span>PREFERRED_VERSION_optee-test ?= &quot;4.10.%&quot;</span><span class="line here"><span class="ln">24</span>PREFERRED_VERSION_optee-examples ?= &quot;4.10.%&quot;</span><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span># Trusted Services</span><span class="line"><span class="ln">27</span>TS_PLATFORM = &quot;arm/corstone1000&quot;</span></pre>
+</div>
 <details class="style model"><summary title="Took 2 min 9 s; 8896 tokens read, 13 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 2 min 9 s; 8896 tokens read, 13 written; confidence high; prompt v5</p>
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/yocto-meta-arm/20261201100057.136741-3-Oscar.Belshaw@arm.com/">[PATCH 2/2] arm-bsp/corstone1000: support larger secure boot variables</a></h3>
+<details class="style"><summary>Show 5 style findings</summary>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:36</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb</div>
+<pre class="excerpt"><span class="line"><span class="ln">33</span>EXTRA_OECMAKE:append:corstone1000-mps3 = &quot; -DCORSTONE1000_SKIP_PROVISIONING_FOR_DEBUG=$&#123;@bb.utils.contains(&#39;MACHINE_FEATURES&#39;, &#39;secure-debug&#39;, &#39;ON&#39;, &#39;OFF&#39;, d)&#125;&quot;</span><span class="line"><span class="ln">34</span>EXTRA_OECMAKE:append:corstone1000-mps3 = &quot; -DPLATFORM_PSA_ADAC_SOURCE_PATH=$&#123;S&#125;/external/tfm-psa-adac -DPLATFORM_PSA_ADAC_BUILD_PATH=$&#123;B&#125;/tfm-psa-adac-build&quot;</span><span class="line"><span class="ln">35</span></span><span class="line here"><span class="ln">36</span>FILESEXTRAPATHS:prepend := &quot;$&#123;THISDIR&#125;/files:&quot;</span><span class="line"><span class="ln">37</span>SRC_URI:append:corstone1000 = &quot; \</span><span class="line"><span class="ln">38</span>    file://0001-CC312-alignment-of-cc312-differences-between-fvp-and.patch \</span><span class="line"><span class="ln">39</span>    file://0002-Corstone-1000-Enable-different-DRBG-configurations.patch \</span></pre>
+</div>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.vars.outofcontext</code> <span class="where">meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc:55</span></div>
+<div class="message">FILESEXTRAPATHS should be only set in bbappend(s) but is used in /tmp/bodnuti-woHeH4/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/trusted-firmware-m-corstone1000.inc,/tmp/.tmp3iY9wE/bodnuti-stub1_1.0.bb</div>
+<pre class="excerpt"><span class="line"><span class="ln">52</span>    file://0015-platform-corstone1000-enlarge-protected-storage-assets.patch \</span><span class="line"><span class="ln">53</span>    &quot;</span><span class="line"><span class="ln">54</span></span><span class="line here"><span class="ln">55</span>FILESEXTRAPATHS:prepend:corstone1000-mps3 := &quot;$&#123;THISDIR&#125;/files/corstone1000/psa-adac:&quot;</span><span class="line"><span class="ln">56</span>SRC_URI:append:corstone1000-mps3 = &quot; \</span><span class="line"><span class="ln">57</span>    file://0001-PSA-revert-header-versions.patch;patchdir=external/tfm-psa-adac \</span><span class="line"><span class="ln">58</span>    file://0002-cmake-Update-psa_adac_psa_crypto-dependencies.patch;patchdir=external/tfm-psa-adac \</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:6</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 4 set, 37 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln">3</span># Keep the MM region in sync with U-Boot and libts. The stored database</span><span class="line"><span class="ln">4</span># excludes the authentication descriptor carried in the larger MM request.</span><span class="line"><span class="ln">5</span>EXTRA_OECMAKE:append:corstone1000 = &quot; -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \</span><span class="line here"><span class="ln">6</span>    -DUEFI_MAX_VARIABLE_SIZE=8192 \</span><span class="line"><span class="ln">7</span>    -DMM_COMM_BUFFER_ADDRESS=&quot;0x00000000 0x81FFC000&quot; \</span><span class="line"><span class="ln">8</span>    -DMM_COMM_BUFFER_PAGE_COUNT=4 \</span><span class="line"><span class="ln">9</span>    &quot;</span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:7</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 4 set, 37 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 4</span># excludes the authentication descriptor carried in the larger MM request.</span><span class="line"><span class="ln"> 5</span>EXTRA_OECMAKE:append:corstone1000 = &quot; -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \</span><span class="line"><span class="ln"> 6</span>    -DUEFI_MAX_VARIABLE_SIZE=8192 \</span><span class="line here"><span class="ln"> 7</span>    -DMM_COMM_BUFFER_ADDRESS=&quot;0x00000000 0x81FFC000&quot; \</span><span class="line"><span class="ln"> 8</span>    -DMM_COMM_BUFFER_PAGE_COUNT=4 \</span><span class="line"><span class="ln"> 9</span>    &quot;</span><span class="line"><span class="ln">10</span></span></pre>
+</div>
+<div class="finding sev-info">
+<div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.multilineident</code> <span class="where">meta-arm-bsp/recipes-security/trusted-services/ts-sp-smm-gateway_%.bbappend:8</span></div>
+<div class="message">On a multiline assignment, line indent is desirable. 4 set, 37 desirable</div>
+<pre class="excerpt"><span class="line"><span class="ln"> 5</span>EXTRA_OECMAKE:append:corstone1000 = &quot; -DSMM_GATEWAY_MAX_UEFI_VARIABLES=60 \</span><span class="line"><span class="ln"> 6</span>    -DUEFI_MAX_VARIABLE_SIZE=8192 \</span><span class="line"><span class="ln"> 7</span>    -DMM_COMM_BUFFER_ADDRESS=&quot;0x00000000 0x81FFC000&quot; \</span><span class="line here"><span class="ln"> 8</span>    -DMM_COMM_BUFFER_PAGE_COUNT=4 \</span><span class="line"><span class="ln"> 9</span>    &quot;</span><span class="line"><span class="ln">10</span></span><span class="line"><span class="ln">11</span>EXTRA_OECMAKE:append:fvp-base = &quot; -DMM_COMM_BUFFER_ADDRESS=&quot;0x00000000 0x81000000&quot; \</span></pre>
+</div>
+</details>
 <details class="style model"><summary title="Took 8 min 58 s; 21437 tokens read, 27 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 8 min 58 s; 21437 tokens read, 27 written; confidence high; prompt v5</p>
@@ -105,7 +147,7 @@
 </details>
 <p class="muted">patchtest: 23 pass, 0 fail, 7 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

@@ -1,28 +1,6 @@
 bodnuti: [PATCH 01/17] uihelper: Fix exception when TaskStarted event handler breaks
 base: cd5d52ede6cb
 
-[PATCH 05/17] cooker/cache/command/tinfoil: Drop bbfile_priority
-
-  ERROR   ruff F821  lib/bb/tinfoil.py:342
-      Undefined name `attrvalue`
-      339 |         else:
-      340 |             raise AttributeError("%s instance has no attribute '%s'" % (self.__class__.__name__, name))
-      341 | 
-    > 342 |         self._cache[name] = attrvalue
-      343 |         return attrvalue
-      344 | 
-      345 |     def findBestProvider(self, pn):
-
-  ERROR   ruff F821  lib/bb/tinfoil.py:343
-      Undefined name `attrvalue`
-      340 |             raise AttributeError("%s instance has no attribute '%s'" % (self.__class__.__name__, name))
-      341 | 
-      342 |         self._cache[name] = attrvalue
-    > 343 |         return attrvalue
-      344 | 
-      345 |     def findBestProvider(self, pn):
-      346 |         return self.tinfoil.find_best_provider(pn)
-
 [PATCH 06/17] cooker: Change layer.conf handling to new approach
 
   ERROR   bodnuti bodnuti.metadata.line-length  lib/bb/cookerdata.py:506
@@ -229,14 +207,14 @@ base: cd5d52ede6cb
     > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
 
   WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
-      'BBLAYERS_LAYERINDEX_NAME_networking-' is unknown. Consider adding it via --constantmods
+      'BBLAYERS_LAYERINDEX_NAME_networking-layer' is unknown. Consider adding it via --constantmods
       10 | 
       11 | LAYERSERIES_COMPAT = "sumo"
       12 | 
     > 13 | BBLAYERS_LAYERINDEX_NAME_networking-layer = "networking-layer"
 
   WARNING oelint oelint.vars.mispell.unknown  lib/layerindexlib/tests/testdata/layer2/conf/layer.conf:13
-      'BBLAYERS_LAYERINDEX_NAME_networking-layer' is unknown. Consider adding it via --constantmods
+      'BBLAYERS_LAYERINDEX_NAME_networking-' is unknown. Consider adding it via --constantmods
       10 | 
       11 | LAYERSERIES_COMPAT = "sumo"
       12 | 
@@ -592,5 +570,21 @@ style
       11 |     result = {}
       12 |     for fn, values in e.recipedata.items():
 
+not checked
+
+  ruff
+      /opt/venv/bin/ruff failed: error: invalid value 'lint.builtins = ['bb']' for '--config <CONFIG_OPTION>'
+      
+        tip: A `--config` flag must either be a path to a `.toml` configuration file
+             or a TOML `<KEY> = <VALUE>` pair overriding a specific configuration
+             option
+      
+      Could not parse the supplied argument as a `ruff.toml` configuration option:
+      
+      unknown field `builtins`, expected one of `allowed-confusables`, `dummy-variable-rgx`, `extend-ignore`, `extend-select`, `extend-fixable`, `extend-unfixable`, `external`, `fixable`, `ignore`, `extend-safe-fixes`, `extend-unsafe-fixes`, `ignore-init-module-imports`, `logger-objects`, `select`, `explicit-preview-rules`, `task-tags`, `typing-modules`, `unfixable`, `flake8-annotations`, `flake8-bandit`, `flake8-boolean-trap`, `flake8-bugbear`, `flake8-builtins`, `flake8-comprehensions`, `flake8-copyright`, `flake8-errmsg`, `flake8-quotes`, `flake8-self`, `flake8-tidy-imports`, `flake8-type-checking`, `flake8-gettext`, `flake8-implicit-str-concat`, `flake8-import-conventions`, `flake8-pytest-style`, `flake8-unused-arguments`, `isort`, `mccabe`, `pep8-naming`, `pycodestyle`, `pydocstyle`, `pyflakes`, `pylint`, `pyupgrade`, `per-file-ignores`, `extend-per-file-ignores`, `exclude`, `pydoclint`, `ruff`, `preview`, `typing-extensions`, `future-annotations`
+      in `lint`
+      
+      For more information, try '--help'.
+
 patchtest: 170 pass, 0 fail, 85 skip
-47 findings: 9 errors, 38 warnings, 0 info (19 style, not counted)
+45 findings: 7 errors, 38 warnings, 0 info (19 style, not counted)

@@ -112,7 +112,7 @@
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
 <p class="muted">Took 15 min 35 s; 153068 tokens read, 6000 written; confidence high; prompt v7</p>
 <div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-core/dbus/dbus-glib_0.116.bb:23</span></div>
+<div class="finding-head"><span class="badge">error, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">packaging</code> <span class="where">meta/recipes-core/dbus/dbus-glib_0.116.bb:23</span></div>
 <div class="message">dbus-glib: bash-completion subpackage will be empty after upgrade. The upstream 0.116 release changed the default of --enable-bash-completion from yes to no (visible in the configure.ac diff: enable_bash_completion=no). The recipe still inherits bash-completion.bbclass, which creates a $&#123;PN&#125;-bash-completion package expecting files at $&#123;datadir&#125;/bash-completion and $&#123;libexecdir&#125;/dbus-bash-completion-helper, but those files will no longer be built or installed. This will cause an empty-package QA error and break the build for all configurations. The recipe either needs to add --enable-bash-completion to EXTRA_OECONF to preserve current behaviour, or drop the bash-completion inheritance along with the related FILES/RDEPENDS/LICENSE entries for the subpackage.</div>
 <pre class="excerpt"><span class="line">inherit autotools pkgconfig gettext bash-completion gtk-doc</span><span class="line"></span><span class="line">FILES:$&#123;PN&#125;-bash-completion += &quot;$&#123;libexecdir&#125;/dbus-bash-completion-helper&quot;</span></pre>
 </div>
@@ -131,7 +131,7 @@
 </details>
 <p class="muted">patchtest: 50 pass, 0 fail, 25 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 12:47 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 13:19 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
