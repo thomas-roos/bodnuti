@@ -142,6 +142,12 @@
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.license-update</code> <span class="where">meta/recipes-extended/zip/zip_3.0.bb:0</span></div>
 <div class="message">LIC_FILES_CHKSUM changed without a &quot;License-Update:&quot; line in the commit message saying why</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The flagged &#39;LIC_FILES_CHKSUM changed&#39; is a false positive: the patch deletes the entire zip_3.0.bb file, so LIC_FILES_CHKSUM is not being modified—there is no license update to document. <span class="muted">Fix:</span> No fix needed; the automated check misclassifies a whole-file deletion as a license change.</p>
+<details class="style model"><summary title="Took 4 min 19 s; 25586 tokens read, 120 written; confidence high; prompt v7">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 19 s; 25586 tokens read, 120 written; confidence high; prompt v7</p>
+<p class="muted">No findings.</p>
+</details>
 <h3>Not checked</h3>
 <div class="finding toolerror">
 <div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
@@ -165,7 +171,7 @@
 </div>
 <p class="muted">patchtest: 83 pass, 0 fail, 37 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 09:38 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 10:34 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
