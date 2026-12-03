@@ -1,5 +1,5 @@
 bodnuti: [PATCH v5 0/3] spdx30: identity and purls of dependency downloads
-base: 39019629a4ad
+base: 4b4fc6d149e0
 
 patchtest: 30 pass, 0 fail, 15 skip
 0 findings: 0 errors, 0 warnings, 0 info

@@ -87,7 +87,7 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261202060018.7-1-bbnpreetsingh@gmail.com/">lore</a></dd>
 <dt>Author</dt><dd>Babanpreet Singh</dd>
 <dt>Last message</dt><dd>2026-12-02 06:00</dd>
-<dt>Result</dt><dd><span class="error">4 findings, 1 error</span> <span class="muted">· 4 style findings</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 4 style findings</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
@@ -97,25 +97,22 @@
 <div class="message">Variable &#39;DESCRIPTION&#39; should be set</div>
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
 </div>
-<p class="explain"><span class="muted">Model, unverified:</span> DESCRIPTION is not set, but SUMMARY is, so the default derivation applies; this is a style warning only. <span class="muted">Fix:</span> Set DESCRIPTION in the recipe, or accept the default derived from SUMMARY (a warning, not a build failure).</p>
+<p class="explain"><span class="muted">Model, unverified:</span> The 5th comma-separated field in PACKAGECONFIG is not handled by the standard 4-field parser, so ca-certificates is silently dropped from all dependency lists. <span class="muted">Fix:</span> Change to: PACKAGECONFIG[openssl] = &quot;--with-openssl --with-root-ca-file=$&#123;sysconfdir&#125;/ssl/certs/ca-certificates.crt,--without-openssl,openssl,ca-certificates&quot; — this puts ca-certificates in the RDEPENDS (4th) field where it will be processed correctly.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC2034</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:20</span></div>
 <div class="message">i appears unused. Verify use (or export if used externally).</div>
 <pre class="excerpt"><span class="line"><span class="ln">17</span></span><span class="line"><span class="ln">18</span>stop() &#123;</span><span class="line"><span class="ln">19</span>	start-stop-daemon -K -q -p $PIDFILE -x $DAEMON -s INT</span><span class="line here"><span class="ln">20</span>	for i in 1 2 3 4 5 6 7 8 9 10; do</span><span class="line"><span class="ln">21</span>		[ -f $PIDFILE ] &amp;&amp; kill -0 &quot;$(cat $PIDFILE)&quot; 2&gt;/dev/null || return 0</span><span class="line"><span class="ln">22</span>		sleep 1</span><span class="line"><span class="ln">23</span>	done</span></pre>
 </div>
-<p class="explain"><span class="muted">Model, unverified:</span> ShellCheck flags the loop variable as unused, but it is the for-loop counter and its omission from the body is by design. <span class="muted">Fix:</span> No change needed; the loop variable &#39;i&#39; is the iteration counter and its value is not referenced in the body, which is intentional.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC3037</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:28</span></div>
 <div class="message">In POSIX sh, echo flags are undefined.</div>
 <pre class="excerpt"><span class="line"><span class="ln">25</span></span><span class="line"><span class="ln">26</span>case &quot;$1&quot; in</span><span class="line"><span class="ln">27</span>start)</span><span class="line here"><span class="ln">28</span>	echo -n &quot;Starting pgbouncer: &quot;</span><span class="line"><span class="ln">29</span>	mkdir -p /var/run/pgbouncer /var/log/pgbouncer</span><span class="line"><span class="ln">30</span>	chown pgbouncer:pgbouncer /var/run/pgbouncer /var/log/pgbouncer</span><span class="line"><span class="ln">31</span>	if start-stop-daemon -S -q -p $PIDFILE -c pgbouncer -x $DAEMON -- -d $CONF; then</span></pre>
 </div>
-<p class="explain"><span class="muted">Model, unverified:</span> echo -n is not portable in POSIX sh (dash/ash); however this is a cosmetic issue in an init script that is rarely exercised in Yocto builds. <span class="muted">Fix:</span> Replace &#39;echo -n &quot;msg&quot;&#39; with &#39;printf &quot;msg&quot;&#39; or use a variable to suppress the trailing newline.</p>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">shellcheck</span> <code class="check">SC3037</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init:39</span></div>
 <div class="message">In POSIX sh, echo flags are undefined.</div>
 <pre class="excerpt"><span class="line"><span class="ln">36</span>	fi</span><span class="line"><span class="ln">37</span>	;;</span><span class="line"><span class="ln">38</span>stop)</span><span class="line here"><span class="ln">39</span>	echo -n &quot;Stopping pgbouncer: &quot;</span><span class="line"><span class="ln">40</span>	stop</span><span class="line"><span class="ln">41</span>	echo &quot;done&quot;</span><span class="line"><span class="ln">42</span>	;;</span></pre>
 </div>
-<p class="explain"><span class="muted">Model, unverified:</span> Same POSIX portability concern as line 28; low practical impact in an init script. <span class="muted">Fix:</span> Same as above; replace echo -n with printf.</p>
 <details class="style"><summary>Show 4 style findings</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">oelint</span> <code class="check">oelint.var.order.DEPENDS</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:20</span></div>
@@ -138,28 +135,19 @@
 <pre class="excerpt"><span class="line here"><span class="ln">1</span>SUMMARY = &quot;Lightweight connection pooler for PostgreSQL&quot;</span><span class="line"><span class="ln">2</span>HOMEPAGE = &quot;https://www.pgbouncer.org/&quot;</span><span class="line"><span class="ln">3</span>BUGTRACKER = &quot;https://github.com/pgbouncer/pgbouncer/issues&quot;</span><span class="line"><span class="ln">4</span>LICENSE = &quot;BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL&quot;</span></pre>
 </div>
 </details>
-<details class="style model" open><summary title="Took 90 min 8 s; 379860 tokens read, 26095 written; confidence medium; 1 refuted by the check pass; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 3 findings</summary>
+<details class="style model"><summary title="Took 24 min 54 s; 102415 tokens read, 8731 written; confidence medium; 1 refuted by the check pass; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 90 min 8 s; 379860 tokens read, 26095 written; confidence medium; 1 refuted by the check pass; prompt v5</p>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:36</span></div>
-<div class="message">pgbouncer: install -g pgbouncer fails during do_install because the pgbouncer group does not exist on the build system. The useradd class creates users in the target image via postinst scripts, not in the build environment, so the group lookup fails and the task aborts.</div>
-<pre class="excerpt"><span class="line">    install -m 0640 -g pgbouncer $&#123;S&#125;/etc/pgbouncer.ini $&#123;D&#125;$&#123;sysconfdir&#125;/pgbouncer/</span><span class="line">    install -m 0640 -g pgbouncer /dev/null $&#123;D&#125;$&#123;sysconfdir&#125;/pgbouncer/userlist.txt</span></pre>
-</div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">python</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb:30</span></div>
-<div class="message">pgbouncer: bb.utils.filter(var, word, d) REMOVES &#39;word&#39; from var&#39;s value and returns the remainder. The author intends to conditionally add &#39;pam&#39; and &#39;systemd&#39; to PACKAGECONFIG when they appear in DISTRO_FEATURES, but this call instead returns DISTRO_FEATURES minus those words (e.g. &#39;x11 wayland opengl&#39;), so pam/systemd are never enabled and unrelated DISTRO_FEATURES words leak into PACKAGECONFIG. Use bb.utils.contains() per feature or the :distro-feature-X override.</div>
-<pre class="excerpt"><span class="line">PACKAGECONFIG ??= &quot;openssl cares $&#123;@bb.utils.filter(&#39;DISTRO_FEATURES&#39;, &#39;pam systemd&#39;, d)&#125;&quot;</span></pre>
-</div>
-<div class="finding sev-error">
-<div class="finding-head"><span class="badge">error, medium confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb</span></div>
-<div class="message">pgbouncer: The recipe fails to parse (BBHandledException). The root cause is not identifiable from the metadata alone, but this renders the recipe unusable for any user of the layer until fixed.</div>
-<pre class="excerpt"><span class="line">meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb</span><span class="line">  does not parse after the patch: BBHandledException</span></pre>
-</div>
+<p class="muted">Took 24 min 54 s; 102415 tokens read, 8731 written; confidence medium; 1 refuted by the check pass; prompt v6</p>
+<p class="muted">No findings.</p>
 </details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 01:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

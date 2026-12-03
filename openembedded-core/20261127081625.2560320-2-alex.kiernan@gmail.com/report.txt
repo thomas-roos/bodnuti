@@ -1,22 +1,10 @@
 bodnuti: [OE-core][PATCH] shadow: split the subordinate id tools into shadow-uidmap and libsubid
-base: 39019629a4ad
-
-[OE-core][PATCH] shadow: split the subordinate id tools into shadow-uidmap and libsubid
-
-  WARNING oelint oelint.vars.mispell.unknown  meta/recipes-extended/shadow/shadow_4.20.3.bb:202
-      'DEBIAN_NOAUTONAME' is unknown. Consider adding it via --constantmods
-      199 | 
-      200 | FILES:libsubid = "${libdir}/libsubid.so.*"
-      201 | # A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.
-    > 202 | DEBIAN_NOAUTONAME:libsubid = "1"
-      203 | 
-      204 | inherit update-alternatives
-      205 | 
+base: 4b4fc6d149e0
 
 style
 
   WARNING oelint oelint.vars.outofcontext  meta/classes-recipe/image.bbclass:41
-      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-jr9UZh/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-jr9UZh/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-jr9UZh/tree/meta/classes-recipe/populate_sdk_base.bbclass,/tmp/bodnuti-jr9UZh/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-jr9UZh/tree/meta/classes-recipe/image-artifact-names.bbclass
+      IMAGE_FEATURES should be only set in file(s) that define image(s) but is used in /tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image-artifact-names.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/nopackages.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/image-postinst-intercepts.bbclass,/tmp/bodnuti-XV2rxZ/tree/meta/classes-recipe/populate_sdk_base.bbclass
       38 | INHIBIT_DEFAULT_DEPS = "1"
       39 | 
       40 | # IMAGE_FEATURES may contain any available package group
@@ -25,45 +13,10 @@ style
       43 | IMAGE_FEATURES[validitems] += "read-only-rootfs read-only-rootfs-delayed-postinsts stateless-rootfs empty-root-password allow-empty-password allow-root-login serial-autologin-root post-install-logging
       44 | 
 
-  WARNING oelint oelint.var.filesoverride  meta/recipes-extended/shadow/shadow_4.20.3.bb:191
-      'FILES' should not be overridden
-      188 | 
-      189 | # The subordinate id tools, on their own for images that need user namespaces
-      190 | # without the rest of shadow's setuid tools - Debian's uidmap and libsubid.
-    > 191 | FILES:${PN}-uidmap = "\
-      192 |     ${bindir}/newuidmap \
-      193 |     ${bindir}/newgidmap \
-      194 |     ${bindir}/getsubids \
+not checked
 
-  WARNING oelint oelint.var.order.FILES  meta/recipes-extended/shadow/shadow_4.20.3.bb:191
-      'FILES' should be placed before 'RDEPENDS'
-      188 | 
-      189 | # The subordinate id tools, on their own for images that need user namespaces
-      190 | # without the rest of shadow's setuid tools - Debian's uidmap and libsubid.
-    > 191 | FILES:${PN}-uidmap = "\
-      192 |     ${bindir}/newuidmap \
-      193 |     ${bindir}/newgidmap \
-      194 |     ${bindir}/getsubids \
-
-  WARNING oelint oelint.var.filesoverride  meta/recipes-extended/shadow/shadow_4.20.3.bb:200
-      'FILES' should not be overridden
-      197 | "
-      198 | RDEPENDS:${PN} += "${PN}-uidmap"
-      199 | 
-    > 200 | FILES:libsubid = "${libdir}/libsubid.so.*"
-      201 | # A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.
-      202 | DEBIAN_NOAUTONAME:libsubid = "1"
-      203 | 
-
-  WARNING oelint oelint.var.order.FILES  meta/recipes-extended/shadow/shadow_4.20.3.bb:200
-      'FILES' should be placed before 'RDEPENDS'
-      197 | "
-      198 | RDEPENDS:${PN} += "${PN}-uidmap"
-      199 | 
-    > 200 | FILES:libsubid = "${libdir}/libsubid.so.*"
-      201 | # A stable name, so ROOTFS_RO_UNNEEDED can list it across soname bumps.
-      202 | DEBIAN_NOAUTONAME:libsubid = "1"
-      203 | 
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 10 pass, 0 fail, 5 skip
-1 findings: 0 errors, 1 warnings, 0 info (5 style, not counted)
+0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

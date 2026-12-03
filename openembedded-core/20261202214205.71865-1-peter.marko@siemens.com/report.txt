@@ -1,0 +1,5 @@
+bodnuti: [blacksail][PATCH v2] wpa-supplicant: set status for CVE-2026-137307
+base: 5b458838c126
+
+patchtest: 10 pass, 0 fail, 5 skip
+0 findings: 0 errors, 0 warnings, 0 info

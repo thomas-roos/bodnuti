@@ -87,35 +87,149 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-1-khem.raj@oss.qualcomm.com/">lore</a></dd>
 <dt>Author</dt><dd>Khem Raj</dd>
 <dt>Last message</dt><dd>2026-12-02 06:06</dd>
-<dt>Result</dt><dd><span class="error">1 finding, 1 error</span> <span class="muted">· 1 style finding</span></dd>
+<dt>Result</dt><dd><span class="muted">not checked</span> <span class="muted">· 1 style finding</span></dd>
 <dt>Checked against</dt><dd>meta-openembedded master</dd>
 <dt>Base</dt><dd><code>007067ebd8de</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-2-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 01/12] source-highlight: Match only release tags in the upstream check</a></h3>
+<details class="style model"><summary title="Took 9 min 38 s; 14763 tokens read, 24 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 9 min 38 s; 14763 tokens read, 24 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-3-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 02/12] spdm-utils: Track master commits in the upstream check</a></h3>
+<details class="style model"><summary title="Took 2 min 30 s; 19957 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 30 s; 19957 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-4-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 03/12] ttf-ubuntu-font-family: Check the Ubuntu ports pool for new versions</a></h3>
+<details class="style model"><summary title="Took 2 min 14 s; 12823 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 14 s; 12823 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-5-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 04/12] wvdial: Check the Debian pool for new versions</a></h3>
+<details class="style model"><summary title="Took 3 min 10 s; 12375 tokens read, 19 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 10 s; 12375 tokens read, 19 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-6-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 05/12] wvstreams: Check the Debian pool for new versions</a></h3>
+<details class="style model"><summary title="Took 2 min 14 s; 12197 tokens read, 15 written; confidence medium; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 2 min 14 s; 12197 tokens read, 15 written; confidence medium; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-7-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 06/12] tclap: Build from the 1.4.0 release tarball</a></h3>
 <div class="finding sev-error">
 <div class="finding-head"><span class="badge">error</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.metadata.version-lowered</code> <span class="where">meta-oe/recipes-devtools/perl/libjson-perl_4.11.bb</span></div>
 <div class="message">version 4.11 sorts lower than 4.05000: package managers will not upgrade to it; raise PE</div>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> In OE version comparison, 4.05000 is split into [4, 05000] while 4.11 is [4, 11], so the second component 05000 &gt; 11 makes the old PKGV sort higher; a PE=1 on 4.11 will fix the sort order once patch 7 is applied. <span class="muted">Fix:</span> No action needed in this patch; the PE bump is already planned in patch 7/12 (&quot;libjson-perl: Upgrade 4.05 -&gt; 4.11 with PE = 1&quot;).</p>
 <details class="style notes" open><summary>1 upstream note: does the code match its upstream claim? Not counted</summary>
 <div class="finding sev-warn">
 <div class="finding-head"><span class="badge">warning</span> <span class="tool">bodnuti</span> <code class="check">bodnuti.upstream.srcrev-tag</code> <span class="where">meta-oe/recipes-devtools/perl/libjson-perl_4.11.bb:14</span></div>
 <div class="message">SRCREV 39bc0e567c20 is not the commit of upstream&#39;s tag 4.11 (2e2812bb38a1): the version names a release the source is not</div>
 </div>
 </details>
+<details class="style model" open><summary title="Took 14 min 44 s; 54394 tokens read, 5213 written; confidence medium; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 14 min 44 s; 54394 tokens read, 5213 written; confidence medium; prompt v6</p>
+<div class="finding sev-warn">
+<div class="finding-head"><span class="badge">warning, high confidence, confirmed by the check pass</span> <span class="tool">model</span> <code class="check">message</code> <span class="where">meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb</span></div>
+<div class="message">tclap: The commit is titled &quot;tclap: Build from the 1.4.0 release tarball&quot; but the diff also renames libjson-perl_4.05000.bb to libjson-perl_4.11.bb (a 100%-similarity pure rename). This rename is unrelated to tclap and belongs in the libjson-perl upgrade commit (patch 7/12). Including it here makes the tclap commit carry a change its message does not describe, and if the series is bisected or the tclap patch is cherry-picked alone, the libjson-perl recipe is left with PV=4.11 but the 4.05 SRCREV.</div>
+<pre class="excerpt"><span class="line"> ...ibjson-perl_4.05000.bb =&gt; libjson-perl_4.11.bb&#125; |  0</span><span class="line"> meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb      | 14 +++++++-------</span><span class="line"> 2 files changed, 7 insertions(+), 7 deletions(-)</span><span class="line"> rename meta-oe/recipes-devtools/perl/&#123;libjson-perl_4.05000.bb =&gt; libjson-perl_4.11.bb&#125; (100%)</span></pre>
+</div>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-8-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 07/12] libjson-perl: Upgrade 4.05 -&gt; 4.11</a></h3>
+<details class="style model"><summary title="Took 4 min 4 s; 20686 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 4 s; 20686 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-9-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 08/12] live555: Upgrade 20260112 -&gt; 2026.06.24</a></h3>
+<details class="style model"><summary title="Took 5 min 25 s; 17131 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 5 min 25 s; 17131 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-10-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 09/12] ttf-ipa: Use upstream&#39;s compact version as PV</a></h3>
+<details class="style model"><summary title="Took 4 min 32 s; 14838 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 32 s; 14838 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-11-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 10/12] ttf-takao: Use upstream&#39;s version as PV</a></h3>
+<details class="style model"><summary title="Took 3 min 40 s; 14339 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 40 s; 14339 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-12-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 11/12] wifi-test-suite: Track master commits in the upstream check</a></h3>
+<details class="style model"><summary title="Took 3 min 13 s; 18967 tokens read, 13 written; confidence high; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 13 s; 18967 tokens read, 13 written; confidence high; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261202060612.3378528-13-khem.raj@oss.qualcomm.com/">[meta-oe][PATCH 12/12] libatasmart: Fetch the 0.19 release tarball</a></h3>
+<details class="style model"><summary title="Took 3 min 14 s; 13534 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 3 min 14 s; 13534 tokens read, 10 written; confidence low; layer 4: not escalated (layer 3 confidence is low): no [review.escalate]; prompt v6</p>
+<p class="muted">No findings.</p>
+</details>
+<h3>Not checked</h3>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 1: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 2: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 3: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 4: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 5: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 6: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 7: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 8: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 9: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 10: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 11: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
+<div class="finding toolerror">
+<div class="finding-head"><span class="badge">not run</span> <span class="tool">bodnuti</span></div>
+<div class="message">BitBake values for patch 12: the configuration did not parse: TypeError: &#39;NoneType&#39; object is not iterable</div>
+</div>
 <p class="muted">patchtest: 108 pass, 0 fail, 72 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-02 23:14 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 01:05 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

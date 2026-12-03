@@ -13,5 +13,22 @@ style
       26 | # final), and upstream "4.4.3-P1" can never compare equal to PV 4.4.3p1
       27 | UPSTREAM_VERSION_UNKNOWN = "1"
 
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
 patchtest: 45 pass, 0 fail, 30 skip
 0 findings: 0 errors, 0 warnings, 0 info (1 style, not counted)

@@ -1,5 +1,16 @@
 bodnuti: [PATCH 1/3] blueprint-compiler: Update release branch
-base: 39019629a4ad
+base: 02992fd4300e
+
+not checked
+
+  bodnuti
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
+
+  bodnuti
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 30 pass, 0 fail, 15 skip
 0 findings: 0 errors, 0 warnings, 0 info

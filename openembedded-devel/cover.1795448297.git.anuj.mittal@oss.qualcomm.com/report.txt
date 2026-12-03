@@ -29,7 +29,7 @@ style
       18 | UPSTREAM_CHECK_URI = "https://github.com/warmcat/${BPN}/releases"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:63
-      Variable 'EXTRA_OEMAKE' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'EXTRA_OEMAKE' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       60 |                        "
       61 | 
       62 | PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'pam', d)} lz4 openssl"
@@ -39,7 +39,7 @@ style
       66 | PACKAGECONFIG[pam] = "-DPLUGIN_AUTH_PAM=YES,-DPLUGIN_AUTH_PAM=NO,libpam"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:197
-      Variable 'PACKAGES' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'PACKAGES' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       194 |     fi
       195 | }
       196 | 
@@ -49,7 +49,7 @@ style
       200 |     libmysqld libmysqld-dev ${PN}-client ${PN}-server ${PN}-leftovers"
 
   ERROR   oelint oelint.var.override  meta-oe/recipes-dbs/mysql/mariadb.inc:208
-      Variable 'RDEPENDS' is set by 'mariadb-native_10.11.19.bb,mariadb.inc'
+      Variable 'RDEPENDS' is set by 'mariadb.inc,mariadb-native_10.11.19.bb'
       205 | RPROVIDES:${PN}-dbg += "libmysqlclient-r-dbg libmysqlclient-dbg"
       206 | 
       207 | FILES:${PN} = " "
@@ -58,103 +58,139 @@ style
       210 | 
       211 | RDEPENDS:${PN}-client = "perl perl-module-getopt-long perl-module-file-temp \
 
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-102269_p2.patch:32
+      1 changed line is not in upstream commit 7bf32526738fe837387bdedd4849a4a525c33a79: `-def test_decodes_valid_es256_jwt(self, jwt):`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-102267.patch:7
+      12 changed lines are not in upstream commit 0a795b8e1f6ef08f634aa7086fc41cc6d5ce3e56: `+handlers: List[Any] = [_NoRedirectHandler()]`, `-jwks_client = PyJWKClient(url, ssl_context=ssl.create_default_context())`, `-jwk_set = jwks_client.get_jwk_set()`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-102268_CVE-2026-102270.patch:7
+      2 changed lines are not in upstream commit 8b4e233a22206b34ec1186e912e75c0b2396ac07: `-from typing import Any, cast`, `+from typing import Any, Callable, cast`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-102271.patch:7
+      2 changed lines are not in upstream commit 2798504fa2663364573cf2d1043d8d7fef389499: `-from cryptography.exceptions import InvalidSignature`, `+from cryptography.exceptions import InvalidSignature, UnsupportedAlgorithm`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-101917.patch:7
+      5 changed lines are not in upstream commit ba4853a75fb9676362da17f67d0f64bd18afd4e1: `+"""A client for retrieving signing keys from a JWKS endpoint.`, `+"""`, `+self._last_successful_fetch: Optional[float] = None`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-101918_p1.patch:7
+      4 changed lines are not in upstream commit 5fde08a6cf906aa7698de2d6391d88b73006b17b: `-raise DecodeError(f"Invalid payload string: {e}")`, `+raise DecodeError(f"Invalid payload string: {e}") from e`, `-from jwt.exceptions import PyJWKClientConnectionError, PyJWKClientError`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pyjwt/CVE-2026-32597.patch:12
+      2 changed lines are not in upstream commit 051ea341b5573fe3edcd53042f347929b92c2b92: `+- Validate the crit (Critical) Header Parameter defined in RFC 7515 §4.1.11. by @dmbs335 in`, `+`GHSA-752w-5fwx-jx9f <https://github.com/jpadilla/pyjwt/security/advisories/GHSA-752w-5fwx-jx9f>`__`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pymongo/CVE-2026-88029.patch:10
+      7 changed lines are not in upstream commit fa676586ba4b399168a4d1d41c30dc2166cc44fd: `-self.__files.delete_one({"_id": file_id}, session=session)`, `-self.__chunks.delete_many({"files_id": file_id}, session=session)`, `+self.__files.delete_one({"_id": {"$eq": file_id}}, session=session)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-python/recipes-devtools/python/python3-pymongo/CVE-2026-106435.patch:10
+      5 changed lines are not in upstream commit bb8d4e195275e75bd94ebeffb53cc747d357fcf4: `+Py_DECREF(pattern);`, `-Py_DECREF(pattern);`, `-goto invalid;`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-networking/recipes-protocols/net-snmp/net-snmp/CVE-2026-89147.patch:30
+      14 changed lines are not in upstream commit ad843e83da1c229847ae7884dc08311fad680389: `-ptr = data;`, `-len = length;`, `-if ((ptr = asn_parse_header(ptr, &len, &type)) == NULL) {`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-oe/recipes-support/nss/nss/CVE-2024-11705.patch:12
+      1 changed line is not in upstream commit c59fad13330727ff65ce015055bc28cece4e38f7: `-if (phKey)`
+
+  INFO    bodnuti bodnuti.upstream.backport-differs  meta-networking/recipes-daemons/iscsi-initiator-utils/files/CVE-2026-44943.patch:33
+      2 changed lines are not in upstream commit 668ca1df9c9a1e9bdd5c999ae1d67c9c8909237e: `+const unsigned char *cp;`, `+for (cp = (const unsigned char *)name; *cp != '\0'; cp++)`
+
 not checked
 
   bodnuti
-      BitBake values for patch 1: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 1: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 2: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 2: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 3: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 3: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 4: the configuration did not parse: Layer webserver is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 4: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 5: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 5: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 6: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 6: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 7: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 7: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 8: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 8: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 9: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 9: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 10: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 10: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 11: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 11: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 12: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 12: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 13: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 13: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 15: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 15: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 16: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 16: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 17: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 17: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 18: the configuration did not parse: Layer filesystems-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 18: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 19: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 19: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 20: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 20: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 21: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 21: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 22: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 22: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 23: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 23: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 24: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 24: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 25: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 25: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 26: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 26: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 27: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 27: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 28: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 28: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 29: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 29: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 30: the configuration did not parse: Layer networking-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 30: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 31: the configuration did not parse: Layer meta-python is not compatible with the core layer which only supports these series: blacksail wrynose (layer is compatible with scarthgap)
+      BitBake values for patch 31: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 32: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: wrynose blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 32: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
   bodnuti
-      BitBake values for patch 33: the configuration did not parse: Layer openembedded-layer is not compatible with the core layer which only supports these series: blacksail (layer is compatible with scarthgap)
+      BitBake values for patch 33: the configuration did not parse: TypeError: 'NoneType' object is not iterable
 
 patchtest: 371 pass, 1 fail, 123 skip
-1 findings: 1 errors, 0 warnings, 0 info (5 style, not counted)
+1 findings: 1 errors, 0 warnings, 0 info (17 style, not counted)

@@ -1,5 +1,5 @@
 bodnuti: [PATCH] Revert "oeqa: selftest: signing: Fix use of gnupg-native sysroot"
-base: 39019629a4ad
+base: 3fe3b2fb35d9
 
 patchtest: 11 pass, 0 fail, 4 skip
 0 findings: 0 errors, 0 warnings, 0 info
