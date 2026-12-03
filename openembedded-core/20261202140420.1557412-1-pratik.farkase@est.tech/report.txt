@@ -1,5 +1,17 @@
 bodnuti: [OE-core][PATCH] libxcrypt: add ptest support
 base: 4b4fc6d149e0
 
+[OE-core][PATCH] libxcrypt: add ptest support
+
+  ERROR   oelint oelint.vars.specific  meta/recipes-core/images/core-image-ptest.bb:15
+      'PTEST_RUNNER_TIMEOUT' is set specific to ['virtclass-mcextend-libxcrypt'], but isn't known from PACKAGES, MACHINE, DISTRO or resources
+      12 | PTEST_RUNNER_TIMEOUT:virtclass-mcextend-python3-cffi = "600"
+      13 | PTEST_RUNNER_TIMEOUT:virtclass-mcextend-go = "4800"
+      14 | PTEST_RUNNER_TIMEOUT:virtclass-mcextend-icu = "2400"
+    > 15 | PTEST_RUNNER_TIMEOUT:virtclass-mcextend-libxcrypt = "900"
+      16 | 
+      17 | IMAGE_INSTALL:append = " ${MCNAME}-ptest openssh"
+      18 | 
+
 patchtest: 10 pass, 0 fail, 5 skip
-0 findings: 0 errors, 0 warnings, 0 info
+1 findings: 1 errors, 0 warnings, 0 info

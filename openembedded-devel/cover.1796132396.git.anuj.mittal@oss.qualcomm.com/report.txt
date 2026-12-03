@@ -4,16 +4,6 @@ base: c0fcd7cca376
 [PATCH 016/108] mongodb: Keep build paths out of buildInfo
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
-      Patch '0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
-      14 | PV = "4.4.30"
-      15 | #v4.4.30
-      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
-    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
-      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
-      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
-      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
-
-  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
       Patch '0004-ssl-Fix-build-with-OpenSSL-4.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       14 | PV = "4.4.30"
       15 | #v4.4.30
@@ -25,6 +15,16 @@ base: c0fcd7cca376
 
   INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
       Patch '0001-Use-packaging-instead-of-pkg_resources-for-version-p.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
+      14 | PV = "4.4.30"
+      15 | #v4.4.30
+      16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"
+    > 17 | SRC_URI = "git://github.com/mongodb/mongo.git;branch=v4.4;protocol=https \
+      18 |            file://0001-Tell-scons-to-use-build-settings-from-environment-va.patch \
+      19 |            file://0001-Use-long-long-instead-of-int64_t.patch \
+      20 |            file://0001-Use-__GLIBC__-to-control-use-of-gnu_get_libc_version.patch \
+
+  INFO    oelint oelint.file.inappropriatemsg  meta-oe/dynamic-layers/meta-python/recipes-dbs/mongodb/mongodb_git.bb:17
+      Patch '0002-SConstruct-Pass-call-to-CheckLibWithHeader-as-a-keyw.patch' with Upstream-Status Inappropriate has to have a reasoning appended in [], chosen from oe-specific,OE specific,oe-core specific,not author,native,licensing,configuration,enable feature,disable feature,bugfix .*,embedded specific,no upstream,other,upstream ticket .*
       14 | PV = "4.4.30"
       15 | #v4.4.30
       16 | SRCREV = "1ae4c9990dbc5711f3500748f0c3f8b5d375d8c0"

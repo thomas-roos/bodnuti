@@ -97,6 +97,7 @@
 <div class="message">Assignment should be &#39;VAR += &quot;foo&quot;&#39; not &#39;VAR += &quot; foo&quot;&#39;</div>
 <pre class="excerpt"><span class="line"><span class="ln">137</span># default when cross compiling</span><span class="line"><span class="ln">138</span># See https://bugs.php.net/bug.php?id=60109</span><span class="line"><span class="ln">139</span>CFLAGS += &quot; -DHAVE_LIBDL &quot;</span><span class="line here"><span class="ln">140</span>LDFLAGS += &quot; -ldl &quot;</span><span class="line"><span class="ln">141</span>LDFLAGS:append:libc-musl = &quot; -lucontext &quot;</span><span class="line"><span class="ln">142</span>LDFLAGS:append:riscv64 = &quot; -latomic&quot;</span><span class="line"><span class="ln">143</span></span></pre>
 </div>
+<p class="explain"><span class="muted">Model, unverified:</span> The CFLAGS assignment on line 140 starts its value with a leading space, which oelint flags as a style defect that doesn&#39;t change build behaviour. <span class="muted">Fix:</span> Remove the leading space inside the value so the line becomes CFLAGS += &quot;-D_GNU_SOURCE ...&quot; (the same leading-space pattern that the new patch line 140, CFLAGS += &quot; -DXXH_NO_INLINE_HINTS=1&quot;, also has, so it should be dropped there too when this line is touched).</p>
 <details class="style"><summary>Show 1 style finding</summary>
 <div class="finding sev-info">
 <div class="finding-head"><span class="badge">info</span> <span class="tool">oelint</span> <code class="check">oelint.vars.notneededspace</code> <span class="where">meta-oe/recipes-devtools/php/php_8.6.0.bb:140</span></div>
@@ -104,9 +105,14 @@
 <pre class="excerpt"><span class="line"><span class="ln">137</span># default when cross compiling</span><span class="line"><span class="ln">138</span># See https://bugs.php.net/bug.php?id=60109</span><span class="line"><span class="ln">139</span>CFLAGS += &quot; -DHAVE_LIBDL &quot;</span><span class="line here"><span class="ln">140</span>LDFLAGS += &quot; -ldl &quot;</span><span class="line"><span class="ln">141</span>LDFLAGS:append:libc-musl = &quot; -lucontext &quot;</span><span class="line"><span class="ln">142</span>LDFLAGS:append:riscv64 = &quot; -latomic&quot;</span><span class="line"><span class="ln">143</span></span></pre>
 </div>
 </details>
+<details class="style model"><summary title="Took 4 min 7 s; 13629 tokens read, 156 written; confidence medium; prompt v8">Model review (bodnuti-qwen3.8-27b-48k-text): 0 findings</summary>
+<p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
+<p class="muted">Took 4 min 7 s; 13629 tokens read, 156 written; confidence medium; prompt v8</p>
+<p class="muted">No findings.</p>
+</details>
 <p class="muted">patchtest: 9 pass, 0 fail, 6 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 14:15 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

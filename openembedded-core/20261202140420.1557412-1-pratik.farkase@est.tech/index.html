@@ -87,14 +87,19 @@
 <dt>Thread</dt><dd><a href="https://lore.kernel.org/openembedded-core/20261202140420.1557412-1-pratik.farkase@est.tech/">lore</a></dd>
 <dt>Author</dt><dd>Pratik Farkase</dd>
 <dt>Last message</dt><dd>2026-12-02 14:04</dd>
-<dt>Result</dt><dd><span class="clean">clean</span></dd>
+<dt>Result</dt><dd><span class="error">1 finding, 1 error</span></dd>
 <dt>Checked against</dt><dd>openembedded-core master</dd>
 <dt>Base</dt><dd><code>4b4fc6d149e0</code></dd>
 </dl>
 <h3><a href="https://lore.kernel.org/openembedded-core/20261202140420.1557412-1-pratik.farkase@est.tech/">[OE-core][PATCH] libxcrypt: add ptest support</a></h3>
+<div class="finding sev-error">
+<div class="finding-head"><span class="badge">error</span> <span class="tool">oelint</span> <code class="check">oelint.vars.specific</code> <span class="where">meta/recipes-core/images/core-image-ptest.bb:15</span></div>
+<div class="message">&#39;PTEST_RUNNER_TIMEOUT&#39; is set specific to [&#39;virtclass-mcextend-libxcrypt&#39;], but isn&#39;t known from PACKAGES, MACHINE, DISTRO or resources</div>
+<pre class="excerpt"><span class="line"><span class="ln">12</span>PTEST_RUNNER_TIMEOUT:virtclass-mcextend-python3-cffi = &quot;600&quot;</span><span class="line"><span class="ln">13</span>PTEST_RUNNER_TIMEOUT:virtclass-mcextend-go = &quot;4800&quot;</span><span class="line"><span class="ln">14</span>PTEST_RUNNER_TIMEOUT:virtclass-mcextend-icu = &quot;2400&quot;</span><span class="line here"><span class="ln">15</span>PTEST_RUNNER_TIMEOUT:virtclass-mcextend-libxcrypt = &quot;900&quot;</span><span class="line"><span class="ln">16</span></span><span class="line"><span class="ln">17</span>IMAGE_INSTALL:append = &quot; $&#123;MCNAME&#125;-ptest openssh&quot;</span><span class="line"><span class="ln">18</span></span></pre>
+</div>
 <p class="muted">patchtest: 10 pass, 0 fail, 5 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 14:15 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>

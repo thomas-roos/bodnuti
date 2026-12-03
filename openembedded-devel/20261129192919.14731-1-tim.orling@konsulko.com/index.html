@@ -128,13 +128,13 @@
 <p class="muted">No findings.</p>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261129192919.14731-8-tim.orling@konsulko.com/">[meta-python][PATCH 07/26] python3-flask-mail: allow building with flit_core 4</a></h3>
-<details class="style model" open><summary title="Took 11 min 6 s; 54590 tokens read, 5421 written; confidence high; prompt v5">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
+<details class="style model" open><summary title="Took 6 min 35 s; 25775 tokens read, 1631 written; confidence high; prompt v8">Model review (bodnuti-qwen3.8-27b-48k-text): 1 finding</summary>
 <p class="muted">Found by a model, not checked by a person; not counted in the result.</p>
-<p class="muted">Took 11 min 6 s; 54590 tokens read, 5421 written; confidence high; prompt v5</p>
+<p class="muted">Took 6 min 35 s; 25775 tokens read, 1631 written; confidence high; prompt v8</p>
 <div class="finding sev-warn">
-<div class="finding-head"><span class="badge">warning, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">docs</code> <span class="where">meta-python/recipes-devtools/python/python3-flask-mail/0001-pyproject.toml-allow-building-with-flit_core-4.patch:10</span></div>
-<div class="message">Upstream-Status references the wrong upstream project. The link points to pallets/jinja, but this patch is for python3-flask-mail (pallets-eco/flask-mail). This appears to be a copy-paste from another recipe in the 26-patch series (likely a jinja2 or blinker fix). The link should reference the flask-mail project&#39;s issue tracker or the actual upstream communication where the change was declined.</div>
-<pre class="excerpt"><span class="line">Upstream-Status: Denied [https://github.com/pallets/jinja/issues/2232]</span></pre>
+<div class="finding-head"><span class="badge">warning, high confidence, confirmed by a second model pass</span> <span class="tool">model</span> <code class="check">other</code> <span class="where">meta-python/recipes-devtools/python/python3-flask-mail/0001-pyproject.toml-allow-building-with-flit_core-4.patch:9</span></div>
+<div class="message">Upstream-Status URL points to the wrong project. The patch is for python3-flask-mail (HOMEPAGE: https://github.com/rduplain/flask-email, Source in pyproject.toml: https://github.com/pallets-eco/flask-mail/), but the Upstream-Status references https://github.com/pallets/jinja/issues/2232, which is the Jinja2 template engine repository. This is a copy-paste error from another recipe in the series (likely a pallets project that shares the same upstream maintainer). Maintainers and upstream-tracking tooling will look at the jinja issue and find no relation to flask-mail.</div>
+<pre class="excerpt"><span class="line">+Upstream-Status: Denied [https://github.com/pallets/jinja/issues/2232]</span></pre>
 </div>
 </details>
 <h3><a href="https://lore.kernel.org/openembedded-devel/20261129192919.14731-9-tim.orling@konsulko.com/">[meta-python][PATCH 08/26] python3-flask-marshmallow: allow building with flit_core 4</a></h3>
@@ -267,7 +267,7 @@
 </details>
 <p class="muted">patchtest: 309 pass, 0 fail, 81 skip</p>
 <p class="muted"><a href="report.txt">Text report</a></p>
-<footer>Generated 2026-12-03 13:50 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
+<footer>Generated 2026-12-03 14:15 UTC. Independent project; not affiliated with or endorsed by the Yocto Project or the Linux Foundation.</footer>
 </main>
 </body>
 </html>
