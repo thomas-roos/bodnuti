@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bodnuti: model finds</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b2a4a}a{color:#1b4fa0}li{margin:.6rem 0}small{color:#666}</style>
+<h1>Found by the model, missed by every check</h1>
+<p><small>Live review with Qwen3.8 27B on a workstation GPU; each find checked by hand.</small></p>
+<ul>
+<li><a href="sdk-selftest-7z/">SDK selftest</a>: the test passes "7z", the class accepts only "7zip" <small>(OE-Core, December)</small></li>
+<li><a href="dbus-glib-bash-completion/">dbus-glib 0.116</a>: upstream no longer builds bash completion; the maintainer asked for the same fix <small>(OE-Core, November)</small></li>
+<li><a href="pseudo-patch-upstream/">pseudo 1.99.2</a>: keeps a patch that is upstream now; do_patch fails <small>(OE-Core, November)</small></li>
+<li><a href="qemu-pipewire-duplicate/">qemu</a>: adds a PACKAGECONFIG the recipe already has <small>(OE-Core, November)</small></li>
+<li><a href="tclap-unrelated-rename/">tclap 1.4.0</a>: the commit also renames an unrelated recipe <small>(meta-oe, December)</small></li>
+<li><a href="dd14ab1318df-libinput-cve-tags/">libinput</a>: CVE tags <small>(earlier showcase)</small></li>
+</ul>
+<p><a href="../">All live reports</a></p>
